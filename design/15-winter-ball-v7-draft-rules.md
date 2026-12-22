@@ -88,8 +88,9 @@ Every publishing action (Leak, Publish, and any hidden ones) may name a **fallba
 | Wren | **Strike:** kill one guest unless protected. Or **Hide**: can't be arrested, and an accusation doesn't unmask Wren |
 
 ## The Senate: impeachment
-- 4 senators. **3 yes votes impeach the President.**
-- If "The President is dying" is published tonight: one yes fewer is needed.
+- 4 senators. **2 yes votes impeach the President.** *(Iteration 2, variant J: was 3.)*
+- If "The President is dying" is published tonight: one yes fewer is needed. The President's hidden Dissolve: one more.
+- Kettle's hidden **Filibuster** cancels one yes vote (it no longer stops the whole vote).
 - **Soft impeachment:** an impeached President **loses the Guard**: his 2 goes to the Speaker instead. He can still rule
   with everyone else who backs him. (If the General Marches, the Guard counts for nobody.)
 

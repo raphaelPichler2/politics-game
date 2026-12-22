@@ -33,9 +33,21 @@ User idea: the app says "Wren is one of the players" but secretly picks the fair
 - **W-c** make the covers' goals lean the same way, so it matters less who is Wren.
 Next: measure it on real games (which cover was Wren in live 3/4/5, who won), then test W-a or W-b.
 
+## Iteration 2: the Speaker's lever (variant J)
+**Problem:** impeachment needed 3 of 4 yes votes, and one hidden Filibuster cancelled the whole vote (live 5: the Speaker was left with 2). Also an earlier user direction: impeachment should be fairly likely.
+**Variant J:** 2 yes votes impeach (dying −1, Dissolve +1, minimum 1); Filibuster cancels one yes vote instead of the vote.
+- sim-v7 (20k, random): impeached 12 % → 40 %; rulers P 34.8 / S 38.2 / G 26.2 %.
+- Replays: live 4 would flip (Speaker + Kettle yes = 2 → impeached → Speaker 9 rules instead of a 7–7 President tie). Live 5 unchanged (only the Speaker voted yes).
+- Fallback J2 if it overshoots: keep 3 yes, Filibuster only cancels one yes.
+- **Verdict: keep for live game 6** (risk: overcorrects toward the Speaker; the live game decides).
+
+## Iteration 3: live game 6 (I + J)
+Setup: Wren = Pim (drawn from Kettle/Fane/Pim, so every cover gets tested once: live 3 Kettle, live 4 Fane, live 5 Editor, live 6 Pim). Archbishop clue "not Fane". Extra Hollow Ford holder: Fane.
+**User decision (mid-loop):** Wren is fixed in advance by the designer (decisions.md). So the Wren question becomes: *which cover makes the best Wren?* Live 3–6 give one data point each.
+
 ## Queue
 1. J: impeachment by majority of votes cast; Filibuster cancels one yes vote (the Speaker's lever).
 2. Live game 6 with I + J.
-3. Wren fairness (W-a/W-b).
+3. Choose the fixed Wren cover (data: live 3 Kettle, 4 Fane, 5 Editor, 6 Pim); possibly a dedicated Wren cover.
 4. K: a second goal for Wren (no buyer for Amnesty). N: a correct Accuse stops the knife.
 5. G: Director's peek = who holds a given secret. M: General can dig in.

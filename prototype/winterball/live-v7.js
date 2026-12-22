@@ -13,7 +13,7 @@ const BIG = ["president", "speaker", "general", "ambassador", "director"];
 const HIDDEN = {
   president: "**Dissolve** (`dissolve`): impeachment needs one more yes vote tonight. **Decree** (`decree`, target a guest): the Guard arrests that guest (fails if the General Marches).",
   speaker: "**Bodyguard** (`bodyguard`): you can't be arrested or killed tonight.",
-  kettle: "**Filibuster** (`filibuster`): you talk until dawn; there is no impeachment vote tonight.",
+  kettle: "**Filibuster** (`filibuster`): you talk until dawn; one yes vote on impeachment is lost (cancel one yes).",
   general: "**Seize the radio** (`radio`): nothing is published tonight, by anyone; but the Army counts only 3.",
   ambassador: "**Expose** (`expose`, target a secret in your app): publish it.",
   archbishop: "**Accuse** (`accuse`, target a guest): name Commander Wren. If correct, Wren is unmasked (unless Wren Hides) and loses, and the Front counts for nobody. A correct accusation also counts as your goal instead of Church lands: you win if you stood behind the ruler.",

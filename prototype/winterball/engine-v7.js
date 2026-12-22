@@ -178,13 +178,15 @@ function resolve(game) {
   // 7. Senate (soft impeachment: the Guard moves to the Speaker)
   let impeached = false;
   if (presDead) say("senate", `With the President dead, there is nothing to vote on.`);
-  else if (acts("kettle", "filibuster")) say("senate", `Kettle filibusters until dawn. No vote.`);
-  else {
+  else if (game.senate === "old" && acts("kettle", "filibuster")) say("senate", `Kettle filibusters until dawn. No vote.`);
+  else { // iter2 (J): 2 yes votes impeach; Filibuster cancels one yes vote instead of the whole vote
     const votes = {};
     for (const id of SENATORS) votes[id] = out(id) || (id === "fane" && pub("mine")) ? "no (absent)" : E[id].vote;
-    const yes = Object.values(votes).filter(v => v === "yes").length;
+    const fil = game.senate !== "old" && acts("kettle", "filibuster");
+    const yes = Math.max(0, Object.values(votes).filter(v => v === "yes").length - (fil ? 1 : 0));
+    if (fil) say("senate", `Kettle filibusters: one yes vote is lost in the noise.`);
     const dissolve = acts("president", "dissolve");
-    const need = 3 - (pub("dying") ? 1 : 0) + (dissolve ? 1 : 0);
+    const need = game.senate === "old" ? 3 - (pub("dying") ? 1 : 0) + (dissolve ? 1 : 0) : Math.max(1, 2 + (dissolve ? 1 : 0) - (pub("dying") ? 1 : 0));
     if (dissolve) say("senate", `The President moves to dissolve the Senate: one more yes vote is needed.`);
     impeached = yes >= need;
     say("senate", `Votes: ${Object.entries(votes).map(([k, v]) => `${N(k)} ${v}`).join(", ")}. ${yes} yes, ${need} needed: ${impeached ? "THE PRESIDENT IS IMPEACHED (the Guard goes to the Speaker)" : "impeachment fails"}.`);
