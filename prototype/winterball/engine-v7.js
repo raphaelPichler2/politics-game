@@ -23,7 +23,7 @@ const ORDER = ["p", "s", "g", "f"]; // tie-break order (the incumbent first)
 const CLAIMANT = { p: "president", s: "speaker", g: "general" };
 const PLEDGES = ["treaty", "amnesty", "elections", "mine", "church"];
 const RIVALS = [["treaty", "amnesty"]];
-const MENUS = { president: ["treaty", "church"], speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] }; // live4: no Amnesty for the General (W1)
+const MENUS = { president: ["treaty", "church", "elections", "mine"], speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] }; // live4: no Amnesty for the General (W1). iter1 (I): the President also picks 2 (Generosity: a 3rd from any menu, listed last)
 // first action listed = the public one; the rest are hidden (only on the role's own sheet)
 const ACTIONS = {
   president: ["generosity", "dissolve", "decree"],
@@ -99,9 +99,9 @@ function validate(game) {
     if (ROLES[id].claim) {
       const n = promiseCount(id, e), p = e.promises || [];
       const okMenu = id === "president"
-        ? MENUS.president.every(x => p.includes(x)) && p.every(x => PLEDGES.includes(x))
+        ? p.slice(0, 2).every(x => MENUS.president.includes(x)) && p.every(x => PLEDGES.includes(x))
         : p.every(x => MENUS[id].includes(x));
-      if (p.length !== n || new Set(p).size !== n || !okMenu) errs.push(`${id}: needs exactly ${n} distinct promises (${id === "president" ? "treaty and church, plus one more from any menu with generosity" : MENUS[id].join(", ")})`);
+      if (p.length !== n || new Set(p).size !== n || !okMenu) errs.push(`${id}: needs exactly ${n} distinct promises (${id === "president" ? "2 of treaty, church, elections, mine; with generosity a 3rd from any menu, listed last" : MENUS[id].join(", ")})`);
       for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b) && id !== "president") errs.push(`${id}: can't promise both ${a} and ${b}`); // live5 (A): the President may (Karst is furious)
     }
   }
@@ -194,7 +194,7 @@ function resolve(game) {
   const tot = { p: 0, s: 0, g: 0, f: 0 }, parts = { p: [], s: [], g: [], f: [] };
   const add = (pw, v, why) => { if (v) { tot[pw] += v; parts[pw].push(`${why} ${v > 0 ? "+" : ""}${v}`); } };
   const cond = game.conditional !== false;
-  const promisesOf = pw => pw === "p" && E.president.act === "generosity" && st.president.wined ? E.president.promises.filter(x => MENUS.president.includes(x)) : CLAIMANT[pw] ? E[CLAIMANT[pw]].promises : [];
+  const promisesOf = pw => pw === "p" && E.president.act === "generosity" && st.president.wined ? E.president.promises.slice(0, 2) : CLAIMANT[pw] ? E[CLAIMANT[pw]].promises : [];
   const karstFurious = pw => pw === "p" && promisesOf("p").includes("amnesty"); // live5 (A)
   const counts = (id, pw) => !(id === "ambassador" && karstFurious(pw)) && (!cond || !WANTS[id] || !CLAIMANT[pw] || promisesOf(pw).includes(WANTS[id]));
   const noted = new Set();
@@ -231,7 +231,7 @@ function resolve(game) {
   let ruler = null, best = 0, civilWar = false;
   for (const pw of ORDER) if (eligible[pw] && tot[pw] > best) { best = tot[pw]; ruler = pw; }
   if (presDead && ruler && ORDER.filter(pw => eligible[pw] && tot[pw] === best).length > 1) { civilWar = true; ruler = null; }
-  const presP = E.president.act === "generosity" && st.president.wined ? E.president.promises.filter(x => MENUS.president.includes(x)) : E.president.promises;
+  const presP = E.president.act === "generosity" && st.president.wined ? E.president.promises.slice(0, 2) : E.president.promises;
   const promised = ruler === "p" ? presP : ruler === "s" ? E.speaker.promises : ruler === "g" ? E.general.promises : ruler === "f" ? ["amnesty"] : [];
   say("dawn", civilWar ? `A tie at the top with the President dead: civil war. Nobody rules.` : ruler ? `${POWERS[ruler]} rules, with ${best}. In force: ${promised.join(", ") || "nothing"}.` : "Nobody can rule. Chaos.");
   // 10. Fates

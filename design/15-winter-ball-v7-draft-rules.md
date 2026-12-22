@@ -62,7 +62,7 @@ ruler's envelope come into force.
 - **Senators** (the Speaker, Kettle, the Archbishop, Fane) also vote yes or no on impeaching the President. Votes are
   separate from backing: you can back the General and vote yes.
 - **Claimants** also write promises:
-  - **President:** always Treaty and Church lands. With Generosity, one more promise from any menu.
+  - **President:** 2 of Treaty, Church lands, Elections, the mine. With Generosity, a third promise from any menu (written last; if Pim's Wine stops Generosity, only the first two count). *(Iteration 1, variant I: was "always Treaty and Church lands".)*
   - **Speaker:** 2 of Treaty, Amnesty, Elections, the mine.
   - **General:** 2 of Elections, the mine, Church lands. (The Army will never pardon the Front.)
   - The Speaker can never write Treaty and Amnesty together. **The President can** (with Generosity, Amnesty as the third promise), but then Karst is furious: the Ambassador's support counts for nobody, and she can't win.
