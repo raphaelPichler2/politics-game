@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"kettle","text":"Senator, thank you. It will be printed tonight, and I've spread copies so it can't be stopped by one hand. My Wine is set on the General: Varro without his March and with Hollow Ford out has nothing. Your Elections are safe either way: both the President and the Speaker promise them."},
+ {"to":"editor","text":"Lusk, I found it: I've copied 'The General gave the order at Hollow Ford' into your app. Please name it as your fallback (or first choice). If it's printed, the Army drops to 2 and Varro is finished. Two printers mean one Wine or one arrest can't bury it."},
+ {"to":"speaker","text":"Speaker, Hollow Ford is in your app now: a copy from me. Published, the Army counts only 2. Name it as your Leak's fallback in case others' printing is stopped. My Wine goes on the General's March. Between you and the President, may the better coalition win; Varro must not."},
+ {"to":"president","text":"Mr President, my Wine stays on the General's March, as promised. And Hollow Ford will be printed tonight: the Army will count 2. Keep the Grey House off me and off the Editor's press; that's the help I need."}
+],
+ "shows":[{"to":"editor","file":"hollowford"},{"to":"speaker","file":"hollowford"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Night plan: action Wine on General (stop March). But only one night action: Note vs Wine! Note is a hidden night action - I get ONE action. Hollowford now with Editor and Speaker as backup publishers. Decide in envelope: Wine General (since others can print) vs Note hollowford. Lean: Note hollowford if publishing redundancy uncertain; else Wine. Back President (strongest anti-Varro coalition) or Speaker."}

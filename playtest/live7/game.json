@@ -1,0 +1,135 @@
+{
+  "wren": "fane",
+  "env": {
+    "president": {
+      "back": "p",
+      "act": "generosity",
+      "promises": [
+        "treaty",
+        "church",
+        "elections"
+      ]
+    },
+    "speaker": {
+      "back": "s",
+      "act": "leak",
+      "target": "hollowford",
+      "vote": "yes",
+      "promises": [
+        "elections",
+        "amnesty"
+      ],
+      "target2": "husband"
+    },
+    "kettle": {
+      "back": "p",
+      "act": "filibuster",
+      "vote": "no"
+    },
+    "general": {
+      "back": "g",
+      "act": "march",
+      "promises": [
+        "church",
+        "mine"
+      ]
+    },
+    "ambassador": {
+      "back": "p",
+      "act": "expose",
+      "target": "hollowford",
+      "target2": "karstmoney"
+    },
+    "archbishop": {
+      "back": "p",
+      "act": "accuse",
+      "target": "fane",
+      "vote": "no"
+    },
+    "fane": {
+      "back": "s",
+      "act": "hide",
+      "vote": "yes",
+      "wrenBack": "s"
+    },
+    "editor": {
+      "back": "s",
+      "act": "publish",
+      "target": "husband",
+      "target2": "hollowford"
+    },
+    "director": {
+      "back": "p",
+      "act": "burn",
+      "target": "payroll"
+    },
+    "pim": {
+      "back": "s",
+      "act": "wine",
+      "target": "director"
+    }
+  },
+  "apps": {
+    "president": [
+      "daughter",
+      "debt",
+      "str_archbishop",
+      "str_ambassador"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "str_archbishop",
+      "debt",
+      "str_director",
+      "hollowford",
+      "karstmoney"
+    ],
+    "kettle": [
+      "mine",
+      "bell",
+      "hollowford"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "str_ambassador"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell",
+      "hollowford"
+    ],
+    "archbishop": [
+      "payroll",
+      "mine",
+      "karstmoney"
+    ],
+    "fane": [
+      "debt"
+    ],
+    "editor": [
+      "husband",
+      "str_director",
+      "daughter",
+      "karstmoney",
+      "dying",
+      "mine",
+      "hollowford"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "str_ambassador",
+      "bell",
+      "payroll",
+      "daughter"
+    ],
+    "pim": [
+      "dying",
+      "payroll",
+      "str_director",
+      "hollowford"
+    ]
+  }
+}

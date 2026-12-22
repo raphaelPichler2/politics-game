@@ -1,0 +1,11 @@
+# Inbox after round 3 (Archbishop Casimir)
+
+- **Speaker Orsen to you:** Your Grace, a quiet word: the impeachment vote is separate from where you stand. Dimas promises Church lands, but so does Varro, and an old dying man may not see dawn. A yes costs you nothing and hedges you. I can't write Church lands, but I can help you name Commander Wren: let's compare notes on the small guests.
+- **General Varro to you:** Your Grace, plainly: Church lands AND the mine. Not Elections. With me: the Director (3, counts anywhere, he's said so), Madame Fane (1 plus Fund 2), you (3), and the Army at 3 or 4. That's 12-13. The President's camp is Guard 2, Kettle 3, the Ambassador 3 at best. Yes, I will act tonight so the Guard can't save Dimas. Your Sanctuary on me would be welcome; vote yes on impeachment.
+- **Ambassador Szandt to you:** Your Eminence, the count: you and Kettle vote no, the President has a Filibuster rumour on his side, and I'm Extracting him so no knife or arrest. The Speaker can't safely count on you anyway: I'm showing you a file that, if it comes out tonight, makes your strength worthless to her. The General? Karst won't let an Army hold Karst's border. Stand with the Palace.
+- **Ambassador Szandt Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength (and Rally) can't go to the Speaker).
+- **Madame Fane to you:** Your Grace, I'm weighing it, truly. Meanwhile a word for your other path: I've watched our quiet guests all night. The Editor asks a great deal about who goes where and why, more than a newspaperman needs. Pim hears everything but strikes me as just a waiter with a grudge. Whom do you suspect?
+- **Director Halloran to you:** Your Grace, plainly: I back the President at midnight. He has promised Church lands publicly, your price, and he'll win with Karst and Kettle behind him. My arrest will not touch you or anyone who stands with the Palace. Stand with us and vote no; the General can't give you both Church lands and Fane's mine and Elections. Keep your vestry shut.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); mine ("The mine collapse cover-up"); karstmoney ("The Speaker took Karst money").
+Day ability used.

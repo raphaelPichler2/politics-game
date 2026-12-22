@@ -1,0 +1,12 @@
+# Inbox after round 1 (Senator Kettle)
+
+- **Speaker Orsen to you:** Senator, I'll write Elections into my envelope, guaranteed. Back me, Rally for me, and vote yes on impeachment with me: two yes votes and the Guard's 2 come to me. With your 3, the Guard and my 2, we out-count the General. The Army will never give you real Elections; I will. Can I count on you? Tell me what you need.
+- **General Varro to you:** Senator, a word. The President can't give you Elections without abandoning others, and the Speaker trades in promises. I'm still choosing my second promise between Elections and the mine. Tell me what your Rally is worth and who you'd vote to impeach. A yes vote on impeachment costs you nothing with me.
+- **Archbishop Casimir to you:** Senator, between colleagues: I am hunting Commander Wren, for the Senate's sake. I can tell you one name that is NOT Wren if you trade me a clue of yours. Also, which way is your vote leaning on impeachment?
+- **Madame Fane to you:** Kettle, dear. You and I both know what you owe me, so let's be friends instead of creditors. The Senate should vote yes on Dimas tonight. Your Elections are better served by a Speaker than a dying President or the Army. Who is whispering to you so far? Tell me and the ledger stays closed.
+- **Editor Lusk to you:** Senator, Elections are your price. The Speaker can write them; so can the others, but she needs you most and will keep her word. I'm leaning Speaker. Who are you talking to, and what do you hear about the Director's choice?
+- **Public, from President Dimas:** Friends, the Palace remembers loyalty. My envelope will promise CHURCH LANDS and ELECTIONS, and with my Generosity the TREATY with Karst as well. No Amnesty for murderers in the mountains. Stand with the Guard, vote NO on this shabby impeachment, and every promise is honoured at dawn. The General offers boots; the Speaker offers chaos. I offer what you asked for.
+- **President Dimas to you:** Senator, Elections are in my envelope, in writing. Back me, Rally for me, and vote NO on impeachment. A word of warning between friends: someone at this ball can call in your debt to Fane and drag your Rally wherever she stands. Stay close to me and I'll make sure that paper never sees daylight. Who is Fane leaning toward?
+
+Your app now holds: mine ("The mine collapse cover-up"); bell ("The Morning Bell is secretly paid by Karst"); hollowford ("The General gave the order at Hollow Ford").
+

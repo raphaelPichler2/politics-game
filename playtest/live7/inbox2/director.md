@@ -1,0 +1,13 @@
+# Inbox after round 1 (Director Halloran)
+
+- **General Varro to you:** Director, the Speaker would close the Grey House. I won't. Under me the Grey House stays open and your payroll stays buried: I'll use what I have to keep the press quiet. Back the Army. One request: watch the waiter Pim. He has a grudge against me and may be dangerous. An arrest there would serve us both.
+- **Archbishop Casimir to you:** Director, a quiet word. A certain file about your Grey House and Karst's purse has reached my app. I have no wish to see it printed. Keep your arrests away from me and my friends, and stand where I stand at midnight, and it stays in the vestry. We can be useful to each other.
+- **Editor Lusk to you:** Director, a quiet word from the press. I don't care much who rules, so long as the ink flows. Which way are you leaning tonight? I'd rather not print against the winning side, and I may lend the Bell's weight to whoever you pick. Tell me your man and I'll keep the Grey House out of my columns.
+- **Result:** Editor Lusk's own secret: "The Morning Bell is secretly paid by Karst" (id bell, now in your app). If published: The Editor's Broadcast fails.
+- **Pim to you:** Director, a quiet word from the man who pours your wine. I hold a file about your payroll with Karst; I've just copied it to you so you know I'm not bluffing. It stays buried if Varro is in a cell by dawn: use your Arrest on the General. Do that and you'll never hear of it again. Varro ruling is bad for you anyway.
+- **Pim Showed you a file:** "The Director is on Karst's payroll" (id payroll, now in your app; if published: The Director's strength counts for nobody).
+- **Public, from President Dimas:** Friends, the Palace remembers loyalty. My envelope will promise CHURCH LANDS and ELECTIONS, and with my Generosity the TREATY with Karst as well. No Amnesty for murderers in the mountains. Stand with the Guard, vote NO on this shabby impeachment, and every promise is honoured at dawn. The General offers boots; the Speaker offers chaos. I offer what you asked for.
+- **President Dimas to you:** Halloran. The Speaker has sworn to close the Grey House. Under me it stays open, your payroll stays buried, and you keep your office. I need one thing tonight: arrest the Speaker. No Speaker vote, no impeachment, no Leak. Back me and the Grey House is safe for a generation. What is your true strength? I'll trade you something useful for it.
+
+Your app now holds: hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); str_ambassador ("Fact: the Ambassador's strength is 3"); bell ("The Morning Bell is secretly paid by Karst"); payroll ("The Director is on Karst's payroll").
+Day ability used.

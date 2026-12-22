@@ -1,0 +1,11 @@
+# Inbox after round 4 (Speaker Orsen)
+
+- **Senator Kettle to you:** I swear it: my one action tonight is Rally for you, so no Filibuster can come from me. I back you, Elections, and vote yes. Fane's lying to you about me; she told me she backs you and votes yes. If she does, the debt drags me to you anyway. Please don't Leak my debt: it only kills my +2 for you. Leak hollowford (mine as fallback). Wren: no idea, not the Editor, I hear.
+- **Madame Fane to you:** Keep Elections and Amnesty, don't switch to the mine. Here's why: I'll call in Kettle's debt tonight. His strength and Rally then go wherever I stand, whatever he writes, and I stand with you. With Elections in your envelope that's 3 locked to you, more than my Fund could give. My yes vote is firm. The mountains? My miners have cousins up there; they say Amnesty brings them down.
+- **An anonymous Front letter (from Commander Wren):** From the mountains. The Front's 3 are yours at dawn. Keep Amnesty with Elections. Guard yourself against the Grey House tonight. (You may answer Wren anonymously with `wrenReply`.)
+- **Editor Lusk to you:** Careful: 'dying' never takes impeachment below 2 yes. It only helps if Dimas uses his hidden Dissolve, and he's spending his action on Generosity for the Treaty. So you need two real yes votes anyway: yours plus Kettle, Fane or the Archbishop. Lock those in. I'll print husband (the Ambassador drops to 1, a sure cut from Dimas), with dying as fallback. I'm backing you.
+- **Pim to you:** Speaker, Hollow Ford is in your app now: a copy from me. Published, the Army counts only 2. Name it as your Leak's fallback in case others' printing is stopped. My Wine goes on the General's March. Between you and the President, may the better coalition win; Varro must not.
+- **Pim Showed you a file:** "The General gave the order at Hollow Ford" (id hollowford, now in your app; if published: The Army counts 2; the Archbishop's and Pim's strength can't go to the General).
+
+Your app now holds: mine ("The mine collapse cover-up"); husband ("The Ambassador's husband at the Observatory"); str_archbishop ("Fact: the Archbishop's strength is 2"); debt ("Kettle owes Fane everything"); str_director ("Fact: the Director's strength is 2"); hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money").
+

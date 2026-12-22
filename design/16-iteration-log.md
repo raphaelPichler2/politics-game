@@ -54,6 +54,13 @@ User: Pim's Wine must be known to be possible, otherwise it feels unfair ("how w
 **Variant V:** a public rumour list in the rules: what secret actions exist, not who has them. Lets players plan defences ("someone can cancel a yes vote") and gives a cheap balancing knob (add or drop a rumour, make one vaguer).
 - Verdict: in for live game 7 (briefs carry the rules doc).
 
+## Iteration 7 result: live game 7 (I + J-fix + M + R + V, Wren fixed = Fane)
+Speaker 7, President 6, General 2. Report: https://claude.ai/artifact/VTX1P5QTBSzDFT2AKQiR8d. Summary: playtest/live7/SUMMARY.md.
+- First game with no free bloc: Kettle and Fane had to be won (each Showed the Speaker a secret on the other). Decided at sealing by betrayals and hidden actions; 5/10 one-change replays flip the winner (live 6: 0/11).
+- R and M: keep. V (rumour list): keep, agents planned around rumoured actions.
+- New issues: Wren named via the clue for the 3rd game running; General fragile (Hollow Ford held by 3); free defection for price supporters when two claimants offer the same price; Pim near-kingmaker; President's hidden actions weak; 'dying' dead weight.
+- Next: W2 (softer Wren clue) and H (Hollow Ford held by fewer), checked by sim + replays; then live game 8.
+
 ## Queue
 1. J: impeachment by majority of votes cast; Filibuster cancels one yes vote (the Speaker's lever).
 2. Live game 6 with I + J.

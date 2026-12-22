@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"kettle","text":"Senator, if you can prove Hollow Ford, copy the file into my app. I have a way to get it into print tonight that no one will trace to you. In return my Wine goes on the General, and I'll back a claimant who writes Elections. Varro pays, you get your vote. That's the deal: just show me the file this round."},
+ {"to":"editor","text":"Lusk, a gift: I've copied 'The President is dying' into your app. Print it tonight: it gets your published secret AND makes impeachment easier, which sinks the Guard and helps keep Varro out. I don't think Hollow Ford is with you, so I'm hunting it elsewhere. If you hear who holds it, tell me first."},
+ {"to":"director","text":"Director, no answer yet. The offer stands: arrest Varro tonight and the payroll file never sees daylight. Arrest me, or anyone I care about, and it goes out anyway: I'm not the only one with a copy. Varro ruling doesn't help you; neither does the Speaker. The President might. Arrest the General."},
+ {"to":"speaker","text":"Speaker, I'm leaning your way. My Wine is reserved for the General's night. I've passed 'The President is dying' to the Editor so it can be printed: one yes fewer for your impeachment. Make sure you have the votes. Varro's friends I'll report once I know them. Do you hold Hollow Ford or know who does?"}
+],
+ "shows":[{"to":"editor","file":"dying"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":"I'll back whoever can beat Varro. If that's the Speaker, fine. Make sure your 3 go there too.",
+ "notes":"Editor holds husband, str_director, daughter - no hollowford. Kettle claims he can prove Hollow Ford: get him to show it to me, then publish via my hidden Note (fallback payroll?). Wine on General (stops March). Back Speaker or President, whichever is stronger vs General; Director hasn't replied, risk of arrest - Archbishop/Ambassador protection could be asked."}

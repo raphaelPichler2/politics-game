@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"director","text":"Director, a quiet word from the man who pours your wine. I hold a file about your payroll with Karst; I've just copied it to you so you know I'm not bluffing. It stays buried if Varro is in a cell by dawn: use your Arrest on the General. Do that and you'll never hear of it again. Varro ruling is bad for you anyway."},
+ {"to":"editor","text":"Lusk, you need a secret printed tonight and I need Varro to pay for Hollow Ford. Do you hold the Hollow Ford file? If you do, print it and I'll make sure your other needs are covered: I hold juicy files and can feed you one as a fallback. If you don't, tell me who does. I'm not Wren, for what it's worth."},
+ {"to":"president","text":"Mr President, my only aim is that Varro does not rule. That makes us natural friends. My Wine can stop one guest's action: I can kill the General's March so your Guard still counts. What I ask: put your weight against Varro, and if you hold anything on Hollow Ford, get it published. Who in your circle can help with that?"},
+ {"to":"speaker","text":"Speaker, Varro ruling is the end of both of us. I'm a waiter with a long memory and some useful files. If you hold the Hollow Ford secret, Leak it tonight and I'll back you with what I have; I may also be able to help your impeachment along. Do you have it, or know who does?"}
+],
+ "shows":[{"to":"director","file":"payroll"}],
+ "ability":"editor",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: hollowford published OR general arrested/killed; general not ruling; me not arrested. Leverage: payroll over Director (threat: unsigned Note). Dying is a gift for Speaker (impeachment) or leverage over President - hold it. Ability on editor to see if he holds hollowford. Wine likely on General's March, or on Director if he turns on me. Careful: Director could arrest me instead - keep him thinking I'll publish if harmed (maybe tell him a friend holds a copy)."}
