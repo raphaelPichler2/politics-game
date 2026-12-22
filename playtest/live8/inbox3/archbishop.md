@@ -1,0 +1,11 @@
+# Inbox after round 2 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, Church lands is in my first two promises, beside the Treaty. With you: the Ambassador, the Grey House, Madame Fane. Your NO on impeachment is the key, the Speaker needs a second yes and must not find it. Sanctuary on me tonight would be wise: a dead President means civil war and no lands for anyone.
+- **Senator Kettle to you:** Your Grace, between colleagues: I'd look hard at Fane. She's evasive about whom she backs, her mine money has no honest destination, and she alone gains if the Senate splits. Lusk has been open with me and is building a coalition in the daylight, not how a mountain commander behaves. If you name anyone, I'd bet Fane. Whom are you backing?
+- **General Varro to you:** Your Grace, done: my envelope writes Church lands, paired with the mine (Fane brings 3). Army 4, you 3, Fane 3: we beat the Palace even if Dimas buys Kettle. The President will court you too; his Treaty and Elections need you to win, I don't need Karst at all. Please Sanctuary me, and vote yes on impeachment: it strips Dimas of his Guard.
+- **Ambassador Szandt to you:** Your Grace, Dimas has publicly promised Church lands and Treaty. Back him and vote no on impeachment, and we both win. If you can name Commander Wren tonight, the Front's 3 vanish from the Speaker's count. My guess is among Fane or the Editor; who do you suspect?
+- **Madame Fane to you:** Your Grace, the President promised Church lands but also Elections and the Treaty: crowded table, and impeachment may cost him the Guard. The General is offering the mine and Church lands, 4 strength, and I bring +2 Fund. A stronger horse with your lands in the envelope. Back the General with me?
+- **Director Halloran to you:** Your Grace, friends we are. The President has publicly written Church lands; the General may not. I stand behind the President and suggest you do too. Keep that file buried and I'll make sure nothing about the Church surfaces from the Grey House. Will you vote no on impeachment? If the Speaker gets the Guard, neither of us gets our dawn.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

@@ -1,0 +1,12 @@
+# Inbox after round 1 (Speaker Orsen)
+
+- **Public, from President Dimas:** Friends, the Palace stands. My envelope will promise the Treaty and Church lands, and with Generosity, Elections. No Amnesty: no pardons for butchers. Ambassador, Archbishop, Senator Kettle: back me and every one of you wins at dawn. The General offers boots; the Speaker offers a closed Grey House and a pardoned Front. I offer stability. Come talk to me.
+- **President Dimas Showed you a file:** "The Archbishop's daughter in Karst" (id daughter, now in your app; if published: The Archbishop's strength can't go to the General).
+- **Senator Kettle to you:** Madam Speaker, Kettle here. Plain deal: write Elections and I'm yours. My 1 plus Rally +2, and my yes on impeachment (your yes plus mine is 2, so the Guard's 2 comes to you). Your second promise: think about Amnesty. Whoever offers it gets the Front's 3 from the mountains. 2+3+3+Guard 2 = 10 beats the General's 4. Who else are you talking to?
+- **An anonymous Front letter (from Commander Wren):** From the mountains. The Front's 3 go to whoever writes Amnesty. With the Senate behind you that wins the night. Write Amnesty, tell no one where the idea came from, and answer me here: will you? (You may answer Wren anonymously with `wrenReply`.)
+- **Ambassador Szandt to you:** Madam Speaker, the General can never write the Treaty, so Karst cannot let him rule. If you write Treaty (and therefore no Amnesty), my 3 may go to you. Who else are you counting on? Tell me honestly and I may be able to help with more than strength.
+- **Editor Lusk to you:** Speaker, the Morning Bell is yours if you want it. The Director hates you (you'd close the Grey House), and I want him on the losing side, so our interests line up perfectly. I can deliver more than my 1 strength, and I hold a file that halves the Ambassador's weight if she sides against you. Who are you counting on? Let's build your majority together.
+- **Pim to you:** Speaker, a waiter hears things. I want one thing tonight: Varro must not rule, and Hollow Ford must come out. I hold a file that makes impeachment cheaper, and I'll put it in your hands. In return: do you hold the Hollow Ford secret, or know who does? If you do, Leak it. My 1 goes wherever stops the General.
+
+Your app now holds: mine ("The mine collapse cover-up"); husband ("The Ambassador's husband at the Observatory"); str_archbishop ("Fact: the Archbishop's strength is 2"); daughter ("The Archbishop's daughter in Karst").
+

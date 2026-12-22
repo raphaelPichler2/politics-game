@@ -1,0 +1,11 @@
+# Inbox after round 4 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, honestly: the Ambassador 3, the Grey House 3, you, my Guard. Kettle is the Speaker's, I don't count him. Fane I count only as a bonus. That's 10 against an Army that drops to 2 once Hollow Ford is printed. Church lands is in my first two. Vote no, and please do NOT Sanctuary the Speaker: the Grey House is taking her tonight.
+- **Speaker Orsen to you:** Your Grace: Treaty and Elections, no Amnesty in my ink. With me: Kettle, the Editor, Pim, the Guard after impeachment. Your path is naming Wren; my guess is Madame Fane: her mine money funds the mountains, and she's backing the soldier to cover it. Vote yes on impeachment with me and the Church sits at my right hand when the Senate rebuilds.
+- **Senator Kettle to you:** Your Grace, last word before midnight: I keep coming back to the Bell. Foreign money, a coalition built too fast, always asking who backs whom. If you name anyone, weigh Lusk against Fane; I lean Lusk now. And your Sanctuary on me would keep the Senate's vote honest.
+- **General Varro to you:** You're right, Your Grace: impeachment feeds the Speaker. Vote no; I'm asking Fane the same. I won't March: with no impeachment the Guard stays with a Dimas who has no Archbishop and no Kettle. Envelope fixed: Church lands and the mine. My read on Wren: Kettle, then the Editor; Fane backs the Army, which never pardons the Front. Name your best guess and Sanctuary me, please.
+- **Editor Lusk to you:** Your Grace, the Bell prints nothing about the Church or your family tonight, you have my word. My headline is the mine. Whom I back is between me and my envelope, but it isn't the Grey House's man. Keep your quiet and we both sleep well.
+- **Pim to you:** Your Grace, a humble request from a waiter. I know too much tonight and the Grey House may come for me. Would you grant me Sanctuary? I'll repay it: my 1 and my Wine are against the General, who can never give you Church lands as cleanly as the Palace or the Senate. And I'll whisper what I learn about Wren.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); bell ("The Morning Bell is secretly paid by Karst"); str_ambassador ("Fact: the Ambassador's strength is 3").
+Day ability used.

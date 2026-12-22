@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"speaker","text":"Speaker, I've just Shown you Hollow Ford: published, the Army counts only 2. Please make it your Leak tonight (I'm giving it to the Editor too, so name a fallback secret in case he prints it first). Next round I Show you the dying file, as promised; I only had two shows this round and Hollow Ford mattered more. My Wine goes to the General."},
+ {"to":"editor","text":"Editor, I found it: Hollow Ford is now in your app. Print it tonight; it's a secret published (your goal) and it cuts the Army to 2. The Speaker has it too, so set a fallback. The Director file I'm holding back for now, but it isn't going anywhere. The Bell and I back the same side."},
+ {"to":"director","text":"Director, deal. Thank you for the file; it's in two presses now. What I know about you stays in the cellar as long as the Grey House stays off me and the General gets no help from you. If you can arrest Varro, even better. My Wine is for the General."},
+ {"to":"president","text":"Mr President, good news: Hollow Ford will be printed tonight, and if it is, the Army counts 2. My Wine is aimed at the General's March, so your Guard should stand. Keep the Director and the Ambassador close."}
+],
+ "shows":[{"to":"speaker","file":"hollowford"},{"to":"editor","file":"hollowford"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":"Yes. My Wine is for the General. Hollow Ford will be printed too. Keep your knife away from me and the presses.",
+ "notes":"Got hollowford from Director. Shown to Speaker + Editor for redundant publishing; keeps my Wine free for General's March. Fallback: if suppression rumours look real, I could Note hollowford myself instead of Wine. Dying to Speaker next round. Payroll held per Director deal. Ambassador Extract on me promised."
+}

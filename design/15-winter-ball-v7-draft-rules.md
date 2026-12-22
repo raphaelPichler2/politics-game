@@ -66,7 +66,7 @@ ruler's envelope come into force.
   - **President:** 2 of Treaty, Church lands, Elections, the mine. With Generosity, a third promise from any menu (written last; if Pim's Wine stops Generosity, only the first two count). *(Iteration 1, variant I: was "always Treaty and Church lands".)*
   - **Speaker:** 2 of Treaty, Amnesty, Elections, the mine.
   - **General:** 2 of Elections, the mine, Church lands. (The Army will never pardon the Front.)
-  - **Nobody writes Elections and the mine together** (the mine owners fear the vote). The Speaker can never write Treaty and Amnesty together. **The President can** (with Generosity, Amnesty as the third promise), but then Karst is furious: the Ambassador's support counts for nobody, and she can't win.
+  - **Nobody writes Elections and the mine together** (the mine owners fear the vote). **Nobody writes the Treaty and Church lands together** (Karst's treaty hands the border monasteries to Karst). *(Iteration 9, R2.)* The Speaker can never write Treaty and Amnesty together. **The President can** (with Generosity, Amnesty as the third promise), but then Karst is furious: the Ambassador's support counts for nobody, and she can't win.
   - **Kettle's debt:** if Fane calls it in, Kettle's strength and Rally go where Fane stands, but still only count if that claimant wrote Elections.
   - **An unmasked Wren:** the Front's 3 count for nobody.
 

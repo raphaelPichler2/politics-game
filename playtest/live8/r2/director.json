@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"president","text":"Agreed, Mr President: the Grey House backs you. Keep Treaty, Church lands and Elections exactly as announced; that buys the Ambassador, Archbishop and Kettle. Your danger is impeachment handing the Guard to the Speaker, and the General's March. I'm working to get Hollow Ford printed tonight (Army drops to 2). Tell me: who votes yes on impeachment, and should my arrest go to the Speaker or the General?"},
+ {"to":"archbishop","text":"Your Grace, friends we are. The President has publicly written Church lands; the General may not. I stand behind the President and suggest you do too. Keep that file buried and I'll make sure nothing about the Church surfaces from the Grey House. Will you vote no on impeachment? If the Speaker gets the Guard, neither of us gets our dawn."},
+ {"to":"pim","text":"Pim, we can talk. You want the General to pay for Hollow Ford; I can help. I've put the Hollow Ford file in your app as proof of good faith. Get it to whoever can print it, or tell me who holds a press. In return: whatever you think you know about me stays in the cellar. Deal? And use your Wine on the General's March if you can."},
+ {"to":"editor","text":"Lusk, I'll be honest with the press: I'm leaning to the General; he's promised to leave the Grey House alone. But I'm giving you a real headline: Hollow Ford, now in your app. A file is always true. Print it tonight. Your one published secret, guaranteed, and it isn't about me."}
+],
+ "shows":[{"to":"pim","file":"hollowford"},{"to":"editor","file":"hollowford"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Backing President (Guard 2 + Ambassador 3 + Archbishop + Kettle 1+Rally + me 2). Archbishop claims to hold payroll; Pim hints too. Lied to Editor that I lean General so he works against the General (his goal: I am not behind the ruler). Fed hollowford to Editor & Pim so the press prints that, not payroll; Army drops to 2. I hold bell (Editor's secret, Broadcast fails if published) as leverage. Night: Burn payroll vs arrest General/Speaker; decide after round 3/4."
+}

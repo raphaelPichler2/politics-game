@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"speaker","text":"Speaker, the Morning Bell is yours if you want it. The Director hates you (you'd close the Grey House), and I want him on the losing side, so our interests line up perfectly. I can deliver more than my 1 strength, and I hold a file that halves the Ambassador's weight if she sides against you. Who are you counting on? Let's build your majority together."},
+ {"to":"director","text":"Director, a friendly word from the press. I have no love for the Speaker either. Who are you backing tonight? If we stand together, the Bell can print whatever helps your man and keep quiet about the Grey House. Tell me your choice and I'll consider matching it."},
+ {"to":"general","text":"General, a tip: the Director is weaker than he lets on. I've seen his file. Don't pay a high price for the Grey House. What are you offering the Senate seats? I'm undecided and open to persuasion."},
+ {"to":"kettle","text":"Senator, I think the Speaker is your best bet for Elections: the General can't give both Elections and keep Fane happy, and the President is stuck. Are you leaning Speaker? I'm sounding out a coalition against the Grey House."}
+],
+ "shows":[],
+ "ability":"archbishop",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: Director must NOT back the ruler + one secret published. Director won't back Speaker (she closes Grey House) -> natural plan: make the Speaker win. Hidden Broadcast +2 for Speaker is my best night action; publishing husband is an alternative if nobody else publishes (Speaker Leak likely covers the 'secret published' condition). Bell secret held by 2 unknowns: if published, Broadcast fails, so maybe name a publish instead late. Director strength = 2 (fact). Probing Director to learn whom he backs (lie: claim I'm anti-Speaker). Ability on Archbishop to gain leverage over a hidden-strength senator."}

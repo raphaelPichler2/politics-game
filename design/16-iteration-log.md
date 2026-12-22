@@ -67,6 +67,18 @@ Speaker 7, President 6, General 2. Report: https://claude.ai/artifact/VTX1P5QTBS
 - Also clarified: a correct accusation of a Hiding Wren already counts for the Archbishop's goal (namedWren); he lost in live 7 because he backed the loser.
 - Test: live game 8 (Wren = Kettle this time, to try another cover).
 
+## Iteration 8 result: live game 8 (+ W2, H; Wren fixed = Kettle)
+President 10, Speaker 6, General 3. Report: https://claude.ai/artifact/PP91aAv4NBoW51HP2mWzPi. Summary: playtest/live8/SUMMARY.md.
+- 0/11 one-change replays flip the winner. The President's first two promises (Treaty + Church lands) bought the Ambassador and the Archbishop without competition; the Director followed; Dissolve beat 2 yes. R only made the Speaker and the General fight over Kettle and Fane.
+- W2: keep. Wren (Kettle) was not named for the first time in 4 games; the Archbishop hesitated between three and protected instead.
+- H: no effect (Shows spread Hollow Ford to four guests). Revert to the extra holder or leave; low priority.
+- New: ties go to the President (two replays end 8-8); promises can't be checked (President broke his mine promise to Fane at no cost).
+
+## Iteration 9: Treaty or Church lands (R2)
+- Treaty and Church lands are rivals too (also for the President). With R, every claimant gets at most one of Ambassador/Archbishop and one of Kettle/Fane: no free pair anywhere.
+- sim (random): P 35 / S 39 / G 25 %, no crashes. Static live-8 replay with the President forced to pick: he still wins 7-8 vs 6 (others' envelopes don't adapt), margin down from 4 to 1-2.
+- Verdict: test live (live game 9).
+
 ## Queue
 1. J: impeachment by majority of votes cast; Filibuster cancels one yes vote (the Speaker's lever).
 2. Live game 6 with I + J.

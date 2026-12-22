@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"president","text":"Mr President, the Grey House stands with order, and order is you. I'll put my 3 behind you, and the Grey House sees what others whisper. The Speaker would shut me down, so her fall serves us both. Proof of goodwill: I've just sent you a file on the Ambassador's real strength. Tell me what's in YOUR app, especially anything that names me. Let's work together."},
+ {"to":"general","text":"General. A quiet word: I know what happened at Hollow Ford, and so do people who'd love to print it. The Grey House can keep files buried or make them vanish. I'm not the Speaker's man; she'd close me. If you rule, I want the Grey House left alone. What do you hold in your app, and who do you think is the waiter's friend?"},
+ {"to":"ambassador","text":"Ambassador, Karst and the Grey House have long understood each other. Whoever rules, you need Treaty and no Amnesty, and I need the Speaker kept out. Let's steer our patron toward a ruler who writes Treaty. Do you know who carries gossip about me? Anyone muttering 'payroll' is spreading Karst's business too; tell me and I'll handle them."},
+ {"to":"editor","text":"Editor Lusk, the Morning Bell needs a headline tonight and I can give you a better one than anything about me: the Speaker's money trail. Print that and we both get what we want. Which secrets do you hold? Trade honestly with the Grey House and you'll get your story."}
+],
+ "shows":[{"to":"president","file":"str_ambassador"}],
+ "ability":"editor",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"True strength 2 (claiming 3). Goal: back ruler, ruler != Speaker, payroll not published. Plan: night action likely Burn payroll (unless I learn holders and can arrest/neutralize). Hold hollowford (leverage on General) and karstmoney (weapon vs Speaker; feed to Editor so he publishes it instead of payroll). Back President or General, whoever looks stronger; General 4 is strong but Pim/Editor gun for him. Ability on Editor: his goal directly opposes me, likely payroll holder; his secret gives leverage."
+}

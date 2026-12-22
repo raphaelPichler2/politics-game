@@ -1,0 +1,12 @@
+# Inbox after round 1 (Director Halloran)
+
+- **Public, from President Dimas:** Friends, the Palace stands. My envelope will promise the Treaty and Church lands, and with Generosity, Elections. No Amnesty: no pardons for butchers. Ambassador, Archbishop, Senator Kettle: back me and every one of you wins at dawn. The General offers boots; the Speaker offers a closed Grey House and a pardoned Front. I offer stability. Come talk to me.
+- **President Dimas to you:** Halloran, simple arithmetic: the Speaker rules, your Grey House closes. The General rules, he needs no secret police beside his Army. Only I keep you. Back me. And think about whose arrest wins this: the Speaker arrested has no vote, no Leak, no strength. Tell me what you need written down.
+- **General Varro to you:** Director, we want the same dawn: not the Speaker. She closes your Grey House; I would never. Back the Army and you keep your house, your men and your files. I also have ways to keep the press quiet tonight, which matters to a man with a payroll. Tell me your strength and what you need. And please: no arrests near me.
+- **Archbishop Casimir to you:** Director, we both fear the Speaker: she closes your Grey House and cares nothing for the Church. Let us stand behind the same ruler, General or President, whoever writes Church lands. One more thing, quietly: I know what is in your payroll file. It stays buried as long as we are friends.
+- **Editor Lusk to you:** Director, a friendly word from the press. I have no love for the Speaker either. Who are you backing tonight? If we stand together, the Bell can print whatever helps your man and keep quiet about the Grey House. Tell me your choice and I'll consider matching it.
+- **Result:** Editor Lusk's own secret: "The Morning Bell is secretly paid by Karst" (id bell, now in your app). If published: The Editor's Broadcast fails.
+- **Pim to you:** Director, a quiet word. I know your real strength, and I know a thing or two more that you'd rather stay off the front page. I'm not your enemy. The General is a loose cannon for the Grey House too. Keep him on a leash tonight and we'll both sleep well. Can we talk?
+
+Your app now holds: hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); str_ambassador ("Fact: the Ambassador's strength is 3"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

@@ -22,7 +22,7 @@ const POWERS = { p: "the President", s: "the Speaker", g: "the General", f: "the
 const ORDER = ["p", "s", "g", "f"]; // tie-break order (the incumbent first)
 const CLAIMANT = { p: "president", s: "speaker", g: "general" };
 const PLEDGES = ["treaty", "amnesty", "elections", "mine", "church"];
-const RIVALS = [["treaty", "amnesty"], ["elections", "mine"]]; // iter5 (R): the mine owners fear the vote
+const RIVALS = [["treaty", "amnesty"], ["elections", "mine"], ["treaty", "church"]]; // iter5 (R): the mine owners fear the vote
 const MENUS = { president: ["treaty", "church", "elections", "mine"], speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] }; // live4: no Amnesty for the General (W1). iter1 (I): the President also picks 2 (Generosity: a 3rd from any menu, listed last)
 // first action listed = the public one; the rest are hidden (only on the role's own sheet)
 const ACTIONS = {
@@ -102,7 +102,7 @@ function validate(game) {
         ? p.slice(0, 2).every(x => MENUS.president.includes(x)) && p.every(x => PLEDGES.includes(x))
         : p.every(x => MENUS[id].includes(x));
       if (p.length !== n || new Set(p).size !== n || !okMenu) errs.push(`${id}: needs exactly ${n} distinct promises (${id === "president" ? "2 of treaty, church, elections, mine; with generosity a 3rd from any menu, listed last" : MENUS[id].join(", ")})`);
-      for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b) && !(id === "president" && a === "treaty") && !(a === "elections" && game.rivalEM === false)) errs.push(`${id}: can't promise both ${a} and ${b}`); // live5 (A): the President may (Karst is furious)
+      for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b) && !(id === "president" && b === "amnesty") && !(a === "elections" && game.rivalEM === false) && !(b === "church" && game.rivalTC === false)) errs.push(`${id}: can't promise both ${a} and ${b}`); // live5 (A): the President may write Treaty + Amnesty (Karst is furious). iter9 (R2): Treaty and Church lands are rivals
     }
   }
   if (W && game.env?.[W] && !ORDER.includes(game.env[W].wrenBack)) errs.push(`${W} is Wren: needs wrenBack`);

@@ -4,12 +4,16 @@
     "president": [
       "daughter",
       "debt",
-      "str_archbishop"
+      "str_archbishop",
+      "str_ambassador"
     ],
     "speaker": [
       "mine",
       "husband",
-      "str_archbishop"
+      "str_archbishop",
+      "daughter",
+      "hollowford",
+      "dying"
     ],
     "kettle": [
       "mine",
@@ -22,31 +26,50 @@
     ],
     "ambassador": [
       "karstmoney",
-      "bell"
+      "bell",
+      "debt"
     ],
     "archbishop": [
-      "payroll"
+      "payroll",
+      "bell",
+      "str_ambassador"
     ],
     "fane": [
       "debt"
     ],
     "editor": [
       "husband",
-      "str_director"
+      "str_director",
+      "daughter",
+      "mine",
+      "debt",
+      "hollowford",
+      "dying",
+      "karstmoney"
     ],
     "director": [
       "hollowford",
       "karstmoney",
-      "str_ambassador"
+      "str_ambassador",
+      "bell"
     ],
     "pim": [
       "dying",
       "payroll",
-      "str_director"
+      "str_director",
+      "hollowford"
     ]
   },
-  "used": {},
-  "letters": 0,
-  "gotLetter": [],
-  "round": 1
+  "used": {
+    "archbishop": true,
+    "editor": true,
+    "director": true,
+    "pim": true
+  },
+  "letters": 3,
+  "gotLetter": [
+    "speaker",
+    "pim"
+  ],
+  "round": 5
 }
