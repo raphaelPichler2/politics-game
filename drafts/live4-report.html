@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball live game 4</title>
+<meta name="claude:search" content="Report on the fourth AI-agent playtest of a social strategy party game: ten separate agents played the version 7 draft of a winter ball power struggle with three fixes. Shows whether the fixes worked, the midnight resolution, secrets, lies, how each role felt, what-if replays, problems and options for the next test. Dark ballroom styling with bars and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,78px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{max-width:72ch}a{color:var(--frost)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(23px,2.8vw,30px);line-height:1.15;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:18px 0}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.bars{display:grid;gap:9px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:999px;padding:4px 11px;background:var(--panel2);border:1px solid var(--line)}
+.chip.w{background:#2e3a1f;border-color:var(--green);color:#dfeac4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stat span{font-size:13px;color:var(--dim)}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:920px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}.why.warn b{color:#ff8a9b}
+.why.good{background:#1f2a18;border-left-color:var(--green)}.why.good b{color:#cfe0a6}
+.night{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:960px}
+.night li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px}
+.night .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.night li.big{border-left:3px solid var(--red)}
+#chain{width:100%;height:auto;display:block;max-width:1100px}
+#chain .n rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#chain .n.end rect{fill:#3a1a20;stroke:var(--red)}
+#chain .n text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#chain .n .s{fill:var(--dim);font-weight:400;font-size:14px}
+#chain .e{stroke:var(--gold);stroke-width:2.5;fill:none}
+#chain .el{fill:var(--gold);font:14px "Libre Franklin",sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.y{background:#2e3a1f;color:#cfe0a6}.tag.n{background:#3a1a20;color:#ff9fae}.tag.p{background:#3a2a17;color:#f3d7ae}
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.fc{background:var(--paper);color:#241d1f;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;color:#7a1324;font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc h3 small{font:700 12px "Libre Franklin",sans-serif;border-radius:999px;padding:2px 8px;background:#7a1324;color:#fff}
+.fc h3 small.w{background:#4f6b26}
+.fc .mood{font-weight:700;font-size:14px;color:#6b5c60}
+.fc p{margin:0;font-size:15px}
+.fc q{font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-top-color:var(--gold)}
+.opt h3{margin:0;font-size:22px}
+.opt .src{font-size:13px;color:var(--dim)}
+.opt ul{margin:0;padding-left:18px}.opt li{font-size:15px;margin-bottom:5px}
+.opt .r{font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vd{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+.vd.half{border-top-color:var(--gold)}
+.vd h3{margin:0;font-size:22px}.vd p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <div class="kicker">Winter Ball · live game 4 · v7 draft + 3 fixes · 10 separate AI agents</div>
+    <h1>A 7–7 night</h1>
+    <p class="thesis">The General lost his easy road. Three camps fought to the last envelope, nobody knew the winner before midnight, and the old President survived on a tie.</p>
+    <p class="dim">Tested: the General can't promise Amnesty, Pim never wins while the General rules, and support only counts with its promise (conditional strength). Each agent saw only its own briefing and inbox: 4 talking rounds, one sealed envelope, then a debrief out of character.</p>
+    <nav class="scroll" aria-label="Chapters">
+      <a href="#fixes">Did the fixes work?</a><a href="#night">The night</a><a href="#secrets">Secrets</a><a href="#lies">Lies</a><a href="#feel">How it felt</a><a href="#whatif">What if</a><a href="#problems">Problems</a><a href="#options">Options</a>
+    </nav>
+  </div>
+  <div class="card">
+    <h3>At dawn</h3>
+    <div class="bars" id="res"></div>
+    <div class="chips" id="win"></div>
+    <div class="stats">
+      <div class="stat"><b>156</b><span>private messages</span></div>
+      <div class="stat"><b>14</b><span>files Shown</span></div>
+      <div class="stat"><b>10</b><span>lies that mattered</span></div>
+      <div class="stat"><b>4/10</b><span>winners</span></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<section class="band alt" id="fixes">
+<div class="wrap">
+  <h2>Did the three fixes work?</h2>
+  <p class="dim">I tried my recommendations first, as you asked. Two worked, one only half.</p>
+  <div class="verdict" id="vlist"></div>
+</div>
+</section>
+
+<section class="band" id="night">
+<div class="wrap">
+  <h2>Midnight, step by step</h2>
+  <p class="dim">Wren was Madame Fane. Red marks the moves that changed the count.</p>
+  <ol class="night" id="nightlist"></ol>
+  <div class="why"><b>Why the President won:</b> the Speaker beat herself. She leaked the mine file to knock out Fane, without seeing that it also killed Fane's <i>yes vote</i>. Impeachment failed by one vote, the Guard's 2 stayed with the President, and the tie went to him. The Archbishop's correct accusation took the Front's 3 away from her too.</div>
+  <div class="why good"><b>This is what you asked for:</b> the hidden moves decided the night, but nobody had a lock. One different choice by almost anyone changes the ruler (see "What if").</div>
+</div>
+</section>
+
+<section class="band alt" id="secrets">
+<div class="wrap">
+  <h2>Secrets: a good economy, two dead ends</h2>
+  <div class="why good"><b>Worked:</b> the Director found out exactly who held his payroll file (both told him). The President caught the Archbishop's lie about his strength with a fact file. Kettle switched sides after the Speaker Showed him the mine file as proof. The Ambassador defused a blackmail by Showing the Editor two counter-files.</div>
+  <div class="why warn"><b>Dead end 1: Hollow Ford never moved.</b> Its only copy sat with the Director, the General's ally. Pim asked five guests, used his corridor peek, and never found it. His half of the goal ("the General pays") was never in his hands.</div>
+  <div class="why warn"><b>Dead end 2: two printers, one story.</b> The Speaker and the Editor both published the mine file because their messages crossed. One night action was wasted. With "husband" or Broadcast instead, the Speaker would have won.</div>
+</div>
+</section>
+
+<section class="band" id="lies">
+<div class="wrap">
+  <h2>Every lie that mattered</h2>
+  <div class="scroll"><table class="tbl" id="lietab"></table></div>
+  <p class="dim small">Same pattern as live game 3: lies about your envelope work, lies about files don't (files can be Shown). The one lie caught came from a fact file.</p>
+</div>
+</section>
+
+<section class="band alt" id="feel">
+<div class="wrap">
+  <h2>How it felt, role by role</h2>
+  <p class="dim">Everyone said they always had a real path. Only Pim felt he was really deciding who <i>else</i> wins.</p>
+  <div class="feel" id="feellist"></div>
+</div>
+</section>
+
+<section class="band" id="whatif">
+<div class="wrap">
+  <h2>What if…? (the same envelopes, one change)</h2>
+  <div class="scroll"><table class="tbl" id="cf"></table></div>
+</div>
+</section>
+
+<section class="band alt" id="problems">
+<div class="wrap">
+  <h2>What didn't work</h2>
+  <div class="scroll"><table class="tbl" id="probs"></table></div>
+  <div class="why warn"><b>My slip:</b> I routed round 2 before the Speaker's file arrived. I delivered her messages before round 3 started, so nobody missed anything, but from then on I waited for all ten files.</div>
+</div>
+</section>
+
+<section class="band" id="options">
+<div class="wrap">
+  <h2>Options for live game 5</h2>
+  <p class="dim">Gold = what I'd try next. Keep the three fixes. Nothing decided.</p>
+  <div class="opts" id="optlist"></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Live game 4, 22 Dec 2026. Files: playtest/live4/ (briefings, inboxes, rounds, envelopes, debriefs, SUMMARY.md). Engine: prototype/winterball/engine-v7.js. Previous: <a href="https://claude.ai/artifact/JpcgcEuECrDFNoBD6k6yAX">Winter Ball live game 3</a> · Process: <a href="https://claude.ai/artifact/GxpTtPpDresXZJEgd2XsYr">v7 blueprint</a>.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("#res").innerHTML=[["President",7,"var(--red)","Guard, Ambassador, Archbishop"],["Speaker",7,"var(--pink)","herself, Kettle + Rally, Editor, Pim"],["General",6,"var(--green)","Army, Director"]].map(b=>`<div class="bar"><div>${b[0]}</div><div class="t" style="width:${Math.max(22,b[1]/7*100)}%;background:${b[2]}">${b[1]} · ${esc(b[3])}</div></div>`).join("")+`<p class="small dim" style="margin:4px 0 0">7–7: ties go to the President.</p>`;
+$("#win").innerHTML=["President","Ambassador","Archbishop","Editor"].map(x=>`<span class="chip w">${x} wins</span>`).join("")+["Speaker","General","Kettle","Fane (Wren)","Director","Pim"].map(x=>`<span class="chip">${x}</span>`).join("");
+
+const VD=[["The General can't promise Amnesty",1,"Worked. He had to buy every ally one by one (Kettle for Elections, Fane or the Archbishop for the mine or Church), flip-flopped, and two partners lied to him. He finished third with 6.","Side effect: only the Speaker can offer Amnesty, so Wren has to push the Speaker. The Archbishop read exactly that and unmasked Fane."],
+["Pim never wins while the General rules",0,"Half. It feels right and Pim worked against the General all night (his Wine stopped the General's hidden radio).","But the \"make him pay\" half was out of his hands: the only Hollow Ford file sat with the General's ally. Pim: \"In practice I was deciding President vs Speaker.\""],
+["Support only counts with its promise",1,"Worked and was understood. Kettle steered Fane away from the Speaker because her support couldn't count there (no mine). The engine log showed it: \"Fane's support doesn't count for the Speaker\".","Open question from Fane: does Calling in the debt need Kettle's price too? (The engine says yes; the rules must say it.)"]];
+$("#vlist").innerHTML=VD.map(v=>`<article class="vd ${v[1]?"":"half"}"><h3>${esc(v[0])}</h3><p><b>${v[1]?"✔":"½"}</b> ${esc(v[2])}</p><p class="dim">${esc(v[3])}</p></article>`).join("");
+
+const NI=[["Wine","Pim spills wine on the General: his hidden \"seize the radio\" fails.",1],
+["Protection","The Ambassador shelters the President (she had promised the Speaker).",0],
+["Accusation","The Archbishop names Madame Fane as Commander Wren: correct. Fane didn't Hide. The Front's 3 count for nobody, and the Archbishop wins whatever else happens.",1],
+["Press","The Speaker leaks the mine cover-up: Fane's strength, Fund and vote count 0. The Editor chose the same file (wasted).",1],
+["Senate","2 yes (the Speaker, Kettle), 3 needed: Fane's vote is gone, the Archbishop votes no. Impeachment fails, the Guard stays with the President.",1],
+["Count","Fane calls in Kettle's debt: no change, he already backed the Speaker. The Director's Burn on payroll: nobody tried to publish it.",0],
+["Dawn","President 7, Speaker 7, General 6. Tie: the President rules. In force: Treaty, Church lands, the mine.",1]];
+$("#nightlist").innerHTML=NI.map(n=>`<li class="${n[2]?"big":""}"><span class="st">${n[0]}</span><span>${esc(n[1])}</span></li>`).join("");
+
+const LI=[["Fane (Wren)","the General and Kettle","\"I'm with the General.\" (She backed the Speaker.)","no"],["Fane (Wren)","the Archbishop","An invented Wren clue pointing at the Editor.","didn't believe it"],["Kettle","the General","\"I'm still yours.\" (Switched to the Speaker in round 4.)","no"],["Director","Pim and the President","\"I'll deal with the General.\" (He backed him.)","Pim half-suspected"],["Ambassador","the Speaker","\"I'll Extract you.\" (She sheltered the President.)","no"],["Pim","the President","\"I back you.\" (He backed the Speaker.)","no"],["Archbishop","the General and the President","\"My strength is 3.\" (It's 2.)","yes: the President had the fact file"],["General","the Archbishop","Church lands yes, no, \"it was a feint\", yes, then no.","yes: the Archbishop stopped trusting him"],["Editor","the Director","\"My story is about the Archbishop, not you.\"","no"],["Speaker","Fane","Kept her hopeful about the mine while planning to leak it.","no"]];
+$("#lietab").innerHTML='<thead><tr><th>Liar</th><th>To</th><th>The lie</th><th>Caught?</th></tr></thead><tbody>'+LI.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td class="dim">${esc(l[3])}</td></tr>`).join("")+'</tbody>';
+
+const FE=[["President",1,"tense, in a good way","Which bloc to buy kept flipping: Elections, the mine, Elections, the mine.","The tie-break saved me without any skill on my part."],
+["Ambassador",1,"clear, a bit scripted","Only the President writes the Treaty. The Speaker's blackmail in round 4 was the best moment.","In practice I was his lieutenant."],
+["Archbishop",1,"tense, clever","Two paths: back whoever writes Church lands, or the hidden Accuse.","Wren's goal forces Wren toward the Speaker, and that is a visible tell."],
+["Editor",1,"clever, quieter","Won by luck: my night action was wasted on a double print.","I was a swing voter who didn't know it."],
+["Speaker",0,"tense, clever","A real coalition to build and three secrets to pull. Then the result.","I lost on my own misplay, not on structure."],
+["General",0,"tense, fun","Felt like the favourite. My count was right only on paper.","Even in the final count I was only 1 short."],
+["Fane (Wren)",0,"the best role","Two faces and anonymous letters. Traded safety for a debt swing worth nothing.","Hide vs. action is the real dilemma, and that's good."],
+["Kettle",0,"tense, the pivot","Every claimant offered Elections from round 1.","Three claimants could write Elections, so Kettle has little tension."],
+["Director",0,"fun, then guessing","Everyone courted me, and I sided with the loser.","My goal came down to guess the winner."],
+["Pim",0,"popular but powerless","Five people wanted my Wine. My real goal never moved.","In practice I was deciding President vs Speaker, i.e. who else wins."]];
+$("#feellist").innerHTML=FE.map(f=>`<article class="fc"><h3>${esc(f[0])}<small class="${f[1]?"w":""}">${f[1]?"won":"lost"}</small></h3><div class="mood">${esc(f[2])}</div><p>${esc(f[3])}</p><p><q>${esc(f[4])}</q></p></article>`).join("");
+
+const CF=[["Nothing changed","President 7 · Speaker 7 · General 6","President, Ambassador, Archbishop, Editor"],["Nobody publishes the mine","<b>Speaker 9</b> · General 6 · President 5 (impeached)","Speaker, Kettle, Archbishop, Editor"],["The Archbishop shelters instead of accusing","<b>Speaker 10</b> · President 7","Speaker, Fane (Wren), Kettle, Editor"],["Fane Hides instead of calling in the debt","<b>Speaker 10</b> · President 7","Speaker, Archbishop, Kettle, Editor"],["The Archbishop votes yes","<b>Speaker 9</b> · President 5","Speaker, Kettle, Archbishop, Editor"],["Pim Wines the Director, the General's radio works","<b>Speaker 9</b> · General 5","Speaker, Kettle, Archbishop"],["The Director backs the President","<b>President 9</b> · Speaker 7 · General 4","President, Ambassador, Archbishop, Director"]];
+$("#cf").innerHTML='<thead><tr><th>Change</th><th>Count</th><th>Winners</th></tr></thead><tbody>'+CF.map(c=>`<tr><td>${esc(c[0])}</td><td>${c[1]}</td><td class="dim">${esc(c[2])}</td></tr>`).join("")+'</tbody>';
+
+const PR=[["Wren is readable","Only the Speaker can offer Amnesty, so Wren must push her. And a correct Accuse (1 in 3 after the clue) wins outright and zeroes the Front","Archbishop, Fane"],["Pim's goal is out of his hands","One Hollow Ford copy, held by the General's natural ally","Pim"],["Two printers, one secret","Crossed messages: the same file published twice, one action wasted","Speaker, Editor, Kettle"],["The invisible tie-break","\"Ties go to the President\" decided the game, and nobody negotiated around it. His hidden Dissolve and Decree are never worth giving up Generosity","President"],["Scripted Ambassador (again)","Only the President writes the Treaty, and the Speaker drops it early for Amnesty","Ambassador, Archbishop"],["Kettle has no tension","All three claimants can write Elections","Kettle"],["The Director only guesses","His goal is \"back the winner\" with no way to investigate; Burn was blind","Director"],["Small things","Rules unclear: does Debt need Kettle's price? Does an unmasked Wren lose the Front? The Bell weakness is too weak","Fane, Speaker, Editor"]];
+$("#probs").innerHTML='<thead><tr><th>Problem</th><th>What happened</th><th>Raised by</th></tr></thead><tbody>'+PR.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td class="dim">${esc(p[2])}</td></tr>`).join("")+'</tbody>';
+
+const OP=[
+{t:"A. A second door for Wren",rec:1,src:"for: Wren is readable",li:["The President's Generosity may add Amnesty despite the Treaty. Then the Ambassador's support doesn't count for him (Karst is furious).","So Wren has two possible partners, and the President has a real, painful choice."],r:"Wren is harder to read, and the incumbent gets a dilemma."},
+{t:"B. Soften the Accuse",rec:1,src:"for: Accuse decides too much",li:["A correct Accuse still unmasks Wren and zeroes the Front.","But the Archbishop only wins if he also stood behind the ruler (Church lands not needed)."],r:"Hunting Wren pays, but it isn't a free win."},
+{t:"C. Give Pim a way in",rec:1,src:"for: Pim's goal out of his hands",li:["Hollow Ford starts with 2 holders: the Director and one random small guest.","Or Pim's corridor peek may copy one file it sees."],r:"Pim's revenge becomes a hunt he can win."},
+{t:"D. A fallback secret",rec:1,src:"for: two printers, one secret",li:["Publishing actions name a second secret. It's used if the first is already out or burned.","In the app this is one extra field."],r:"Coordination still matters, but crossed messages don't waste a night."},
+{t:"E. No free tie-break",rec:0,src:"for: the invisible tie-break",li:["A tie at the top means nobody rules (chaos, like civil war).","Or: the tied claimant with more Senate yes votes wins."],r:"The Palace has to actually win."},
+{t:"F. Fewer Elections",rec:0,src:"for: Kettle has no tension",li:["Elections leaves the General's menu (he writes 2 of the mine, Church lands, and a new \"martial law\" promise nobody wants).","Or Elections and Church lands become rivals."],r:"Kettle has to pick a side, not just a winner."},
+{t:"G. The Director investigates",rec:0,src:"for: the Director only guesses",li:["His day ability becomes \"learn where one guest's support points\" (what they've said they'll back, not the envelope)."],r:"Backing the winner rewards spying."},
+{t:"H. Karst's lever",rec:0,src:"for: the scripted Ambassador (from live game 3)",li:["The General may promise a \"trade deal\" that also satisfies the Ambassador.","Or the Ambassador gets a lever against the Army."],r:"Her backing becomes contested."}];
+$("#optlist").innerHTML=OP.map(o=>`<article class="opt ${o.rec?"rec":""}"><h3>${esc(o.t)}</h3><div class="src">${esc(o.src)}</div><ul>${o.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="r">${esc(o.r)}</div></article>`).join("");
+}
+</script>
+</body>
+</html>
