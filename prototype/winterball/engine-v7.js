@@ -93,6 +93,7 @@ function validate(game) {
     if (tt === "guest" && !IDS.includes(e.target)) errs.push(`${id}: ${e.act} needs a guest target`);
     if (tt === "secret" && !SECRETS[e.target]) errs.push(`${id}: ${e.act} needs a secret id (facts can't be published)`);
     if (PUBLISH.includes(e.act) && game.apps && !(game.apps[id] || []).includes(e.target)) errs.push(`${id}: ${e.target} isn't in their app`);
+    if (e.target2 != null && (!PUBLISH.includes(e.act) || !SECRETS[e.target2] || (game.apps && !(game.apps[id] || []).includes(e.target2)))) errs.push(`${id}: target2 must be a second secret in your app, only with a publishing action`);
     if (["strike", "decree", "arrest", "accuse"].includes(e.act) && e.target === id) errs.push(`${id}: can't ${e.act} yourself`);
     if (ROLES[id].senate && !["yes", "no"].includes(e.vote)) errs.push(`${id}: needs a vote`);
     if (ROLES[id].claim) {
@@ -101,7 +102,7 @@ function validate(game) {
         ? MENUS.president.every(x => p.includes(x)) && p.every(x => PLEDGES.includes(x))
         : p.every(x => MENUS[id].includes(x));
       if (p.length !== n || new Set(p).size !== n || !okMenu) errs.push(`${id}: needs exactly ${n} distinct promises (${id === "president" ? "treaty and church, plus one more from any menu with generosity" : MENUS[id].join(", ")})`);
-      for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b)) errs.push(`${id}: can't promise both ${a} and ${b}`);
+      for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b) && id !== "president") errs.push(`${id}: can't promise both ${a} and ${b}`); // live5 (A): the President may (Karst is furious)
     }
   }
   if (W && game.env?.[W] && !ORDER.includes(game.env[W].wrenBack)) errs.push(`${W} is Wren: needs wrenBack`);
@@ -160,14 +161,16 @@ function resolve(game) {
   const radio = acts("general", "radio");
   const burned = acts("director", "burn") ? E.director.target : null;
   const pubs = [];
-  if (acts("speaker", "leak")) pubs.push(["The Speaker leaks", E.speaker.target]);
-  if (acts("ambassador", "expose")) pubs.push(["The Ambassador exposes", E.ambassador.target]);
-  if (acts("pim", "note")) pubs.push(["An unsigned note reaches the press", E.pim.target]);
-  if (acts("editor", "publish")) pubs.push(["The Morning Bell prints", E.editor.target]);
-  for (const [src, s] of pubs) {
+  if (acts("speaker", "leak")) pubs.push(["The Speaker leaks", E.speaker.target, E.speaker.target2]);
+  if (acts("ambassador", "expose")) pubs.push(["The Ambassador exposes", E.ambassador.target, E.ambassador.target2]);
+  if (acts("pim", "note")) pubs.push(["An unsigned note reaches the press", E.pim.target, E.pim.target2]);
+  if (acts("editor", "publish")) pubs.push(["The Morning Bell prints", E.editor.target, E.editor.target2]);
+  for (let [src, s, s2] of pubs) {
     if (radio) { say("press", `${src}… but the Army holds the radio. Nothing goes out.`); continue; }
+    // live5 (D): a fallback secret is used if the first is burned or already out
+    if ((s === burned || published.has(s)) && s2 && s2 !== burned && !published.has(s2)) { say("press", `${src}: "${SECRETS[s].t}" is ${s === burned ? "burned" : "already out"}, so the fallback goes instead.`); s = s2; }
     if (s === burned) { say("press", `${src}… but the file has been burned.`); continue; }
-    if (published.has(s)) continue;
+    if (published.has(s)) { say("press", `${src} "${SECRETS[s].t}", but it is already out: wasted.`); continue; }
     published.add(s);
     say("press", `${src}: "${SECRETS[s].t}." Consequence: ${SECRETS[s].eff || "none"}.`);
   }
@@ -192,9 +195,10 @@ function resolve(game) {
   const add = (pw, v, why) => { if (v) { tot[pw] += v; parts[pw].push(`${why} ${v > 0 ? "+" : ""}${v}`); } };
   const cond = game.conditional !== false;
   const promisesOf = pw => pw === "p" && E.president.act === "generosity" && st.president.wined ? E.president.promises.filter(x => MENUS.president.includes(x)) : CLAIMANT[pw] ? E[CLAIMANT[pw]].promises : [];
-  const counts = (id, pw) => !cond || !WANTS[id] || !CLAIMANT[pw] || promisesOf(pw).includes(WANTS[id]);
+  const karstFurious = pw => pw === "p" && promisesOf("p").includes("amnesty"); // live5 (A)
+  const counts = (id, pw) => !(id === "ambassador" && karstFurious(pw)) && (!cond || !WANTS[id] || !CLAIMANT[pw] || promisesOf(pw).includes(WANTS[id]));
   const noted = new Set();
-  const skip = (id, pw) => { if (!noted.has(id)) { noted.add(id); say("count", `${N(id)}'s support doesn't count for ${POWERS[pw]}: no ${WANTS[id]} in that envelope.`); } };
+  const skip = (id, pw) => { if (!noted.has(id)) { noted.add(id); say("count", id === "ambassador" && karstFurious(pw) ? `Karst is furious: the President promised Amnesty, so the Ambassador's support counts for nobody.` : `${N(id)}'s support doesn't count for ${POWERS[pw]}: no ${WANTS[id]} in that envelope.`); } };
   let kettleTo = E.kettle.back;
   if (acts("fane", "debt")) { kettleTo = E.fane.back; say("count", `Madame Fane calls in Kettle's debt: his strength${E.kettle.act === "rally" ? " and Rally" : ""} now count${E.kettle.act === "rally" ? "" : "s"} for ${POWERS[kettleTo]}${E.kettle.back === kettleTo ? " (where he stood anyway)" : ", not " + POWERS[E.kettle.back]}.`); }
   if (marching) { /* the Guard counts for nobody */ }
@@ -214,7 +218,7 @@ function resolve(game) {
     add(pw, v, N(id));
   }
   const wb = E[W].wrenBack;
-  const amnestyFor = wb === "f" || (CLAIMANT[wb] && E[CLAIMANT[wb]].promises.includes("amnesty"));
+  const amnestyFor = wb === "f" || (CLAIMANT[wb] && promisesOf(wb).includes("amnesty"));
   if (!out(W) && !unmasked) {
     if (amnestyFor) add(wb, presDead ? 6 : 3, presDead ? "the Front (the mountains rise)" : "the Front");
     else say("count", `The Front's fighters stay in the mountains: ${POWERS[wb]} promised no amnesty.`);
@@ -235,8 +239,8 @@ function resolve(game) {
   const behind = id => ruler && E[id].back === ruler && !out(id);
   const win = {
     president: ruler === "p", speaker: ruler === "s", general: ruler === "g",
-    ambassador: P("treaty") && behind("ambassador"),
-    archbishop: (P("church") && behind("archbishop")) || namedWren,
+    ambassador: P("treaty") && !P("amnesty") && behind("ambassador"), // live5 (A): Karst never accepts Amnesty
+    archbishop: behind("archbishop") && (P("church") || namedWren), // live5 (B)
     fane: P("mine") && behind("fane"),
     kettle: P("elections") && behind("kettle"),
     editor: !behind("director") && published.size > 0 && !out("editor"),

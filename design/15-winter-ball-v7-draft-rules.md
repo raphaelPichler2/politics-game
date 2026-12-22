@@ -1,6 +1,6 @@
 # The Winter Ball v7 draft rules (Build B, "the cornered President")
 
-Status: DRAFT, used for live3 and (with the live4 changes below) live4 (2026-12-22). Not decided. v6.1 stays in `11-winter-ball-v6-rules.md`.
+Status: DRAFT, used for live3, live4 and live5 (2026-12-22; changes marked live4/live5 below). Not decided. v6.1 stays in `11-winter-ball-v6-rules.md`.
 Engine: `prototype/winterball/engine-v7.js`, router `live-v7.js`, random check `sim-v7.js`.
 Proposal and reasons: `drafts/v7-proposal.html`.
 
@@ -23,6 +23,10 @@ Changes against v6.1, in short:
 | — | **live4:** conditional strength: the Ambassador, the Archbishop, Kettle and Fane only count for a claimant who promised what they want (was decided, missing in live3) |
 | — | **live4:** the General can't promise Amnesty (W1): only the Speaker can buy the Front |
 | — | **live4:** Pim never wins while the General rules (P1) |
+| — | **live5 (A):** the President's Generosity may add Amnesty despite the Treaty; then the Ambassador's support counts for nobody, and she can't win (Karst never accepts Amnesty) |
+| — | **live5 (B):** a correct Accuse unmasks Wren, but the Archbishop only wins if he also stood behind the ruler (Church lands then not needed) |
+| — | **live5 (C):** Hollow Ford starts with two holders: the Director and one random other guest |
+| — | **live5 (D):** publishing actions may name a fallback secret, used if the first is burned or already out |
 
 ---
 
@@ -38,8 +42,8 @@ ruler's envelope come into force.
 | **President Dimas** | 2 (the Guard) | To still rule at dawn |
 | **Speaker Orsen** | 2 | To rule at dawn |
 | **General Varro** | 4 (the Army) | To rule at dawn |
-| **Ambassador Szandt** (of neighbouring Karst) | hidden (1–3) | The ruler promised the **Treaty**, and she stood behind the ruler |
-| **Archbishop Casimir** (Senate seat) | hidden (1–3) | The ruler promised **Church lands**, and he stood behind the ruler |
+| **Ambassador Szandt** (of neighbouring Karst) | hidden (1–3) | The ruler promised the **Treaty** and **not Amnesty**, and she stood behind the ruler |
+| **Archbishop Casimir** (Senate seat) | hidden (1–3) | He stood behind the ruler, and the ruler promised **Church lands** or he correctly named Commander Wren tonight |
 | **Senator Kettle** (Senate seat) | 1 | The ruler promised **Elections**, and he stood behind the ruler |
 | **Madame Fane** (mine owner, Senate seat) | 1 | The ruler promised **the mine** stays hers, and she stood behind the ruler |
 | **Editor Lusk** (the Morning Bell) | 1 | The Director does **not** stand behind the ruler, and at least one secret is published tonight |
@@ -61,7 +65,9 @@ ruler's envelope come into force.
   - **President:** always Treaty and Church lands. With Generosity, one more promise from any menu.
   - **Speaker:** 2 of Treaty, Amnesty, Elections, the mine.
   - **General:** 2 of Elections, the mine, Church lands. (The Army will never pardon the Front.)
-  - Never Treaty and Amnesty together (Karst would never accept amnesty for the Front). So only the Speaker can promise Amnesty.
+  - The Speaker can never write Treaty and Amnesty together. **The President can** (with Generosity, Amnesty as the third promise), but then Karst is furious: the Ambassador's support counts for nobody, and she can't win.
+  - **Kettle's debt:** if Fane calls it in, Kettle's strength and Rally go where Fane stands, but still only count if that claimant wrote Elections.
+  - **An unmasked Wren:** the Front's 3 count for nobody.
 
 ## Night actions (one each; the public ones)
 Every guest has a public action, listed here. Some guests have more actions on their private sheet that nobody else knows about.
@@ -75,6 +81,8 @@ Every guest has a public action, listed here. Some guests have more actions on t
 | Kettle | **Rally:** +2 for the power he backs |
 | Fane | **Fund:** +2 for the power she backs |
 | Editor | **Publish:** print a secret from his app |
+
+Every publishing action (Leak, Publish, and any hidden ones) may name a **fallback secret** from your app: it goes out instead if your first secret is burned or already published tonight. Without a fallback, a secret published twice wastes the second action.
 | Director | **Arrest:** one guest is arrested (no strength, no action, no vote) unless protected |
 | Pim | **Wine:** one guest's action fails |
 | Wren | **Strike:** kill one guest unless protected. Or **Hide**: can't be arrested, and an accusation doesn't unmask Wren |

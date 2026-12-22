@@ -3,7 +3,7 @@
 // node live-v7.js route <dir> <round>   -> reads r<round>/<role>.json, writes inbox<round+1>/<role>.md
 // node live-v7.js seal <dir> <round>    -> reads r<round>/<role>.json envelopes, writes game.json + result.md
 const fs = require("fs"), path = require("path"), G = require("./engine-v7.js");
-const [cmd, dir, a1, a2] = process.argv.slice(2);
+const [cmd, dir, a1, a2, a3] = process.argv.slice(2);
 const P = (...x) => path.join(dir, ...x);
 const rd = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof s === "string" ? s : JSON.stringify(s, null, 2)); };
@@ -16,7 +16,7 @@ const HIDDEN = {
   kettle: "**Filibuster** (`filibuster`): you talk until dawn; there is no impeachment vote tonight.",
   general: "**Seize the radio** (`radio`): nothing is published tonight, by anyone; but the Army counts only 3.",
   ambassador: "**Expose** (`expose`, target a secret in your app): publish it.",
-  archbishop: "**Accuse** (`accuse`, target a guest): name Commander Wren. If correct, Wren is unmasked (unless Wren Hides) and loses, the Front counts for nobody, **and you win** whatever else happens.",
+  archbishop: "**Accuse** (`accuse`, target a guest): name Commander Wren. If correct, Wren is unmasked (unless Wren Hides) and loses, and the Front counts for nobody. A correct accusation also counts as your goal instead of Church lands: you win if you stood behind the ruler.",
   fane: "**Call in the debt** (`debt`): Kettle's strength (and his Rally) count for the power YOU back, whatever he wrote.",
   editor: "**Broadcast** (`broadcast`): +2 for the power you back (fails if the Bell secret is published).",
   director: "**Burn** (`burn`, target any secret id): that secret can't be published tonight, by anyone.",
@@ -24,13 +24,16 @@ const HIDDEN = {
 };
 const PUBLIC_ACT = { president: "generosity", speaker: "leak", kettle: "rally", general: "march", ambassador: "extract", archbishop: "sanctuary", fane: "fund", editor: "publish", director: "arrest", pim: "wine" };
 const fileLine = (f, me) => G.SECRETS[f] ? `- **${f}** (secret): "${G.SECRETS[f].t}". If published: ${G.SECRETS[f].eff || "nothing happens"}.` : `- **${f}** (fact): "${G.FACTS[f].t}". Can be Shown, not published.`;
-const holders = s => G.IDS.filter(id => G.START_FILES[id].includes(s)).length;
+let holders = s => G.IDS.filter(id => G.START_FILES[id].includes(s)).length;
 
 if (cmd === "init") {
   const W = a1, clueNot = a2;
   const rules = fs.readFileSync(path.join(__dirname, "../../design/15-winter-ball-v7-draft-rules.md"), "utf8");
   const pub = rules.slice(rules.indexOf("## The situation"));
   const state = { wren: W, apps: Object.fromEntries(G.IDS.map(id => [id, [...G.START_FILES[id]]])), used: {}, letters: 0, gotLetter: [], round: 1 };
+  // live5 (C): an extra starting holder of Hollow Ford (a3 = guest id)
+  if (a3) { if (!G.IDS.includes(a3)) throw new Error("bad hollowford holder"); state.apps[a3].push("hollowford"); }
+  holders = s => G.IDS.filter(id => state.apps[id].includes(s)).length;
   wr(P("state.json"), state);
   for (const id of G.IDS) {
     const own = G.OWN[id];
