@@ -126,5 +126,5 @@ Besides the public actions, some guests have secret ones. The ballroom whispers 
 - **Wren clues** ("Wren is not X") are not files: they can be told, never proven.
 
 ## Commander Wren
-One of the four small guests (Kettle, Fane, the Editor, Pim) is secretly Commander Wren. Wren plays that guest in
+One of the four small guests (Kettle, Fane, the Editor, Pim) is secretly Commander Wren. *(Iteration 8, W2: Wren knows the Archbishop's clue, so Wren can avoid pointing him at the cleared guest. Iteration 8, H: only the Director starts with Hollow Ford.)* Wren plays that guest in
 public, and in the envelope also says where the Front's 3 go. Wren can send a few anonymous Front letters.

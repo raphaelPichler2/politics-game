@@ -61,6 +61,12 @@ Speaker 7, President 6, General 2. Report: https://claude.ai/artifact/VTX1P5QTBS
 - New issues: Wren named via the clue for the 3rd game running; General fragile (Hollow Ford held by 3); free defection for price supporters when two claimants offer the same price; Pim near-kingmaker; President's hidden actions weak; 'dying' dead weight.
 - Next: W2 (softer Wren clue) and H (Hollow Ford held by fewer), checked by sim + replays; then live game 8.
 
+## Iteration 8: W2 (Wren knows the clue) + H (one Hollow Ford holder)
+- W2: Wren's briefing tells Wren the Archbishop's clue ("Wren is not X"). Three games in a row Wren lied by naming the cleared guest; the hunt stays (3 candidates), the sure tell goes. Info-only, no engine change.
+- H: no extra starting holder of Hollow Ford (only the Director). In live 7 three guests held it (Director, Kettle extra, then Shows) and the General fell to 2. Setup knob, no engine change.
+- Also clarified: a correct accusation of a Hiding Wren already counts for the Archbishop's goal (namedWren); he lost in live 7 because he backed the loser.
+- Test: live game 8 (Wren = Kettle this time, to try another cover).
+
 ## Queue
 1. J: impeachment by majority of votes cast; Filibuster cancels one yes vote (the Speaker's lever).
 2. Live game 6 with I + J.
