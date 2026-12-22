@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"editor","text":"Editor, a gift, no strings: two proven files are now in your app, Hollow Ford and the Speaker's Karst money. Hollow Ford is the story of the decade: the General ordered the massacre. Put it on the front page tonight, and name the Karst money as your fallback. You get your published secret, the country gets the truth. You won't find a bigger scoop at this ball."},
+ {"to":"pim","text":"Pim, answer: yes, I'm with the President, and Varro pays for Hollow Ford tonight. I've put the Hollow Ford file into the Editor's hands with my blessing, so it hits print. Make sure Varro can't stop it with force: pour your Wine for the General, so his March fails and the Guard stays with the President. Keep your copies of my file in your pocket."},
+ {"to":"president","text":"Mr President, I'm in. I back you, my 2 counts. Varro is handled: Hollow Ford goes to print tonight (Army counts only 2, and nobody's support can reach him), and I've asked Pim to Wine the March. The Speaker's Karst money is the Editor's fallback. Keep Kettle and the Archbishop on NO. Ask the Ambassador to Extract you against the knife."},
+ {"to":"general","text":"General, understood: Lusk is my target unless I learn otherwise. My strength is 3; I can't spare a Show today, the Grey House keeps its own papers. Write Elections and the mine, and keep Fane and Kettle close. We speak once more before midnight."}
+],
+ "shows":[{"to":"editor","file":"hollowford"},{"to":"editor","file":"karstmoney"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Plan: back President (coalition ~11 + my 2). Night: probably hidden BURN on payroll (Pim + 1 unknown hold it; Editor wants it most). Instead of arresting Varro, get Hollow Ford published by Editor (if Editor's primary is payroll and I burn it, his fallback hollowford/karstmoney goes out). Pim's Wine on General kills March. Hollow Ford published also satisfies Pim's goal, so he has no reason to leak. Lied to General (strength 3, target Lusk). Round 4: confirm with Editor/Pim; consider whether to arrest instead if coalition count looks weak."}

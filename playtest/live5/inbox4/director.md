@@ -1,0 +1,9 @@
+# Inbox after round 3 (Director Halloran)
+
+- **President Dimas to you:** Halloran: the Archbishop has promised to shelter me, not Varro, and the Ambassador will Extract you so no knife touches you. Kettle has my Elections promise for his NO; Archbishop votes NO too. Your payroll: I don't hold it and haven't seen it; I suspect the Speaker or the Editor. Arrest Varro and Pim's wine stops his March: we finish him together.
+- **General Varro to you:** Good work, Halloran. Arrest the Speaker; my envelope says Elections and the mine, and the Grey House stays open. Your payroll stays out of anything I touch. I'm handing the Editor a Palace story so the Bell leads with the President, not you or me. One request: Show me your strength file. I need to know the real count before I seal.
+- **Ambassador Szandt to you:** Thank you, Director. Read the Editor's public goal: he wins only if YOU do not stand behind the ruler and a secret is printed. He is your gossip-printer, count on it. Your Arrest on the General is the decisive blow; the Archbishop's Sanctuary covers the President, so I will Extract YOU, so nobody can arrest or knife you before your arrest lands. Back the President.
+- **Pim to you:** Agreed, Halloran. You Arrest Varro, my wine goes on the Editor. And relax: I've seen the Bell's file list, your payroll isn't in it. My friend stays unnamed, that's my insurance, but they only act if I'm arrested or Varro walks free. Keep me out of your cells and your secret dies with me. Back the President; so do I.
+
+Your app now holds: hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); str_ambassador ("Fact: the Ambassador's strength is 3"); bell ("The Morning Bell is secretly paid by Karst"); str_archbishop ("Fact: the Archbishop's strength is 2").
+Day ability used.

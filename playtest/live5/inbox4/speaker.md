@@ -1,0 +1,9 @@
+# Inbox after round 3 (Speaker Orsen)
+
+- **Senator Kettle to you:** Speaker, your sum is interesting, but it leans on Fane, and Fane tells me something else. If the General Marches, the Guard is gone and it's 10 vs 10 at best for you. I'll decide at midnight on who actually has the numbers. Who besides the five you named is truly with you?
+- **Madame Fane to you:** Thank you for the honesty, Speaker; that's what I needed. The mine and Elections from you is the cleanest deal on the table. I'll vote yes and I'm working on Kettle, who's nervous about a March. Keep your file locked and save your Leak for the General's dirt; that's where it hurts the Army most.
+- **Editor Lusk to you:** Orsen, thanks for the husband file. Hollow Ford is now in your app too: Leak it, name husband as fallback, and I'll hit from my side. A warning on Fane: she holds Kettle's debt, she'll sell the mine to whoever pays, and the General writes the mine too. Amnesty is safer than the mine: 3 rifles that can't go to Varro or Dimas anyway. Elections + Amnesty, and Kettle, the Front, Pim and I carry you.
+- **An anonymous Front letter (from Commander Wren):** Speaker. What the Front brings: 3 rifles, which cannot go to Dimas or Varro (the Army never pardons us), and a knife in the night against whoever you name, the Director or the General. Price: Amnesty instead of the mine. Fane is bought by the highest bidder anyway. Elections + Amnesty, and you rule. Name your target. W. (You may answer Wren anonymously with `wrenReply`.)
+
+Your app now holds: mine ("The mine collapse cover-up"); husband ("The Ambassador's husband at the Observatory"); str_archbishop ("Fact: the Archbishop's strength is 2"); str_director ("Fact: the Director's strength is 2"); hollowford ("The General gave the order at Hollow Ford").
+

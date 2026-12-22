@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"editor","text":"Lusk, you already hold Hollow Ford: it's in your app ('The General gave the order at Hollow Ford'). Print it tonight, it's the story of the year, and the Army then counts only 2. Name a fallback in case someone else gets it out first. I'll pour my wine on the General so his March fails. Deal?"},
+ {"to":"director","text":"Halloran, no answer yet. My offer stands: Arrest General Varro tonight and your payroll file never sees print. Varro ruling means the Army runs the country, not the Grey House. The President is the safe ruler for both of us, and I back him. Don't come after me: the copies would go out."},
+ {"to":"president","text":"Thank you, Mr President. The file is in good hands; the Bell has it too. I back you, and my wine goes on the General so his March fails and your Guard counts. If you can get the Grey House to arrest him, do. Tell Halloran a waiter is on his side."},
+ {"to":"speaker","text":"Speaker, I've got you a gift: the Hollow Ford file itself. Leak it tonight (Army drops to 2) and keep a fallback in case the Bell prints it first. My wine goes on the General so his March fails. Let's both make sure Varro never rules."}
+],
+ "shows":[{"to":"speaker","file":"hollowford"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"I hold hollowford (from President). Editor also holds it. Plan: Editor and Speaker publish hollowford (redundancy), I Wine the General. Backup: my hidden Note on hollowford if publishers look unreliable. Back President (Director prefers him; Speaker also fine for me). Director silent: worry he might arrest me; Ambassador offered Extract - ask in r3 if needed."}

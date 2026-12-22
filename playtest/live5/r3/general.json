@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"kettle","text":"Confirmed, Senator: Elections AND the mine, nothing else. I'll March; the Guard won't count. Pim is my worry too. If you hear who he means to Wine, tell me. And keep an eye out for Wren among you four small guests: who do you think it is? The Archbishop wins by naming Wren, and I'd like him on our side."},
+ {"to":"fane","text":"Confirmed, Madame: the mine AND Elections. The Director is handling the Speaker; I'll take care of the Guard. Ask the Editor quietly what he'll print. I've given him a Palace story so he has no reason to touch the Army. If you learn Pim's Wine target, send word. Who do you suspect is Wren?"},
+ {"to":"director","text":"Good work, Halloran. Arrest the Speaker; my envelope says Elections and the mine, and the Grey House stays open. Your payroll stays out of anything I touch. I'm handing the Editor a Palace story so the Bell leads with the President, not you or me. One request: Show me your strength file. I need to know the real count before I seal."},
+ {"to":"editor","text":"As promised, Mr Lusk, the file is in your app: the President is dying. Print it tonight. It's the story of the decade, and it brings the Senate closer to impeachment. Lead with it, and don't waste your fallback on the Army: I'll remember who treated the Army fairly when I rule. What else are you holding?"}
+],
+"shows":[{"to":"editor","file":"dying"}],
+"ability":null,
+"letters":[],
+"wrenReply":null,
+"notes":"Director says Speaker holds hollowford, he arrests her. Editor claims nothing on me (maybe a lie). Leaning March: Army 4 + Kettle 3 + Fane 3 + Dir ~3 = 13; worst case with hollowford published 11 vs President without Guard max ~9. Radio gives 12 vs President up to 11, narrower. Showing dying to Editor gives him a non-Army headline and weakens President. Risk: Pim wines March -> Guard counts, President up to ~11 and wins ties."}

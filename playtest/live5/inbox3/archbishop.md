@@ -1,0 +1,11 @@
+# Inbox after round 2 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, my numbers: Guard 2, Karst 3 (proven to me), your 2, Kettle 3 with Rally for Elections, Pim 1, the Grey House. Against Varro's 4. Plan: the Grey House arrests Varro, Pim's Wine stops his March, and Hollow Ford gets printed (then his Army counts only 2). Vote NO, back me, and please give me Sanctuary against the knife: Wren may strike.
+- **Senator Kettle to you:** Your Grace, you're right, I'm not Wren. I hold no 'Wren is not X' clue, sadly, so I can't trade one. If you get one that clears Fane, I'd be glad to know it, since I'm working closely with her. On impeachment I haven't decided; it depends on who can actually rule at dawn. Whom are you leaning to back?
+- **General Varro to you:** Your Grace, I've given my two promises to Kettle and Fane, so no Church lands from me. But read your own terms: you also win if you stand behind the ruler and correctly name Commander Wren. Back the Army, name Wren, and you win with me. I'll share what I learn about Wren (it is Kettle, Fane, Lusk or Pim). Do you have any Wren clues?
+- **Ambassador Szandt to you:** Your Grace, honestly: I hold no Wren clue. What I hold is leverage on the Speaker (proof she took Karst money; published, Kettle's and your support can't go to her). That keeps the Senate from rallying to her. Proposal for the night: your Sanctuary on the President, my Extract on whoever the General's friends target (or the Director, if he arrests the General). Vote NO. Agreed?
+- **Madame Fane to you:** Your Grace, a practical question: whom will you shelter with Sanctuary tonight? I'd be grateful to be under your protection, and the General's government would remember who sheltered its friends. I don't think the Church loses anything under Varro, and he may yet find room for your lands.
+- **Editor Lusk to you:** Your Grace, a friendly warning: a file about your daughter in Karst is circulating; I've seen it. I'll keep it off my front page, if you're careful with accusations tonight. Name the wrong person and you make enemies. My bet is still Fane.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); brother ("Pim's brother died at Hollow Ford").
+Day ability used.

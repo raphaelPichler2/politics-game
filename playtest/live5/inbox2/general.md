@@ -1,0 +1,10 @@
+# Inbox after round 1 (General Varro)
+
+- **Public, from President Dimas:** Friends, the Palace stands. My envelope always carries the Treaty and Church lands, so Ambassador and Archbishop: I am your only sure ruler. With Generosity I add one more promise: Elections or the mine, to whichever of Kettle or Fane pledges to me first and votes NO on impeachment. The General's Army will crush the Senate; the Speaker will sell you to him. Stand with the Palace.
+- **Senator Kettle to you:** General, plain talk. You have the Army; I have the Senate floor and a Rally worth +2. Write Elections and the mine, and Fane and I both stand behind you: your 4 plus our 6 is 10, more than anyone can match. Church lands buys only the Archbishop, whose strength nobody can confirm. I'll deliver Fane. Do we have a deal?
+- **Archbishop Casimir to you:** General, the Church is a practical institution. Write Church lands into your envelope and my full strength of 3 stands behind the Army. Together with your 4 that is hard to beat. Tell me which second promise you choose and who else you are courting; I will keep the pulpit quiet about it.
+- **Madame Fane to you:** General, my price is simple: write the mine. Pair it with Elections and I can bring you more than my own Fund: Senator Kettle's support goes where I point it (ask him why). The mine plus Elections is 3 to 4 extra strength on top of your Army. The Speaker is courting me too, so tell me tonight if the mine is in your envelope.
+- **Director Halloran to you:** General, the Grey House prefers soldiers to speakers. I bring 3 strength, and I count wherever I stand. More useful: I hold the Hollow Ford file. In my hands it stays buried. I also have an arrest at midnight: name the guest who threatens you most (Pim? the Speaker?) and we talk. In return: you rule, the Grey House stays open, and nobody prints gossip about me. Deal?
+
+Your app now holds: dying ("The President is dying"); brother ("Pim's brother died at Hollow Ford"); str_ambassador ("Fact: the Ambassador's strength is 3").
+

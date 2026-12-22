@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"speaker","text":"Speaker, the Morning Bell is yours if you want it. Your route to dawn: impeach Dimas (his Guard comes to you), write Elections for Kettle, and keep an open mind on Amnesty: word in the kitchens is the Front will throw its 3 behind whoever pardons them. That beats the General's 4. I'll show you the Director's real strength as a token of good faith. What do you need printed tonight?"},
+ {"to":"kettle","text":"Senator, only the Speaker can give you Elections AND a Senate majority. The General's Elections would be a parade-ground ballot. Vote yes on impeachment, back Orsen, and tell me what Fane holds over you, maybe the Bell can make that problem go away."},
+ {"to":"pim","text":"Pim, we want the same thing: Varro must not rule. If Hollow Ford comes my way, I'll print it gladly. Do you hold it, or know who does? And think about where your wine does most harm to the General tonight."},
+ {"to":"archbishop","text":"Your Grace, a quiet word: I've been watching Madame Fane. Her mine pays the mountain villages more than any ledger explains, and she was the only senator not shocked when the Front was mentioned. I can't prove it yet. Who are you leaning to back?"}
+],
+ "shows":[{"to":"speaker","file":"str_director"}],
+ "ability":"archbishop",
+ "letters":[{"to":"speaker","text":"Speaker Orsen. The Front has 3 rifles in the hills. They stand behind you at dawn if your envelope promises Amnesty. Without it, they stand elsewhere. You may answer this letter; no one else will read it. - W."}],
+ "wrenReply":null,
+ "notes":"I am Wren. Main plan: Speaker coalition with Amnesty+Elections: Speaker 2 + Guard 2 (impeachment) + Front 3 + me 1 + Broadcast 2 + Kettle 1+2 Rally. Editor public goal also fits (Director won't back Speaker). Backup: Front rules alone with Strike on President (mountains rise: Front 6 +1). Threat: Archbishop wins by naming Wren -> learn his secret for leverage and steer him toward Fane. Keep 'bell' risk in mind: if Bell is published, Broadcast fails; maybe Strike/Hide instead. Hide is worth considering if suspicion grows."}

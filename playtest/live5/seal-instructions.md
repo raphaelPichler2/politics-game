@@ -25,5 +25,5 @@ Read your last inbox (inbox5/<you>.md) first. This envelope is final, and everyo
 - `promises`: only the claimants. President: ["treaty","church"], plus exactly one more promise (any) if your act is
   generosity. Speaker: exactly 2 of treaty, amnesty, elections, mine. General: exactly 2 of elections, mine,
   church. The Speaker never writes treaty and amnesty together; the President may add amnesty with generosity (then the Ambassador counts for nobody and can't win). Remember: the Ambassador, Archbishop, Kettle and Fane only count for a claimant whose envelope has their promise.
-- `wrenBack`: only if you are Wren (s, g or f; the Front's 3 only count for a claimant whose envelope promises amnesty, or for f).
+- `wrenBack`: only if you are Wren (p, s, g or f; the Front's 3 only count for a claimant whose envelope promises amnesty, or for f).
 Leave out fields that don't apply to you.
