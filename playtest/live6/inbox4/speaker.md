@@ -1,0 +1,12 @@
+# Inbox after round 3 (Speaker Orsen)
+
+- **Public, from President Dimas:** Citizens of Karst: my envelope is decided. Elections, the mine stays with Madame Fane, and the Treaty with our neighbours. Never Amnesty. Count it WITHOUT my Guard: Kettle 3, Fane 3, the Ambassador 3, the Grey House. That beats the General's 4 even if he marches. Stand with the Palace and every promise is kept at dawn.
+- **Senator Kettle to you:** Speaker, I hear you, and I'll weigh it. But your 12 counts a Guard you don't have yet and a Fane who's telling three people the same thing. If you want my vote, tell me who holds my debt file. That's my price for even considering it.
+- **Ambassador Szandt to you:** Speaker, understood: you keep my husband quiet, I keep your Karst money quiet. That's a fair peace. My true weight is 3, the top; the Director can confirm it. Treaty for 3 is a good trade, but I need to know who else stands with you and whether you have the votes to impeach. Tell me your second promise and your numbers.
+- **Editor Lusk to you:** Orsen, plan: I Publish 'The President is dying' tonight (fallback: the Director's payroll). That means only ONE yes vote impeaches Dimas, and his Guard goes to you. Make sure one senator votes yes (you can, yourself). Please write the Treaty, no Amnesty: the Ambassador told me she stands with you if you do. If you hold payroll too, Leak it.
+- **Pim to you:** Done: 'The President is dying' is already in Lusk's app, and I'm Showing you the Director's payroll now; Leak it and his strength counts for nobody. With dying printed, one yes impeaches; your own vote does it unless someone has a trick. I'll back you. Hollow Ford: not with Lusk; still hunting. Gossip says the mountain men only move for Amnesty. Your call.
+- **Pim Showed you a file:** "The Director is on Karst's payroll" (id payroll, now in your app; if published: The Director's strength counts for nobody).
+- **An anonymous Front letter (from Commander Wren):** Speaker. Once 'the President is dying' is printed, your own yes impeaches him, and his Guard is yours. Our knife stays away from your friends. But hear it plain: no Amnesty in your envelope, no Front 3. The old man is bidding too. -- W (You may answer Wren anonymously with `wrenReply`.)
+
+Your app now holds: mine ("The mine collapse cover-up"); husband ("The Ambassador's husband at the Observatory"); str_archbishop ("Fact: the Archbishop's strength is 2"); str_director ("Fact: the Director's strength is 2"); payroll ("The Director is on Karst's payroll").
+

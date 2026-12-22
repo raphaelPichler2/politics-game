@@ -1,0 +1,10 @@
+# Inbox after round 2 (Director Halloran)
+
+- **President Dimas to you:** Halloran: my count is Guard 2, Kettle+Fane 6, Ambassador 3, plus you. The General has 4 and whoever he steals. Promises: Elections, the mine, and a third for Karst or the Church. Grey House untouched. Your arrest: the Speaker. Her yes vote and her Leak are the only things that can topple me. Arrest her and you've guaranteed it.
+- **General Varro to you:** Understood, and agreed. My envelope: Elections and the mine. Kettle (3 with Rally) and Fane (3 with Fund) are with me, so Army 4 + your 3 + 6 = 13, and I March, so the Guard is dead weight. The Speaker cannot get near that. One request: arrest Pim at midnight. He hates me, and his Wine could stop my March. Keep your drawer shut and you have a friend in the new order.
+- **Ambassador Szandt to you:** Director, I'm with the President if he writes the Treaty; still waiting on his confirmation. A warning: Editor Lusk holds a file on me and is trying to blackmail me toward the Speaker. He also wants YOU not standing behind the ruler. An arrest on Lusk tonight would silence his press and help us both. I can Extract you in return. Deal?
+- **Madame Fane to you:** Director, we both want the same thing: anyone but the Speaker. I'm leaning to whoever writes the mine and has the numbers, likely the General. Your strength counts wherever you stand, so let's stand together and keep each other out of the cells. Who are you planning to arrest tonight? Not me, I hope.
+- **Editor Lusk to you:** Director, received, and the story is a good one. The Bell likes a crooked Speaker. The Grey House stays off my front page. In my app: a fact about you (strength 2, harmless) and odds and ends about senators. Who are you backing at dawn, the President? I'd rather know whom not to embarrass.
+
+Your app now holds: hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); str_ambassador ("Fact: the Ambassador's strength is 3"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

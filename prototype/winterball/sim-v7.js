@@ -14,8 +14,8 @@ for (let i = 0; i < n; i++) {
     if (tt === "guest") e.target = pick(G.IDS.filter(x => x !== id));
     if (tt === "secret") { const own = apps[id].filter(s => G.SECRETS[s]); if (!own.length || e.act === "burn") e.target = pick(Object.keys(G.SECRETS)); else e.target = pick(own); if (G.PUBLISH.includes(e.act) && !own.length) { e.act = acts.find(a => !G.PUBLISH.includes(a)); delete e.target; if (G.TARGET[e.act] === "guest") e.target = pick(G.IDS.filter(x => x !== id)); } }
     if (G.ROLES[id].senate) e.vote = pick(["yes", "no"]);
-    if (id === "president") { let p; do { p = [pick(G.MENUS.president), pick(G.MENUS.president)]; } while (p[0] === p[1]); if (e.act === "generosity") { let x; do { x = pick(G.PLEDGES); } while (p.includes(x)); p.push(x); } e.promises = p; }
-    if (id === "speaker" || id === "general") { let p; do { p = [pick(G.MENUS[id]), pick(G.MENUS[id])]; } while (p[0] === p[1] || (p.includes("treaty") && p.includes("amnesty"))); e.promises = p; }
+    if (id === "president") { let p; do { p = [pick(G.MENUS.president), pick(G.MENUS.president)]; } while (p[0] === p[1] || (p.includes("elections") && p.includes("mine"))); if (e.act === "generosity") { let x; do { x = pick(G.PLEDGES); } while (p.includes(x) || (x === "elections" && p.includes("mine")) || (x === "mine" && p.includes("elections"))); p.push(x); } e.promises = p; }
+    if (id === "speaker" || id === "general") { let p; do { p = [pick(G.MENUS[id]), pick(G.MENUS[id])]; } while (p[0] === p[1] || (p.includes("treaty") && p.includes("amnesty")) || (p.includes("elections") && p.includes("mine"))); e.promises = p; }
     if (id === W) e.wrenBack = pick(["p", "s", "g", "f"]);
     env[id] = e;
   }

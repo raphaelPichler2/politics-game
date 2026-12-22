@@ -10,6 +10,9 @@ const VARIANTS = {
   H:    { pres: { fixed: ["treaty", "church"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church", "treaty"] },
   X:    { follow: "X", pres: { fixed: ["treaty", "church"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] },
   IX:   { follow: "X", pres: { pick: ["treaty", "church", "elections", "mine"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] },
+  IR:   { rivalEM: true, pres: { pick: ["treaty", "church", "elections", "mine"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] },
+  IR3:  { rivalEM: true, base: { p: 2, s: 2, g: 3 }, pres: { pick: ["treaty", "church", "elections", "mine"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] },
+  I3:   { base: { p: 2, s: 2, g: 3 }, pres: { pick: ["treaty", "church", "elections", "mine"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] },
   IH:   { pres: { pick: ["treaty", "church", "elections", "mine"] }, speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church", "treaty"] },
 };
 const BASE = { p: 2, s: 2, g: 4 }; // Guard, Speaker herself, the Army
@@ -18,11 +21,11 @@ const PRICE = [ // supporter, want, value (strength + their public action)
 ];
 // followers join the biggest bloc they can win under: Director never under the Speaker, Pim never under the General
 const FOLLOWERS = { base: [["director", 2, "s"], ["pim", 1, "g"], ["editor", 1, null]], X: [["director", 2, "s"], ["pim", 1, "g"], ["editor", 1, "p"]] };
-const pairs = m => { const o = []; for (let i = 0; i < m.length; i++) for (let j = i + 1; j < m.length; j++) { const p = [m[i], m[j]]; if (!(p.includes("treaty") && p.includes("amnesty"))) o.push(p); } return o; };
+const pairs = (m, V = {}) => { const o = []; for (let i = 0; i < m.length; i++) for (let j = i + 1; j < m.length; j++) { const p = [m[i], m[j]]; if (!(p.includes("treaty") && p.includes("amnesty")) && !(V.rivalEM && p.includes("elections") && p.includes("mine"))) o.push(p); } return o; };
 
 function analyse(name) {
   const V = VARIANTS[name];
-  const opts = { p: V.pres.fixed ? [V.pres.fixed] : pairs(V.pres.pick), s: pairs(V.speaker), g: pairs(V.general) };
+  const opts = { p: V.pres.fixed ? [V.pres.fixed] : pairs(V.pres.pick, V), s: pairs(V.speaker, V), g: pairs(V.general, V) };
   // expected share of each claimant being top (contested supporters split at random, followers join the leader)
   const evalSets = (P, S, G) => {
     const sets = { p: P, s: S, g: G };
@@ -31,7 +34,7 @@ function analyse(name) {
     const win = { p: 0, s: 0, g: 0 }, tot = { p: 0, s: 0, g: 0 };
     const combos = contested.reduce((a, x) => a.flatMap(c => x.c.map(k => [...c, k])), [[]]);
     for (const combo of combos) {
-      const t = { ...BASE };
+      const t = { ...(V.base || BASE) };
       want.filter(x => x.c.length === 1).forEach(x => t[x.c[0]] += x.v);
       contested.forEach((x, i) => t[combo[i]] += x.v);
       const pre = { ...t };

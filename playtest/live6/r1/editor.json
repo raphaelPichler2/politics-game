@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"speaker","text":"Speaker Orsen, the Morning Bell is yours. I back you at dawn; the Grey House must close and I want Halloran out. Proof of good faith: I'm showing you a file, the Director is only strength 2. What secrets do you hold for your Leak? Let's not print the same one twice. Who else is with you? I can work on Pim and the Ambassador."},
+ {"to":"pim","text":"Pim, we want the same thing: Varro must not rule. I'm backing the Speaker; she's the only one who can beat both the Army and the old man. Do you have the Hollow Ford secret, or know who does? If it reaches my press it gets printed. And who would you Wine? I'd suggest the General's March or the Director's Arrest."},
+ {"to":"ambassador","text":"Ambassador, a quiet word. A certain file about your husband and the Observatory has reached my desk. I have no wish to print it. The Speaker can write the Treaty, and she won't write Amnesty if you're with her. Stand behind Orsen and the Bell has nothing to say about you. Shall we be friends?"},
+ {"to":"director","text":"Director, the Bell and the Grey House have quarrelled long enough. I hear the Speaker wants to shut you down; I won't help her. Where are you leaning tonight, President or General? Tell me, and I'll keep your name out of the morning edition. I'm not Wren, for what it's worth."}
+],
+ "shows":[{"to":"speaker","file":"str_director"}],
+ "ability":"fane",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: Director not behind ruler + one secret published. Director won't back Speaker -> push Speaker to win. Lie to Director so he relaxes and backs President/General. Leverage husband on Ambassador; keep publishing available (husband or Fane's secret if useful) vs Broadcast +2 for Speaker. Danger: bell secret held by 2 unknowns -> Broadcast unreliable; Publish is safer for my second condition. Watch for Director arresting me; ask Archbishop/Ambassador for protection later."}

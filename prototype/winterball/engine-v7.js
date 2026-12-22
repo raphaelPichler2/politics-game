@@ -22,7 +22,7 @@ const POWERS = { p: "the President", s: "the Speaker", g: "the General", f: "the
 const ORDER = ["p", "s", "g", "f"]; // tie-break order (the incumbent first)
 const CLAIMANT = { p: "president", s: "speaker", g: "general" };
 const PLEDGES = ["treaty", "amnesty", "elections", "mine", "church"];
-const RIVALS = [["treaty", "amnesty"]];
+const RIVALS = [["treaty", "amnesty"], ["elections", "mine"]]; // iter5 (R): the mine owners fear the vote
 const MENUS = { president: ["treaty", "church", "elections", "mine"], speaker: ["treaty", "amnesty", "elections", "mine"], general: ["elections", "mine", "church"] }; // live4: no Amnesty for the General (W1). iter1 (I): the President also picks 2 (Generosity: a 3rd from any menu, listed last)
 // first action listed = the public one; the rest are hidden (only on the role's own sheet)
 const ACTIONS = {
@@ -102,7 +102,7 @@ function validate(game) {
         ? p.slice(0, 2).every(x => MENUS.president.includes(x)) && p.every(x => PLEDGES.includes(x))
         : p.every(x => MENUS[id].includes(x));
       if (p.length !== n || new Set(p).size !== n || !okMenu) errs.push(`${id}: needs exactly ${n} distinct promises (${id === "president" ? "2 of treaty, church, elections, mine; with generosity a 3rd from any menu, listed last" : MENUS[id].join(", ")})`);
-      for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b) && id !== "president") errs.push(`${id}: can't promise both ${a} and ${b}`); // live5 (A): the President may (Karst is furious)
+      for (const [a, b] of RIVALS) if (p.includes(a) && p.includes(b) && !(id === "president" && a === "treaty") && !(a === "elections" && game.rivalEM === false)) errs.push(`${id}: can't promise both ${a} and ${b}`); // live5 (A): the President may (Karst is furious)
     }
   }
   if (W && game.env?.[W] && !ORDER.includes(game.env[W].wrenBack)) errs.push(`${W} is Wren: needs wrenBack`);
@@ -186,7 +186,7 @@ function resolve(game) {
     const yes = Math.max(0, Object.values(votes).filter(v => v === "yes").length - (fil ? 1 : 0));
     if (fil) say("senate", `Kettle filibusters: one yes vote is lost in the noise.`);
     const dissolve = acts("president", "dissolve");
-    const need = game.senate === "old" ? 3 - (pub("dying") ? 1 : 0) + (dissolve ? 1 : 0) : Math.max(1, 2 + (dissolve ? 1 : 0) - (pub("dying") ? 1 : 0));
+    const need = game.senate === "old" ? 3 - (pub("dying") ? 1 : 0) + (dissolve ? 1 : 0) : Math.max(2, 2 + (dissolve ? 1 : 0) - (pub("dying") ? 1 : 0)); // iter4 J-fix: never below 2
     if (dissolve) say("senate", `The President moves to dissolve the Senate: one more yes vote is needed.`);
     impeached = yes >= need;
     say("senate", `Votes: ${Object.entries(votes).map(([k, v]) => `${N(k)} ${v}`).join(", ")}. ${yes} yes, ${need} needed: ${impeached ? "THE PRESIDENT IS IMPEACHED (the Guard goes to the Speaker)" : "impeachment fails"}.`);
@@ -212,7 +212,7 @@ function resolve(game) {
     if (id === "director" && pub("payroll")) v = 0;
     if (id === "fane" && pub("mine")) v = 0;
     if (id === "ambassador" && pub("husband")) v = 1;
-    if (id === "general") v = pub("hollowford") ? 2 : radio ? 3 : 4;
+    if (id === "general") v = pub("hollowford") ? 2 : (radio || (marching && game.march !== "old")) ? 3 : 4; // iter4 (M): a marching Army counts 3
     if (pw === "s" && pub("karstmoney") && (id === "kettle" || id === "archbishop")) v = 0;
     if (pw === "g" && pub("hollowford") && (id === "archbishop" || id === "pim")) v = 0;
     if (pw === "g" && pub("daughter") && id === "archbishop") v = 0;

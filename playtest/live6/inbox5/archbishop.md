@@ -1,0 +1,12 @@
+# Inbox after round 4 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, forget my last note: I've reconsidered. Karst asks too much, and the Church has stood with the Palace for decades. Church lands is my Generosity promise; what I said in public was for Karst's ears. Back me and vote NO. Your family file stays buried. On Wren: my guess is Kettle too, or Pim. Will the Director stand with us?
+- **Speaker Orsen to you:** Your Grace, final word. Vote yes on impeachment: Dimas is dying, and it's happening tonight with or without you. Better that the Church is on record with the winner. I rule with the Ambassador, Kettle, the Editor and Pim. If you make an accusation, look hard at those who talk most about Amnesty. And Sanctuary for me, if you're willing.
+- **Public, from General Varro:** Karst: the Army writes Elections and the mine. That's in ink, no tricks. The Palace needs Generosity just to fit three promises, and one glass of wine makes the third vanish. He's an old man with no Guard once I March, and the Senate is coming for him. Back the side that's still standing at dawn. The Army keeps order, and it keeps its word.
+- **Madame Fane to you:** Your Grace, thank you. Kettle talks only of Elections, never Amnesty. The President has offered me the mine, as have others; I'm keeping my options open until midnight. Who do you think Wren is? I'd value your clue.
+- **Editor Lusk to you:** Your Grace, honestly: I have no hard proof on Kettle or Pim. Pim has been fiercely anti-General and pro-Speaker, which fits a Front man wanting Amnesty; Kettle backs the Palace. Make of that what you will. A request: vote YES on impeachment. Dimas is dying anyway, and the Speaker is the safer bet for the Church than the General.
+- **Director Halloran to you:** Your Grace, understood. The Grey House goes with you and the President. Keep my file buried and you'll find me grateful in the new order. One caution: check his public announcement, it lists Elections, the mine and the Treaty. Make sure Church lands really is in his envelope before you count on it.
+- **Pim to you:** Your Grace, something you should hear. Last night I carried a tray past Madame Fane and a man in a mountain coat; she said 'the 3 go where the mine is safe.' The mine pays for the mountains, I'm sure of it. I can't prove it, but I'd stake my apron on Fane being Wren.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); brother ("Pim's brother died at Hollow Ford").
+Day ability used.

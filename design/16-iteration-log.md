@@ -45,6 +45,15 @@ Next: measure it on real games (which cover was Wren in live 3/4/5, who won), th
 Setup: Wren = Pim (drawn from Kettle/Fane/Pim, so every cover gets tested once: live 3 Kettle, live 4 Fane, live 5 Editor, live 6 Pim). Archbishop clue "not Fane". Extra Hollow Ford holder: Fane.
 **User decision (mid-loop):** Wren is fixed in advance by the designer (decisions.md). So the Wren question becomes: *which cover makes the best Wren?* Live 3–6 give one data point each.
 
+## Iteration 6: rumours of the night (V), from user feedback
+User: Pim's Wine must be known to be possible, otherwise it feels unfair ("how was I supposed to know?"). Wine *is* public already (Pim's public action), but the hidden actions (Radio, Filibuster, Decree, Debt, Burn, Note, Expose, Broadcast, Accuse, Bodyguard, Dissolve) were completely unknown to everyone else.
+**Information layers today:**
+- Public: every guest's goal, strength (except 3), promise menus, ONE public action each, Senate rules, conditional strength, that Wren exists among 4 covers, that secrets exist (one per guest).
+- Partly known: hidden strengths (range 1–3 public; "fact" files prove them); who holds which secret (you know how many hold yours, not who); the Archbishop's Wren clue (only he).
+- Private: hidden actions (own sheet only), day abilities, file contents in your app, Wren's identity (only Wren).
+**Variant V:** a public rumour list in the rules: what secret actions exist, not who has them. Lets players plan defences ("someone can cancel a yes vote") and gives a cheap balancing knob (add or drop a rumour, make one vaguer).
+- Verdict: in for live game 7 (briefs carry the rules doc).
+
 ## Queue
 1. J: impeachment by majority of votes cast; Filibuster cancels one yes vote (the Speaker's lever).
 2. Live game 6 with I + J.

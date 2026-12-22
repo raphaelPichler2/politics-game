@@ -27,6 +27,7 @@ Changes against v6.1, in short:
 | — | **live5 (B):** a correct Accuse unmasks Wren, but the Archbishop only wins if he also stood behind the ruler (Church lands then not needed) |
 | — | **live5 (C):** Hollow Ford starts with two holders: the Director and one random other guest |
 | — | **live5 (D):** publishing actions may name a fallback secret, used if the first is burned or already out |
+| Hidden actions completely unknown | **iter6 (V):** a public rumour list says what secret actions exist, not who has them |
 
 ---
 
@@ -65,7 +66,7 @@ ruler's envelope come into force.
   - **President:** 2 of Treaty, Church lands, Elections, the mine. With Generosity, a third promise from any menu (written last; if Pim's Wine stops Generosity, only the first two count). *(Iteration 1, variant I: was "always Treaty and Church lands".)*
   - **Speaker:** 2 of Treaty, Amnesty, Elections, the mine.
   - **General:** 2 of Elections, the mine, Church lands. (The Army will never pardon the Front.)
-  - The Speaker can never write Treaty and Amnesty together. **The President can** (with Generosity, Amnesty as the third promise), but then Karst is furious: the Ambassador's support counts for nobody, and she can't win.
+  - **Nobody writes Elections and the mine together** (the mine owners fear the vote). The Speaker can never write Treaty and Amnesty together. **The President can** (with Generosity, Amnesty as the third promise), but then Karst is furious: the Ambassador's support counts for nobody, and she can't win.
   - **Kettle's debt:** if Fane calls it in, Kettle's strength and Rally go where Fane stands, but still only count if that claimant wrote Elections.
   - **An unmasked Wren:** the Front's 3 count for nobody.
 
@@ -75,7 +76,7 @@ Every guest has a public action, listed here. Some guests have more actions on t
 |---|---|
 | President | **Generosity:** write one more promise, from any claimant's menu |
 | Speaker | **Leak:** publish a secret from her app |
-| General | **March:** if he backs himself, the Guard counts for nobody, and the President's Decree fails |
+| General | **March:** if he backs himself, the Guard counts for nobody, and the President's Decree fails. A marching Army counts 3 instead of 4 |
 | Ambassador | **Extract:** protect one guest from arrest and the knife |
 | Archbishop | **Sanctuary:** protect one guest from arrest and the knife |
 | Kettle | **Rally:** +2 for the power he backs |
@@ -87,9 +88,23 @@ Every publishing action (Leak, Publish, and any hidden ones) may name a **fallba
 | Pim | **Wine:** one guest's action fails |
 | Wren | **Strike:** kill one guest unless protected. Or **Hide**: can't be arrested, and an accusation doesn't unmask Wren |
 
+## Rumours of the night (everyone knows these exist; nobody is told who can do them)
+Besides the public actions, some guests have secret ones. The ballroom whispers what is possible, never who:
+- Someone can make **nothing be published tonight**.
+- Someone can make **one secret unpublishable** tonight.
+- Someone can **publish a secret unsigned**, and someone else can publish one through a diplomatic channel.
+- Someone can **move Kettle's support** to a different power.
+- Someone can **cancel one yes vote** on impeachment, and someone can make impeachment **need one more yes**.
+- Someone can **have a guest arrested** by another route than the Grey House.
+- Someone can **make themselves safe** from arrest and the knife.
+- Someone can **name Commander Wren**; if right, Wren is unmasked.
+- Someone can add **+2** to the power they back by other means than Rally or Fund.
+- During the day, some guests can secretly **learn another guest's secret** or **see the titles in someone's app**.
+- A **knife** may be out tonight (Wren's Strike).
+
 ## The Senate: impeachment
 - 4 senators. **2 yes votes impeach the President.** *(Iteration 2, variant J: was 3.)*
-- If "The President is dying" is published tonight: one yes fewer is needed. The President's hidden Dissolve: one more.
+- If "The President is dying" is published tonight: one yes fewer is needed. The President's hidden Dissolve: one more. Never fewer than 2.
 - Kettle's hidden **Filibuster** cancels one yes vote (it no longer stops the whole vote).
 - **Soft impeachment:** an impeached President **loses the Guard**: his 2 goes to the Speaker instead. He can still rule
   with everyone else who backs him. (If the General Marches, the Guard counts for nobody.)
