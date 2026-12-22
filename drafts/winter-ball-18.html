@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball for 18 players</title>
+<meta name="claude:search" content="Proposal for scaling a social strategy party game from 10 to 16-18 players with up to two last-minute cancellations: lessons kept, a cast sketch, handling empty chairs, and options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,78px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{max-width:72ch}a{color:var(--frost)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(23px,2.8vw,30px);line-height:1.15;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:18px 0}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.bars{display:grid;gap:9px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:999px;padding:4px 11px;background:var(--panel2);border:1px solid var(--line)}
+.chip.w{background:#2e3a1f;border-color:var(--green);color:#dfeac4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stat span{font-size:13px;color:var(--dim)}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:920px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}.why.warn b{color:#ff8a9b}
+.why.good{background:#1f2a18;border-left-color:var(--green)}.why.good b{color:#cfe0a6}
+.night{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:960px}
+.night li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px}
+.night .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.night li.big{border-left:3px solid var(--red)}
+#chain{width:100%;height:auto;display:block;max-width:1100px}
+#chain .n rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#chain .n.end rect{fill:#3a1a20;stroke:var(--red)}
+#chain .n text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#chain .n .s{fill:var(--dim);font-weight:400;font-size:14px}
+#chain .e{stroke:var(--gold);stroke-width:2.5;fill:none}
+#chain .el{fill:var(--gold);font:14px "Libre Franklin",sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.y{background:#2e3a1f;color:#cfe0a6}.tag.n{background:#3a1a20;color:#ff9fae}.tag.p{background:#3a2a17;color:#f3d7ae}
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.fc{background:var(--paper);color:#241d1f;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;color:#7a1324;font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc h3 small{font:700 12px "Libre Franklin",sans-serif;border-radius:999px;padding:2px 8px;background:#7a1324;color:#fff}
+.fc h3 small.w{background:#4f6b26}
+.fc .mood{font-weight:700;font-size:14px;color:#6b5c60}
+.fc p{margin:0;font-size:15px}
+.fc q{font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-top-color:var(--gold)}
+.opt h3{margin:0;font-size:22px}
+.opt .src{font-size:13px;color:var(--dim)}
+.opt ul{margin:0;padding-left:18px}.opt li{font-size:15px;margin-bottom:5px}
+.opt .r{font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vd{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+.vd.half{border-top-color:var(--gold)}.vd.none{border-top-color:var(--dim)}
+.vd h3{margin:0;font-size:22px}.vd p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <div class="kicker">Winter Ball · scaling up · proposal, nothing decided except the player count</div>
+    <h1>Eighteen guests, two empty chairs</h1>
+    <p class="thesis">The game grows from 10 to 16–18 players, and up to 2 may cancel at the last minute. Nobody will be able to follow everyone, and that can be the point: you play your own circle, and midnight surprises you with the rest.</p>
+    <p class="dim">What we keep from 8 live games: price supporters must be bought (rival pairs), followers join the likely winner, hidden actions on a public rumour list, Wren fixed in advance and told the Archbishop's clue, one sealed envelope at midnight.</p>
+    <nav class="scroll" aria-label="Chapters"><a href="#learned">What carries over</a><a href="#cast">A cast for 18</a><a href="#absent">Empty chairs</a><a href="#fog">Too many to follow</a><a href="#options">Options</a><a href="#ask">Questions for you</a></nav>
+  </div>
+  <div class="card">
+    <h3>The new frame</h3>
+    <div class="stats">
+      <div class="stat"><b>16–18</b><span>players (decided)</span></div>
+      <div class="stat"><b>≤2</b><span>can cancel at the last minute (decided)</span></div>
+      <div class="stat"><b>+8</b><span>roles needed</span></div>
+    </div>
+    <p class="dim">The 10-role game becomes the core; the rest has to be built so any two chairs can stay empty without breaking anyone's goal.</p>
+  </div>
+</div>
+</header>
+
+<section class="band alt" id="learned">
+<div class="wrap">
+  <h2>What carries over from 8 live games</h2>
+  <div class="scroll"><table class="tbl">
+  <thead><tr><th>Lesson</th><th>Why it matters at 18</th></tr></thead><tbody>
+  <tr><td><b>Every bloc must be bought</b></td><td>Live 3–8: whoever got a pair of price supporters for free won (5 of 6 games). Rival pairs (Elections or the mine; Treaty or Church lands) are the cure, and they scale: add one more pair per 2–3 new roles.</td></tr>
+  <tr><td><b>Followers join the winner</b></td><td>Director, Editor, Pim count wherever they stand. More followers = bigger snowballs, so new roles should mostly be price supporters or spoilers, not followers.</td></tr>
+  <tr><td><b>Hidden actions, public rumours</b></td><td>Your feedback: you must know what <i>can</i> happen. At 18 the rumour list is even more important, because nobody can track who has what.</td></tr>
+  <tr><td><b>Wren knows the clue</b></td><td>Live 8: Wren survived for the first time. With 18 guests there is room for a second hidden role.</td></tr>
+  <tr><td><b>Shows spread files freely</b></td><td>Live 8: one starting holder still became four. At 18 a secret will reach everyone who wants it unless Shows cost something.</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="cast">
+<div class="wrap">
+  <h2>A cast for 18 (one sketch)</h2>
+  <p class="dim">Built from the ideas pool. Three camps, each with a <b>second-in-command</b> who has their own goal; three <b>rival pairs</b> of price supporters; a few spoilers; Wren hidden among the small guests.</p>
+  <div class="scroll"><table class="tbl">
+  <thead><tr><th>Group</th><th>Roles</th><th>New?</th><th>Job in the system</th></tr></thead><tbody>
+  <tr><td><b>Claimants</b> (3)</td><td>President, Speaker, General</td><td class="dim">kept</td><td>Write promises, gather strength.</td></tr>
+  <tr><td><b>Seconds</b> (3)</td><td>Captain of the Guard (holds the Guard's 2), the Speaker's Whip (one Senate vote), Colonel Adler (half the Army)</td><td>new</td><td>Nested power: each can defect with a piece of their boss's strength, and each wants something the boss won't give. Also the backup if the boss's chair is empty.</td></tr>
+  <tr><td><b>Rival pair 1</b></td><td>Ambassador (Treaty) vs Archbishop (Church lands)</td><td class="dim">kept</td><td>A claimant gets one, never both.</td></tr>
+  <tr><td><b>Rival pair 2</b></td><td>Kettle (Elections) vs Fane (the mine)</td><td class="dim">kept</td><td>Same.</td></tr>
+  <tr><td><b>Rival pair 3</b></td><td>Banker Moll (repay the war debts) vs Red Mara, dockers' union (wages, end the strike)</td><td>new</td><td>"Debts or wages": the third either/or.</td></tr>
+  <tr><td><b>Spoilers</b> (4)</td><td>Director, Editor, Pim, the Prophet (street preacher, rival of the Archbishop)</td><td>1 new</td><td>Arrest, print, wine, stir the crowd. Each has a goal against someone, not for a side.</td></tr>
+  <tr><td><b>Wild cards</b> (2)</td><td>Envoy of the North (a second foreign power, wants HER treaty, not Karst's), the Spy master (owns nothing, sells secrets)</td><td>new</td><td>Cross-camp traffic: they talk to everyone.</td></tr>
+  <tr><td><b>Hidden</b></td><td>Commander Wren among the small guests; option: a Karst agent as a second hidden role</td><td class="dim">kept</td><td>The deduction layer; with 18 guests it gets real cover.</td></tr>
+  </tbody></table></div>
+  <div class="why"><b>Count:</b> 3 + 3 + 6 + 4 + 2 = 18. For 16, drop the two wild cards; they are built so nobody's goal needs them.</div>
+</div>
+</section>
+
+<section class="band alt" id="absent">
+<div class="wrap">
+  <h2>Empty chairs: up to 2 last-minute cancellations</h2>
+  <div class="opts">
+    <article class="opt rec"><h3>E1. Every role has a "stays home" line</h3><div class="src">simple, works for any role</div><ul><li>Each sheet has a printed default envelope for when the chair is empty (e.g. "Kettle stays home: abstains, his strength counts for nobody").</li><li>The app plays it. Their secrets still circulate.</li><li>Checked by simulation: remove every pair of roles and see that no goal becomes impossible.</li></ul><div class="r">Clear and fair; the night just has one or two fewer actors.</div></article>
+    <article class="opt rec"><h3>E2. Seconds stand in for claimants</h3><div class="src">for the 3 roles the game can't lose</div><ul><li>If the President cancels, the Captain of the Guard speaks for the Palace (the claim passes to him, with his own twist).</li><li>Same for the Speaker (Whip) and the General (Colonel).</li></ul><div class="r">The three camps always exist.</div></article>
+    <article class="opt"><h3>E3. Flex roles</h3><div class="src">if the count is known only at the door</div><ul><li>14 core roles always dealt; 4 flex roles dealt only to who actually shows up.</li><li>Needs roles handed out on arrival, not in advance.</li></ul><div class="r">Depends on when people get their sheets (question below).</div></article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="fog">
+<div class="wrap">
+  <h2>Too many to follow: make it a feature</h2>
+  <div class="opts">
+    <article class="opt rec"><h3>F1. Your circle</h3><ul><li>Each sheet names 4–5 guests who matter to you (the people you need, fear or hunt). The rest is background.</li><li>The relationship map shows camps, not 18 arrows.</li></ul><div class="r">You can play well knowing a third of the room.</div></article>
+    <article class="opt rec"><h3>F2. Camps meet, then mingle</h3><ul><li>Each camp has a short private huddle (the Palace, the Senate, the Barracks); the independents roam.</li><li>The app's public board shows camp-level news, not every move.</li></ul><div class="r">Structure without a board game.</div></article>
+    <article class="opt"><h3>F3. Fog is fair</h3><ul><li>The rumour list says what can happen; nobody can know who did what until midnight.</li><li>The read-aloud intro explains camps and rival pairs, not every role.</li></ul><div class="r">Surprise at midnight comes from the crowd, not from hidden rules.</div></article>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="options">
+<div class="wrap">
+  <h2>How to grow: three directions</h2>
+  <div class="opts">
+    <article class="opt"><h3>A. Houses</h3><div class="src">nested power</div><ul><li>Every big role gets a second (6–7 new seconds).</li><li>Fewer new ideas to balance; strong inner betrayal.</li></ul><div class="r">Risk: seconds feel like sidekicks.</div></article>
+    <article class="opt"><h3>B. A wider ballroom</h3><div class="src">more independents</div><ul><li>Banker, Union, Prophet, Northern envoy, Spy master, Oligarch…</li><li>Lots of variety and cross-camp traffic.</li></ul><div class="r">Risk: harder to balance, more followers to snowball.</div></article>
+    <article class="opt rec"><h3>C. Mix (the sketch above)</h3><div class="src">my recommendation</div><ul><li>3 seconds (also the dropout backups), 1 new rival pair, 1 spoiler, 2 wild cards.</li></ul><div class="r">Keeps the tested core, adds one new axis at a time.</div></article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="ask">
+<div class="wrap">
+  <h2>Questions for you</h2>
+  <div class="scroll"><table class="tbl"><tbody>
+  <tr><td><b>1</b></td><td>Do players get their role sheets <b>in advance</b> (days before) or <b>at the door</b>? This decides how cancellations are handled (E1/E2 vs. E3).</td></tr>
+  <tr><td><b>2</b></td><td>Which direction to grow: A houses, B wider ballroom, or C mix?</td></tr>
+  <tr><td><b>3</b></td><td>Keep the Winter Ball world (Karst, the Front, the mine) and extend it, or are you open to reshaping it for 18?</td></tr>
+  </tbody></table></div>
+  <p class="dim">Next step once answered: generalise the engine to any cast, simulate every two-chair cancellation, then a live game with 16–18 agents.</p>
+</div>
+</section>
+</body>
+</html>

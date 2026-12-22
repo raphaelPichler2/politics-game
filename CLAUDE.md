@@ -61,3 +61,4 @@
 - Iteration loop log (every variant tried, verdict): `design/16-iteration-log.md`. Coalition model: `prototype/winterball/coalition-v7.js`.
 - Progress is pushed to GitHub: https://github.com/raphaelPichler2/politics-game (branch main).
 - **v7 overhaul in progress (since 2026-12-22):** stepwise, tracked in `drafts/v7-blueprint.html` (artifact "Winter Ball v7 blueprint", https://claude.ai/artifact/GxpTtPpDresXZJEgd2XsYr, slug 81443cda-28c3-4311-87d8-a9a15fd105bf). Update that page every step; keep terminal replies short.
+- **Scale-up (2026-12-22, user):** up to 18 players, up to 2 last-minute cancellations; many more roles needed. The 10-role v7 iteration loop is paused. Proposal page: `drafts/winter-ball-18.html` (artifact "Winter Ball for 18 players", https://claude.ai/artifact/R9ySFU3443tAv71np9EYVQ, slug c39c0eb9-027a-40a8-861d-84e8b639cff3). Open questions there: sheets in advance or at the door, growth direction A/B/C, keep or reshape the world.
