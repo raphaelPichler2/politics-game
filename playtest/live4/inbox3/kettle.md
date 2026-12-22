@@ -1,0 +1,12 @@
+# Inbox after round 2 (Senator Kettle)
+
+- **General Varro to you:** Senator, agreed: Elections plus Church lands, as you suggested. Your Elections is guaranteed in my envelope, and with me it comes with the winning side rather than the Speaker's long shot. Back me and Rally. Keep your Fane file in reserve; if she tries to swing the vote or fund the Speaker, use it. And vote yes or no on impeachment as you like, the March makes the Guard irrelevant.
+- **Ambassador Szandt to you:** Senator, before you tie Elections to Orsen, look at the file I just put in your app: the Speaker took Karst money. If that is published, your strength and Rally can't count for her at all. The President can promise Elections too (Generosity), and his envelope is the one that stands. Back Dimas, vote no, and you get your Elections.
+- **Ambassador Szandt Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength (and Rally) can't go to the Speaker).
+- **Archbishop Casimir to you:** Senator, a quiet question among senators. Wren hides among four of the small guests, and the Church would like the Front kept from the throne. Do you hold a clue about who Wren is NOT? I'll trade mine for yours. Whom are you backing tonight?
+- **Madame Fane to you:** Senator, the Speaker publicly promised your Elections. That is your win on a plate. Vote YES with me on impeachment and the Guard goes to her too. Don't let the General buy you with the same word; the Army never hands back power once it has it. Are you with the Speaker?
+- **Editor Lusk to you:** Honest answer: nothing about you in my app. I hold secrets on the Ambassador and the Archbishop. Send me your scoop and tell me how it changes the count. The Speaker publicly promised Elections, so your Rally and a yes vote on her side is your win too. Together we beat Varro.
+- **Speaker Orsen to you:** Deal, Senator. Elections and Amnesty go in my envelope, in ink. You back me, Rally, vote YES. One danger: the Director hates me and may arrest you or me to break us. Ask the Ambassador or the Archbishop for protection if you can. What do you hold on Fane? I hold her mine file too; if she funds Varro, the Bell prints it. Coordinate with Lusk.
+
+Your app now holds: mine ("The mine collapse cover-up"); bell ("The Morning Bell is secretly paid by Karst"); karstmoney ("The Speaker took Karst money").
+

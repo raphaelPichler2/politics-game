@@ -1,0 +1,11 @@
+# Inbox after round 1 (Director Halloran)
+
+- **Public, from Speaker Orsen:** Friends of Karst: I will promise AMNESTY and ELECTIONS. The only envelope that brings the Front home and gives the people a vote. The General wants the country in boots; the old man wants it in Karst's pocket. If you want peace with the mountains, the Front's 3 has exactly one place to go: me. Commander, wherever you are tonight, I mean it.
+- **General Varro to you:** Director. The Speaker would close the Grey House; I won't. Stand behind me and you keep your house and your payroll stays quiet as far as I'm concerned. I have Kettle and Fane lined up for 10. One thing I need: someone at this ball wants to smear me with old Hollow Ford lies. If you learn who holds that file, an arrest at midnight would be a service I repay. Who do you suspect?
+- **Archbishop Casimir to you:** Director, a quiet word between men of discretion. A certain file about Karst's payroll has reached my app. It need not go further. I'd like your Arrest to serve the Church tonight, and you never to aim it at me. Keep that bargain and the file sleeps. Whom are you backing?
+- **Editor Lusk to you:** Director, the press and the Grey House have always understood each other. Who are you leaning towards tonight? I hear the Speaker is gathering votes; if you're against her, tell me what you need and I'll see whether the Bell can help. I'd rather know your plans than read them in the morning.
+- **Result:** Editor Lusk's own secret: "The Morning Bell is secretly paid by Karst" (id bell, now in your app). If published: The Editor's Broadcast fails.
+- **Pim to you:** Director, a quiet word from the man who pours your wine. A certain file about your payroll has landed in my app. I have no wish to use it. You and I want the same dawn: not the General, not the Speaker. Arrest Varro tonight and back the President, and that file stays buried with me forever. Arrest me, and it will not. Deal?
+
+Your app now holds: hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); str_ambassador ("Fact: the Ambassador's strength is 3"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

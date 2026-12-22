@@ -1,0 +1,120 @@
+{
+  "wren": "fane",
+  "env": {
+    "president": {
+      "back": "p",
+      "act": "dissolve",
+      "promises": [
+        "treaty",
+        "church"
+      ]
+    },
+    "speaker": {
+      "back": "s",
+      "act": "bodyguard",
+      "vote": "yes",
+      "promises": [
+        "elections",
+        "amnesty"
+      ]
+    },
+    "kettle": {
+      "back": "s",
+      "act": "rally",
+      "vote": "yes"
+    },
+    "general": {
+      "back": "g",
+      "act": "march",
+      "promises": [
+        "treaty",
+        "elections"
+      ]
+    },
+    "ambassador": {
+      "back": "p",
+      "act": "extract",
+      "target": "president"
+    },
+    "archbishop": {
+      "back": "p",
+      "act": "accuse",
+      "target": "fane",
+      "vote": "no"
+    },
+    "fane": {
+      "back": "s",
+      "act": "strike",
+      "target": "president",
+      "vote": "yes",
+      "wrenBack": "s"
+    },
+    "editor": {
+      "back": "p",
+      "act": "publish",
+      "target": "hollowford"
+    },
+    "director": {
+      "back": "p",
+      "act": "arrest",
+      "target": "speaker"
+    },
+    "pim": {
+      "back": "p",
+      "act": "wine",
+      "target": "general"
+    }
+  },
+  "apps": {
+    "president": [
+      "dying",
+      "daughter"
+    ],
+    "speaker": [
+      "karstmoney",
+      "mine"
+    ],
+    "kettle": [
+      "debt",
+      "mine"
+    ],
+    "general": [
+      "hollowford",
+      "brother"
+    ],
+    "ambassador": [
+      "husband",
+      "karstmoney",
+      "bell"
+    ],
+    "archbishop": [
+      "dying",
+      "daughter",
+      "karstmoney",
+      "bell"
+    ],
+    "fane": [
+      "mine",
+      "debt"
+    ],
+    "editor": [
+      "bell",
+      "husband",
+      "brother",
+      "karstmoney",
+      "hollowford"
+    ],
+    "director": [
+      "payroll",
+      "hollowford",
+      "karstmoney",
+      "husband"
+    ],
+    "pim": [
+      "brother",
+      "husband",
+      "payroll",
+      "hollowford"
+    ]
+  }
+}

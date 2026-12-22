@@ -1,0 +1,61 @@
+# Notes for Claude
+
+- This is an early-stage **game design** project, not yet a code project. See README.md.
+- The user wants ideas to flow: don't lock in decisions without asking. When adding ideas,
+  offer options and mark them as such. Record decisions that *are* made in `design/decisions.md`.
+- Core constraints from the user so far:
+  - Very few turns (1–3); long negotiation phase; simultaneous secret reveal (probably via an app).
+  - One "order" per turn, but it can be made of several sub-choices (area, character, alliances, betrayals).
+  - Asymmetric roles and asymmetric *information* (secrets about other players).
+  - Clear resolution rules: the outcome follows unambiguously from the revealed orders.
+  - Map and lore matter for flavour; the map doesn't have to be a precise tactical board.
+  - Some small "blind" contests are fine (rock-paper-scissors, splitting resources over battlefields).
+  - Doesn't have to be perfectly fair, but "most friends wins" must not be the dominant strategy.
+  - Eventually: playtest with AI agents.
+- Added in round 2:
+  - **No kingmaking.** (Refined 2026-12-22: only *conscious* kingmaking is bad; deciding the outcome without knowing it is fine.) In every round, every player must still have a real path to winning,
+    however badly they did before. Players who can't win must not decide who wins.
+  - Pacts should feel like a **prisoner's dilemma**, not oaths (oaths/betrayal marks are parked).
+  - One winner is not required: several, none or all can win, but a win everyone shares is worth less. Some role-play is welcome.
+  - **Random continuation** after each round (e.g. 80/50/30%, or a constant 50%), never a known last round.
+  - Open to hidden-identity / deduction elements (Werewolf, Among Us), including partial info that combines.
+  - Likes the war-game feel, but it may not end up central.
+- Added in round 3:
+  - **Alliances emerge organically**: no alliance/pact keyword in the rules. The game should make cooperation
+    obviously strong, while snitching, double dealing and betrayal stay possible.
+  - **Each role has its own set of actions per round** (maybe a small shared core). Players can learn it because the game is slow.
+  - Open to a **story/director layer**: events not in the rulebook, hinted by omens, never feeling arbitrary.
+    See `design/06-story-director.md`.
+  - User is relaxed about whether the odds are public or hidden.
+- Added in round 4:
+  - Likes randomness that *feels* like choice (rock-paper-scissors, guessing). Idea: **tide stones**:
+    everyone secretly writes 0–9, and the last digit of the sum decides whether the game ends.
+  - **Rules should be near-rulebook-free**: character sheets, actions and story explain themselves.
+  - User prefers **visual** output (HTML artifacts). First draft: `drafts/first-example.html`
+    (artifact "The Drowned Crown draft", https://claude.ai/artifact/DaT4AhQPjKNQKWeNN35WrS).
+- Added in round 5 (big shift):
+  - It's a **party game**: ~10 players (strangers at a party), played over a whole day, so talking to people pays.
+  - A **read-aloud intro** must explain the world, every role, the stakes and the main oppositions.
+  - **Real winners and losers** (not everyone wins).
+  - **No battle mini-game.** Less board-gamey: fewer "moves", just a few decisions.
+  - A more interesting map to look at, with **red herrings** (not every detail matters).
+  - **One turn** is possible (trust without history); pre-emptive defences against being snaked are interesting.
+  - **Push asymmetry to the max**: nested power (president vs. senator in the same country, votes giving power, other countries, guerrillas).
+  - Likes darker settings, or goofy and cartoonish.
+  - Draft 2: `drafts/second-example.html` (artifact "The Winter Ball draft", https://claude.ai/artifact/NkoUdZc37MSuqBe8pPzkVG).
+- Feedback after draft 2: the page didn't explain the basic situation (what Karst is, what the Senate and impeachment are,
+  the rough rules). **Always explain the situation, who's who and the rules first, before any design analysis.**
+  Draft 2 now has a "What's going on" section at the top for this.
+- Round 6 (2026-12-21): user asked for a *coherent* game (no sloppy AI draft): every role with real incentives and decisions,
+  tested by agents. Current rules: `design/11-winter-ball-v6-rules.md` (v3–v5 kept, each with a "problem → fix" table).
+  Engine: `prototype/winterball/engine.js` (resolve any game), `sim.js` (random checks), `live.js` (router for live games with
+  10 separate agents; see `playtest/live1/`). Playtest reports in `playtest/`. Mockup: `drafts/third-example.html` (same artifact).
+  When changing rules: update the rules doc AND engine together, rerun sim.js, keep the old version for reference.
+- Ideas pool for future versions (new roles, geographic map, ideologies, other settings, role pool/modules): `design/12-ideas-pool.md` (nothing decided).
+- Mechanics catalog (lore stripped: exact v6.1 inventory, new building blocks with exact rules, what fits together): `design/13-mechanics-catalog.md` (nothing decided).
+  Visual version: `drafts/mechanics-catalog.html` (artifact "Winter Ball mechanics catalog", https://claude.ai/artifact/GJ8H1jMs7zN8CM29f2KzUF).
+- Skill/coalition analysis (where is the skill, free lying, betrayal swing, options A conditional strength, B split the pie, C enmities, D Dune bar, E mind games): `design/14-skill-and-coalitions.md` (nothing decided).
+- Human/player overview (relationship map, new read-aloud intro, rules on one page, redesigned character sheets, status/gaps): `drafts/game-overview.html` (artifact "Winter Ball game overview", https://claude.ai/artifact/Ehfs8iPuvYdn2E7gPQ581F). Rules still v6.1 as of 2026-12-22.
+- v7 proposal (Build B "the cornered President", nights, diaries, lies, secrets in the app, keep/open/drop): `drafts/v7-proposal.html` (artifact "Winter Ball v7 proposal", https://claude.ai/artifact/FTPdjPvP3GqcqzCKhwpdGr, slug 750f3a3e-de45-48c8-a093-fdc154a1855f).
+- v7 engine `prototype/winterball/engine-v7.js` (+ `live-v7.js`, `sim-v7.js`), draft rules `design/15-winter-ball-v7-draft-rules.md`. Live game 3 (10 agents on v7): `playtest/live3/` + report artifact "Winter Ball live game 3" (https://claude.ai/artifact/JpcgcEuECrDFNoBD6k6yAX).
+- **v7 overhaul in progress (since 2026-12-22):** stepwise, tracked in `drafts/v7-blueprint.html` (artifact "Winter Ball v7 blueprint", https://claude.ai/artifact/GxpTtPpDresXZJEgd2XsYr, slug 81443cda-28c3-4311-87d8-a9a15fd105bf). Update that page every step; keep terminal replies short.

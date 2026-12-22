@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"speaker","text":"Madam Speaker, the Morning Bell wants you at dawn. The Director can never stand behind you (you'd close the Grey House), which is exactly what I need. I'll back you and print whatever hurts your rivals. As good faith I'm showing you a file: the Director's strength is exactly 2. Tell me which secrets you hold, and which two promises you'll write. Kettle and Pim look like natural allies for us."},
+ {"to":"pim","text":"Pim, we want the same thing: the General must not rule. The Speaker is the only claimant who can beat Varro without Dimas's Guard, and I'm backing her. Do you hold anything on the General (Hollow Ford?) or anyone else? If you pour wine, the Director's Arrest or the General's March are the cups to spoil. Let's keep each other informed."},
+ {"to":"kettle","text":"Senator, only the Speaker or the General can write Elections for you, and the General's Army will crush the Senate the day after. The Speaker is the safer bet, and with your Rally plus my print we can lift her past Varro. Will you vote yes on impeachment? Three yes votes hand her the Guard. I'm not Wren, for what it's worth."},
+ {"to":"director","text":"Director, the press and the Grey House have always understood each other. Who are you leaning towards tonight? I hear the Speaker is gathering votes; if you're against her, tell me what you need and I'll see whether the Bell can help. I'd rather know your plans than read them in the morning."}
+],
+ "shows":[{"to":"speaker","file":"str_director"}],
+ "ability":"archbishop",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: Director NOT behind ruler + one secret published. Speaker ruling is the cleanest: Director won't back her. Night: Publish husband (guarantees secret-published half; weakens Ambassador, a likely President backer) unless Broadcast is needed for Speaker. Keep Broadcast hidden. Use ability on archbishop to gain another publishable secret for me or Speaker. Watch for Bell holders. Probe Director to learn who he backs; if Director backs General/President, push Speaker hard; arrest risk on me from Director."}

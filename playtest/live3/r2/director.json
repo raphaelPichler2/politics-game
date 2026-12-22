@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"general","text":"General, I'm yours. Warning: Pim holds a file on me and is trying to blackmail me into arresting YOU tonight. The President asked the same. I won't. Pim wants Hollow Ford printed; I hold that file and it stays buried. Ask the Archbishop or Ambassador to shelter you anyway, in case Pim finds another arm. Write Church lands or Elections to buy senators, and keep the Speaker under 4."},
+ {"to":"pim","text":"Understood, Pim. Your terms are fair: you're untouched, and the General gets what he deserves at midnight. Keep my file buried and don't pass copies around; if it surfaces anywhere, the deal is off and the Grey House remembers waiters. Who else holds that file, by the way? Tell me and I'll handle them."},
+ {"to":"editor","text":"Lusk, I'm with the Army. I've just put proof in your app: the Speaker took Karst money. Print THAT tonight and you get your scandal. You'll also find I hold a file on the Bell's own paymasters, also Karst, funnily enough. It stays in my drawer as long as nothing about me appears in print. Fair trade between professionals?"},
+ {"to":"president","text":"Mr President, I hear you, and nobody wants the Speaker less than I do. But the Army is 4 and Marches; your Guard may count for nothing. I'll do what keeps the Speaker out. If you see impeachment slipping, lean toward the General rather than let the Speaker take your Guard. I'll tell you before midnight where I land. Who holds dirt on you, I don't know yet."}
+],
+"shows":[{"to":"editor","file":"karstmoney"},{"to":"editor","file":"bell"}],
+"ability":null,
+"letters":[],
+"wrenReply":null,
+"notes":"Pim holds payroll; one other unknown. Plan: back General (4, marches). Night action: Burn payroll (covers all holders), NOT arrest General - lying to Pim. Redirect Editor to publish karstmoney (hurts Speaker, gives Editor his published secret), threaten with bell. Keep hollowford away from Pim/Editor (it halves the Army). Fallback: if General looks weak, President."}

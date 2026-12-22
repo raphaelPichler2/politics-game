@@ -1,0 +1,11 @@
+# Inbox after round 1 (Ambassador Szandt)
+
+- **President Dimas to you:** Ambassador, let's be practical. Karst ruling outright means fighting the General's 4 and his bridge. With me you win without a shot: I will promise the Treaty, in writing, in my envelope. Stand behind me with your 3 and Karst gets everything it wants, legally. Extract me if you like a safe partner. Do we have a deal?
+- **Public, from Speaker Orsen:** Friends, eleven years is enough. I will close the Grey House and bring back what Dimas took from you. Impeachment needs three senators' courage. The Speaker's chair keeps its promises: Elections, the mine, and an end to the secret police. Come talk to me.
+- **General Varro to you:** Ambassador, let's be practical. Karst alone is 3, maybe 6 if you invade, and I can close the bridge to zero it out. Back me instead and I promise the Treaty. My 4 plus your 3 already beats any palace coalition, and you win without firing a shot. Shall we shake on it? What do you need from me to feel safe?
+- **Editor Lusk to you:** Ambassador, a newspaperman hears things, including about your family. Let's be civilised: I've no wish to make Karst's evening harder. Tell me what you plan for tonight, and whether you'd ever back the General. Karst and the Bell might find a quiet arrangement.
+- **Director Halloran to you:** Ambassador, a practical offer. Dimas can promise the Treaty; the General can too, but the Speaker cannot. If you, Dimas and I stand together, that's 7 before Fund or Rally, and Karst gets its Treaty. I'd like to know where you stand, and whether anyone has been passing you files about the Grey House. I reward discretion.
+- **Pim to you:** Ambassador, I serve the drinks and hear everything. Something about your husband and the Observatory is circulating, and I'd hate for it to wreck your invasion. I'm not your enemy: my only aim is the General's fall. If you have or find the Hollow Ford secret, Expose it or Show it to me, and I'll make sure your husband's story never leaves my tray.
+
+Your app now holds: husband ("The Ambassador's husband at the Observatory"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+

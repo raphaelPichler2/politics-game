@@ -1,0 +1,12 @@
+# Inbox after round 1 (Pim)
+
+- **President Dimas to you:** Pim, I know what the General did at Hollow Ford, and I know what you want. If the General rules, you get nothing. I'm the one who can beat him, but only if his March fails. Pour your wine for the General tonight and back me. I'll make sure the Guard doesn't touch you.
+- **Public, from Speaker Orsen:** Friends of Karst: I will promise AMNESTY and ELECTIONS. The only envelope that brings the Front home and gives the people a vote. The General wants the country in boots; the old man wants it in Karst's pocket. If you want peace with the mountains, the Front's 3 has exactly one place to go: me. Commander, wherever you are tonight, I mean it.
+- **Speaker Orsen to you:** Pim, I know what the General owes Hollow Ford. Your goal and mine line up perfectly: the General must not rule. Back me, and if the General's people threaten you, tell me who. I hold files that can break his coalition (his mine-owner friend especially). Keep your Wine for whoever looks like propping him up. What do you hear in the kitchens?
+- **Ambassador Szandt to you:** Pim, we want the same thing: Varro must not rule. His March is what kills the Guard. If your Wine spoils the General's March tonight, the President holds and Varro falls. I can Extract you so nobody arrests you for it. Also, I'd pay well for anything you hear about Hollow Ford. Deal?
+- **Madame Fane to you:** Pim, dear, everyone knows you want the General kept off the throne. So do I. A General ruling means my mine goes to his cronies. Your Wine on Varro's March would break his whole plan. What do you carry in that tray of yours, any secrets? I'm backing the Speaker; tell me what you need from her and I'll carry the message.
+- **Editor Lusk to you:** Pim, we want the same thing: the General must not rule. The Speaker is the only claimant who can beat Varro without Dimas's Guard, and I'm backing her. Do you hold anything on the General (Hollow Ford?) or anyone else? If you pour wine, the Director's Arrest or the General's March are the cups to spoil. Let's keep each other informed.
+- **Service corridor:** Editor Lusk's app holds: "The Ambassador's husband at the Observatory"; "Fact: the Director's strength is 2"; "The Archbishop's daughter in Karst".
+
+Your app now holds: dying ("The President is dying"); payroll ("The Director is on Karst's payroll"); str_director ("Fact: the Director's strength is 2").
+Day ability used.

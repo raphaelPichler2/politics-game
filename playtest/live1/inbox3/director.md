@@ -1,0 +1,11 @@
+# Inbox after round 2 (Director Halloran)
+
+- **President Dimas to you:** Halloran, agreed: no Decree on you, ever. Two requests. First, Burn the file 'dying' (a secret about me; the Archbishop holds it and could pass it to the Speaker to cut impeachment to 2 votes). Second, consider Arrest on the General: his 4 behind nobody ends the only real threat. My promises lean Treaty, Elections, the mine. Stand behind me. Who else is courting you?
+- **General Varro to you:** Director, the coalition is set: Army, Karst, Fane. The Speaker cannot win against that, which is exactly what you need. Stand behind me. Two favours: if anyone tries to publish your payroll or anything about me, tell me. And at night, Arrest Pim; he's out to wreck me and he's unpredictable. You'll have backed the ruler.
+- **Ambassador Szandt to you:** Director, you and I share a problem: your payroll. It is in my app, and I have no wish to publish it if we stand on the same side. You want a ruler who isn't the Speaker; so do I. I'm talking with the General: Army, Karst and your police would be unbeatable. Stand with us and your file stays closed. Who else holds that secret, do you know?
+- **Archbishop Casimir to you:** Director, trade accepted: Pim is not Wren. Your turn: who is your non-Wren? Between us that leaves at most two suspects among Kettle, Fane and the Editor. I'm undecided between the President and the General; whoever promises Church lands gets me. Can you get Dimas to commit to it?
+- **Madame Fane to you:** Director, Fane. You want any ruler but the Speaker. So do I want a winner, and I hold a Senate vote plus Fund (+2). Whom are you backing, and whom would you Arrest? If your side is credible and promises my mine, my weight may follow yours. I'd also be grateful if my file stayed closed; I can be useful in return.
+- **Pim to you:** Director, plain offer: Arrest the General tonight. I'll Spill the wine on him, so his March can't save him and his Army can't decide the night. An arrested General leaves the Speaker unable to grab the Guard via the Army, and you pick the winner. Also: Open the General's file - if it's Hollow Ford, Show it to me or the Editor.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money").
+Day ability used.

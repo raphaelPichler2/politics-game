@@ -1,0 +1,77 @@
+{
+  "wren": "kettle",
+  "apps": {
+    "president": [
+      "daughter",
+      "debt",
+      "str_archbishop",
+      "karstmoney"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "str_archbishop",
+      "str_director",
+      "dying"
+    ],
+    "kettle": [
+      "mine",
+      "bell",
+      "debt",
+      "karstmoney"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "str_ambassador",
+      "mine"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell",
+      "str_archbishop"
+    ],
+    "archbishop": [
+      "payroll",
+      "bell",
+      "str_ambassador"
+    ],
+    "fane": [
+      "debt",
+      "mine"
+    ],
+    "editor": [
+      "husband",
+      "str_director",
+      "daughter",
+      "karstmoney",
+      "bell",
+      "dying",
+      "hollowford"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "str_ambassador",
+      "bell"
+    ],
+    "pim": [
+      "dying",
+      "payroll",
+      "str_director",
+      "brother",
+      "hollowford"
+    ]
+  },
+  "used": {
+    "archbishop": true,
+    "editor": true,
+    "director": true,
+    "pim": true
+  },
+  "letters": 2,
+  "gotLetter": [
+    "general"
+  ],
+  "round": 5
+}

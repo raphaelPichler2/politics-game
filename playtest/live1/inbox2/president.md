@@ -1,0 +1,13 @@
+# Inbox after round 1 (President Dimas)
+
+- **Senator Kettle to you:** Mr President, Kettle here. The Speaker needs 3 yes votes to impeach you. My Filibuster cancels the vote outright, so you could use Generosity instead of Dissolve and still be safe. My price: Elections among your promises. Interested?
+- **Ambassador Szandt to you:** Mr President, the Speaker wants your chair and the General has the Army. Karst could keep you in power: promise the Treaty (Generosity gives you three promises) and Karst's 3 stand behind you. What protection do you need from the Senate, and what can you offer against the General?
+- **Archbishop Casimir to you:** Aurel, eleven years I have blessed your table. I hold something in my app that would let the Senate remove you with just two votes. I can keep it locked away and give you my 2 and my seat's NO vote, plus Sanctuary from arrest. My price is Church lands untouched among your promises. Will you commit to it?
+- **Madame Fane to you:** Mr President, Fane here. I hold a Senate seat and can Fund +2. I will vote NO on impeachment and stand behind you if you promise 'The mine stays Fane's'. With Generosity you have 3 promises, so it costs you little. Tell me what you plan and who else is with you.
+- **Editor Lusk to you:** Mr President, Lusk of the press. I'll be blunt: I don't want Varro in your chair. My Broadcast is +2 for whoever I back. Would you promise Amnesty for the Front? It pulls the mountains onto your side and keeps Karst's Treaty off the table. What else are you promising?
+- **An anonymous Front letter (from Commander Wren):** From the mountains. The Front's 3 can stand behind whoever promises Amnesty. You, perhaps. Answer anonymously: will you promise it, and will you keep Karst's Treaty off your list? (You may answer Wren anonymously with `wrenReply`.)
+- **Director Halloran to you:** Mr President, the Grey House stands with you. The Speaker has promised to close us, so her fall is my survival. I hold proof that Orsen took Karst money. I'll make sure it reaches the press tonight. In return: no Decree on me, and tell me who in your circle plots impeachment. What are your promises going to be?
+- **Pim to you:** Mr President, the waiter hears everything. The General's 4 is the biggest threat to you tonight. I want him gone and I'm no rival to you. If you or anyone you trust holds the General's secret (Hollow Ford?), Show it to me and I'll Slip it to the press. I can also Spill the wine on one guest's action for you - e.g. the General's March, which would break your Decree.
+
+Your app now holds: dying ("The President is dying"); daughter ("The Archbishop's daughter in Karst").
+

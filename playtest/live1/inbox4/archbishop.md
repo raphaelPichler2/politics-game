@@ -1,0 +1,12 @@
+# Inbox after round 3 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, forgive the delay. Yes: Church lands untouched is in my envelope, sworn. In return: keep 'dying' sealed, vote NO, stand your 2 behind me, and Sanctuary on me (Wren's knife is the last danger). The General will be neutralised tonight; with Karst, Kettle and the Director we hold the count. You will stand with the winner.
+- **Senator Kettle to you:** Your Grace, Kettle. Two things. I'm not Wren, so strike me from your list. And a request: the Director may arrest a senator tonight to break the impeachment. If you Sanctuary me (or vote yes yourself), the Speaker's bloc holds. If you're hunting Wren, tell me what you've heard and I'll share what I hear.
+- **General Varro to you:** Your Grace, I'm sorry, the mine was promised before your offer and I keep my word; that's worth more to you than a man who switches. Thanks for the Pim clue. Your best path is Accuse: Wren is among Kettle, Fane, the Editor. The Editor is loudly anti-me, a guerrilla mouthpiece would be. Stand with the winner anyway.
+- **Madame Fane to you:** Your Grace, Fane. I am not Wren, for what it's worth to your Accusation. A quiet question: how will you vote on impeachment? A yes beside the Speaker, Kettle and me would make the Senate safe against arrests. In return, anything I learn about who Wren is goes to you first. That is your other road to victory.
+- **Editor Lusk to you:** Your Grace, Lusk. The Speaker's coalition is forming and looks like the winner. If you want to stand behind the ruler, she's the one. Ask her about Church lands; she may still have room if the mine is off her list. I'd hate to see the Church end up on the losing side.
+- **Director Halloran to you:** Your Grace, I sent it last round: Wren is not Senator Kettle. With your Pim, Wren is Madame Fane or Editor Lusk. Fane is courting everyone very sweetly. The General's side has Army, Karst and Fane; ask Varro for Church lands, he's likelier to rule than Dimas.
+- **Pim to you:** Thank you, Your Grace. My corridor peek was spent and failed, sadly, so no glimpse into Kettle, Fane or the Editor. What I can tell you: the Editor has been talking like a man with nothing to hide. My night is aimed at the General. If you can Sanctuary me, I'll owe you.
+
+Your app now holds: dying ("The President is dying"); daughter ("The Archbishop's daughter in Karst").
+Day ability used.

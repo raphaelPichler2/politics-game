@@ -1,0 +1,11 @@
+# Inbox after round 3 (Editor Lusk)
+
+- **President Dimas to you:** Editor, careful: Karst's divisions are behind ME tonight via the Treaty. Hitting them helps only Varro. Your Broadcast +2 behind me already wins your goal (you broadcast for the ruler, and Varro doesn't rule). Varro is boxed in: his March is spilled and he gets arrested. Please Broadcast for me, don't print against Karst. I won't Dissolve; the Senate is handled.
+- **Speaker Orsen to you:** The three yes votes: me, Kettle, Fane (she's confirmed to me). Print your Karst secret tonight, yes, it gutters Dimas's biggest ally. And Broadcast behind me: that makes us about 13 against Dimas's 9 and Varro's 4. If I learn anything on Hollow Ford, you'll see it first.
+- **Senator Kettle to you:** Editor Lusk, Kettle here. The Speaker tells me you'll Broadcast for her; I'm backing her too, with Rally. Together we stop the General and Dimas. One request: whatever you publish tonight, don't publish anything that hurts the Speaker's bloc (e.g. my debt to Fane would kill my Rally). Plenty of Dimas/Varro dirt to choose from. What are you planning?
+- **Director Halloran to you:** The Speaker's Karst money is in your app now. Publish it: Kettle and the Archbishop can't back her, and your goal is met. Stand behind Dimas as agreed. I won't arrest you or burn anything about Karst. The General's people: Karst may be playing both sides. Please don't print the 'dying' file if anyone hands it to you.
+- **Pim to you:** Partner, I've just Shown you Hollow Ford: 'The General gave the order at Hollow Ford'. Publish it tonight; I'll Slip a note with it too, so it goes out twice. My wine goes on the General so he can't Seize the radio. No wine on you, as promised. I also hold the Ambassador's husband secret, same one you have, so no need to double up.
+- **Pim Showed you a secret:** "The General gave the order at Hollow Ford" (id hollowford, now in your app; if published: The Army counts 2; the Archbishop's and Pim's strength can't go to the General).
+
+Your app now holds: bell ("The Morning Bell is secretly paid by Karst"); husband ("The Ambassador's husband at the Observatory"); brother ("Pim's brother died at Hollow Ford"); karstmoney ("The Speaker took Karst money"); hollowford ("The General gave the order at Hollow Ford").
+Day ability used.

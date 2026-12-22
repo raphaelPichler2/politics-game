@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"general","text":"General, Karst respects strength. Your Army's 4 plus my 3 divisions is 7 before anyone else lifts a finger: that wins the night. Price: your envelope promises the Treaty (your second promise is yours to choose). In return I stand behind you and do NOT invade. Don't close the bridge on a friend. Interested? I'm talking to the President too, so don't wait long."},
+ {"to":"president","text":"Mr President, Karst would rather keep the man it knows. Promise the Treaty and I stand behind you with 3. Use Generosity: Treaty + Church lands + the mine buys you the Archbishop and Madame Fane as well; that's a coalition of 10 with Fund. Watch the Senate though: the Speaker wants you impeached. I may have something on her."},
+ {"to":"archbishop","text":"Your Grace, a gift of good faith: I've copied into your app proof that the Speaker took Karst money. She can't protect Church lands anyway; she doesn't even offer them. The President and the General both can, and Karst will back whichever promises the Treaty. Let's stand together behind a Treaty + Church lands ruler. Who do you lean to?"},
+ {"to":"director","text":"Director, we want the same thing: anyone but the Speaker. Karst will stand behind the President or the General, whichever promises the Treaty. Your 2 with my 3 decides it. If you learn anything about who plans to arrest or expose me, tell me and I'll return the favour with what's in my app."}
+],
+ "shows":[{"to":"archbishop","secret":"karstmoney"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Plan: get Treaty promised by President (Generosity coalition: Treaty+Church+mine) or General (4+3=7). Auction them against each other. Invading alone (6) is fragile: General's Close the bridge zeroes it, and my husband secret (invasion fails) may be in someone's app. Hold karstmoney for an Expose at night to strip Kettle/Archbishop from the Speaker; bell is leverage against the Editor (who hates the General). Consider Extract on myself if arrest threats appear."}

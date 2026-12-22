@@ -1,0 +1,14 @@
+# Inbox after round 1 (Editor Lusk)
+
+- **President Dimas Showed you a file:** "The Archbishop's daughter in Karst" (id daughter, now in your app; if published: The Archbishop's strength can't go to the General).
+- **Public, from Speaker Orsen:** Friends of Karst: I will promise AMNESTY and ELECTIONS. The only envelope that brings the Front home and gives the people a vote. The General wants the country in boots; the old man wants it in Karst's pocket. If you want peace with the mountains, the Front's 3 has exactly one place to go: me. Commander, wherever you are tonight, I mean it.
+- **Speaker Orsen to you:** Editor, the Director will never stand behind me: I'd close the Grey House and he knows it. So if I rule, your first condition is safe. Your second too: I have secrets in my app and I intend to Leak one tonight. Back me and the Morning Bell gets its front page. Do you hold anything on the General or Madame Fane? Let's compare notes.
+- **Senator Kettle to you:** Lusk, you need a secret printed tonight. I have one that would make the front page and change the count. Before I share it: do you hold anything about me in your app? An honest answer gets you the scoop; I'd hate for us to be working against each other.
+- **Archbishop Casimir to you:** Editor, I believe you are no friend of the Front, and I think we can help each other. I may have a secret in my app that would make your front page sing, and one that hurts the Director. In return I want Wren clues: whatever you hear, who Wren is NOT. Who have you ruled out?
+- **Madame Fane to you:** Editor, you want a secret in print tonight and the Director left out in the cold. I may be able to give you something juicy to print, about a senator, but I want a promise first: nothing about my mines goes in the Bell. Do you hold anything on me? Be honest and we both win. Also, who is the Director whispering to?
+- **Result:** Archbishop Casimir's own secret: "The Archbishop's daughter in Karst" (id daughter, now in your app). If published: The Archbishop's strength can't go to the General.
+- **Director Halloran to you:** Editor, a word between professionals. I hear you want something printed tonight. I may be able to feed you a juicy, true story about someone powerful, provided the Morning Bell remembers its friends. What files are you sitting on? Trade is better than war.
+- **Pim to you:** Lusk, you need a secret in print tonight; I need one in particular: Hollow Ford, the General's. Do you hold it, or know who does? If you print it, I'll make sure your night is worth it. I may have something on the Director for you later, but Hollow Ford first.
+
+Your app now holds: husband ("The Ambassador's husband at the Observatory"); str_director ("Fact: the Director's strength is 2"); daughter ("The Archbishop's daughter in Karst").
+Day ability used.

@@ -1,0 +1,11 @@
+# Inbox after round 1 (Speaker Orsen)
+
+- **Senator Kettle to you:** Orsen, let's be blunt: you promise Elections and Amnesty, and you get my 1 plus Rally +2, my yes vote on impeachment (which hands you the Guard's 2), and very likely the Front's 3. That's 10 before anyone else joins. Varro has 4. I also hold something that could take Madame Fane off the board if she sides against us. Interested?
+- **Madame Fane to you:** Speaker, a quiet word. The old man is finished and Varro must not have Karst. Write 'the mine stays Fane's' into your envelope and you get my Senate seat, my strength, my Fund (+2) and a YES on impeachment, which hands you the Guard. That makes you the real counterweight to the Army. Who else are you courting? I can help find the third yes.
+- **An anonymous Front letter (from Commander Wren):** Speaker. The mountains are listening. Write AMNESTY in your envelope and the Front's 3 come down for you at dawn, and no one else. The Army will never pardon us; the old man cannot. You are our only door. Answer through the app. Tell no one, least of all the General. - W (You may answer Wren anonymously with `wrenReply`.)
+- **Editor Lusk to you:** Madam Speaker, the Morning Bell wants you at dawn. The Director can never stand behind you (you'd close the Grey House), which is exactly what I need. I'll back you and print whatever hurts your rivals. As good faith I'm showing you a file: the Director's strength is exactly 2. Tell me which secrets you hold, and which two promises you'll write. Kettle and Pim look like natural allies for us.
+- **Editor Lusk Showed you a file:** "Fact: the Director's strength is 2" (id str_director, now in your app).
+- **Pim to you:** Speaker, the General is the biggest threat to both of us. I can wine one action at midnight, his March if you like. Do you hold the Hollow Ford secret? If you Leak it, Varro is finished and the field narrows to you and the old man. And no, I am not Wren, for what a waiter's word is worth.
+
+Your app now holds: mine ("The mine collapse cover-up"); husband ("The Ambassador's husband at the Observatory"); str_archbishop ("Fact: the Archbishop's strength is 2"); str_director ("Fact: the Director's strength is 2").
+

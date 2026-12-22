@@ -1,0 +1,11 @@
+# Inbox after round 2 (Editor Lusk)
+
+- **Public, from President Dimas:** Friends, my envelope will carry Generosity: the Treaty with Karst, the mine stays Madame Fane's, and the Church lands stay untouched. Three promises, kept as I have kept them for eleven years. The Ambassador, the Church, Madame Fane and the Grey House stand with me. Varro offers you a soldier's boot; the Speaker offers words. Stand with the side that wins.
+- **President Dimas to you:** Editor, agreed: I will not Decree you, and the Press stays free under me. Varro is the one I fear; Karst is with me via the Treaty. Broadcast +2 for me and stand behind me, and you win as the voice of the new dawn. If you hold something on Varro, keep it ready; tell me what it is.
+- **Speaker Orsen to you:** Senate leans yes: Kettle and I, Fane likely, working on the Archbishop. I don't want ink against Dimas yet; what I need is your Broadcast behind me at night. With it we're about 11 against the General even if he marches. If you dig anything on Varro, Karst or the Director, tell me first and print it at night. Deal?
+- **Ambassador Szandt to you:** Editor, civilised it is. I know what Karst pays your Bell, and you seem to know about my husband. Mutual silence: neither of us publishes the other. I won't invade, so my family is irrelevant tonight anyway. I'll back whoever promises the Treaty; if the President does, you and I could even stand together, since neither of us wants the General. Deal?
+- **Director Halloran Showed you a secret:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength (and Rally) can't go to the Speaker).
+- **Pim to you:** Editor, good news: I expect the Hollow Ford proof soon. Once it's in my app I'll Show it to you, so we both can publish (your Publish goes out even if you're arrested: a perfect backup). No wine on you, promised. My wine goes on the General so he can't Seize the radio and silence us both. Please keep this between us.
+
+Your app now holds: bell ("The Morning Bell is secretly paid by Karst"); husband ("The Ambassador's husband at the Observatory"); brother ("Pim's brother died at Hollow Ford"); karstmoney ("The Speaker took Karst money").
+Day ability used.

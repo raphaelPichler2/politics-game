@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"president","text":"Mr President, the Grey House stands with you. The Speaker has promised to close us, so her fall is my survival. I hold proof that Orsen took Karst money. I'll make sure it reaches the press tonight. In return: no Decree on me, and tell me who in your circle plots impeachment. What are your promises going to be?"},
+ {"to":"editor","text":"Editor, a gift from the Grey House: proof the Speaker took Karst money. It's in your app now. Publish it tonight and your goal is half met. You want the General kept from power; so do I in the end. I'm leaning behind the President. Tell me what you dig up and I may have more for you."},
+ {"to":"archbishop","text":"Your Grace, before you vote to impeach, know the Speaker took Karst money. I can prove it. A Speaker in Karst's pocket won't protect Church lands. I'd rather see you behind the President and voting no. Who do you think Wren is? I know one guest who is not Wren and will trade it."},
+ {"to":"kettle","text":"Senator, the Speaker takes Karst money; I have the proof. If you want Elections, ask the President to promise them; I'll push him to. Filibuster would save the republic a lot of grief tonight. What do you need?"}
+],
+ "shows":[{"to":"editor","secret":"karstmoney"}],
+ "ability":"president",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: back ruler != Speaker, payroll unpublished. Plan: back President (or General if he looks stronger). Burn payroll at night unless I need Arrest. Editor publishing karstmoney cuts Kettle/Archbishop from Speaker. Learn President's secret to judge his vulnerability."}

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball v7 blueprint</title>
+<meta name="claude:search" content="A living design blueprint for rebuilding a social strategy party game step by step. It shows a progress tracker of nine design steps, the current draft of the player experience and the game's skeleton, open decisions with options and recommendations, and a phone mock-up of the player app. Dark ballroom styling, like a design dossier that is updated after each step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(42px,6.5vw,70px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px}
+p{max-width:70ch}
+a{color:var(--frost)}
+.dim{color:var(--dim)}
+.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:18px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0,#2a1b28,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+/* tracker */
+.track{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+@media(max-width:700px){.track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.track li{background:var(--panel);border-radius:10px;padding:10px 8px;font-size:14px;line-height:1.25;border-top:4px solid var(--line)}
+.track li b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:22px;color:var(--dim)}
+.track li.now{border-top-color:var(--gold);background:#2a2016}
+.track li.now b{color:var(--gold)}
+.track li.done{border-top-color:var(--green)}
+.lnn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.lnn{grid-template-columns:minmax(0,1fr)}}
+.lnn div{background:var(--panel);border-radius:12px;padding:14px 16px}
+.lnn small{display:block;color:var(--dim);font-size:13px;font-weight:600}
+.lnn .now{outline:2px solid var(--gold)}
+/* phone */
+.phone{max-width:330px;margin:0 auto;background:#0b090b;border-radius:38px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 2px #3a3036}
+.screen{background:var(--paper);color:#241d1f;border-radius:26px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:13px;color:#6b5c60}
+.app-h{padding:4px 18px 10px}
+.app-h b{font-family:"Big Shoulders Display",sans-serif;font-size:26px;color:#7a1324;display:block;line-height:1}
+.app-h span{font-size:13px;color:#6b5c60}
+.tabs{display:flex;border-bottom:1px solid #d8cdbd;padding:0 10px}
+.tabs span{flex:1;text-align:center;font-size:13px;padding:8px 0;color:#6b5c60}
+.tabs span.on{color:#7a1324;font-weight:700;border-bottom:3px solid #7a1324}
+.guests{list-style:none;margin:0;padding:4px 0}
+.guests li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 18px;border-bottom:1px solid #e2d8ca}
+.guests b{display:block;font-size:15px}
+.guests small{display:block;font-size:13px;color:#6b5c60;line-height:1.3}
+.str{font-weight:700;font-size:15px;color:#3d3236;min-width:22px;text-align:center}
+.bang{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.nob{width:22px}
+.phonecap{text-align:center;color:var(--dim);font-size:14px;margin-top:10px}
+/* qa */
+.qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.qa div{background:var(--panel);border-radius:12px;padding:18px}
+.qa h3{font-size:22px;color:#fff}
+.qa p{margin:.3em 0 0}
+.qa .yes{color:var(--green);font-weight:700}
+.qa .no{color:var(--red);font-weight:700}
+/* timeline */
+.arc{display:grid;gap:10px;margin:16px 0 30px}
+.ph{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--panel);border-radius:12px;padding:14px 16px;align-items:start}
+@media(max-width:800px){.ph{grid-template-columns:minmax(0,1fr)}}
+.ph .t{font-family:"Big Shoulders Display",sans-serif;font-size:26px;color:var(--gold);line-height:1}
+.ph .t small{display:block;font-family:"Libre Franklin",sans-serif;font-size:13px;color:var(--dim);margin-top:4px}
+.ph h4{margin:0 0 2px;font-size:13px;color:var(--dim)}
+.ph p{margin:0;font-size:15px}
+.ph .risk{color:#ffb3bf}
+/* goals */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:12px 0 30px;padding:0;list-style:none}
+.rules li{border-left:3px solid var(--gold);padding:6px 12px;background:var(--panel);border-radius:0 10px 10px 0}
+/* hubs */
+.hubs{display:grid;gap:8px;margin:10px 0 18px;max-width:640px}
+.hub{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center}
+.hub .b{height:28px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;margin:14px 0 30px}
+.card{background:var(--panel);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:22px}
+.card .k{font-family:"Big Shoulders Display",sans-serif;color:var(--red);font-size:20px}
+.card p{margin:0;font-size:15px}
+.card .meta{font-size:14px;color:var(--dim)}
+.card .meta b{color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+.tbl{margin:8px 0 24px}
+.tbl th,.tbl td{text-align:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--dim);font-weight:600;font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--frost)}
+/* decisions */
+.dec{display:grid;gap:16px;margin:14px 0 30px}
+.d{background:var(--panel);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:18px}
+@media(max-width:800px){.d{grid-template-columns:minmax(0,1fr)}}
+.d h3{margin:0 0 6px;font-size:24px}
+.d .why{font-size:15px;color:var(--dim)}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.opt b{color:#fff}
+.opt.rec{border-color:var(--gold);background:#2a2016}
+.opt.rec::before{content:"My recommendation";display:block;font-size:13px;color:var(--gold);font-weight:700;margin-bottom:2px}
+.opt.user{border-color:var(--green);background:#1f2a18}
+.opt.user::before{content:"Your direction (confirm)";display:block;font-size:13px;color:var(--green);font-weight:700;margin-bottom:2px}
+.keep{columns:2 260px;margin:10px 0 0;padding-left:18px}
+.keep li{margin-bottom:6px;break-inside:avoid}
+.log{list-style:none;padding:0;margin:0}
+.log li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--gold);font-weight:600}
+.insight{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0 22px;max-width:900px}
+.insight b{color:var(--gold)}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 30px}
+@media(max-width:980px){.cl3{grid-template-columns:minmax(0,1fr)}}
+.cl{background:var(--paper);color:#241d1f;border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.cl h3{margin:0;color:#7a1324;font-size:28px}
+.cl .sub{font-size:14px;color:#6b5c60;margin-top:-6px}
+.cl h4{margin:0 0 2px;font-size:13px;color:#7a1324}
+.cl p{margin:0;font-size:15px}
+.cl .pub{background:#e0d6c8;border-radius:6px;padding:10px 12px}
+.cl .hid{border:1px dashed #a8979b;border-radius:6px;padding:10px 12px}
+.cl .count{font-family:"Big Shoulders Display",sans-serif;font-size:24px;color:#241d1f;line-height:1.1}
+.cl .dil{background:#7a1324;color:#fff;border-radius:6px;padding:10px 12px}
+.cl .dil h4{color:#f3c3cc}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.seat{background:var(--panel);border-radius:50% 50% 12px 12px;padding:18px 10px 12px;text-align:center;border-top:4px solid var(--line)}
+.seat b{display:block;font-size:17px}
+.seat span{font-size:13px;color:var(--dim)}
+.seat.sp{border-top-color:#e9b8c8}
+.seat.pr{border-top-color:var(--red)}
+.cases{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.cases li{background:var(--panel);border-radius:8px;padding:8px 12px;font-size:15px}
+.cases span{display:inline-block;width:5.5em;font-weight:700;font-size:14px}
+.cases .ok{color:var(--green)}.cases .bad{color:#ff8a9b}
+.tbl.wide td,.tbl.wide th{padding:9px 10px}
+.tbl .y{color:var(--green);font-weight:700}
+.opt.chosen{border-color:var(--green);background:#1f2a18}
+.opt.chosen::before{content:"Decided";display:block;font-size:13px;color:var(--green);font-weight:700;margin-bottom:2px}
+#tri{width:100%;height:auto}
+#tri .edge{stroke:var(--line);stroke-width:4}
+#tri .fl{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 6;opacity:.7}
+#tri .nd circle{fill:#2c1d27;stroke:var(--red);stroke-width:3}
+#tri .nn{fill:#fff;font:700 21px "Libre Franklin",sans-serif;text-anchor:middle}
+#tri .ns{fill:var(--dim);font:15px "Libre Franklin",sans-serif;text-anchor:middle}
+#tri .chip rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#tri .chip text{fill:var(--ink);font:600 16px "Libre Franklin",sans-serif}
+#tri .chip.fa rect{fill:#2a2016;stroke:var(--gold)}
+#tri .chip.fa text{fill:var(--gold)}
+table.walk{min-width:760px}
+.walk th,.walk td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.walk thead th{font-family:"Big Shoulders Display",sans-serif;font-size:22px;color:#fff}
+.walk tbody th{color:var(--gold);white-space:nowrap;font-size:14px}
+.walk tr:last-child td{font-weight:700;color:#fff}
+.bars{display:grid;gap:8px;margin:10px 0;max-width:760px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap}
+.bar .sub{grid-column:2;font-size:14px;color:var(--dim);margin-top:-4px}
+.find{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0 28px}
+.find div{background:var(--panel);border-left:3px solid var(--red);border-radius:0 12px 12px 0;padding:14px 16px}
+.find b{display:block;font-size:17px;color:#fff;margin-bottom:4px}
+.find p{margin:0;font-size:15px}
+.parked{background:var(--panel);border-radius:12px;padding:16px 20px}
+.ab3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+@media(max-width:980px){.ab3{grid-template-columns:minmax(0,1fr)}}
+.abc{background:var(--panel);border-radius:12px;padding:18px}
+.abc h3{font-size:26px}
+.pas{font-size:15px;color:var(--dim);margin:0 0 10px}
+.ab{border-top:1px solid var(--line);padding:10px 0}
+.ab b{font-size:17px;margin-right:8px}
+.when{font-size:13px;color:var(--dim);margin-right:8px}
+.pv{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:700}
+.pv.public{background:#2c3a22;color:#cfe0a6}
+.pv.hidden{background:#3a2a33;color:#e9b8c8}
+.ab p{margin:4px 0 0;font-size:15px}
+.trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 22px}
+@media(max-width:980px){.trees{grid-template-columns:minmax(0,1fr)}}
+.tree{background:var(--panel);border-radius:12px;padding:18px;border-top:4px solid var(--green);display:flex;flex-direction:column}
+.tree.warn{border-top-color:var(--red)}
+.tree h3{font-size:22px}
+.tree ol{margin:0 0 12px;padding-left:20px;font-size:15px}
+.tree li{margin-bottom:6px}
+.tree .res{margin:auto 0 0;background:var(--panel2);border-radius:8px;padding:10px 12px;font-weight:600;font-size:15px}
+.tree.warn .res{color:#ffb3bf}
+.insight.warn{border-left-color:var(--red);background:#2a1519}
+.insight.warn b{color:#ff8a9b}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <h1>Winter Ball v7 blueprint</h1>
+    <p class="dim">We rebuild the game step by step, keeping what works from v6.1. This page is updated after every step: what we did, what's open, what comes next.</p>
+    <ol class="track" aria-label="Design steps">
+      <li class="done"><b>1</b>Player experience</li>
+      <li class="now"><b>2</b>Skeleton</li>
+      <li class="now"><b>3</b>Relationship web</li>
+      <li><b>4</b>Information</li>
+      <li><b>5</b>Actions</li>
+      <li><b>6</b>Secrets</li>
+      <li><b>7</b>Numbers</li>
+      <li><b>8</b>Agent playtest</li>
+      <li><b>9</b>Materials</li>
+    </ol>
+    <div class="lnn">
+      <div><small>Last step</small>The worked-out proposal: <a href="https://claude.ai/artifact/FTPdjPvP3GqcqzCKhwpdGr">Winter Ball v7 proposal</a> (Build B, "the cornered President").</div>
+      <div class="now"><small>Now</small><b>Agent playtest of Build B: <a href="https://claude.ai/artifact/JpcgcEuECrDFNoBD6k6yAX">Winter Ball live game 3</a>.</b> The General won 11–6–3; 4 winners; lots of secrets and lies. The General and the March are too strong. My bug: conditional strength was missing (now fixed).</div>
+      <div><small>Next</small>Your pick from the options A–G, then live game 4 with conditional strength.</div>
+    </div>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#trees">Game trees</a><a href="#pres-q">President options</a><a href="#triangle">The triangle</a><a href="#walk">A day in their heads</a><a href="#findings">What it shows</a><a href="#press">Press vs. police</a><a href="#whoknows">Who knows who is strong?</a><a href="#abilities">Exact abilities</a><a href="#claimants">Claimant cards</a><a href="#senate">Impeachment</a><a href="#cq">Your answers</a><a href="#step2">Step 2: skeleton</a><a href="#step1">Step 1: experience</a><a href="#log">Log</a>
+    </nav>
+  </div>
+  <div>
+    <div class="phone" role="img" aria-label="App mock-up: the guest list as seen by Madame Fane">
+      <div class="screen">
+        <div class="sbar"><span>16:05</span><span>The Winter Ball</span></div>
+        <div class="app-h"><b>Madame Fane</b><span>Your goal: keep the mine</span></div>
+        <div class="tabs"><span>Me</span><span class="on">Guests</span><span>Rules</span><span>News</span></div>
+        <ul class="guests">
+          <li><div><b>President Dimas</b><small>Wants to stay in power</small></div><span class="str">2</span><span class="bang">!</span></li>
+          <li><div><b>Speaker Orsen</b><small>Leads the Senate</small></div><span class="str">2</span><span class="nob"></span></li>
+          <li><div><b>General Varro</b><small>Commands the Army</small></div><span class="str">4</span><span class="nob"></span></li>
+          <li><div><b>Senator Kettle</b><small>Wants elections</small></div><span class="str">?</span><span class="bang">!</span></li>
+          <li><div><b>Director Halloran</b><small>Runs the secret police</small></div><span class="str">?</span><span class="nob"></span></li>
+          <li><div><b>Pim</b><small>The head waiter</small></div><span class="str">?</span><span class="nob"></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="phonecap">Your app idea, sketched: every guest's public facts, big strengths shown, small ones hidden, and a <b style="color:var(--red)">!</b> where you know more. Example only.</p>
+  </div>
+</div>
+</header>
+
+<section class="band" id="trees">
+<div class="wrap">
+  <h2>Game trees: can the President be stopped?</h2>
+  <p class="dim">Redone with your corrections: <b>the Editor and the Director never end up together</b> (the Editor plays against the Director's side), and <b>Kettle can back the General and still vote yes</b> (votes are free). One change assumed, marked below: "The President is dying" sits with the General and Pim instead of the President and the Archbishop, so the challengers can get it out.</p>
+  <div class="trees" id="treelist"></div>
+  <div class="insight"><b>What the trees show:</b> impeachment is the weapon against the big bloc. If it passes, <b>everyone behind the President counts for nobody</b>, so the bigger his bloc, the more people lose with him. That's exactly the risk a bloc member should be afraid of. But it only works if "dying" can reach the challengers; with the President and the Archbishop holding it (v6.1), it never comes out.</div>
+  <div class="insight warn"><b>A danger the trees reveal:</b> in tree B the General, with no supporters left, decides between the President and the Speaker by leaking or not. That's kingmaking by someone who can't win. He must always keep a path of his own (B2).</div>
+</div>
+</section>
+
+<section class="band alt" id="pres-q">
+<div class="wrap">
+  <h2>Your thoughts on the President, turned into options</h2>
+  <div class="dec" id="pq"></div>
+
+  <h3>Sketch for Step 3: balanced menus</h3>
+  <p class="dim">Only to show it can work. Treaty moves to the Speaker (she secretly took Karst money, so it fits), and every claimant reaches about the same strength.</p>
+  <div class="two">
+    <div class="scroll"><table class="tbl wide" id="menusk"></table></div>
+    <div><div class="bars" id="potbars"></div><p class="dim small">Best count from promise supporters only, before free agents. The Speaker is lowest but has impeachment (+2 and the President is out).</p><p class="dim small">Flaw to fix in Step 3: 5 promises on 3 menus of 3 leaves one promise with a single claimant. Here Elections is only on the General&#39;s menu, so Kettle has no choice. Ways out: 6 promises, or one menu of 4.</p></div>
+  </div>
+
+  <h3>Your other questions</h3>
+  <div class="qa">
+    <div><h3>Can the Front win without Amnesty?</h3><p>By the rules, yes: the Front rules if it has the most strength. But nobody else gains from backing it, so it's Wren's 3 against everyone. That only wins if every other claimant is knocked out. In the live games: never. Option W1 below changes that.</p></div>
+    <div><h3>Who publishes secrets?</h3><p>Four guests can: the Speaker (Leak), the Ambassador (Expose), the Editor (Publish) and Pim (Slip a note). The first three usually have more important actions, so in practice it's the Editor and Pim. With the new Editor goal, publishing becomes his weapon against the Director's side: "dying" is exactly what he'd print.</p></div>
+    <div><h3>Wren and the knife</h3><p>Your idea works on paper: a huge bloc leaves the Speaker and the General weak, so killing the President leaves a weak field. But today the Front's 3 still lose to the General's 4, and the bloc can protect the President (the Ambassador's Extract did in live game 2). So the Front needs a reason to profit from the kill (W1), and someone must know it.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="triangle">
+<div class="wrap">
+  <h2>The triangle</h2>
+  <div class="two">
+    <div>
+      <svg id="tri" viewBox="0 0 560 500" role="img" aria-label="The three claimants and the supporters they fight over"></svg>
+    </div>
+    <div>
+      <p>Three camps from the start. Every supporter on a side of the triangle can be won by either claimant at its ends: the President and the General fight over the Ambassador and the Archbishop, the President and the Speaker over Fane and Wren, the Speaker and the General over Kettle.</p>
+      <p>The gold names are the <b>free agents</b>: they want no promise, so they can back anyone and sell their support for something else. Their dashed lines show whom their goals let them back.</p>
+      <p class="insight"><b>What the picture already shows:</b> the President touches the most supporters and all three free agents can back him. The General has only one free agent who can back him. That imbalance is the main finding below.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="walk">
+<div class="wrap">
+  <h2>A day in the three heads</h2>
+  <p class="dim">Played through with v7 so far: conditional strength, a generous public start, Dissolve hidden and weaker, free votes, free agents count anywhere. The other guests are still "ghosts": they act simply on their goals.</p>
+  <div class="scroll"><table class="walk" id="walktab"></table></div>
+  <h3 style="margin-top:28px">The likely night</h3>
+  <div class="bars" id="wbars"></div>
+  <p>Impeachment: the Speaker and Kettle vote yes, Fane and the Archbishop vote no, 2 of 3: fails. <b>The President rules with 14; 5 to 7 winners.</b> The bloc is back.</p>
+</div>
+</section>
+
+<section class="band" id="findings">
+<div class="wrap">
+  <h2>What the walkthrough shows</h2>
+  <div class="find" id="findlist"></div>
+  <h3>Options for the next step (not decided)</h3>
+  <div class="cards" id="fixlist"></div>
+  <div class="parked"><h3>Parked for later: the Editor (your point)</h3>
+  <p>Two problems: it's hard to see whether "a secret with a consequence" was published, and the Editor often has two or three secrets that would each decide a close game while not caring who wins, which makes him a kingmaker. Ideas for Step 3 or 6: give him a side (the press hates the old regime), make him win only if the person his secret is about loses, or let him print only secrets he dug up himself.</p></div>
+</div>
+</section>
+
+<section class="band alt" id="press">
+<div class="wrap">
+  <h2>Your idea: the press against the secret police</h2>
+  <div class="two">
+    <div>
+      <p><b>Today the two have nothing to do with each other's goals.</b> The Director's payroll secret sits with Pim, not the Editor. Their only clash is mechanical: the Director's Burn a file can stop one publication. The Editor's goal points at the General instead ("the General doesn't rule"), which is one reason the General feels like the scripted villain.</p>
+      <p><b>With your idea the Editor wants the Director's side to lose.</b> That fixes three things at once:</p>
+      <ul>
+        <li><b>The Editor gets a side.</b> He stops being an indifferent kingmaker: his publication now serves a purpose (hurting the camp the Director backs).</li>
+        <li><b>The free agents spread out.</b> The Director can't back the Speaker, so the Editor drifts to whoever the Director doesn't back, often the Speaker. That's option b, partly done.</li>
+        <li><b>The General loses an enemy.</b> One fewer goal points at him.</li>
+      </ul>
+      <p class="insight"><b>A nice side effect:</b> the Editor's choice depends on the Director's. Where will the Director go? Both try to read each other all day: a mind game between two free agents, away from the claimants.</p>
+    </div>
+    <div>
+      <h3>The Editor's new goal: pick one</h3>
+      <div class="opts" id="egoal"></div>
+      <p class="dim small" style="margin-top:12px">"The Director's side" means the claimant the Director stood behind. If the Director is arrested, he stood behind nobody, so his side counts as lost.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="whoknows">
+<div class="wrap">
+  <h2>Who knows who is strong? (your new point)</h2>
+  <div class="two">
+    <div>
+      <p><b>You're right: the Ambassador's 3 is the biggest prize after the General.</b> In v6.1 everyone knows it, because every card is public. With hidden strength, nobody would, and the claimants would court everyone the same way. Then negotiations go nowhere, or they're random.</p>
+      <p><b>Two things keep it from being random:</b></p>
+      <p>1. <b>The structure is public.</b> Goals and menus tell you who <i>can</i> give whom what. The Ambassador isn't indifferent: only the President and the General can write the Treaty, so for the Speaker he's out of reach.</p>
+      <p>2. <b>Strength becomes the currency.</b> Each claimant can only count 2 supporters, so he has to pick by strength, and that makes knowing strengths valuable. If a few guests know that the Ambassador has 3, they can sell that to a claimant, or keep it from his rival. That's your build-up: information trades start the deals.</p>
+      <p class="insight"><b>Proposal for Step 4:</b> every strength is known at the start by exactly two other guests, and the claimants each know different ones. The General knows the Ambassador's (military intelligence), the President doesn't. So the President has to buy that from someone.</p>
+    </div>
+    <div>
+      <p class="dim small">Sketch only, v6.1 numbers. Who knows each strength at the start:</p>
+      <div class="tbl"><table id="knows"></table></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="abilities">
+<div class="wrap">
+  <h2>The three claimants' exact abilities</h2>
+  <p class="dim">v6.1 rules plus your decisions so far. None of the three has a day ability: their day is pure talk.</p>
+  <div class="ab3" id="ab3"></div>
+</div>
+</section>
+
+<section class="band" id="claimants">
+<div class="wrap">
+  <h2>The three claimants</h2>
+  <p class="dim">Worked out under your decisions: a supporter only counts for a claimant who wrote their promise, and a lot is public from the start. Numbers from v6.1 for now; Step 7 balances them.</p>
+  <div class="insight"><b>Your point, built in:</b> each claimant can count only 2 supporters (the President 3 with Generosity), but 3–4 guests want each of them. Whoever is weakest in line knows they'll be dropped, so they must offer something else (a Senate vote, a secret, a night action) or go to another claimant. That's where the deals come from.</div>
+  <div class="cl3" id="cl3"></div>
+
+  <h3>Who wants what from whom</h3>
+  <p>Each promise sits on exactly two menus, so every supporter has two possible claimants, and every claimant has more suitors than slots.</p>
+  <div class="scroll"><table class="tbl wide" id="suitors"></table></div>
+  <p class="dim small">Free agents (Director 2, Editor 1, Pim 1) want no promise, so their strength counts wherever they put it. That makes them the swing votes everyone courts, which also spreads talk across the room. (Question 4.)</p>
+</div>
+</section>
+
+<section class="band alt" id="senate">
+<div class="wrap">
+  <h2>Impeachment explained</h2>
+  <div class="two">
+    <div>
+      <p><b>There are four senators at the ball</b>, not two: the Speaker, Senator Kettle, Madame Fane and the Archbishop. Each votes yes or no in the envelope.</p>
+      <p><b>3 yes votes remove the President.</b> If "The President is dying" was published that night, <b>2 are enough</b>. An arrested or killed senator counts as no. If it passes, the President can't rule and his Guard (2) goes to the Speaker.</p>
+      <p>So the Speaker needs <b>2 of the 3 others</b>, or only <b>1</b> if the dying secret comes out. She doesn't start with that secret: the President and the Archbishop hold it. She'd have to get it Shown to her, then Leak it.</p>
+      <p><b>Is it cooked?</b> Tight, but workable. The Archbishop leans to the President or the General (Church lands isn't on her menu), so realistically she needs Kettle and Fane, and her menu covers both (Elections, the mine). What killed her in live game 2 wasn't the vote count, it was Dissolve, which had no answer. Your confusion is a signal for Step 9: the sheets must name the four senators clearly.</p>
+    </div>
+    <div>
+      <div class="seats" aria-label="The four Senate seats">
+        <div class="seat sp"><b>Speaker</b><span>wants yes</span></div>
+        <div class="seat"><b>Kettle</b><span>wants Elections (S, G)</span></div>
+        <div class="seat"><b>Fane</b><span>wants the mine (P, S)</span></div>
+        <div class="seat pr"><b>Archbishop</b><span>wants Church lands (P, G)</span></div>
+      </div>
+      <ul class="cases">
+        <li><span class="ok">passes</span>Speaker + Kettle + Fane = 3 yes</li>
+        <li><span class="ok">passes</span>Speaker + Kettle, and "dying" published = 2 yes</li>
+        <li><span class="bad">fails</span>Speaker + Kettle = 2 yes, nothing published</li>
+        <li><span class="bad">fails</span>Speaker + Kettle + Fane, but the Director arrests Fane</li>
+        <li><span class="bad">no vote</span>The President wrote Dissolve (v7 candidate: 4 yes votes override it)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="cq">
+<div class="wrap">
+  <h2>Your answers on the claimants</h2>
+  <div class="dec" id="cdecisions"></div>
+</div>
+</section>
+
+<section class="band alt" id="questions">
+<div class="wrap">
+  <h2>Earlier questions (22 Dec)</h2>
+  <div class="qa">
+    <div><h3>Will it play out the way you describe?</h3><p><span class="yes">Mostly yes.</span> Humans will hesitate at first: nobody wants to give anything away before they understand the game. The agents skipped that phase because every card was public, so they just counted strength from round 1. With hidden strength, your cautious opening becomes the real one, so the game has to give people <b>something safe to talk about</b>.</p></div>
+    <div><h3>Doesn't the General want to rule?</h3><p><span class="no">Small correction:</span> in v6.1 his goal is "you rule at dawn", exactly like the President and the Speaker. So there are three claimants plus the Ambassador. But your instinct is good: a General who'd rather be the power <i>behind</i> the throne is a strong idea for v7 (see Step 2).</p></div>
+    <div><h3>Will 8 players circle 2–3 claimants?</h3><p><span class="yes">Yes, that's a real risk.</span> In v6.1 five guests need the President, four the General, three the Speaker. The others queue up for a few people, and whoever doesn't need a claimant drifts. Fix: more places to negotiate than the throne (arenas, below), and more than two real hubs.</p></div>
+    <div><h3>How do players get into the game?</h3><p>With openers that need no secret: a public goal everyone knows, a short in-character introduction round, 2–3 starting ties to named guests, and a first question you can only answer by asking someone. Details in Step 1.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="step1">
+<div class="wrap">
+  <h2>Step 1: how the evening should feel</h2>
+  <p class="dim">Draft. It builds on your outline: the intro gives the idea, the app holds the details, and talk is the game. Times are examples.</p>
+
+  <div class="arc">
+    <div class="ph"><div class="t">14:00<small>Arrival</small></div><div><h4>What happens</h4><p>Intro read aloud. Then a receiving line: every guest says one public sentence in character ("I'm Madame Fane. The mine is mine, and it stays mine.").</p></div><div><h4>What you feel</h4><p>"I know who everyone is and what they want on the surface."</p></div><div><h4>Risk</h4><p class="risk">Too much to read: page one of the sheet must take 2 minutes.</p></div></div>
+    <div class="ph"><div class="t">14:30<small>Opening</small></div><div><h4>What happens</h4><p>Safe talk: public goals ("who can give me elections?"), starting ties, the first question to answer. No one needs to reveal anything yet.</p></div><div><h4>What you feel</h4><p>"I've found two people worth talking to, and one I don't trust."</p></div><div><h4>Risk</h4><p class="risk">Everyone queues for the claimants; phone-staring.</p></div></div>
+    <div class="ph"><div class="t">16:00<small>News 1</small></div><div><h4>What happens</h4><p>Second layer arrives: strength clues ("X has 1 more than Y"), facts about others. Now there's something to verify and trade.</p></div><div><h4>What you feel</h4><p>"I know something others want. Now I can deal."</p></div><div><h4>Risk</h4><p class="risk">Early talk turned out wrong: news only adds, never contradicts.</p></div></div>
+    <div class="ph"><div class="t">18:00<small>News 2</small></div><div><h4>What happens</h4><p>Secrets and hidden agendas, an omen of the night. Deals firm up, first betrayals get planned.</p></div><div><h4>What you feel</h4><p>"I'm in a bloc, but I see a better offer."</p></div><div><h4>Risk</h4><p class="risk">The big bloc locks in early (the live-2 problem).</p></div></div>
+    <div class="ph"><div class="t">20:00<small>News 3</small></div><div><h4>What happens</h4><p>A twist that reopens the board. One hour of last offers.</p></div><div><h4>What you feel</h4><p>"Everything's moving again. Who do I really trust?"</p></div><div><h4>Risk</h4><p class="risk">A twist that feels random: it must have been foreshadowed.</p></div></div>
+    <div class="ph"><div class="t">21:00<small>Seal</small></div><div><h4>What happens</h4><p>Everyone seals one envelope at the same time.</p></div><div><h4>What you feel</h4><p>Nerves. "Did they mean it?"</p></div><div><h4>Risk</h4><p class="risk">Filling in the envelope must take under 5 minutes.</p></div></div>
+    <div class="ph"><div class="t">0:00<small>Midnight</small></div><div><h4>What happens</h4><p>The host reads the night step by step. Then winners and losers, and everyone tells their story.</p></div><div><h4>What you feel</h4><p>Gasps at every step. "So THAT's why she asked me about the bridge!"</p></div><div><h4>Risk</h4><p class="risk">The outcome is clear by step 3: the climax must come late.</p></div></div>
+  </div>
+
+  <h3>Experience rules (proposed checks for every later step)</h3>
+  <ul class="rules">
+    <li>People talk because there is a deal on the table (I want something, I can give something) or because they can blackmail. Every guest needs both something to ask for and something to offer.</li>
+    <li>A generous public start: open goals, menus, some strengths and one public action per guest, so there is something to talk about from minute one.</li>
+    <li>Most of the day is talking, not reading. Page one of a sheet: 2 minutes.</li>
+    <li>Every guest has a reason to talk to at least 3 different people in the first hour.</li>
+    <li>The first move never requires revealing a secret.</li>
+    <li>Nobody is only a satellite of a claimant: everyone has a negotiation of their own.</li>
+    <li>News adds, never contradicts.</li>
+    <li>Uncertainty is about people ("who's lying?"), not arithmetic.</li>
+    <li>Every guest faces at least one bluffable and one guessable decision.</li>
+    <li>The midnight reveal stays the climax: the outcome isn't clear before the last steps.</li>
+  </ul>
+
+  <h3>The hub problem in v6.1</h3>
+  <p>How many other guests can only get their goal from this claimant:</p>
+  <div class="hubs" id="hubs"></div>
+  <p class="dim small">Director, Editor and Pim need no promise from anyone, so they have no obvious first conversation.</p>
+
+  <h3>Openers: ways into the game (options)</h3>
+  <div class="cards" id="openers"></div>
+
+  <h3>Arenas: places to negotiate besides the throne</h3>
+  <p>If every guest sits in at least two arenas and claimants aren't in all of them, talk spreads across the room. Today's roles:</p>
+  <div class="scroll"><table class="tbl" id="arenas"></table></div>
+</div>
+</section>
+
+<section class="band alt" id="step2">
+<div class="wrap">
+  <h2>Step 2: the skeleton</h2>
+  <p class="dim">The basic physics of the game. Each card is one decision for you; I've marked my recommendation, and green marks what you already said.</p>
+  <div class="dec" id="decisions"></div>
+  <h3>Carried over from v6.1 unless you object</h3>
+  <ul class="keep">
+    <li>One sealed envelope per guest, everyone seals at 21:00</li>
+    <li>Day = learn and talk, night = act (decided)</li>
+    <li>One night action from your card, resolved in a fixed order</li>
+    <li>Promise menus: each promise on exactly two menus</li>
+    <li>"Stood behind the ruler" for promise goals</li>
+    <li>Wren hidden among the small guests</li>
+    <li>Secrets in your phone, Show privately, publish at night</li>
+    <li>Room for bluffs like Generosity vs. Dissolve</li>
+    <li>Impeachment by the Senate (with a counter to Dissolve)</li>
+    <li>Real winners and losers</li>
+  </ul>
+</div>
+</section>
+
+<section class="band" id="log">
+<div class="wrap">
+  <h2>Log</h2>
+  <ul class="log">
+    <li><time>22 Dec</time><div>Live game 3 (v7 Build B, 10 agents): <a href="https://claude.ai/artifact/JpcgcEuECrDFNoBD6k6yAX">report</a>. The General won 11–6–3; no grand coalition; secrets and lies worked; the March and the General are too strong; conditional strength was missing in my setup (fixed).</div></li>
+    <li><time>22 Dec</time><div>Settled: Editor goal (the Director not on the winning side + a secret published), soft impeachment, "dying" with the General and Pim, only conscious kingmaking is bad. Worked out on my own: the <a href="https://claude.ai/artifact/FTPdjPvP3GqcqzCKhwpdGr">v7 proposal</a> (Build B "the cornered President").</div></li>
+    <li><time>22 Dec</time><div>Your direction: impeachment should be fairly likely; the Speaker needs a way to the Ambassador. Added game trees A, B1, B2 (with your corrections), three options (who holds "dying", Wren against the bloc, Treaty for the Speaker), a balanced menu sketch, answers on the Front and on publishing.</div></li>
+    <li><time>22 Dec</time><div>Your direction: the Editor and the Director are enemies (the press against the secret police). Added the section with three wordings for the Editor's goal.</div></li>
+    <li><time>22 Dec</time><div>Decided: Dissolve hidden and weaker; free agents count anywhere; the General wants the throne; Senate votes free. Added: the triangle, a day in the three heads, findings (the President is still too strong), options a–d, exact abilities. Parked: the Editor as kingmaker. Added your Ambassador point: strength knowledge as the currency, with a sketch of who knows what.</div></li>
+    <li><time>22 Dec</time><div>Decided: conditional strength for the President, Speaker and General; a generous public start (open goals, menus, the General's strength, one public action each, the President's Generosity, impeachment rules); the three claimants first. Added: the three claimants, impeachment explained, 4 questions.</div></li>
+    <li><time>22 Dec</time><div>Blueprint started. Steps 1 and 2 drafted. Decided: rebuild step by step; progress shown on this page; your app concept (public info in the app, a tab per guest, "!" where you know more).</div></li>
+    <li><time>22 Dec</time><div>Decided: day = learn and talk, night = act; the app is used little during the day.</div></li>
+    <li><time>21–22 Dec</time><div>Live game 2 debriefed; mechanics catalog; skill and coalition analysis (conditional strength, enmities, hidden strength).</div></li>
+  </ul>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Related pages: <a href="https://claude.ai/artifact/Ehfs8iPuvYdn2E7gPQ581F">Game overview (v6.1)</a> · <a href="https://claude.ai/artifact/GJ8H1jMs7zN8CM29f2KzUF">Mechanics catalog</a>. Text notes: design/14-skill-and-coalitions.md, design/decisions.md.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HUBS=[["President",5],["General",4],["Speaker",3],["Karst",2],["The Front",1]];
+$("#hubs").innerHTML=HUBS.map(h=>`<div class="hub"><div>${h[0]}</div><div class="b" style="width:${h[1]/5*100}%">${h[1]}</div></div>`).join('');
+
+const OP=[
+["O1","Receiving line","At 14:15 every guest says one public sentence in character, straight from their sheet.","Everyone hears every role once and knows whom to approach.","5–10 minutes, host-led."],
+["O2","Public goal + hidden layer","Each sheet has a public goal that everyone knows (\"I want elections\") and a hidden layer (true strength, an extra goal) that you keep or trade.","Safe first conversations about the public goal; secrets come later.","Two-layer goals for every role."],
+["O3","Starting ties","Each guest has 2–3 ties to named guests with a hook: \"owes you money\", \"you suspect her\", \"you need his signature\". The ties form a web over the whole room.","Talk starts in many places, not only at the claimants.","Designing the web (Step 3)."],
+["O4","An opening question","One question per guest that matters for their envelope and can only be answered by asking someone (\"Does the Speaker really have three votes?\").","A reason to talk without revealing anything.","One line per sheet."],
+["O5","Arenas","Several separate negotiations: the Senate vote, the hunt for Wren, the press, the outside powers, old feuds. Each guest in at least 2.","Small players negotiate with each other, not only with claimants.","Some roles need a new arena."],
+["O6","More hubs","Make Karst and the Front real claimants, or add brokers (a right hand who speaks for a claimant).","The queue at two people spreads over four or five.","See Step 2, decision 1."]];
+$("#openers").innerHTML=OP.map(o=>`<div class="card"><span class="k">${o[0]}</span><h3>${esc(o[1])}</h3><p>${esc(o[2])}</p><div class="meta"><b>Helps:</b> ${esc(o[3])}</div><div class="meta"><b>Costs:</b> ${esc(o[4])}</div></div>`).join('');
+
+const AR=["Throne","Senate","Wren hunt","Press","Outside powers","Hollow Ford feud"];
+const RA=[["President",[1,0,0,0,1,0]],["Speaker",[1,1,0,1,0,0]],["General",[1,0,0,0,1,1]],["Ambassador",[1,0,0,1,1,0]],["Archbishop",[1,1,1,0,0,0]],["Director",[1,0,1,1,0,1]],["Fane",[1,1,1,0,0,0]],["Kettle",[1,1,1,0,0,0]],["Editor",[0,0,1,1,0,1]],["Pim",[0,0,1,1,0,1]],["Wren (hidden)",[1,0,1,0,1,0]]];
+$("#arenas").innerHTML=`<thead><tr><th>Guest</th>${AR.map(a=>`<th>${a}</th>`).join('')}</tr></thead><tbody>`+RA.map(r=>`<tr><td>${r[0]}</td>${r[1].map(x=>`<td>${x?'<span class="dot" title="in this arena"></span>':''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+const D=[
+{t:"1. Who can rule?",w:"Today only the President, Speaker and General write promises; Karst and the Front give almost nobody a reason to back them, so they're just threats. More real claimants also means more hubs.",o:[
+ ["a) Five real claimants","Karst and the Front also write 2 promises from small menus.","rec"],
+ ["b) Three claimants","Karst and the Front become forces that join a claimant, no throne of their own.",""],
+ ["c) Plus hidden agendas","Some guests secretly win if Karst or the Front rules (e.g. the Director is Karst's man). Works with a or b.","rec"],
+ ["d) A kingmaker General","The General doesn't want the throne himself but wants to decide who sits on it (your instinct). Frees him from being the scripted villain.",""]]},
+{t:"2. How does strength count?",w:"In v6.1 strength counts wherever you put it, so lying and defecting are free and the big bloc is safe.",o:[
+ ["Conditional strength","Decided for the President, Speaker and General: a supporter only counts for a claimant who wrote their promise. Karst and the Front: later.","chosen"],
+ ["Keep unconditional","As in v6.1.",""]]},
+{t:"3. Who knows whose strength?",w:"You want claimants to hunt for the strongest supporters while nobody gives their number away.",o:[
+ ["Generous public start","Decided: the General's strength is public, plus open goals, menus and one public action per guest. Still open: which other strengths are hidden and described by clues.","chosen"],["Big public, small hidden","The big powers' strength is public (the Army is 4). Small guests' strength is hidden; clues describe base strength (\"X has 1 more than Y\", \"these 3 have less than 9\"). Boost actions are on a public list without owners.","user"],
+ ["All public","As in v6.1.",""]]},
+{t:"4. What do goals look like?",w:"Players need an easy first conversation, and the game needs hidden depth.",o:[
+ ["Public goal + hidden layer","A public goal everyone knows, plus a hidden part: true strength, an extra win condition or a secret loyalty.","rec"],
+ ["One public goal","As in v6.1.",""]]},
+{t:"5. Promises",w:"Promises are the currency of the throne.",o:[
+ ["2 per claimant, rivals","Each claimant writes exactly 2. Each promise is on 2 menus and has exactly one rival promise it can never be written with (like Treaty and Amnesty).","rec"],
+ ["As in v6.1","Only Treaty and Amnesty are rivals.",""]]},
+{t:"6. Is a shared win worth less?",w:"Your round 2 rule says so, but nothing in the rules enforces it yet.",o:[
+ ["Decide after the first test","Try conditional strength first; if blocs are still too big, add a pie (e.g. 12 honour points split among the winners).","rec"],
+ ["Pie from the start","Points split among the winners.",""],
+ ["Binary","Win or lose, as now.",""]]},
+{t:"7. The Senate",w:"Impeachment is the Speaker's whole route, and Dissolve deletes it.",o:[
+ ["Keep, with a counter","Impeachment stays. Convene: if 4 yes votes are written, the vote happens even after Dissolve.","rec"],
+ ["Keep as is","",""]]}];
+$("#decisions").innerHTML=D.map(d=>`<div class="d"><div><h3>${esc(d.t)}</h3><p class="why">${esc(d.w)}</p></div><div class="opts">${d.o.map(o=>`<div class="opt ${o[2]}"><b>${esc(o[0])}.</b> ${esc(o[1])}</div>`).join('')}</div></div>`).join('');
+const CL=[
+{n:"President Dimas",sub:"Has ruled for eleven years",
+ pub:"Strength 2 (the Guard). Goal: stay in power. Public action: Generosity, he may write 3 promises. Menu: Treaty, Amnesty, the mine, Church lands (never Treaty with Amnesty).",
+ hid:"Decree (the Guard arrests one guest). Dissolve: public or hidden? (question 1). Secret about him: \"The President is dying\".",
+ need:"Up to 3 of: the Ambassador 3 (Treaty), Wren 3 (Amnesty, but not together with the Treaty), the Archbishop 2 (Church), Fane 1 + Fund 2 (the mine). Plus free agents.",
+ count:"8–10 with Generosity",countN:"2 + Ambassador 3 + Archbishop 2 + Fane 1–3, plus free agents",
+ dil:"Generosity or Dissolve: one night action. Three supporters count, or he's safe from impeachment, not both. And Treaty or Amnesty.",
+ day:"Count the Senate. Decide whether impeachment is real. Auction three slots among four groups.",
+ threat:"Impeachment (the Speaker and two senators). The General's March, which cancels his Guard."},
+{n:"Speaker Orsen",sub:"Leads the Senate",
+ pub:"Strength 2, Senate seat. Goal: rule. Everyone knows she wants to impeach the President, and that his Guard (2) becomes hers if she does. Menu: Elections, Amnesty, the mine.",
+ hid:"Leak: she can publish a secret, and \"dying\" would lower the votes she needs to 2 (if she gets it). Bodyguard. Secret about her: \"Karst money\".",
+ need:"Votes: 2 of Kettle, Fane, the Archbishop (1 if \"dying\" is out). Strength: 2 of Kettle 1 + Rally 2 (Elections), Fane 1 + Fund 2 (the mine), Wren 3 (Amnesty).",
+ count:"8, or 10 with impeachment",countN:"2 + Kettle 3 + Fane 3; with impeachment +2 Guard and the President is out",
+ dil:"Elections and the mine (her two senators: votes and strength) or Amnesty (Wren's 3, but a senator loses his promise). Leak or Bodyguard.",
+ day:"Build the impeachment. Find out who holds \"dying\". Stay out of the Director's reach.",
+ threat:"Dissolve. The Director, who wants her gone. The Karst money secret."},
+{n:"General Varro",sub:"Commands the Army",
+ pub:"Strength 4 (the Army), the biggest in the room. Goal: rule. Public action: March, if he backs himself the Guard counts for nobody. Menu: Treaty, Elections, Church lands.",
+ hid:"Seize the radio, Close the bridge (both reviewed in Step 5). Secret about him: Hollow Ford (Army 4 → 2; the Archbishop and Pim can't back him).",
+ need:"2 of: the Ambassador 3 (Treaty), Kettle 1 + Rally 2 (Elections), the Archbishop 2 (Church).",
+ count:"9–10",countN:"4 + Ambassador 3 + Kettle 3, or + Archbishop 2",
+ dil:"Three suitors, two slots: whom does he drop? March or Seize the radio, if Hollow Ford is coming out.",
+ day:"Find who holds Hollow Ford. Win the Ambassador from the President. Avoid being everyone's enemy.",
+ threat:"Hollow Ford. The Editor and Pim want him down. The President's Decree."}];
+$("#cl3").innerHTML=CL.map(c=>`<article class="cl"><h3>${esc(c.n)}</h3><div class="sub">${esc(c.sub)}</div>
+<div class="pub"><h4>Public from the start</h4><p>${esc(c.pub)}</p></div>
+<div class="hid"><h4>Hidden</h4><p>${esc(c.hid)}</p></div>
+<div><h4>Needs</h4><p>${esc(c.need)}</p></div>
+<div><h4>Best realistic count</h4><div class="count">${esc(c.count)}</div><p class="small" style="color:#6b5c60">${esc(c.countN)}</p></div>
+<div class="dil"><h4>The hard decision</h4><p>${esc(c.dil)}</p></div>
+<div><h4>Their day</h4><p>${esc(c.day)}</p></div>
+<div><h4>Threats</h4><p>${esc(c.threat)}</p></div></article>`).join("");
+const SU=[["Ambassador","3","Treaty",1,0,1],["Wren (hidden)","3","Amnesty",1,1,0],["Archbishop","2","Church lands",1,0,1],["Kettle","1 + Rally 2","Elections",0,1,1],["Fane","1 + Fund 2","The mine",1,1,0]];
+$("#suitors").innerHTML='<thead><tr><th>Supporter</th><th>Brings</th><th>Wants</th><th>President</th><th>Speaker</th><th>General</th></tr></thead><tbody>'+SU.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td>${[s[3],s[4],s[5]].map(x=>`<td>${x?'<span class="y">can give</span>':''}</td>`).join("")}</tr>`).join("")+'<tr><td>Suitors per claimant</td><td></td><td></td><td><b>4</b> for 3 slots</td><td><b>3</b> for 2 slots</td><td><b>3</b> for 2 slots</td></tr></tbody>';
+const CQ=[
+{t:"1. Is Dissolve public?",w:"In live game 2 the best bluff was \"I'll use Generosity\" while sealing Dissolve. That only works if people know Dissolve exists.",o:[["Hidden and weaker","Decided: Dissolve stays hidden and no longer cancels the vote; it counts against it. A unanimous Senate still wins.","chosen"],["Public","Everyone knows the President has Generosity and Dissolve but only one night action. \"Which one will he use?\" becomes the room's big guessing game.",""],["Hidden","A surprise weapon. Stronger, but the Speaker can't plan around it, which is what felt unfair in live game 2.",""]]},
+{t:"2. Are Senate votes free?",w:"A senator's vote and backing are separate lines in the envelope.",o:[["Free","Decided: a senator may vote yes on impeachment and still back the President.","chosen"],["Tied","A senator who votes yes must back the Speaker. Simpler, fewer deals.",""]]},
+{t:"3. Does the General want the throne?",w:"You wondered whether ruling is really his first choice.",o:[["Yes","Decided: three claimants, three camps from the start.","chosen"],["Kingmaker","He wins if his chosen claimant rules and he holds the Army. Interesting later, once the base works.",""]]},
+{t:"4. Free agents",w:"The Director, the Editor and Pim want no promise.",o:[["Count anywhere","Decided: their strength counts wherever they put it; they sell their support for something else.","chosen"],["Need something too","Give each of them a promise or a condition, so they're also bound by conditional strength.",""]]}];
+$("#cdecisions").innerHTML=CQ.map(d=>`<div class="d"><div><h3>${esc(d.t)}</h3><p class="why">${esc(d.w)}</p></div><div class="opts">${d.o.map(o=>`<div class="opt ${o[2]}"><b>${esc(o[0])}.</b> ${esc(o[1])}</div>`).join("")}</div></div>`).join("");
+/* triangle */
+{
+const T=$("#tri");const N={p:[280,78],s:[100,400],g:[460,400]};
+let s="";
+const L=(a,b,c)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${c}"/>`;
+s+=L(N.p,N.s,"edge")+L(N.p,N.g,"edge")+L(N.s,N.g,"edge");
+const FA=[["Director",[452,150],["p","g"]],["Editor",[24,128],["p","s"]],["Pim",[24,176],["p","s"]]];
+for(const f of FA)for(const k of f[2]){const a=[f[1][0]+(f[1][0]>280?0:84),f[1][1]+17];s+=L(a,N[k],"fl")}
+const nd=(k,n,sub)=>`<g class="nd"><circle cx="${N[k][0]}" cy="${N[k][1]}" r="64"/><text x="${N[k][0]}" y="${N[k][1]-4}" class="nn">${n}</text><text x="${N[k][0]}" y="${N[k][1]+20}" class="ns">${sub}</text></g>`;
+s+=nd("p","President","2 · 3 slots")+nd("s","Speaker","2 · +2 if impeach")+nd("g","General","4 · 2 slots");
+const chip=(x,y,t,c)=>`<g class="chip ${c||""}"><rect x="${x}" y="${y}" width="${t.length*9+22}" height="34" rx="17"/><text x="${x+11}" y="${y+23}">${t}</text></g>`;
+s+=chip(105,200,"Fane · mine")+chip(105,240,"Wren · Amnesty")+chip(330,200,"Ambassador · Treaty")+chip(330,240,"Archbishop · Church")+chip(205,383,"Kettle · Elections");
+for(const f of FA)s+=chip(f[1][0],f[1][1],f[0],"fa");
+T.innerHTML=s;
+}
+/* walkthrough */
+{
+const PH=["14:30 Opening","16:00","18:00","20:00","Seal"];
+const W={
+P:["I have the widest menu and everyone knows I can promise 3. Four groups want me: let them bid. Real worry: the Senate. Who holds \"dying\"? Me and the Archbishop.","Treaty or Amnesty? The Ambassador's 3 are visible and certain; Wren's 3 are hidden, and I don't know who Wren is. Treaty. Church lands for the Archbishop keeps \"dying\" quiet and his vote no.","Fane is the swing: the Speaker offers the same mine, and Fane's vote decides impeachment. She gets the mine as my third promise. The free agents come to me: the Director hates the Speaker, the Editor and Pim hate the General.","Generosity or Dissolve? If Fane and the Archbishop vote no, impeachment can't pass anyway. Generosity.","Generosity: Treaty, Church lands, the mine. Backs himself."],
+S:["Everyone knows I want impeachment. I need 2 of Kettle, Fane, the Archbishop. He leans to the President (I can't offer Church lands). So: Kettle and Fane, and my menu covers both.","The President offers Fane the same mine. My pitch: \"With him you only get the mine if he survives. With me, we decide the night.\" The General courts Kettle with Elections.","Amnesty for Wren's 3? Then whom do I drop, Kettle or Fane? Plan B: get \"dying\" from the Archbishop, then Kettle alone is enough. But I can't give him what he wants.","If Fane stays with the President, impeachment is dead. My only hope: Kettle, and a leak.","Elections + the mine. Bodyguard (no \"dying\" to leak). Votes yes."],
+G:["Everyone knows I'm the strongest single power and can March. A target and a prize. I need 2 of the Ambassador, the Archbishop, Kettle; the first two are also courted by the President.","The President can take both of them, plus a third. I only have 2 slots. I must make the Treaty worth more with me: \"He may be impeached; I won't be.\"","Kettle: the Speaker offers Elections too. Who holds Hollow Ford? The Director. He's the only free agent who can back me, so keep him sweet.","If the President keeps the Ambassador, I'm at 4 + Kettle 3 = 7. My only path: impeachment removes the President and my March keeps his Guard from the Speaker.","Treaty + Elections. March. Backs himself."]};
+$("#walktab").innerHTML=`<thead><tr><th></th><th>President</th><th>Speaker</th><th>General</th></tr></thead><tbody>`+PH.map((p,i)=>`<tr><th>${p}</th><td>${esc(W.P[i])}</td><td>${esc(W.S[i])}</td><td>${esc(W.G[i])}</td></tr>`).join("")+"</tbody>";
+const WB=[["President",14,"var(--red)","2 + Ambassador 3 + Archbishop 2 + Fane 1 + Fund 2 + Director 2 + Editor 1 + Pim 1"],["General",7,"var(--green)","4 + Kettle 1 + Rally 2"],["Speaker",2,"#e9b8c8","2 (Fane and the Archbishop went to the President, Kettle to the General)"]];
+$("#wbars").innerHTML=WB.map(b=>`<div class="bar"><div>${b[0]}</div><div class="t" style="width:${b[1]/14*100}%;background:${b[2]}">${b[1]}</div><div class="sub">${esc(b[3])}</div></div>`).join("");
+const F=[
+["The President is still the favourite","4 suitors for 3 slots (Generosity), and all three free agents can back him: the Director is against the Speaker, the Editor and Pim against the General."],
+["Impeachment cancels itself","The two senators who decide it (Fane, the Archbishop) are the same people the President buys with his promises."],
+["The General has the fewest friends","Every supporter he can win is also courted by the President, and only one free agent (the Director) can back him."],
+["The Speaker hangs on Fane alone","Without Fane, no impeachment and no majority."],
+["Conditional strength works, but doesn't stop the bloc","Lying now costs strength, but the President can afford to keep 3 promises honestly."]];
+$("#findlist").innerHTML=F.map(f=>`<div><b>${esc(f[0])}</b><p>${esc(f[1])}</p></div>`).join("");
+const FX=[
+["a","Balance the menus","Every claimant gets exactly 3 promises on the menu and 2 slots. Generosity becomes hidden, or costs something.","Takes away the President's structural lead."],
+["b","Spread the free agents","Each claimant gets one free agent who leans to them. Started: the Editor now works against the Director's side (see Press vs. police).","The General gets friends; the President loses his safe swing votes."],
+["c","The Senate as the Speaker's arena","Swing senators' promises aren't on the President's menu (e.g. the mine only from the Speaker or the General), so he can't simply buy the votes that decide his own impeachment.","Impeachment becomes a real threat again."],
+["d","A reason to break a winning bloc","A shared win is worth less, or a cabinet of 3. Only if a–c aren't enough.","Caps the bloc directly."]];
+$("#fixlist").innerHTML=FX.map(f=>`<div class="card"><span class="k">${f[0]}</span><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p><div class="meta"><b>Effect:</b> ${esc(f[3])}</div></div>`).join("");
+const AB=[
+{n:"President Dimas",pas:"Strength 2 (the Guard), public. If he's impeached, the Guard goes to the Speaker; if the Army marches, it counts for nobody. Promises: Treaty, Amnesty, the mine, Church lands; 2, or 3 with Generosity; never Treaty with Amnesty.",a:[["Generosity","Envelope","Write 3 promises instead of 2. If Pim spills wine on it, only the first 2 count.","public"],["Decree","Step 4","The Guard arrests one guest: they back nobody and don't vote. Fails if the Army marches; protected guests are safe.","hidden"],["Dissolve (new)","Step 7","Impeachment needs one more yes vote: 4 instead of 3, or 3 instead of 2 if \"dying\" is out. A unanimous Senate still wins. (My reading of your idea: confirm.)","hidden"]]},
+{n:"Speaker Orsen",pas:"Strength 2, Senate seat. If impeachment passes, the Guard's 2 is hers (unless the Army marched): public. Promises: Elections, Amnesty, the mine.",a:[["Leak","Step 6","Publish one secret from her phone (\"dying\" would lower the votes needed).","hidden"],["Bodyguard","Step 2","She can't be arrested or killed tonight.","hidden"]]},
+{n:"General Varro",pas:"Strength 4 (the Army), public. Promises: Treaty, Elections, Church lands.",a:[["March","Step 4","Only if he backs himself: the Guard counts for nobody (even after impeachment) and the Decree fails.","public"],["Seize the radio","Step 6","Nothing is published tonight; his Army counts 3 instead of 4.","hidden"],["Close the bridge","Step 8","Everything behind Karst counts 0.","hidden"]]}];
+$("#ab3").innerHTML=AB.map(c=>`<article class="abc"><h3>${esc(c.n)}</h3><p class="pas">${esc(c.pas)}</p>${c.a.map(a=>`<div class="ab"><div><b>${esc(a[0])}</b><span class="when">${esc(a[1])}</span><span class="pv ${a[3]}">${a[3]}</span></div><p>${esc(a[2])}</p></div>`).join("")}</article>`).join("");
+}
+{
+const K=[["Ambassador","3","General, Director"],["Archbishop","2","President, General"],["Director","2","President, Speaker"],["Kettle","1 + Rally 2","Speaker, Fane"],["Fane","1 + Fund 2","Kettle, Speaker"],["Editor","1 + Broadcast 2","Pim, Ambassador"],["Pim","1","Editor, Director"]];
+$("#knows").innerHTML='<thead><tr><th>Guest</th><th>Strength</th><th>Known at the start by</th></tr></thead><tbody>'+K.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join("")+'<tr><td>The claimants know</td><td></td><td>President 2 · Speaker 3 · General 2</td></tr></tbody>';
+}
+{
+const E=[["E1: Only against the Director","You win if the Director didn't stand behind the ruler. Simple and easy to check at dawn.",""],["E2: Press plus enemy","You win if your own Publish went out and the Director didn't stand behind the ruler. Keeps the newspaper fantasy and gives a clear check (your own publication, not anyone's).","rec"],["E3: Expose the Director","You win if a secret about the Director or his ally is published. Most press-like, but harder to check, and closer to the old problem.",""]];
+$("#egoal").innerHTML=E.map(o=>`<div class="opt ${o[2]}"><b>${esc(o[0])}.</b> ${esc(o[1])}</div>`).join("");
+}
+{
+const TR=[
+{t:"Tree A: the President goes big",s:["The President uses Generosity: Treaty, Church lands, the mine. Behind him: the Ambassador, the Archbishop, Fane, the Director, Pim.","Generosity uses his night action, so no Dissolve.","The General Shows \"dying\" to the Editor (who wants the Director's side to lose). The Editor prints it: 2 yes votes are now enough.","The Speaker and Kettle vote yes (Kettle backs the General, but votes are free). Impeached.","His whole bloc counts for nobody. The General Marches, so the Guard goes to nobody."],r:"The General rules with 7 (4 + Kettle 3). Winners: General, Kettle, Editor. The six in the bloc all lose.",c:"win-g"},
+{t:"Tree B1: the President plays safe",s:["Dissolve, only 2 promises: Treaty and Church lands. The President has 10 (with the Director and Pim).","Fane goes to the Speaker for the mine, Kettle too for Elections: the Speaker has 9 (with the Editor).","Yes votes: the Speaker, Kettle, Fane. Dissolve means 4 are needed, or 3 if \"dying\" is out.","The General decides: if he leaks \"dying\", it passes and the Speaker rules; if not, the President rules."],r:"The General, with 4 and no supporters, picks the winner: kingmaking. Bad.",c:"warn"},
+{t:"Tree B2: the General fights back",s:["Same as B1, but the General writes Elections and wins Kettle back: the General 7, the Speaker 6.","Kettle still votes yes. The Speaker, Kettle and Fane = 3, and \"dying\" is out: impeached.","The Guard would go to the Speaker (8), so the General Marches: the Guard counts for nobody."],r:"The General rules with 7 against the Speaker's 6. A real three-way fight, decided by Kettle and the March.",c:"win-g"}];
+$("#treelist").innerHTML=TR.map(t=>`<div class="tree ${t.c}"><h3>${esc(t.t)}</h3><ol>${t.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="res">${esc(t.r)}</p></div>`).join("");
+const PQ=[
+{t:"1. Who holds \"The President is dying\"?",w:"In v6.1 only the President and the Archbishop, so it never comes out and impeachment stays unlikely.",o:[["The challengers' side","The General (army doctors) and Pim (the waiter sees the pills). The General can pass it to the Editor or the Speaker; Pim can print it himself.","rec"],["Keep as is","The President and the Archbishop.",""]]},
+{t:"2. Wren against the big bloc",w:"Your idea: if everyone is behind the President, one knife ends it. The Front must gain from that, and a few people must know.",o:[["W1: The mountains rise","If the President is killed, the Front's 3 count double tonight. A huge bloc around him becomes a gift for Wren. Written on Wren's card and known by one or two others.","rec"],["W2: Wren can't win with the President","Simple, but then Wren obviously deals only with the Speaker.",""],["W3: Amnesty not on the President's menu","The old regime hunted the Front. Wren chooses between the two challengers, which isn't obvious.",""]]},
+{t:"3. The Speaker and the Ambassador",w:"The Ambassador is the strongest supporter (3), and the Speaker can't reach him at all.",o:[["Treaty onto the Speaker's menu","She secretly took Karst money, so Karst would trust her. Treaty moves from the President to the Speaker (see the sketch below).","rec"],["A reason against the President","The Ambassador gets a goal or secret that makes the President a bad partner (e.g. Karst wants the old man gone).",""]]}];
+$("#pq").innerHTML=PQ.map(d=>`<div class="d"><div><h3>${esc(d.t)}</h3><p class="why">${esc(d.w)}</p></div><div class="opts">${d.o.map(o=>`<div class="opt ${o[2]}"><b>${esc(o[0])}.</b> ${esc(o[1])}</div>`).join("")}</div></div>`).join("");
+const MS=[["Treaty","Ambassador 3",0,1,1],["Amnesty","Wren 3",1,1,0],["Church lands","Archbishop 2",1,0,1],["The mine","Fane 1 + Fund 2",1,1,0],["Elections","Kettle 1 + Rally 2",0,0,1]];
+$("#menusk").innerHTML='<thead><tr><th>Promise</th><th>Supporter</th><th>President</th><th>Speaker</th><th>General</th></tr></thead><tbody>'+MS.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td>${[m[2],m[3],m[4]].map(x=>`<td>${x?'<span class="y">yes</span>':''}</td>`).join("")}</tr>`).join("")+'<tr><td>Menu</td><td></td><td>3 (writes all 3 with Generosity)</td><td>3, writes 2</td><td>3, writes 2</td></tr></tbody>';
+const PB=[["President",10,"var(--red)","2 + Wren 3 + Archbishop 2 + Fane 3 (Generosity)"],["General",10,"var(--green)","4 + Ambassador 3 + Kettle 3"],["Speaker",8,"#e9b8c8","2 + Ambassador 3 + Fane 3, +2 if impeachment"]];
+$("#potbars").innerHTML=PB.map(b=>`<div class="bar"><div>${b[0]}</div><div class="t" style="width:${b[1]/10*100}%;background:${b[2]}">${b[1]}</div><div class="sub">${esc(b[3])}</div></div>`).join("");
+}
+}
+</script>
+</body>
+</html>

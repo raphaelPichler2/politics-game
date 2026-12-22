@@ -1,0 +1,12 @@
+# Inbox after round 1 (General Varro)
+
+- **Public, from President Dimas:** Friends, the Palace keeps its word: Treaty and Church lands are guaranteed in my envelope, nobody else can offer both. I also have one extra promise to give, Elections or the mine. It goes to whichever of Senator Kettle or Madame Fane commits to me first and votes NO on impeachment. Remember: ties go to the Palace. Stability, not adventure.
+- **Senator Kettle to you:** General, Kettle here. Plain offer: promise Elections and I back you with my seat plus Rally (+2). That's 4+3 = 7 before anyone else. I hear the mountains are tired too; a General who writes Amnesty might find the Front's 3 on his side as well. Elections + Amnesty, and you rule at dawn without needing the Church or the mine. Interested?
+- **An anonymous Front letter (from Commander Wren):** The Front speaks. General, write Amnesty into your envelope and the Front's 3 march with you. Keep Treaty out of it. Answer if you accept. (You may answer Wren anonymously with `wrenReply`.)
+- **Archbishop Casimir to you:** General, the Church is pragmatic. If you write Church lands into your envelope, my strength (it is not small) and my blessing could go to the Army. Tell me your second promise and who else stands with you. And: what do you know of Wren? I trade clues honestly.
+- **Madame Fane to you:** General, let's be practical. The mine keeps running whoever rules, and I would rather it ran under you. Put 'the mine' in your envelope and you get my 1 plus my Fund (+2). I can also bring more weight than people think; Kettle listens to me. Tell me your second promise and who else you're counting on.
+- **Director Halloran to you:** General. The Grey House keeps files, and one of them carries your name and a ford. It stays in my drawer, and my strength (3, as it happens) stands behind you at midnight. Only one condition: the Speaker must never rule. She'd close my house and hang your officers. Who is she courting among the senators? Tell me and we both sleep easier.
+- **Public, from Pim:** Pim here, just the waiter, and no, I'm not Wren. Everyone knows what I want: Hollow Ford in print. Whoever holds that file, find me. I carry trays, and I also carry files worth trading. Good ones.
+
+Your app now holds: dying ("The President is dying"); brother ("Pim's brother died at Hollow Ford"); str_ambassador ("Fact: the Ambassador's strength is 3").
+

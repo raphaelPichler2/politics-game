@@ -1,0 +1,56 @@
+{
+  "wren": "editor",
+  "apps": {
+    "president": [
+      "dying",
+      "daughter"
+    ],
+    "speaker": [
+      "karstmoney",
+      "mine"
+    ],
+    "kettle": [
+      "debt",
+      "mine"
+    ],
+    "general": [
+      "hollowford",
+      "brother"
+    ],
+    "ambassador": [
+      "payroll",
+      "husband"
+    ],
+    "archbishop": [
+      "dying",
+      "daughter"
+    ],
+    "fane": [
+      "mine",
+      "debt"
+    ],
+    "editor": [
+      "husband",
+      "payroll",
+      "karstmoney"
+    ],
+    "director": [
+      "payroll",
+      "hollowford",
+      "karstmoney"
+    ],
+    "pim": [
+      "brother",
+      "husband",
+      "payroll"
+    ]
+  },
+  "used": {
+    "archbishop": true,
+    "editor": true,
+    "director": true,
+    "pim": true
+  },
+  "letters": 3,
+  "round": 5
+}

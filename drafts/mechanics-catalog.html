@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball mechanics catalog</title>
+<meta name="claude:search" content="A design catalog of game mechanics for a social strategy party game, stripped of story. It lists the exact rules of the current version, new building blocks with exact rules, the incentives each one creates, real-world historical parallels and which blocks combine well. Dark ballroom styling with a clickable incentive matrix, filterable cards and ruled tables, like a designer's reference sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--line:#3d313c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:24px}
+p{max-width:70ch}
+a{color:var(--frost)}
+.dim{color:var(--dim)}
+.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;padding-bottom:4px;margin:18px 0 0}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:linear-gradient(180deg,#1d1520,#141015);border-bottom:1px solid var(--line)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.finding{font-size:19px;border-left:3px solid var(--red);padding-left:14px;margin:18px 0}
+.finding b{color:#fff}
+/* matrix */
+.matrix{border-collapse:collapse;width:100%;font-size:14px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:center}
+.matrix th:first-child,.matrix td:first-child{text-align:left;padding-left:0}
+.matrix thead th{font-weight:600;color:var(--dim);vertical-align:bottom}
+.matrix thead button{all:unset;cursor:pointer;display:block;padding:6px 2px;border-radius:6px;writing-mode:vertical-rl;transform:rotate(180deg);min-height:92px;margin:auto}
+.matrix thead button:focus-visible{outline:2px solid var(--frost)}
+.matrix thead button[aria-pressed=true]{color:#fff;background:var(--panel2)}
+.matrix th.anti button{color:var(--red)}
+.matrix tbody tr{cursor:pointer}
+.matrix tbody tr:hover td{background:var(--panel)}
+.matrix tr.today td{background:#2a1a20;font-weight:700}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:middle}
+.d2{background:var(--frost)}
+.d1{border:2px solid var(--frost)}
+.gap{color:var(--red);font-weight:700}
+.matrix col.anti{background:rgba(224,40,63,.08)}
+.legendline{font-size:14px;color:var(--dim);margin-top:10px}
+/* levers */
+.levers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lever{background:var(--panel);padding:16px;border-radius:10px}
+.lever b{display:block;font-size:17px;margin-bottom:4px}
+.lever .why{font-size:14px;color:var(--dim)}
+.lever.miss{outline:2px solid var(--red)}
+/* tables */
+table{border-collapse:collapse;width:100%}
+.tbl{margin:10px 0 30px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--dim);font-weight:600;font-size:14px}
+.tbl td:first-child{font-weight:600}
+.pill{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.ok{background:#2c3a22;color:#cfe0a6}
+.warn{background:#3d2a14;color:#f3c98c}
+.bad{background:#40161f;color:#ffb3bf}
+.diag{background:var(--panel2);border-radius:12px;padding:18px 20px;font-size:18px;margin:6px 0 10px}
+.diag b{color:var(--red)}
+/* cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.filters button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--frost);color:#141015;border-color:var(--frost)}
+.filters button:focus-visible{outline:2px solid #fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--panel);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:20px}
+.card.hit{box-shadow:0 0 0 2px var(--frost)}
+.card header{display:flex;gap:12px;align-items:baseline}
+.card .no{font-family:"Big Shoulders Display",sans-serif;font-size:30px;color:var(--red);line-height:1}
+.card h3{margin:0}
+.skins{font-size:14px;color:var(--dim);font-style:italic}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-size:13px;color:var(--dim);font-weight:600}
+.card dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--frost)}
+.chip.s{background:var(--frost);color:#141015}
+.real{background:#2a2016;border-radius:10px;padding:12px 14px;margin-top:auto}
+.real h4{margin:0 0 6px;font-size:14px;color:var(--gold)}
+.real p{margin:0 0 6px;font-size:15px}
+.real p:last-child{margin:0}
+.real b{color:#f3d7ae}
+.user{font-size:13px;color:var(--gold)}
+/* bundles */
+.bundles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.bundle{border-top:3px solid var(--frost);background:var(--panel);padding:16px;border-radius:0 0 12px 12px}
+.bundle .chips{margin:8px 0}
+.clash li{margin-bottom:8px}
+.parked{background:var(--panel);border-radius:12px;padding:14px 18px}
+/* history */
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.h{background:#2a2016;border-radius:10px;padding:14px}
+.h .for{font-size:13px;color:var(--gold);font-weight:600}
+.h b{display:block;margin:2px 0 4px;color:#f3d7ae}
+.h p{margin:0;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <h1>Mechanics catalog</h1>
+    <p class="dim">The Winter Ball with the story stripped off: every rule as a building block, what choice it creates, what it makes players want, and where history already played it. Nothing on this page is decided.</p>
+    <p class="finding"><b>The gap:</b> v6.1 has no rule that rewards staying out of the big bloc. That is why 6 of 10 won in live game 2. Most new blocks below aim at that gap (the red column).</p>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#levers">Incentives</a><a href="#today">v6.1 today</a><a href="#blocks">New blocks</a><a href="#bundles">What fits</a><a href="#history">More history</a>
+    </nav>
+  </div>
+  <div>
+    <div class="scroll"><table class="matrix" id="matrix" aria-label="Which block pulls which incentive"></table></div>
+    <p class="legendline"><span class="dot d2"></span> strong &nbsp; <span class="dot d1"></span> some. Click a column to filter the cards, a row to jump to a block.</p>
+  </div>
+</div>
+</header>
+
+<section class="band" id="levers">
+<div class="wrap">
+  <h2>Eight incentives we want</h2>
+  <p class="dim">Every mechanic should pull at least one. They come straight from your constraints.</p>
+  <div class="levers" id="leverlist"></div>
+</div>
+</section>
+
+<section class="band" id="today" style="background:#181218">
+<div class="wrap">
+  <h2>What v6.1 contains, exactly</h2>
+  <p class="dim">Source of truth: the v6.1 rules and the engine. Status comes from the two live games and 15,000 simulated games.</p>
+
+  <h3>Core</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Block</th><th>Exact rule</th><th>Choice it creates</th><th>Status</th></tr></thead><tbody>
+  <tr><td>Strength and backing</td><td>Fixed strength: General 4, Ambassador 3, President, Speaker, Archbishop, Director 2, everyone else 1. The envelope names one of 5 powers; your strength is added there.</td><td>Whom to back</td><td><span class="pill warn">drives bandwagons</span></td></tr>
+  <tr><td>Claimants</td><td>President, Speaker, General, Karst (via the Ambassador), the Front (via hidden Wren). Most strength rules. Ties: President, Speaker, General, Karst, Front. Arrested, killed, impeached or unmasked claimants can't rule; strength behind them counts for nobody.</td><td>—</td><td><span class="pill warn">Karst never ruled live</span></td></tr>
+  <tr><td>Promise menus</td><td>President, Speaker, General each write exactly 2 promises (President 3 with Generosity) from their menu. Each of the 5 promises is on exactly 2 menus: Treaty (P, G), Amnesty (P, S), Elections (S, G), the mine (P, S), Church lands (P, G). Never Treaty and Amnesty together. Only the ruler's promises count. Sealed: saying ≠ writing.</td><td>Which 2 of 3–4; whom to lie to</td><td><span class="pill ok">strong</span></td></tr>
+  <tr><td>"Stood behind the ruler"</td><td>You backed the ruling power and weren't arrested or killed. Most small goals need it.</td><td>—</td><td><span class="pill bad">main cause of the 6 winners</span></td></tr>
+  <tr><td>Day, seal, night</td><td>Day: talk, Show, day abilities once. 21:00 everyone seals at once. Night: 10 steps in order; if you're out before your step, your action fails. Arrests and the March happen together.</td><td>When to commit</td><td><span class="pill ok">works</span></td></tr>
+  </tbody></table></div>
+
+  <h3>Information</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Block</th><th>Exact rule</th><th>Choice it creates</th><th>Status</th></tr></thead><tbody>
+  <tr><td>Secrets</td><td>Title, who it's about, and an effect if published. Each starts in 2–3 apps. Everything in an app is genuine. Only publishing triggers the effect.</td><td>Whom to tell, when to publish</td><td><span class="pill warn">3 of 10 never mattered</span></td></tr>
+  <tr><td>Show</td><td>Any time, privately: copy a secret from your app into someone else's. Free, unlimited, you keep it.</td><td>Whom to give it</td><td><span class="pill warn">too cheap: secrets spread</span></td></tr>
+  <tr><td>Publish actions</td><td>Leak (Speaker), Expose (Ambassador), Publish (Editor; goes out even if he's arrested or killed), Slip a note (Pim). Must be in your app. Blocked by Seize the radio (all) or Burn a file (one).</td><td>Which secret</td><td><span class="pill ok">works</span></td></tr>
+  <tr><td>Learn by day</td><td>Open a file (Director): any guest's own secret. Dig (Editor), Confession (Archbishop): one guest's own secret, not the 5 big roles. Service corridor (Pim): titles of everything in one app.</td><td>Whom to probe</td><td><span class="pill warn">one obvious target each</span></td></tr>
+  <tr><td>Hidden identity</td><td>Wren is secretly one of 4 covers. The Director and the Archbishop each know one innocent cover. Clues can be said, never Shown.</td><td>Whom to trust</td><td><span class="pill bad">too easy: 50/50 after 2 clues</span></td></tr>
+  <tr><td>Anonymous channel</td><td>Wren: up to 3 anonymous messages by day; recipients may answer anonymously.</td><td>Whom to contact</td><td><span class="pill warn">too few</span></td></tr>
+  <tr><td>Accuse</td><td>The Archbishop names a guest. Right: he wins, Wren loses; unless Wren hid, the Front can't rule. Wrong: nothing.</td><td>Whom to name</td><td><span class="pill bad">costs nothing</span></td></tr>
+  </tbody></table></div>
+
+  <h3>Night actions by function</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Function</th><th>Actions and exact effect</th><th>Counter</th><th>Status</th></tr></thead><tbody>
+  <tr><td>Block</td><td>Spill the wine (Pim, step 1): one guest's night action fails; strength and vote still count. On Generosity only 2 promises count.</td><td>none</td><td><span class="pill ok">works</span></td></tr>
+  <tr><td>Protect</td><td>Sanctuary (Archbishop), Extract (Ambassador): one guest, self allowed, can't be arrested or killed. Bodyguard (Speaker): self. Hide (Wren): can't be arrested; a named Wren still loses.</td><td>wine</td><td><span class="pill warn">Sanctuary weak in sim</span></td></tr>
+  <tr><td>Remove</td><td>Decree (President, step 4; fails if the Army marches), Arrest (Director, step 4): arrested guests back nobody and don't vote. Strike (Wren, step 5): kill; killed guests also lose.</td><td>protection</td><td><span class="pill ok">works</span></td></tr>
+  <tr><td>Boost</td><td>Rally (Kettle), Fund (Fane), Broadcast (Editor): +2 where you back. Invade (Ambassador, backing Karst): +3. Generosity: a third promise.</td><td>a matching secret</td><td><span class="pill ok">works</span></td></tr>
+  <tr><td>Redirect</td><td>Call in the debt (Fane): Kettle's strength and Rally go where Fane backs. Payroll secret: the Director's strength counts for Karst.</td><td>wine</td><td><span class="pill ok">works</span></td></tr>
+  <tr><td>Nullify</td><td>March (General, backing himself): the Guard's 2 counts for nobody, Decree fails. Close the bridge: Karst counts 0. Seize the radio: nothing is published, Army counts 3. Burn a file: one secret can't be published.</td><td>wine</td><td><span class="pill bad">Bridge and Radio dead</span></td></tr>
+  <tr><td>Veto</td><td>Dissolve (President), Filibuster (Kettle): no impeachment vote.</td><td><b>none</b></td><td><span class="pill bad">no counter; Filibuster redundant</span></td></tr>
+  <tr><td>Vote</td><td>Impeachment (step 7): Speaker, Kettle, Archbishop, Fane vote. 3 yes (2 if "dying" is out). Absent = no. If it passes, the President can't rule and his Guard's 2 goes to the Speaker, unless the Army marched.</td><td>Dissolve, Filibuster</td><td><span class="pill warn">wiped by Dissolve</span></td></tr>
+  </tbody></table></div>
+
+  <h3>The 5 kinds of secret effect</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Kind</th><th>Secrets with exactly this effect</th><th>Mattered?</th></tr></thead><tbody>
+  <tr><td>Change a threshold</td><td>The President is dying: impeachment needs 2 yes instead of 3</td><td><span class="pill ok">sometimes</span></td></tr>
+  <tr><td>Ban a backing</td><td>Karst money: Kettle's and the Archbishop's strength (and Rally) can't go to the Speaker. Daughter: the Archbishop's strength can't go to Karst or the General</td><td><span class="pill warn">daughter never</span></td></tr>
+  <tr><td>Cut strength</td><td>Hollow Ford: Army 4 → 2, and the Archbishop and Pim can't back the General. Mine cover-up: Fane's strength, Fund and vote count 0</td><td><span class="pill ok">decided live 2</span></td></tr>
+  <tr><td>Redirect strength</td><td>Payroll: the Director's strength counts for Karst (and breaks his goal)</td><td><span class="pill bad">never</span></td></tr>
+  <tr><td>Cancel an action</td><td>Kettle owes Fane: Rally fails. Husband: Invasion fails. Morning Bell: Broadcast fails</td><td><span class="pill warn">rarely</span></td></tr>
+  </tbody></table></div>
+
+  <h3>The 6 kinds of goal</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Kind</th><th>Exact form</th><th>Who</th><th>Problem</th></tr></thead><tbody>
+  <tr><td>Rule</td><td>Your power rules at dawn</td><td>President, Speaker, General, Ambassador (Karst)</td><td></td></tr>
+  <tr><td>Contract</td><td>The ruler promised X and you stood behind the ruler</td><td>Kettle, Fane, Archbishop, Ambassador, Wren</td><td><span class="pill bad">pulls into the bloc</span></td></tr>
+  <tr><td>Event</td><td>Something happened, whoever did it</td><td>Editor, Pim</td><td><span class="pill bad">free riding</span></td></tr>
+  <tr><td>Negative</td><td>Something didn't happen</td><td>Director, Editor, Pim</td><td><span class="pill warn">General as scripted villain</span></td></tr>
+  <tr><td>Deduction</td><td>You guessed right</td><td>Archbishop</td><td><span class="pill warn">costless</span></td></tr>
+  <tr><td>Survival</td><td>Not arrested, killed or unmasked</td><td>Wren, Pim, everyone</td><td></td></tr>
+  </tbody></table></div>
+  <p class="diag"><b>Diagnosis:</b> contract, event and negative goals all point the same way, towards the favourite and against the General. No goal pays you for staying out.</p>
+</div>
+</section>
+
+<section class="band" id="blocks">
+<div class="wrap">
+  <h2>New building blocks</h2>
+  <p class="dim">Exact rules, so they could go straight into the engine. Each card ends with real history that already ran the same mechanism.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by incentive"></div>
+  <div class="cards" id="cards"></div>
+  <div class="parked" style="margin-top:22px">
+    <h3>Parked: conflicts with a standing rule</h3>
+    <p><b>Marriage as a bond</b> (two players write each other's name and share a win) is a pact keyword, which your round 3 rule forbids. It could only live as one role's goal ("the person you marry rules"), Habsburg style: <i>Bella gerant alii, tu felix Austria nube</i>, let others wage war, you, happy Austria, marry. <b>Hostages and oaths</b> were parked in round 2.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="bundles" style="background:#181218">
+<div class="wrap">
+  <h2>What fits together</h2>
+  <div class="bundles" id="bundlelist"></div>
+  <h3 style="margin-top:34px">Clashes to watch</h3>
+  <ul class="clash">
+    <li><b>Conspiracy + Wren's Strike:</b> too many kills. Pick one, or raise the threshold to 3.</li>
+    <li><b>Forgery</b> makes every Show doubtful and slows the information trade. Maybe only at 12+ players.</li>
+    <li><b>Cabinet + many contract goals:</b> a lot to write for the ruler. Keep promises at 2.</li>
+    <li><b>Pivotal</b> needs a counting helper in the app, or nobody knows whether they're pivotal.</li>
+    <li><b>Attack/Fortify without an information layer</b> is a coin flip. It needs Supply, Early orders or a Scout.</li>
+  </ul>
+  <h3 style="margin-top:34px">Live game 2 problems, and blocks that address them</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Problem</th><th>Candidate blocks</th></tr></thead><tbody id="problems"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="history">
+<div class="wrap">
+  <h2>More history to steal from</h2>
+  <p class="dim">For rules we already have, and for the problems still open.</p>
+  <div class="hist" id="hist"></div>
+  <h3 style="margin-top:34px">Games worth studying for single mechanics</h3>
+  <p class="dim small">Only to borrow ideas at the level of a mechanism, not to copy a game.</p>
+  <div class="hist" id="games"></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Working document, round 7, 21 Dec 2026. Text version: design/13-mechanics-catalog.md. Ideas for roles and settings: design/12-ideas-pool.md.</div></footer>
+
+<script>
+{
+const L=[
+ ["COOP","Cooperation","You can't reach your goal alone; you need specific people.","alliances emerge, talking pays"],
+ ["PD","Prisoner's dilemma","Keeping a deal is good, breaking it is tempting.","pacts as PD, not oaths"],
+ ["INFO","Information","Information is valuable, tradeable, and can be faked.","asymmetric info, deduction"],
+ ["GUESS","Mind game","Reading people beats calculating.","randomness that feels like choice"],
+ ["ANTI","Anti-bloc","Joining the biggest bloc is not automatically safe.","most friends must not win"],
+ ["PATH","Path for all","Everyone keeps a real path; losers don't pick the winner.","no kingmaking"],
+ ["DEF","Defence","You can protect yourself before being snaked.","round 5"],
+ ["TALK","Talk","Something you can only learn or arrange by talking.","party format"]];
+const today={COOP:2,PD:2,INFO:2,GUESS:1,ANTI:0,PATH:1,DEF:1,TALK:2};
+
+const B=[
+{n:"Attack / Fortify",skins:"two generals · General vs. the Front · admiral vs. smuggler",user:true,
+ rule:"2 fronts. The attacker writes Attack North or South; the defender writes Fortify North or South. Same front: attack repelled, defender +2, attacker −1. Different front: breakthrough, attacker +2 and takes that front's place, which has a fixed effect (port taken: Karst can't land; pass taken: the March can't be stopped).",
+ choice:"A 50/50 on its own, but information turns it into 100/0. Add one layer: Supply (the attack only counts if the Quartermaster supplies the same front, so he must be told and can sell it), Early orders (the attacker seals at 18:00 and a spy can read it), or a Scout who learns what the staff was told (which may be a planted lie).",
+ lv:{INFO:2,GUESS:2,TALK:2,PD:1},fixes:"General as scripted villain; Close the bridge does nothing",risks:"A small contest, but only one line in the envelope",
+ real:[["Operation Fortitude, 1944","The Allies invented a whole army under Patton so the Germans would fortify Calais instead of Normandy. German divisions waited at Calais for weeks after D-Day. That's the Scout with a planted lie."],
+       ["Midway, 1942","US codebreakers knew the target was called \"AF\" but not where it was. They let Midway radio that its water plant had failed, and Japan reported that AF was short of water. A small trick turned a guess into certainty."]]},
+{n:"Conspiracy",skins:"palace plot · the Ides · a board's vote of no confidence",
+ rule:"Anyone may write Conspire against X. If 2 or more did, X is killed in step 5 (unless protected). If exactly 1 did, that guest is caught and arrested.",
+ choice:"Commit or not. Your partner may back out and leave you hanging.",
+ lv:{COOP:2,PD:2,ANTI:2,TALK:2},fixes:"Small roles get a weapon against the favourite",risks:"More deaths; threshold 3 at 14+ players",
+ real:[["The Ides of March, 44 BC","More than 60 senators joined; each was meant to strike so that the guilt was shared. Safety in numbers is the threshold rule."],
+       ["The Pazzi conspiracy, Florence 1478","Giuliano de' Medici was killed at Mass, but Lorenzo escaped wounded. The conspirators were hanged within days. A half-successful plot is the worst outcome."],
+       ["20 July 1944","The bomb went off but Hitler survived, and wavering conspirators in Berlin hesitated. Those who had committed were executed. That's what a lone conspirator risks."]]},
+{n:"Succession",skins:"vice president · chief of staff · consigliere · adopted heir · first officer",
+ rule:"A Successor is tied to one claimant X. If X is out at the count (arrested, killed, impeached) and the Successor isn't, all strength behind X counts for the Successor, who rules in X's place; X's promises stay. Night actions: Guard (X can't be arrested or killed) or Open the door (X's protection fails). Goal: you rule as Successor (alone), or X rules and you stood behind X (shared).",
+ choice:"Stay loyal (safe, shared win) or betray (a solo win, but someone else must remove X).",
+ lv:{COOP:2,PD:2,ANTI:2},fixes:"Grand coalition; more players per faction",risks:"X needs some way to suspect it",
+ real:[["Sejanus, AD 31","Tiberius' guard prefect ran Rome while the emperor sat on Capri, until Tiberius read a letter to the Senate and had him executed. The over-mighty right hand."],
+       ["Caligula, AD 41","His own guard officers killed him and made his uncle Claudius emperor. The bodyguard decides."],
+       ["Beria, 1953","Stalin's most powerful deputy was arrested by the others within months of Stalin's death. The closest heir is the first target."]]},
+{n:"Cabinet",skins:"cabinet posts · the inner council · a seat at the table · the family",
+ rule:"The ruler's envelope names exactly 3 guests as cabinet. \"Stood behind the ruler\" now means: backed the ruler and is in the cabinet.",
+ choice:"The ruler promises seats to 5 people and writes 3. Backers decide whether they're the fourth wheel.",
+ lv:{ANTI:2,PD:2,TALK:2},fixes:"6 winners, directly",risks:"The ruler picks winners (but is a winner, so it isn't kingmaking)",
+ real:[["Riker's size principle, 1962","The political scientist William Riker argued that winning coalitions shrink to the minimum size, because every extra member dilutes the spoils."],
+       ["The Second Triumvirate, 43 BC","Octavian, Antony and Lepidus traded away each other's friends on the proscription lists; Antony got Cicero's head. Lepidus was later pushed out. Inner circles shrink."],
+       ["Selectorate theory","Bueno de Mesquita and Smith (The Dictator's Handbook): rulers stay in power by rewarding a small winning coalition with private goods, and dropping anyone not essential."]]},
+{n:"Pivotal",skins:"swing vote · mercenary captain · a banker who wants a debtor in power",
+ rule:"Goal: you stood behind the ruler and were pivotal: without your strength (and boost action) the ruler wouldn't have ruled. The engine computes it.",
+ choice:"You want a close win where you matter, not a landslide, so you back the side that needs you.",
+ lv:{ANTI:2,GUESS:2},fixes:"Bandwagon; Karst never ruling",risks:"Needs a counting helper in the app",
+ real:[["Bosworth, 1485","The Stanleys watched with their army until the end, then charged for Henry Tudor. Richard III died and Henry became king. The ultimate pivotal player."],
+       ["Warwick the Kingmaker, 1470","He put Edward IV on the throne, then switched sides and put Henry VI back on it. Switching is worth most when it decides the outcome."],
+       ["The FDP, 1982","Germany's small liberal party left Schmidt's government and made Kohl chancellor. A small party, decisive by its position."]]},
+{n:"Balance goal",skins:"a foreign power that wants a weak neighbour · arms dealer · the Church",
+ rule:"You win if the ruler's total exceeds the runner-up's by at most 2.",
+ choice:"Always help the underdog; hedge.",
+ lv:{ANTI:2,PATH:2},fixes:"Bandwagon; gives the losing side an ally",risks:"Swings outcomes, but they win or lose by it, so it isn't kingmaking",
+ real:[["Britain's balance of power","For centuries Britain backed whichever side on the continent was weaker, so no single power could dominate Europe."],
+       ["Richelieu, 1631","A Catholic cardinal paid Protestant Sweden to fight the Catholic Habsburgs, because a too-strong Habsburg was worse for France."]]},
+{n:"Blackmail",skins:"mafia boss · spymaster · the Director",
+ rule:"Night action Blackmail X with S (S is in your app and about X): at the count X's strength goes where you back, unless S was published by anyone this night.",
+ choice:"Blackmail or publish. Others decide whether to publish your secret to defuse it.",
+ lv:{INFO:2,PD:2},fixes:"Dead secrets gain a use; Editor and blackmailer become enemies",risks:"",
+ real:[["J. Edgar Hoover, FBI 1924–1972","His private files on politicians kept him in office under eight presidents. A secret is worth most while it stays unpublished."],
+       ["Fouché under Napoleon","The police minister kept files on everyone and survived every change of regime."]]},
+{n:"Dead man's switch",skins:"a letter at the lawyer's · a file with a friend",
+ rule:"At sealing everyone may name one secret from their app. If you're arrested or killed tonight, it's published in step 6 (radio and Burn still block it).",
+ choice:"Which secret, and whether to say so at the party.",
+ lv:{DEF:2,TALK:2,INFO:1},fixes:"Arrests are cheap; small players get a deterrent. Could be a rule for everyone",risks:"",
+ real:[["The WikiLeaks insurance file, 2010","An encrypted archive spread to thousands of people, with the key promised to come out if anything happened. Deterrence only works if people know about it."]]},
+{n:"Hideouts",skins:"safehouses · station sectors · palace boltholes",
+ rule:"Hide names one of 3 places (catacombs, lighthouse, embassy). Raid X (an arrest action) names a place; whoever hides there is arrested, Hide or not.",
+ choice:"A guess on both sides; whispers about places become information.",
+ lv:{INFO:2,GUESS:2},fixes:"Hide is safe; Wren too easy; the map gains positions that matter",risks:"",
+ real:[["Priest holes, England around 1600","Catholic priests hid in secret spaces built into country houses by the carpenter Nicholas Owen. Searchers sometimes stayed for days, guessing which wall was hollow."],
+       ["Charles II, 1651","After losing at Worcester he hid in an oak at Boscobel while soldiers searched below. Every hiding place is a bet."]]},
+{n:"Forgery",skins:"a forger · a disinformation office · an AI faking logs",
+ rule:"The Forger starts with 2 forged secrets (title and a fake effect) that look genuine in any app. A published forgery has no effect, and the publisher's own strength counts 0 tonight.",
+ choice:"Trust a Show, or verify it (two independent sources, the Service corridor).",
+ lv:{INFO:2,PD:2},fixes:"Show is too reliable and too cheap",risks:"Breaks \"everything in your app is genuine\"; must be on the Forger's card",
+ real:[["The Hitler diaries, 1983","Stern magazine bought and printed forged diaries; within two weeks they were exposed and its editors resigned. The publisher pays, as in this rule."],
+       ["The Zinoviev letter, 1924","A forged Soviet letter, printed by the Daily Mail four days before a British election."],
+       ["The Dreyfus affair","An officer forged a document to prop up the case against Dreyfus. When it was exposed in 1898, the whole case began to fall apart."]]},
+{n:"Money",skins:"bankers · merchants · oligarchs · a guild",
+ rule:"Real coins at the party. Each coin handed in with your envelope = +1 for the power you back (max 3). Starting coins: Banker 6, Oligarch 4, most 0–1. Coins change hands freely. Banker add-on: a loan is coins plus a signed debt note; night action Call in X makes X's coins count for the Banker's power.",
+ choice:"Pay first or deliver first; whom to fund.",
+ lv:{COOP:2,PD:2,TALK:2},fixes:"Small players have nothing to trade but their vote",risks:"Bookkeeping; the rich get richer, so a cap",
+ real:[["Charles V's election, 1519","The Habsburg bought the votes of the seven electors with about 850,000 florins, roughly two thirds of it lent by the Fugger bank. Money turned into votes through a banker."],
+       ["Bardi and Peruzzi, 1340s","Florence's biggest banks lent to Edward III; his default helped bring both down. A big enough debtor holds the banker hostage."]]},
+{n:"Switch",skins:"a trade route · a port · a dam · a hyperspace gate",
+ rule:"A public open/closed state. Open unless someone writes Blockade and nobody writes Escort. Some goals need it open (Merchant), some closed (Smuggler). It can also shift strength (closed: Invasion +1; open: Fund +1).",
+ choice:"A second axis beside \"who rules\".",
+ lv:{ANTI:2,COOP:2},fixes:"Grand coalition: the bloc has no shared position on the switch; it also gives the map meaning",risks:"",
+ real:[["Baptists and bootleggers","The economist Bruce Yandle's name for the odd alliance behind Prohibition: preachers wanted bars closed for moral reasons, smugglers for profit. One switch, a coalition across camps."],
+       ["The Sound Dues, 1429–1857","Denmark charged every ship passing the Øresund. Whoever holds the strait sets the toll, and every trading power had an opinion."]]},
+{n:"Early sealing",skins:"orders from the capital · march schedules · a courier",
+ rule:"Some roles seal at 18:00 instead of 21:00. Certain day abilities can read one line of an early envelope.",
+ choice:"Timing becomes a resource; spies pay off.",
+ lv:{INFO:2,TALK:2},fixes:"Gives spy roles a target",risks:"",
+ real:[["The Zimmermann telegram, 1917","Britain's Room 40 decoded Germany's secret offer to Mexico. Once published, it helped bring the US into the war. Orders sent early can be read."]]},
+{n:"Conditional line",skins:"sealed instructions to an aide",
+ rule:"One envelope line may read \"if [a public event from an earlier step], then A, else B\", for example: if the President is impeached, back the Speaker, else the General.",
+ choice:"Hedge instead of committing early.",
+ lv:{DEF:2,ANTI:1},fixes:"Less pressure to join the bloc early",risks:"Complexity; better as one role's special",
+ real:[["Letters of last resort","Each British prime minister hand-writes sealed orders for the nuclear submarine commanders, to be opened only if the government is gone."],
+       ["Talleyrand and Fouché, 1808","Two old enemies quietly agreed on a successor in case Napoleon died in Spain. Plans for \"if\" are how survivors survive."]]},
+{n:"Counter to Dissolve",skins:"Senate rules of order",
+ rule:"Option 1, Convene: if 4 yes votes are written, the vote happens even after Dissolve. Option 2: Filibuster becomes Point of order, and Dissolve fails.",
+ choice:"The President must weigh whether the Senate can override him.",
+ lv:{PATH:2},fixes:"Dissolve has no answer; Filibuster is dead",risks:"",
+ real:[["The Long Parliament, 1641","After years of Charles I dissolving it at will, Parliament passed an act saying it could only be dissolved with its own consent. That's the Convene rule."],
+       ["Moscow, 1993","Yeltsin dissolved parliament; parliament voted to remove him; the army settled it. A dissolution without a counter escalates."]]}
+];
+const BUN=[
+ ["Anti-bloc",[3,4,5],"Three different reasons not to join the landslide.","any"],
+ ["War",[0,12,10,8],"The front choice creates information that leaks through supply and spies.","Winter Ball, Caesar, sci-fi"],
+ ["Money",[10,11],"The route decides who earns; coins decide who's strong.","Medici, Habsburg, mafia"],
+ ["Intrigue",[2,1,7],"Betrayal from inside, with a deterrent against it.","Caesar, Medici, court"],
+ ["Information",[6,9,8],"Secrets become ambiguous: worth more unpublished, maybe fake.","Winter Ball, sci-fi station"]];
+const PR=[
+ ["1. Grand coalition, 6 winners",[3,4,5,2,11,1]],
+ ["2. General as scripted villain; Close the bridge useless",[0]],
+ ["3. Dissolve has no answer; Filibuster dead",[14]],
+ ["4. Free-rider goals (Editor, Pim, Accuse)",[6]],
+ ["5. Wren too easy to find",[8,9]],
+ ["6. Karst never rules",[4,5,0]],
+ ["7. Dead secrets",[6,7]]];
+const H=[
+ ["Promise menus","Sykes–Picot, McMahon and Balfour, 1915–17","In two years Britain promised the same lands to the Arabs, to France and to a Jewish homeland. Promises made in talk, different ones in writing."],
+ ["Impeachment","Andrew Johnson, 1868","The Senate was one vote short of removing him. One senator, Edmund Ross, voted to acquit. A single pivotal vote."],
+ ["Hidden identity","Kim Philby and the \"Third Man\"","For years Britain's intelligence service knew a Soviet mole was inside and suspected the wrong people. Philby fled to Moscow in 1963. Clues that cleared others made the hunt harder, not easier."],
+ ["Anonymous channel","Deep Throat, 1972–74","The FBI's number two fed the Watergate story to reporters through signals and car-park meetings. He was named only in 2005."],
+ ["Why the bloc isn't safe","Salami tactics","Hungary's communist leader Rákosi described taking power by slicing off allies one at a time. Stalin did the same: first with Zinoviev and Kamenev against Trotsky, then with Bukharin against them, then against Bukharin. A possible story event: the winning bloc purges its weakest member."],
+ ["Accuse with a cost","McCarthy, 1954","Years of accusations ended when the Senate censured him. A rule like \"a wrong accusation costs you 1 strength\" would add this."],
+ ["Switching sides","Talleyrand","He served the king, the Revolution, Napoleon and the king again, always leaving just before the fall. A role whose goal is to be on the winning side but never with the same person twice?"],
+ ["Debt as power","Cosimo de' Medici, 1434","Exiled from Florence, he came back a year later because too many people owed his bank money. A Banker whose debtors are themselves at risk."]];
+const G=[
+ ["Junta (1979)","A banana republic: president, secret police, coups, Swiss bank accounts. The closest thing in tone; good for money and coups."],
+ ["Republic of Rome (1990)","The Senate, factions and wars against outside powers. Shows how to nest Senate politics inside an external threat."],
+ ["Two Rooms and a Boom (2013)","A party game for 6 to 30 players with hidden roles and swapping hostages between rooms. Good model for scaling to big groups."],
+ ["Blood on the Clocktower (2022)","Hidden roles for up to 20, with a storyteller and partial information that combines. Good model for Wren clues and the story layer."],
+ ["Diplomacy (1959)","Simultaneous written orders and pure negotiation. The ancestor of our sealed envelope."],
+ ["Cosmic Encounter (1977)","Every player breaks a rule in their own way. The model for maximal asymmetry."]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dot=v=>v===2?'<span class="dot d2" title="strong"></span>':v===1?'<span class="dot d1" title="some"></span>':'';
+let filt=null;
+
+$("#matrix").innerHTML='<colgroup><col>'+L.map(l=>`<col${l[0]==="ANTI"?' class="anti"':''}>`).join('')+'</colgroup><thead><tr><th>Block</th>'+
+ L.map(l=>`<th class="${l[0]==="ANTI"?"anti":""}"><button type="button" data-l="${l[0]}" aria-pressed="false" title="${esc(l[2])}">${esc(l[1])}</button></th>`).join('')+'</tr></thead><tbody>'+
+ '<tr class="today"><td>v6.1 today</td>'+L.map(l=>`<td>${today[l[0]]?dot(today[l[0]]):'<span class="gap">none</span>'}</td>`).join('')+'</tr>'+
+ B.map((b,i)=>`<tr data-i="${i}"><td>${esc(b.n)}</td>`+L.map(l=>`<td>${dot(b.lv[l[0]]||0)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+
+$("#leverlist").innerHTML=L.map(l=>`<div class="lever${today[l[0]]?'':' miss'}"><b>${esc(l[1])}</b>${esc(l[2])}<div class="why">From: ${esc(l[3])}${today[l[0]]?'':' · missing in v6.1'}</div></div>`).join('');
+
+$("#filters").innerHTML='<button type="button" data-f="" aria-pressed="true">All</button>'+L.map(l=>`<button type="button" data-f="${l[0]}" aria-pressed="false">${esc(l[1])}</button>`).join('');
+
+$("#cards").innerHTML=B.map((b,i)=>`<article class="card" id="b${i+1}" data-i="${i}">
+<header><span class="no">B${i+1}</span><h3>${esc(b.n)}</h3></header>
+${b.user?'<div class="user">Your idea</div>':''}
+<div class="skins">${esc(b.skins)}</div>
+<div class="chips">${L.filter(l=>b.lv[l[0]]).map(l=>`<span class="chip${b.lv[l[0]]===2?' s':''}">${esc(l[1])}</span>`).join('')}</div>
+<dl><dt>Rule</dt><dd>${esc(b.rule)}</dd><dt>Choice</dt><dd>${esc(b.choice)}</dd><dt>Fixes</dt><dd>${esc(b.fixes)}</dd>${b.risks?`<dt>Risks</dt><dd>${esc(b.risks)}</dd>`:''}</dl>
+<div class="real"><h4>Where history ran it</h4>${b.real.map(r=>`<p><b>${esc(r[0])}.</b> ${esc(r[1])}</p>`).join('')}</div>
+</article>`).join('');
+
+const link=i=>`<a class="chip" href="#b${i+1}">B${i+1} ${esc(B[i].n)}</a>`;
+$("#bundlelist").innerHTML=BUN.map(x=>`<div class="bundle"><h3>${esc(x[0])}</h3><div class="chips">${x[1].map(link).join('')}</div><p>${esc(x[2])}</p><div class="dim small">Fits: ${esc(x[3])}</div></div>`).join('');
+$("#problems").innerHTML=PR.map(p=>`<tr><td>${esc(p[0])}</td><td><div class="chips">${p[1].map(link).join('')}</div></td></tr>`).join('');
+$("#hist").innerHTML=H.map(h=>`<div class="h"><div class="for">${esc(h[0])}</div><b>${esc(h[1])}</b><p>${esc(h[2])}</p></div>`).join('');
+$("#games").innerHTML=G.map(g=>`<div class="h"><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join('');
+
+function apply(f){
+  filt=f||null;
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.f||null)===filt)));
+  document.querySelectorAll("#matrix thead button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===filt)));
+  document.querySelectorAll("#cards .card").forEach(c=>{const b=B[c.dataset.i];c.hidden=!!filt&&!b.lv[filt]});
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b)apply(b.dataset.f)});
+$("#matrix").addEventListener("click",e=>{
+  const h=e.target.closest("thead button");
+  if(h){apply(filt===h.dataset.l?null:h.dataset.l);$("#blocks").scrollIntoView();return}
+  const r=e.target.closest("tbody tr[data-i]");
+  if(r){apply(null);const c=$("#b"+(+r.dataset.i+1));c.scrollIntoView();c.classList.add("hit");setTimeout(()=>c.classList.remove("hit"),1600)}
+});
+addEventListener("claude:export",e=>e.detail.setRows("#cards",B.map((b,i)=>({Block:`B${i+1} ${b.n}`,Lore:b.skins,Rule:b.rule,Choice:b.choice,Fixes:b.fixes,Risks:b.risks,Incentives:L.filter(l=>b.lv[l[0]]).map(l=>l[1]).join(", "),History:b.real.map(r=>r[0]+": "+r[1]).join(" | ")}))));
+}
+</script>
+</body>
+</html>

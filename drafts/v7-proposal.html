@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball v7 proposal</title>
+<meta name="claude:search" content="A worked-out design proposal for version 7 of a social strategy party game set at a winter ball. It compares two ways to build a three-way power struggle, plays out three nights with numbers, follows six players through their day, maps where they can lie, sketches how secrets work in the player app, and lists what stays open and what is dropped. Dark ballroom styling with diagrams, scenario cards and a phone mock-up, like a design pitch document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(44px,7vw,78px)}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px}
+p{max-width:70ch}
+a{color:var(--frost)}
+.dim{color:var(--dim)}
+.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 75% 10%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.12;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:20px 0}
+#tri{width:100%;height:auto;display:block}
+#tri .edge{stroke:var(--line);stroke-width:4}
+#tri .nd circle{fill:#2c1d27;stroke:var(--red);stroke-width:3}
+#tri .nd.p circle{stroke:var(--gold);stroke-width:4}
+#tri .nn{fill:#fff;font:700 22px "Libre Franklin",sans-serif;text-anchor:middle}
+#tri .ns{fill:var(--dim);font:16px "Libre Franklin",sans-serif;text-anchor:middle}
+#tri .chip rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#tri .chip text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#tri .box rect{stroke-width:2;rx:12}
+#tri .box.th rect{fill:#2a1519;stroke:var(--red)}
+#tri .box.sh rect{fill:#1f2a18;stroke:var(--green)}
+#tri .box text{font:16px "Libre Franklin",sans-serif;fill:var(--ink)}
+#tri .box .h{font-weight:700;font-size:17px}
+#tri .box.th .h{fill:#ff8a9b}
+#tri .box.sh .h{fill:#cfe0a6}
+.cap{font-size:14px;color:var(--dim);margin-top:8px}
+.cap b{color:var(--gold)}
+/* settled */
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin:14px 0}
+.set div{background:var(--panel);border-radius:12px;padding:14px 16px;border-left:3px solid var(--green)}
+.set div.new{border-left-color:var(--gold)}
+.set b{display:block;color:#fff;margin-bottom:2px}
+.set p{margin:0;font-size:15px}
+.set small{color:var(--gold);font-weight:700;font-size:13px}
+/* builds */
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.builds{grid-template-columns:minmax(0,1fr)}}
+.build{background:var(--panel);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;border-top:5px solid var(--line)}
+.build.rec{border-top-color:var(--gold);background:#251c1d}
+.build h3{margin:0;font-size:28px}
+.build .tag{font-size:13px;font-weight:700;color:var(--gold)}
+.build p{margin:0;font-size:15px}
+.verdict{background:var(--panel2);border-radius:8px;padding:10px 12px;font-weight:600;font-size:15px}
+.build.rec .verdict{background:#3a2a17;color:#f3d7ae}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:center;padding:7px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.y{color:var(--green);font-weight:700}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar .t{height:26px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+/* detail */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 28px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.three>div{background:var(--panel);border-radius:12px;padding:16px 18px}
+.three h3{font-size:22px}
+.three p,.three li{font-size:15px}
+.three ul{margin:0;padding-left:18px}
+.three li{margin-bottom:6px}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:900px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}
+.why.warn b{color:#ff8a9b}
+/* nights */
+.nights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:980px){.nights{grid-template-columns:minmax(0,1fr)}}
+.night{background:var(--panel);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--frost)}
+.night h3{margin:0;font-size:24px}
+.night ol{margin:0;padding-left:20px;font-size:15px}
+.night li{margin-bottom:6px}
+.night .res{margin-top:auto;background:var(--panel2);border-radius:8px;padding:10px 12px;font-size:15px}
+.night .res b{color:#fff}
+.night .feel{font-size:14px;color:var(--gold);font-style:italic}
+/* diaries */
+.diaries{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:18px;margin-top:16px}
+.diary{background:var(--paper);color:#241d1f;border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.diary h3{margin:0;color:#7a1324;font-size:27px}
+.diary .sub{font-size:14px;color:#6b5c60;margin-top:-6px}
+.diary dl{margin:0;display:grid;gap:7px}
+.diary dt{font-size:13px;font-weight:700;color:#7a1324}
+.diary dd{margin:0;font-size:15px}
+.diary .feel{margin-top:auto;background:#7a1324;color:#fff;border-radius:6px;padding:10px 12px;font-size:15px;font-style:italic}
+/* lies */
+.lies td,.lies th{text-align:left;vertical-align:top;padding:9px 10px;font-size:15px}
+/* app */
+.appgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start;margin-top:16px}
+@media(max-width:980px){.appgrid{grid-template-columns:minmax(0,1fr)}}
+.phone{max-width:320px;margin:0 auto;background:#0b090b;border-radius:38px;padding:13px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 2px #3a3036;width:100%}
+.screen{background:var(--paper);color:#241d1f;border-radius:26px;overflow:hidden;min-height:440px}
+.sbar{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:13px;color:#6b5c60}
+.tabs{display:flex;border-bottom:1px solid #d8cdbd;padding:0 8px}
+.tabs span{flex:1;text-align:center;font-size:13px;padding:8px 0;color:#6b5c60}
+.tabs span.on{color:#7a1324;font-weight:700;border-bottom:3px solid #7a1324}
+.file{margin:12px 14px;border:1px solid #d8cdbd;border-radius:10px;padding:10px 12px;background:#fff8ee}
+.file b{display:block;font-size:15px}
+.file small{display:block;font-size:13px;color:#6b5c60;line-height:1.35;margin-top:2px}
+.file .fx{color:#7a1324;font-weight:600}
+.file .src{font-size:12px;color:#8a7a7e;margin-top:4px}
+.ftag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;margin-top:4px}
+.ftag.s{background:#7a1324;color:#fff}
+.ftag.f{background:#e0d6c8;color:#3d3236}
+.sheet{margin:10px 14px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.sheet b{font-size:15px}
+.sheet .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sheet .pick span{font-size:13px;border:1px solid #d8cdbd;border-radius:999px;padding:4px 10px}
+.sheet .pick span.on{background:#7a1324;color:#fff;border-color:#7a1324}
+.sheet .btn{margin-top:10px;background:#7a1324;color:#fff;text-align:center;border-radius:999px;padding:8px;font-weight:700;font-size:14px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px}
+.rules b{color:#fff}
+/* open */
+.oc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:980px){.oc{grid-template-columns:minmax(0,1fr)}}
+.oc>div{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid}
+.oc .a{border-color:var(--gold)}.oc .o{border-color:var(--frost)}.oc .x{border-color:#6b5c60}
+.oc h3{font-size:22px}
+.oc ul{margin:0;padding-left:18px}
+.oc li{font-size:15px;margin-bottom:8px}
+.oc .x li{color:var(--dim)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:900px}
+.steps li{counter-increment:s;background:var(--panel);border-radius:10px;padding:12px 14px 12px 52px;position:relative;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#141015;font-weight:800;text-align:center;line-height:26px;font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.tbl td,.tbl th{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <div class="kicker">Winter Ball · v7 proposal · 22 Dec</div>
+    <h1>The cornered President</h1>
+    <p class="thesis">The old man starts with powerful friends and a Senate against him. The Speaker and the General are allies against him and rivals for the same three people. And somewhere in the room, the Front waits with a knife.</p>
+    <p class="dim">Worked out on my own after your last message: two ways to build the triangle, three nights played through with numbers, six players' days, where the lies are, how secrets work in the app, and what to keep or drop. Nothing here is decided until you say so.</p>
+    <nav class="scroll" aria-label="Chapters">
+      <a href="#settled">What's settled</a><a href="#builds">Two builds</a><a href="#build-b">Build B in detail</a><a href="#nights">Three nights</a><a href="#diaries">Six days</a><a href="#lies">Where the lies are</a><a href="#app">Secrets in the app</a><a href="#open">Keep, open, drop</a><a href="#next">Next</a>
+    </nav>
+  </div>
+  <div>
+    <svg id="tri" viewBox="0 0 600 560" role="img" aria-label="Build B: the President at the top with threats and shields, the Speaker and the General below, and the supporters they compete for"></svg>
+    <p class="cap"><b>Build B.</b> Supporters on a side can be won by either claimant at its ends. Between the Speaker and the General sit three: they're allies against the President and rivals for these people.</p>
+  </div>
+</div>
+</header>
+
+<section class="band alt" id="settled">
+<div class="wrap">
+  <h2>What's settled</h2>
+  <p class="dim">Everything you've decided so far, including your last message. Gold marks what's new today.</p>
+  <div class="set" id="setlist"></div>
+</div>
+</section>
+
+<section class="band" id="builds">
+<div class="wrap">
+  <h2>Two ways to build the triangle</h2>
+  <p>The menus decide who can win whom, and that decides everything else. I tried two builds. Both keep 5 promises, each on exactly 2 menus (Build B has one deliberate exception), conditional strength and the President's Generosity.</p>
+  <div class="builds">
+    <article class="build">
+      <div class="tag">Build A</div>
+      <h3>The strong incumbent</h3>
+      <p>The v6.1 menus, rebalanced: the Treaty moves to the Speaker. Generosity = a third promise from the President's own menu.</p>
+      <div class="scroll"><table class="tbl" id="mA"></table></div>
+      <div class="bars" id="pA"></div>
+      <p><b>How it feels:</b> the President is the obvious favourite from minute one. Fane, the Archbishop and Wren all default to him, so two of the four senators sit in his camp, and impeachment needs both "dying" and Kettle.</p>
+      <div class="verdict">Verdict: the big bloc forms again. Drop.</div>
+    </article>
+    <article class="build rec">
+      <div class="tag">Build B · recommended</div>
+      <h3>The cornered President</h3>
+      <p>The President offers only Treaty and Church lands. His Generosity is a third promise <b>from anyone's menu</b>: he can poach one supporter from a rival. The swing senators (Kettle, Fane) belong to the challengers' menus.</p>
+      <div class="scroll"><table class="tbl" id="mB"></table></div>
+      <div class="bars" id="pB"></div>
+      <p><b>How it feels:</b> the President has strong friends (Karst, the Church) but must buy a senator or survive the vote. The Speaker and the General need each other against him and fight over Wren, Kettle and Fane. Wren picks between two challengers, which isn't obvious.</p>
+      <div class="verdict">Verdict: three real camps, likely impeachment, and the Speaker can reach the Ambassador. Keep.</div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="build-b">
+<div class="wrap">
+  <h2>Build B in detail</h2>
+  <div class="three">
+    <div><h3>The President</h3><ul>
+      <li>Strength 2 (the Guard), public. Menu: Treaty, Church lands.</li>
+      <li><b>Generosity</b> (public): a third promise from <i>any</i> claimant's menu. Uses his night action.</li>
+      <li><b>Dissolve</b> (hidden): impeachment needs one more yes vote.</li>
+      <li><b>Decree</b> (hidden): the Guard arrests one guest.</li>
+      <li>Suitors: the Ambassador, the Archbishop, plus whoever he poaches.</li></ul></div>
+    <div><h3>The Speaker</h3><ul>
+      <li>Strength 2, Senate seat. Menu: Treaty, Amnesty, Elections, the mine (never Treaty with Amnesty).</li>
+      <li><b>Impeachment</b> (public): if it passes, the Guard's 2 moves from the President to her.</li>
+      <li><b>Leak</b>, <b>Bodyguard</b> (hidden).</li>
+      <li>Suitors: the Ambassador (vs. the President), Wren, Kettle, Fane (vs. the General).</li></ul></div>
+    <div><h3>The General</h3><ul>
+      <li>Strength 4 (the Army), public. Menu: Amnesty, Elections, the mine, Church lands.</li>
+      <li><b>March</b> (public): the Guard counts for nobody.</li>
+      <li>Holds <b>"The President is dying"</b> (with Pim).</li>
+      <li>Suitors: Wren, Kettle, Fane (vs. the Speaker), the Archbishop (vs. the President).</li></ul></div>
+  </div>
+
+  <div class="three">
+    <div><h3>The free agents</h3><ul>
+      <li><b>Director:</b> never the Speaker (she'd close the Grey House), so the President or the General.</li>
+      <li><b>Editor:</b> the Director's side must lose, and some secret must come out. He follows the Director, the other way.</li>
+      <li><b>Pim:</b> the General must pay for Hollow Ford, so the President or the Speaker.</li>
+      <li>They count wherever they stand, and they sell that.</li></ul></div>
+    <div><h3>The Front's coup</h3><ul>
+      <li>Wren gets Amnesty from the Speaker or the General, or goes alone.</li>
+      <li><b>The mountains rise:</b> if the President is killed, the Front's 3 count double tonight. With Wren's own guest that's up to 7, the number you called fair.</li>
+      <li><b>Civil war</b> (your rule): if the President was killed and the top two tie, nobody rules.</li>
+      <li>Only Wren's card says this; one other guest learns it during the day.</li></ul></div>
+    <div><h3>Threats and shields</h3><ul>
+      <li><b>Threats to the President:</b> impeachment (the Speaker and the Senate, made easier by "dying"), the March (the General), the knife (Wren).</li>
+      <li><b>His shields:</b> Dissolve (his own), Sanctuary (the Archbishop), Extract (the Ambassador), Burn a file against "dying" (the Director).</li>
+      <li>Every shield costs one of his allies their own night action. That's the price of being the favourite.</li></ul></div>
+  </div>
+
+  <div class="why"><b>Why Build B:</b> each camp gets a different weakness and a different weapon. The President has friends but no Senate. The Speaker has the Senate but the lowest strength. The General has the Army and the "dying" file, but every supporter he wants is also wanted by someone else. Nobody is the obvious place to be.</div>
+  <div class="why warn"><b>What Build B doesn't solve on its own:</b> if the President holds a five-person bloc together and all his shields work, he still wins (night 1 below). It's no longer automatic, since every member has a real alternative and his shields cost his allies their actions. Whether people defect we can only see in a playtest.</div>
+</div>
+</section>
+
+<section class="band" id="nights">
+<div class="wrap">
+  <h2>Three nights, played out</h2>
+  <p class="dim">Build B, v6.1 strengths: Ambassador 3, Archbishop 2, Director 2, Fane and Kettle 1 (+2 with Fund or Rally), Editor and Pim 1, the Front 3. Soft impeachment: the Guard moves from the President to the Speaker.</p>
+  <div class="nights" id="nightlist"></div>
+</div>
+</section>
+
+<section class="band alt" id="diaries">
+<div class="wrap">
+  <h2>Six players' day</h2>
+  <p class="dim">What each of them knows at the start, how they open, where they bluff, what they fear and what they decide at 21:00. Build B.</p>
+  <div class="diaries" id="diarylist"></div>
+</div>
+</section>
+
+<section class="band" id="lies">
+<div class="wrap">
+  <h2>Where the lies are</h2>
+  <p>You noticed there's little lying and hidden information. Build B plus your earlier decisions puts it in seven places:</p>
+  <div class="scroll"><table class="tbl lies" id="liestab"></table></div>
+  <div class="why"><b>The rule that keeps it fair:</b> anything said aloud can be a lie; anything Shown in the app is true. So the room's trust test is simple: "Show me the file." Refusing to Show is itself a tell.</div>
+</div>
+</section>
+
+<section class="band alt" id="app">
+<div class="wrap">
+  <h2>Secrets in the app</h2>
+  <p>You asked what exactly counts as a secret and how the app handles lying. Proposal: the app only ever holds <b>files</b>, and files are always true.</p>
+  <div class="appgrid">
+    <div class="phone" role="img" aria-label="App mock-up: the Files tab of the General">
+      <div class="screen">
+        <div class="sbar"><span>17:40</span><span>General Varro</span></div>
+        <div class="tabs"><span>Me</span><span>Guests</span><span class="on">Files</span><span>News</span></div>
+        <div class="file"><b>The President is dying</b><small>Doctor's letter, signed. <span class="fx">If published: impeachment needs one vote fewer.</span></small><span class="ftag s">scandal</span><div class="src">From your start · also held by one other guest</div></div>
+        <div class="file"><b>The Ambassador's strength is 3</b><small>Military intelligence report.</small><span class="ftag f">fact</span><div class="src">From your start</div></div>
+        <div class="file"><b>Hollow Ford</b><small>Your own order. <span class="fx">If published: your Army counts 2.</span></small><span class="ftag s">about you</span><div class="src">Your weakness · held by one other guest</div></div>
+      </div>
+    </div>
+    <div class="phone" role="img" aria-label="App mock-up: Showing a file to another guest">
+      <div class="screen">
+        <div class="sbar"><span>17:42</span><span>General Varro</span></div>
+        <div class="tabs"><span>Me</span><span>Guests</span><span class="on">Files</span><span>News</span></div>
+        <div class="file"><b>The President is dying</b><small>Doctor's letter, signed.</small><span class="ftag s">scandal</span></div>
+        <div class="sheet"><b>Show this file to…</b><div class="pick"><span>Speaker Orsen</span><span class="on">Editor Lusk</span><span>Kettle</span><span>Fane</span><span>Pim</span></div><div class="btn">Show to Editor Lusk</div><p style="font-size:13px;color:#6b5c60;margin:8px 0 0">He'll see it in his Files, marked "Shown by General Varro". You keep your copy.</p></div>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>Two kinds of file.</b> Scandals have an effect when published. Facts (a true strength, a true action, a true goal) have none, but knowing them changes how people play. That's your "secrets as information".</li>
+      <li><b>Files are always true.</b> You start with a few; day abilities and Shows add more. Nobody can fake one (a Forger could come later).</li>
+      <li><b>Show</b> copies a file to one guest, marked with your name. You keep it. One tap, by day.</li>
+      <li><b>Talk is never in the app.</b> "I have the dying letter" might be a lie until it's Shown.</li>
+      <li><b>Publish</b> only works at night, only with a file you hold. A published fact appears on everyone's guest list.</li>
+      <li><b>Your own weakness</b> is on your sheet, with a hint of how many others hold it, but not who.</li>
+      <li><b>The "!"</b> on a guest's tab means you hold a file about them.</li>
+      <li><b>Wren clues stay unshowable:</b> "Wren is not Kettle" can be said, never proven, so the hunt stays human.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+  <h2>Keep, open, drop</h2>
+  <div class="oc">
+    <div class="a"><h3>I recommend adopting</h3><ul id="adopt"></ul></div>
+    <div class="o"><h3>Still open</h3><ul id="stillopen"></ul></div>
+    <div class="x"><h3>Drop</h3><ul id="drop"></ul></div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="next">
+<div class="wrap">
+  <h2>What happens next</h2>
+  <ol class="steps">
+    <li><b>You:</b> say yes, no or change to Build B and the "adopt" list. Anything you reject goes back to options.</li>
+    <li><b>Me:</b> build v7 in the engine (v6.1 kept), with a simulator that checks how often each camp wins and whether any choice is always right.</li>
+    <li><b>Steps 3 and 4:</b> the full relationship web (every role's ties and openers) and the information plan (which strengths are hidden, who knows what, what arrives when).</li>
+    <li><b>An agent playtest</b> with 10 agents on v7, then a debrief, shown here.</li>
+  </ol>
+  <p class="dim small" style="margin-top:16px">Process and log: <a href="https://claude.ai/artifact/GxpTtPpDresXZJEgd2XsYr">Winter Ball v7 blueprint</a>. Decisions: design/decisions.md.</p>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Proposal page, 22 Dec 2026. Numbers use v6.1 strengths and will be rebalanced in Step 7.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* hero triangle */
+{
+const N={p:[300,150],s:[115,455],g:[485,455]};
+const L=(a,b)=>`<line class="edge" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+let s=L(N.p,N.s)+L(N.p,N.g)+L(N.s,N.g);
+const chip=(cx,y,t)=>{const w=t.length*9.4+24;return `<g class="chip"><rect x="${cx-w/2}" y="${y}" width="${w}" height="34" rx="17"/><text x="${cx}" y="${y+23}">${t}</text></g>`};
+s+=chip(196,285,"Ambassador · Treaty")+chip(404,285,"Archbishop · Church");
+s+=chip(300,398,"Wren · Amnesty")+chip(300,438,"Kettle · Elections")+chip(300,478,"Fane · the mine");
+const nd=(k,c,n,sub)=>`<g class="nd ${c}"><circle cx="${N[k][0]}" cy="${N[k][1]}" r="66"/><text class="nn" x="${N[k][0]}" y="${N[k][1]-4}">${n}</text><text class="ns" x="${N[k][0]}" y="${N[k][1]+20}">${sub}</text></g>`;
+s+=nd("p","p","President","2 · menu of 2")+nd("s","","Speaker","2 · menu of 4")+nd("g","","General","4 · menu of 4");
+const box=(x,y,w,cls,h,lines)=>`<g class="box ${cls}"><rect x="${x}" y="${y}" width="${w}" height="${30+lines.length*21}" rx="12"/><text class="h" x="${x+14}" y="${y+24}">${h}</text>${lines.map((l,i)=>`<text x="${x+14}" y="${y+47+i*21}">${l}</text>`).join("")}</g>`;
+s+=box(6,14,190,"th","Threats",["Impeachment","The March","The knife"]);
+s+=box(404,14,190,"sh","Shields",["Dissolve","Sanctuary, Extract","Burn a file"]);
+$("#tri").innerHTML=s;
+}
+
+const SET=[
+["Three claimants","The President, the Speaker and the General; the General wants the throne.",0],
+["Conditional strength","Supporters only count for a claimant who wrote their promise.",0],
+["Free agents","The Director, the Editor and Pim count wherever they stand.",0],
+["Free Senate votes","Votes are separate from backing.",0],
+["Dissolve hidden and weaker","It adds one needed yes vote instead of cancelling the vote.",0],
+["A generous public start","Open goals, menus, the General's strength, one public action each.",0],
+["Day = talk, night = act","The app is used little during the day.",0],
+["Editor vs. Director","The Director must not be on the winning side, and some secret must come out.",1],
+["Soft impeachment","The Guard moves from the President to the Speaker; he can still rule.",1],
+["\"Dying\" with the General and Pim","So the challengers can bring it out.",1],
+["Kingmaking refined","Only conscious kingmaking is bad. Deciding the outcome without knowing it is fine.",1]];
+$("#setlist").innerHTML=SET.map(s=>`<div class="${s[2]?"new":""}">${s[2]?"<small>new today</small>":""}<b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join("");
+
+const menu=(rows,el)=>{$(el).innerHTML='<thead><tr><th>Promise</th><th>Wanted by</th><th>Pres.</th><th>Speak.</th><th>Gen.</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>${[r[2],r[3],r[4]].map(x=>`<td>${x?'<span class="y">yes</span>':''}</td>`).join("")}</tr>`).join("")+'</tbody>'};
+menu([["Treaty","Ambassador 3",0,1,1],["Amnesty","Wren 3",1,1,0],["Elections","Kettle 1+2",0,1,1],["The mine","Fane 1+2",1,1,0],["Church lands","Archbishop 2",1,0,1]],"#mA");
+menu([["Treaty","Ambassador 3",1,1,0],["Amnesty","Wren 3",0,1,1],["Elections","Kettle 1+2",0,1,1],["The mine","Fane 1+2",0,1,1],["Church lands","Archbishop 2",1,0,1]],"#mB");
+const bars=(rows,el,max)=>{$(el).innerHTML=rows.map(b=>`<div class="bar"><div>${b[0]}</div><div class="t" style="width:${Math.max(18,b[1]/max*100)}%;background:${b[2]}">${b[1]} · ${esc(b[3])}</div></div>`).join("")};
+bars([["President",10,"var(--red)","writes his whole menu"],["General",10,"var(--green)","4 + 3 + 3"],["Speaker",8,"var(--pink)","+2 if impeached"]],"#pA",10);
+bars([["President",10,"var(--red)","7 + one poached"],["General",10,"var(--green)","4 + 3 + 3"],["Speaker",8,"var(--pink)","+2 if impeached"]],"#pB",10);
+
+const NI=[
+{t:"Night 1: the President goes big",s:["Generosity: Treaty, Church lands, and he poaches the mine. Behind him: the Ambassador, the Archbishop, Fane, the Director, Pim. Total 13.","Wren takes the Speaker's Amnesty (6 with the Editor). Kettle takes the General's Elections (7).","Generosity used his night action: no Dissolve. The General Shows \"dying\" to the Editor, who prints it: 2 yes votes are enough.","Yes: the Speaker, Kettle. No: Fane, the Archbishop (both now in his camp). Passes: the President 11, the Speaker 8.","If the Director Burned the file instead: it fails, the President keeps 13."],r:"<b>The President rules (11 or 13).</b> Five winners. Wren could have struck, but the Archbishop's Sanctuary was on him.",f:"The bloc held, but it took every shield he had."},
+{t:"Night 2: the President plays safe",s:["Dissolve, two promises: Treaty and Church lands. The Ambassador, the Archbishop, the Director: 9.","The Speaker writes Amnesty and the mine: Wren, Fane, the Editor, Pim: 10. The General gets Kettle: 7.","Yes: the Speaker, Fane, Kettle (votes are free, and both challengers want him weaker). Dissolve: 4 needed, or 3 once \"dying\" is out.","\"Dying\" is printed: passes. The President 7, the Speaker 12."],r:"<b>The Speaker rules (12).</b> Even if the file had been burned, she wins 10 to 9.",f:"Playing safe cost him the people who decide the Senate."},
+{t:"Night 3: the knife",s:["The President goes big again: Treaty, Church lands, and he poaches Elections (Kettle). Total 13. The General is left alone with 4.","Wren sits with the Speaker (Amnesty). The Archbishop goes hunting (Accuse) and the Ambassador Exposes: nobody protects the President.","Wren strikes. The President is dead, and his 13 count for nobody.","Wren chooses: the Front's 3 behind the Speaker (she rules with 9), or the coup: the mountains rise, 3 doubled plus Wren's own guest = 7 against the Speaker's 6."],r:"<b>The Speaker or the Front rules.</b> If the Archbishop had named Wren correctly, Wren loses, and the Speaker rules anyway.",f:"The bigger his bloc, the bigger the gift to the knife."}];
+$("#nightlist").innerHTML=NI.map(n=>`<article class="night"><h3>${esc(n.t)}</h3><ol>${n.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="res">${n.r}</div><div class="feel">${esc(n.f)}</div></article>`).join("");
+
+const DI=[
+{n:"President Dimas",sub:"The cornered old lion",know:"His menu (Treaty, Church lands) and Generosity are public. He knows two guests hold proof of his illness, not who. His Dissolve and Decree are hidden.",open:"Lock in the Ambassador before the Speaker does; flatter the Archbishop. Ask around: who holds the doctor's letter?",bluff:"\"I can't stop the Senate.\" (He can make it harder.) Or the reverse: hint at Generosity while planning Dissolve.",fear:"The letter coming out; the March; a knife he can't see.",dec:"Generosity (a bigger bloc, but no Dissolve) or Dissolve (safer, but fewer friends). And whom to poach.",feel:"Every hour a little more alone, and still the man everyone has to deal with."},
+{n:"Speaker Orsen",sub:"The conspirator",know:"Her menu of four, the impeachment rules, that the General holds something on the President's health. Leak and Bodyguard are hidden.",open:"Count the senators: Kettle and Fane are courted by her and the General. To the General: \"We both need him gone. Give me the letter.\"",bluff:"Tell the General she'll write Amnesty (to keep Wren away from him) while she writes the Treaty.",fear:"The Director's arrest. A Dissolve she can't see coming.",dec:"Treaty (the Ambassador) or Amnesty (Wren). Leak or Bodyguard.",feel:"Leading a conspiracy with a partner who wants the same throne."},
+{n:"General Varro",sub:"The strongest man in the room",know:"His 4 and the March are public. He holds the doctor's letter and a report on the Ambassador's strength. Hollow Ford is his weakness.",open:"Decide who gets the letter: the Speaker (who'd use it for herself) or the Editor (who prints it and doesn't compete).",bluff:"Play loyal (\"the Army protects the Republic\") while planning the March.",fear:"Whoever holds Hollow Ford. Being everyone's second target once the President falls.",dec:"Which two of his four suitors. March or Seize the radio.",feel:"Strength makes him the prize and the threat at once."},
+{n:"Ambassador Szandt",sub:"The most courted guest",know:"Only the President and the Speaker can write the Treaty. Her strength (3) is hidden; two guests know it.",open:"Run an auction: the President offers stability, the Speaker offers the future.",bluff:"Overstate Karst's weight, or understate it to look harmless.",fear:"Being the spine of a bloc that falls.",dec:"The President or the Speaker. Extract (protect her claimant from the knife) or Expose.",feel:"Everyone smiles at her. Nobody tells her the truth."},
+{n:"Commander Wren",sub:"Hidden in plain sight",know:"Amnesty comes from the Speaker or the General. The mountains rise if the President dies. The Archbishop is hunting.",open:"Anonymous letters to the Speaker and the General: who bids more for the Front? In person, play the cover.",bluff:"Deny everything; point at another small guest.",fear:"The Archbishop's accusation. A protected President.",dec:"The Speaker, the General, or the knife and a coup.",feel:"The most dangerous person in the room, and nobody can see her."},
+{n:"Editor Lusk",sub:"A detective with a printing press",know:"His goal: the Director's side must lose, and a secret must come out. Dig is his day ability.",open:"Find out where the Director is leaning. Then hunt the doctor's letter.",bluff:"\"The press is neutral.\" Promise every side a headline.",fear:"The Director's Burn. Guessing wrong if the Director switches sides.",dec:"Whose secret to print, or whom to let print it. Where to put his own support.",feel:"Everyone wants his front page; he only wants one man to fall."}];
+$("#diarylist").innerHTML=DI.map(d=>`<article class="diary"><h3>${esc(d.n)}</h3><div class="sub">${esc(d.sub)}</div><dl><dt>Knows at 14:00</dt><dd>${esc(d.know)}</dd><dt>Opens with</dt><dd>${esc(d.open)}</dd><dt>Bluffs</dt><dd>${esc(d.bluff)}</dd><dt>Fears</dt><dd>${esc(d.fear)}</dd><dt>Decides at 21:00</dt><dd>${esc(d.dec)}</dd></dl><div class="feel">${esc(d.feel)}</div></article>`).join("");
+
+const LI=[["Sealed promises","Whom a claimant really writes","Every claimant, every supporter"],["Hidden strength","How strong a small guest really is","Ambassador, Archbishop, Director, the small guests"],["Hidden actions","What you can do (Dissolve, Decree, Bodyguard, Burn…)","Everyone with a hidden action"],["Night plans","\"I'll arrest X\" (then arrest Y)","Director, President, Wren"],["Secret votes","How a senator really votes","Speaker, Kettle, Fane, Archbishop"],["Files","Claiming a file you don't have, or what it says; selling one to both sides","Everyone"],["Identity","Who Wren is","Wren and the four covers"]];
+$("#liestab").innerHTML='<thead><tr><th>Where</th><th>What you can lie about</th><th>Who</th></tr></thead><tbody>'+LI.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join("")+'</tbody>';
+
+const AD=["Build B menus (the President offers Treaty and Church lands; the challengers share Amnesty, Elections, the mine)","Generosity = a third promise from any menu (public)","The mountains rise: the Front's 3 count double if the President is killed","Civil war on a tie after the President's death (your idea)","Karst is no longer a claimant: the Ambassador is a supporter who wants the Treaty","The app holds only files, and files are always true"];
+const OP=["Which strengths are hidden, and who knows them (Step 4)","Hidden agendas: who secretly wants something else","Does Generosity cost something extra?","The Ambassador's new night action (Invade no longer fits) and the General's (Close the bridge)","The Director's goal: does he still need to stand behind the ruler?","A shared win worth less, or a cabinet: only if the test still shows big blocs","Fronts (Attack/Fortify) for a later version"];
+const DR=["Build A (the bloc comes back)","Hard impeachment (you: he should still be able to win)","Dissolve cancelling the vote (you)","Karst as its own claimant, and Close the bridge with it","\"Wren can't win with the President\" (too obvious)","The Editor's old goal","Moving night actions to the day"];
+$("#adopt").innerHTML=AD.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#stillopen").innerHTML=OP.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#drop").innerHTML=DR.map(x=>`<li>${esc(x)}</li>`).join("");
+}
+</script>
+</body>
+</html>

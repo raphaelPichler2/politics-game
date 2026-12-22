@@ -1,0 +1,15 @@
+{
+  "wren": "kettle",
+  "env": {
+    "president":  { "back": "p", "act": "dissolve", "promises": ["amnesty"] },
+    "speaker":    { "back": "s", "act": "leak", "target": "mine", "vote": "yes", "promises": ["church", "amnesty"] },
+    "kettle":     { "back": "s", "act": "rally", "vote": "yes", "wren": { "back": "s", "act": "hide" } },
+    "general":    { "back": "g", "act": "radio", "promises": ["treaty", "mine"] },
+    "ambassador": { "back": "g", "act": "expose", "target": "karstmoney" },
+    "archbishop": { "back": "s", "act": "sanctuary", "target": "speaker", "vote": "yes" },
+    "fane":       { "back": "g", "act": "fund", "vote": "no" },
+    "editor":     { "back": "s", "act": "publish", "target": "hollowford" },
+    "director":   { "back": "g", "act": "arrest", "target": "archbishop" },
+    "pim":        { "back": "s", "act": "wine", "target": "general" }
+  }
+}

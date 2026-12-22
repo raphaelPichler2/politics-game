@@ -1,0 +1,10 @@
+# Inbox after round 2 (Archbishop Casimir)
+
+- **Public, from President Dimas:** Friends, my envelope will carry Generosity: the Treaty with Karst, the mine stays Madame Fane's, and the Church lands stay untouched. Three promises, kept as I have kept them for eleven years. The Ambassador, the Church, Madame Fane and the Grey House stand with me. Varro offers you a soldier's boot; the Speaker offers words. Stand with the side that wins.
+- **President Dimas to you:** Your Grace, Church lands untouched is firmly in my envelope; I just announced it publicly. In return: stand behind me, vote NO on impeachment, and give me Sanctuary tonight. Wren's knife is the one thing that can stop us. You stand with the winner: Karst's Ambassador, Fane, the Director and the Editor are already with me. Your other matter stays buried.
+- **Senator Kettle to you:** Your Grace, thank you. Nothing hard yet. Fane is leaning on me with threats rather than arguments, and she's very keen to steer votes; that could be cover or just Fane. Lusk and Pim I haven't spoken to. On the vote: I'm undecided, it depends on whether Speaker or General ends up ruling with Elections. Would you back the General if he promised Church lands?
+- **General Varro to you:** Your Grace, Church lands untouched is in my plan, and the Army doesn't forget its friends. I already have Karst behind me, so you'd be on the winning side. What's this about the President's health? If it matters to the Senate, it could finish him. And who do you think Wren is? I'll share what I hear.
+- **Director Halloran to you:** Deal, Your Grace. My cleared name: Editor Lusk is not Wren. Yours? Dimas will promise Church lands; Varro can too, but Varro will not stand tonight, trust me. Stand behind the President and vote no on impeachment.
+
+Your app now holds: dying ("The President is dying"); daughter ("The Archbishop's daughter in Karst"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

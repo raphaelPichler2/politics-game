@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Drowned Crown draft</title>
+<meta name="claude:search" content="A first illustrated draft of a social strategy board game called The Drowned Crown. It shows a tidal map of a sunken city, five asymmetric character sheets, an interactive tide count that decides when the game ends, and a step-by-step example of one round's simultaneous reveal. Similar to Diplomacy, Dune or a hidden-role party game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2a33;--deep:#071d24;--panel:#11404b;--ink:#eef3ee;--dim:#a9c3c0;--sand:#cdb98f;--sand2:#9c8a63;--coral:#ff6a4d;--line:#24606c;
+--marrow:#e0604c;--fleet:#5bb4e8;--court:#f2e3b8;--choir:#a99be0;--coin:#d39a55}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:.4em}
+h3{font-size:24px}
+p{margin:.5em 0;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.deep{background:var(--deep)}
+.sandband{background:var(--sand);color:#1d1a12}
+.sandband .dim{color:#4c4430}
+.dim{color:var(--dim)}
+small,.note{font-size:14px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,29,36,.94);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--sand)}
+button[aria-pressed=true]{background:var(--sand);color:#1d1a12;border-color:var(--sand)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero blockquote{margin:1em 0;font-family:Marcellus,serif;font-size:19px;color:var(--sand)}
+.draftnote{display:inline-block;margin-top:12px;font-size:14px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.mapbox{position:relative}
+#map{width:100%;height:auto;display:block;border-radius:14px}
+.tides{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:20px}
+.rule b{display:block;font-family:Marcellus,serif;font-size:58px;line-height:1;color:#7a2b1c;font-weight:400}
+.rule h3{margin:.2em 0 .3em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.tabs button{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.sheet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:0;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.sheet .side{padding:clamp(18px,3vw,32px);background:var(--deep);border-right:6px solid var(--fc)}
+.sheet .main{padding:clamp(18px,3vw,32px)}
+.sheet .side h3{font-size:clamp(28px,3.4vw,38px);color:var(--fc)}
+.sheet .who{font-style:italic;color:var(--dim);margin:.3em 0 1em}
+.stats{display:flex;gap:22px;margin:14px 0}
+.stats div{font-size:14px;color:var(--dim)}
+.stats b{display:block;font-family:Marcellus,serif;font-size:34px;color:var(--ink);font-weight:400;line-height:1.1}
+.label{font-size:14px;color:var(--sand);margin:18px 0 6px;font-weight:700}
+.win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.win span:nth-child(odd){font-family:Marcellus,serif;color:var(--coral)}
+.secret{background:#0a2a31;border:1px dashed var(--sand2);border-radius:10px;padding:10px 14px;margin-top:4px}
+.acts{display:grid;gap:10px}
+.act{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.act:first-child{border-top:0}
+.act b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:var(--fc)}
+.always{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.tc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}
+.stone{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;padding:6px 0}
+.stone label{display:flex;gap:8px;align-items:center}
+.stone output{font-family:Marcellus,serif;font-size:26px;text-align:right}
+input[type=range]{width:100%;accent-color:var(--sand);height:44px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--coral)}
+.digits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:14px 0}
+.digits div{text-align:center;padding:12px 0;border-radius:6px;background:var(--panel);font-family:Marcellus,serif;font-size:22px;border:2px solid transparent}
+.digits .sea{background:#123a5a;color:#bfe3ff}
+.digits .hit{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+.verdict{font-family:Marcellus,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:10px 0}
+.verdict.end{color:var(--coral)}
+.sum{font-size:15px;color:var(--dim)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{min-width:44px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.stage h3{margin-bottom:.4em;font-size:28px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sand);font-weight:700;font-size:14px}
+td.f{font-family:Marcellus,serif;white-space:nowrap}
+.hidden{color:#557e86;font-style:italic}
+.flip{animation:fl .45s ease-out}
+@keyframes fl{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center}
+.bar .track{display:flex;gap:3px;flex-wrap:wrap}
+.bar i{display:inline-block;width:18px;height:18px;border-radius:4px}
+.bar i.lost{opacity:.25;outline:1px dashed currentColor}
+.res{font-size:15px;color:var(--dim);grid-column:2}
+.outs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.out{background:var(--deep);border-radius:10px;padding:12px;border-top:5px solid var(--fc)}
+.out b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:22px}
+.out.tri b{color:var(--coral)}
+.omens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.omen{border-left:3px solid var(--sand);padding-left:16px}
+.omen q{font-family:Marcellus,serif;font-size:22px;display:block;line-height:1.2;quotes:none}
+.omen p{font-size:15px}
+.react{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;padding:0;list-style:none}
+.react li{padding:12px 0;border-top:1px solid #a8956b}
+.react b{font-family:Marcellus,serif;font-weight:400;font-size:20px;display:block}
+@media(max-width:860px){.hero,.tc,.sheet{grid-template-columns:minmax(0,1fr)}.sheet .side{border-right:0;border-top:6px solid var(--fc)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.omens,.react{grid-template-columns:minmax(0,1fr)}.outs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rules{grid-template-columns:minmax(0,1fr)}.act{grid-template-columns:minmax(0,1fr);gap:2px}.bar{grid-template-columns:minmax(0,1fr)}.res{grid-column:1}.stone{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:reduce){.flip{animation:none}#map *{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#world">The world</a><a href="#rulebook">Whole rulebook</a><a href="#sheets">Character sheets</a><a href="#tide">Tide count</a><a href="#example">Example tide</a><a href="#omens">Omens</a><a href="#react">React</a>
+</div></nav>
+
+<header class="band" id="world"><div class="wrap hero">
+  <div>
+    <h1>The Drowned Crown</h1>
+    <blockquote>"The sea keeps the throne. The sea lends it. The sea takes it back."</blockquote>
+    <p>Once a generation, the sea around the sunken city of Vael pulls back. The old causeway rises out of the mud, and at the heart of the ruins the Drowned Throne sits bone-dry, as if someone had kept it warm.</p>
+    <p>Whoever holds the throne when the sea returns rules the coast until the next low tide. Nobody knows which tide that will be. Five factions have come to the shore.</p>
+    <span class="draftnote">First draft · every name, number and rule here is a placeholder to react to</span>
+  </div>
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 800 600" role="img" aria-label="Map of the sunken city of Vael. Sites rise from the water tide by tide."></svg>
+    <div class="tides" role="group" aria-label="Show the map at tide">
+      <span class="note">Show the map at</span>
+      <button id="t1" data-t="1">Tide 1</button><button id="t2" data-t="2">Tide 2</button><button id="t3" data-t="3">Tide 3+</button>
+    </div>
+  </div>
+</div></header>
+
+<section class="band sandband" id="rulebook"><div class="wrap">
+  <h2>The whole rulebook</h2>
+  <p class="dim">Everything else is printed on your character sheet. There is no alliance rule: whether you work together is up to you.</p>
+  <div class="rules">
+    <div class="rule"><b>1</b><h3>Talk</h3><p>Each tide starts with a council. Promise anything, show anything, lie about anything.</p></div>
+    <div class="rule"><b>2</b><h3>Seal</h3><p>In the app, secretly: split your troops over the open sites, pick <em>one</em> action from your sheet, and write a number on your tide stone.</p></div>
+    <div class="rule"><b>3</b><h3>Reveal</h3><p>Everything flips at once. Actions happen first, then each site goes to whoever has the most troops there. A tie means nobody holds it.</p></div>
+    <div class="rule"><b>4</b><h3>The tide</h3><p>Add up all the tide stones. If the last digit is in the sea zone, the sea returns: whatever the board shows now is final.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="sheets"><div class="wrap">
+  <h2>Character sheets</h2>
+  <p class="dim">Each faction has its own wants, secrets and actions. The sheet <em>is</em> the rules for that player.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Factions"></div>
+  <div id="sheet"></div>
+</div></section>
+
+<section class="band deep" id="tide"><div class="wrap tc">
+  <div>
+    <h2>The tide count</h2>
+    <p>Every player writes a number from 0 to 9 on their tide stone. The stones are added up, and the <strong>last digit</strong> decides whether the sea returns.</p>
+    <p>It feels like a choice, and you can talk about it ("everyone write a 2..."). But if even one player picks honestly at random, the result is random for everybody. The only way to <em>know</em> is to know every stone, and someone is always lying.</p>
+    <p class="dim">The sea zone grows each tide: 2 digits in tide 1, 4 in tide 2, 5 from tide 3 on. So there is a 20%, then 40%, then 50% chance the game ends after each tide, and there's never a known last round.</p>
+    <div class="label">Tide</div>
+    <div class="seg" role="group" aria-label="Tide number"><button id="c1" data-c="1">Tide 1</button><button id="c2" data-c="2">Tide 2</button><button id="c3" data-c="3">Tide 3+</button></div>
+    <label class="chk"><input type="checkbox" id="ritual"> The Choir performs its Ritual (its stone counts twice)</label>
+    <label class="chk"><input type="checkbox" id="bell"> Someone rings the Bell Tower (the sea zone grows by one digit)</label>
+  </div>
+  <div>
+    <div id="stones"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="rand">Everyone picks at random</button></div>
+    <div class="digits" id="digits" aria-label="Last digit and sea zone"></div>
+    <div class="sum" id="sum"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+  <h2>Example: the first tide</h2>
+  <p class="dim">A made-up first round, revealed step by step the way the app would show it.</p>
+  <div class="steps" id="steps" role="group" aria-label="Reveal steps"></div>
+  <div class="stage" id="stage" aria-live="polite"></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button id="prev">Previous</button><button id="next">Next</button></div>
+</div></section>
+
+<section class="band deep" id="omens"><div class="wrap">
+  <h2>Omens for the second tide</h2>
+  <p class="dim">The story director's hints. Each one points at something that will happen. Players argue about what each means; some roles read them better than others.</p>
+  <div class="omens">
+    <div class="omen"><q>The gulls have left the Sunken Harbour.</q><p class="dim">The Salt Fleet's sheet says it knows what the next omen floods. Will it tell anyone?</p></div>
+    <div class="omen"><q>The old lord of Marrow is coughing blood.</q><p class="dim">If he dies, the untested heir takes over. Who gains from a weaker Marrow?</p></div>
+    <div class="omen"><q>Lights were seen in the Archive at night.</q><p class="dim">The Archive rises next tide. Someone, or something, got there first.</p></div>
+  </div>
+</div></section>
+
+<section class="band sandband" id="react"><div class="wrap">
+  <h2>Things to react to</h2>
+  <ul class="react">
+    <li><b>Four winners in the example</b>If the sea had returned after tide 1, four of five factions would have won something. Too generous, or fine because a Triumph is rare?</li>
+    <li><b>The Choir's Martyr</b>Emptying the throne in tide 1 nearly handed the Choir a Triumph. Too strong for a 20% ending?</li>
+    <li><b>One action per tide</b>Enough to make choices hurt, or too few for the order to feel like a "big composite move"?</li>
+    <li><b>The tide stones</b>Does the sum-of-numbers ending feel like control, or like a dice roll in costume?</li>
+    <li><b>No battle mini-game yet</b>Sites are just "most troops wins". Add rock-paper-scissors at the throne only?</li>
+    <li><b>Five factions</b>Right size? Who's missing: a hidden Heir, a mercenary, a pure diplomat?</li>
+  </ul>
+</div></section>
+
+<script>
+{
+const F={
+  marrow:{n:"House Marrow",c:"var(--marrow)",who:"The Old Lion · they won the last low tide",troops:6,gold:0,
+    story:"Thirty years ago Lord Marrow sat on the Drowned Throne and has ruled the coast ever since. Now he is dying, and his heir has never held a sword in anger. Everyone at this table remembers how Marrow won. Nobody says it aloud.",
+    tri:"Marrow troops hold the Throne when the sea returns.",vic:"Marrow holds the Causeway when the sea returns.",
+    secret:"The old lord did not win fairly. He drowned the rival claimant in the throne room. The Lantern Court has a letter that proves it.",
+    acts:[["Close the Causeway","Only you and players you name may send troops to the Throne this tide."],["Muster","Gain 2 troops, from next tide on."],["Hold the line","Your troops at one site count double. You may not place troops on the Throne this tide."]]},
+  fleet:{n:"The Salt Fleet",c:"var(--fleet)",who:"Pirates made respectable",troops:4,gold:0,
+    story:"Three generations ago they burned this coast. Now they sail under a charter and call themselves an admiralty. Their ships wait past the tide line, and only they can reach the sea sites without crossing the Causeway.",
+    tri:"Hold a sea site and the Throne when the sea returns.",vic:"Hold a sea site (Reef Fort or Sunken Harbour) when the sea returns.",
+    secret:"You read the sea. Before each council, the app tells you which site the next omen will flood.",
+    acts:[["Ferry","Move up to 3 troops of any one player straight to any site. Ignores a closed Causeway."],["Raid","At a site where you have the most troops, take 1 troop from every other player there. The reveal says only “someone raided”."],["Weigh anchor","Your troops can't be harmed this tide, but they hold nothing."]]},
+  court:{n:"The Lantern Court",c:"var(--court)",who:"Archivists who trade in secrets",troops:2,gold:0,
+    story:"They keep the oldest maps of Vael, and they claim to know why it sank. Their lanterns burn in every great house on the coast, and every house wonders what the lanterns have seen.",
+    tri:"Hold the Archive when the sea returns, having exposed 2 secrets.",vic:"Hold the Archive, or have exposed 2 secrets, when the sea returns.",
+    secret:"You hold the letter: proof of how Marrow won the last low tide. You also know the Coin of Orsk has secretly lent gold to the Choir.",
+    acts:[["Expose","Read one secret aloud at the reveal. If you hold proof, that player's soldiers desert: they lose 2 troops."],["Investigate","The app shows you one player's secret."],["Lantern light","Pick a site: every anonymous action there is revealed with names."]]},
+  choir:{n:"The Drowned Choir",c:"var(--choir)",who:"They sing to what lives below",troops:3,gold:0,
+    story:"The Choir believes the throne belongs to the sea, and that a crowned one will drown the whole coast. They don't want to win the throne. They want nobody to.",
+    tri:"Nobody holds the Throne when the sea returns.",vic:"The sea returns before the third tide.",
+    secret:"The Coin of Orsk owes you. They took your gold years ago and will deny it.",
+    acts:[["Ritual","Your tide stone counts twice this tide."],["Martyr","All your troops at one site die. Nobody holds that site this tide."],["Whisper","Offer one player conversion. If they secretly accept, your goals become theirs and they win when you win."]],
+    always:"Pilgrims: at the start of each tide, if you have fewer than 2 troops, you go back up to 2."},
+  coin:{n:"The Coin of Orsk",c:"var(--coin)",who:"Bankers to everyone at this table",troops:2,gold:6,
+    story:"Every house on this shore owes Orsk something. The bankers don't care who wears the crown, only that whoever wears it pays.",
+    tri:"Whoever holds the Throne owes you, and you have 8+ gold, when the sea returns.",vic:"8+ gold when the sea returns. Unpaid debts count as gold.",
+    secret:"Years ago you took the Choir's temple gold. If that comes out, the Choir will never deal with you again.",
+    acts:[["Lend","Give up to 3 gold to a player. Each gold is 1 troop for them this tide. They now owe you double."],["Bribe","Pay 2 gold: at one site, 2 enemy troops switch to your side."],["Collect","Everyone who owes you pays 1 gold, or loses 1 troop."]]}
+};
+const keys=Object.keys(F);
+const SITES=[
+  {n:"Throne of Vael",x:400,y:118,t:1,throne:1},
+  {n:"The Causeway",x:400,y:418,t:1},
+  {n:"Outer Ruins",x:205,y:395,t:1},
+  {n:"Reef Fort",x:610,y:405,t:1,sea:1},
+  {n:"The Archive",x:225,y:228,t:2},
+  {n:"Sunken Harbour",x:590,y:235,t:2,sea:1},
+  {n:"Bell Tower",x:400,y:285,t:3}
+];
+const S=Object.assign({tab:"marrow",mt:1,ct:1,stones:{marrow:7,fleet:2,court:5,choir:2,coin:0},ritual:false,bell:false,step:0},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>S);
+const $=id=>document.getElementById(id);
+
+/* ---------- map ---------- */
+function island(s,open){
+  const rx=s.throne?62:70,ry=s.throne?40:34;
+  const land=open?"var(--sand)":"#164a57",edge=open?"#e7d6ad":"#1d5a68",shade=open?"var(--sand2)":"#123f4a";
+  let g=`<g style="transition:opacity .6s">`;
+  g+=`<ellipse cx="${s.x+8}" cy="${s.y+10}" rx="${rx}" ry="${ry}" fill="#05181e" opacity=".45"/>`;
+  g+=`<path d="M${s.x-rx},${s.y} C${s.x-rx},${s.y-ry*1.1} ${s.x-rx*.2},${s.y-ry*1.2} ${s.x+rx*.3},${s.y-ry} C${s.x+rx*1.05},${s.y-ry*.8} ${s.x+rx*1.05},${s.y+ry*.6} ${s.x+rx*.4},${s.y+ry} C${s.x-rx*.2},${s.y+ry*1.2} ${s.x-rx},${s.y+ry*.8} ${s.x-rx},${s.y}Z" fill="${land}"/>`;
+  g+=`<path d="M${s.x-rx*.9},${s.y+ry*.35} C${s.x-rx*.3},${s.y+ry*1.05} ${s.x+rx*.5},${s.y+ry*.9} ${s.x+rx*.85},${s.y+ry*.3} C${s.x+rx*.6},${s.y+ry*1.1} ${s.x-rx*.4},${s.y+ry*1.15} ${s.x-rx*.9},${s.y+ry*.35}Z" fill="${shade}"/>`;
+  g+=`<path d="M${s.x-rx*.85},${s.y-ry*.3} C${s.x-rx*.5},${s.y-ry*1} ${s.x+rx*.2},${s.y-ry*1.05} ${s.x+rx*.5},${s.y-ry*.85}" stroke="${edge}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(s.throne){
+    const c=open?"var(--coral)":"#2c6a77";
+    g+=`<rect x="${s.x-34}" y="${s.y-4}" width="68" height="10" fill="${open?'#b9a57c':'#1a5563'}"/><rect x="${s.x-26}" y="${s.y-12}" width="52" height="9" fill="${open?'#d9c79f':'#1f5f6d'}"/>`;
+    g+=`<path d="M${s.x-16},${s.y-12} L${s.x-16},${s.y-58} Q${s.x},${s.y-72} ${s.x+16},${s.y-58} L${s.x+16},${s.y-12}Z" fill="${c}"/>`;
+    g+=`<rect x="${s.x-22}" y="${s.y-28}" width="44" height="8" rx="2" fill="${c}"/><path d="M${s.x+4},${s.y-56} Q${s.x+12},${s.y-50} ${s.x+12},${s.y-30} L${s.x+16},${s.y-30} L${s.x+16},${s.y-58}Z" fill="#000" opacity=".22"/>`;
+  } else {
+    const p=open?"#e9dcbb":"#21616f",ps=open?"#8d7b55":"#174b57";
+    [[-34,22],[-14,34],[10,26],[30,16]].forEach(([dx,h],i)=>{ if(i===2&&s.sea)return;
+      g+=`<rect x="${s.x+dx}" y="${s.y-h-4}" width="9" height="${h}" fill="${p}"/><rect x="${s.x+dx+6}" y="${s.y-h-4}" width="3" height="${h}" fill="${ps}"/>`;});
+    if(s.sea) g+=`<path d="M${s.x+2},${s.y-8} l0,-34 l18,10 l-18,8" fill="${open?'var(--fleet)':'#21616f'}" stroke="${p}" stroke-width="2"/>`;
+  }
+  if(!open){g+=`<path d="M${s.x-rx-6},${s.y-6} q12,-7 24,0 t24,0 t24,0 t24,0 t24,0 t24,0" stroke="#3d8291" stroke-width="2" fill="none" opacity=".7"/>`;}
+  g+=`</g>`;
+  return g;
+}
+function drawMap(){
+  const t=S.mt;
+  let h=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a47"/><stop offset="1" stop-color="#145566"/></linearGradient>
+  <linearGradient id="main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6a379"/><stop offset="1" stop-color="#8c7a52"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#sea)"/>`;
+  for(let i=0;i<9;i++){const y=40+i*58,x=(i*137)%700;h+=`<path d="M${x},${y} q14,-6 28,0 t28,0" stroke="#2b7282" stroke-width="2" fill="none" opacity=".5"/>`;}
+  const mudR=[0,120,190,250][t];
+  h+=`<ellipse cx="400" cy="300" rx="${mudR*2.1}" ry="${mudR*1.3}" fill="#1c5d68" opacity=".55" style="transition:all .7s"/>`;
+  h+=`<path d="M400,520 L400,${t>=3?150:t>=2?300:440}" stroke="#05181e" stroke-width="18" opacity=".35" transform="translate(6,6)" style="transition:all .7s"/>`;
+  h+=`<path d="M400,520 L400,${t>=3?150:t>=2?300:440}" stroke="#d9c79f" stroke-width="14" stroke-dasharray="20 7" style="transition:all .7s"/>`;
+  h+=`<path d="M0,515 Q200,492 400,512 T800,500 L800,600 L0,600Z" fill="url(#main)"/><path d="M0,515 Q200,492 400,512 T800,500" stroke="#e5d4aa" stroke-width="3" fill="none"/>`;
+  keys.forEach((k,i)=>{const x=120+i*140,y=545;
+    h+=`<path d="M${x-16},${y+22} L${x},${y-6} L${x+16},${y+22}Z" fill="#6f5f3e"/><path d="M${x},${y-6} L${x+16},${y+22} L${x+4},${y+22}Z" fill="#5a4c30"/>
+    <line x1="${x}" y1="${y-6}" x2="${x}" y2="${y-34}" stroke="#3b3120" stroke-width="2"/><path d="M${x},${y-34} l20,6 l-20,7Z" fill="${F[k].c}"/>`;});
+  h+=`<text x="400" y="594" text-anchor="middle" font-family="Marcellus,serif" font-size="15" fill="#2c2417">SALTGATE · the five camps</text>`;
+  SITES.forEach(s=>{h+=island(s,s.t<=t);});
+  SITES.forEach(s=>{const open=s.t<=t;const ly=s.y+(s.throne?58:52);
+    h+=`<text x="${s.x}" y="${ly}" text-anchor="middle" font-family="Marcellus,serif" font-size="19" fill="${open?'#f6efdc':'#6fa3ad'}" stroke="#0b2a33" stroke-width="4" paint-order="stroke">${s.n}</text>`;
+    if(!open)h+=`<text x="${s.x}" y="${ly+19}" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-size="14" fill="#6fa3ad" stroke="#0b2a33" stroke-width="3" paint-order="stroke">underwater · rises tide ${s.t}</text>`;
+    else if(s.sea)h+=`<text x="${s.x}" y="${ly+19}" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-size="14" fill="#9fd6f5" stroke="#0b2a33" stroke-width="3" paint-order="stroke">sea site</text>`;
+  });
+  $("map").innerHTML=h;
+  ["t1","t2","t3"].forEach((id,i)=>$(id).setAttribute("aria-pressed",String(i+1===t)));
+}
+
+/* ---------- sheets ---------- */
+function drawTabs(){
+  $("tabs").innerHTML=keys.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="${S.tab===k}" aria-pressed="${S.tab===k}"><span class="dot" style="background:${F[k].c}"></span>${F[k].n}</button>`).join("");
+}
+function drawSheet(){
+  const f=F[S.tab];
+  $("sheet").innerHTML=`<article class="sheet flip" style="--fc:${f.c}">
+   <div class="side"><h3>${f.n}</h3><div class="who">${f.who}</div><p>${f.story}</p>
+     <div class="stats"><div><b>${f.troops}</b>troops</div>${f.gold?`<div><b>${f.gold}</b>gold</div>`:""}</div>
+     <div class="label">You know (secret)</div><div class="secret">${f.secret}</div></div>
+   <div class="main"><div class="label" style="margin-top:0">You win when the sea returns if…</div>
+     <div class="win"><span>Triumph</span><span>${f.tri}</span><span>Victory</span><span>${f.vic}</span></div>
+     <div class="label">Each tide, pick one action</div>
+     <div class="acts">${f.acts.map(a=>`<div class="act"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}</div>
+     <div class="always">${f.always?f.always+"<br>":""}Every tide you also split your troops over the open sites and write a number on your tide stone.</div></div>
+  </article>`;
+}
+
+/* ---------- tide count ---------- */
+function drawStones(){
+  $("stones").innerHTML=keys.map(k=>`<div class="stone"><label for="st-${k}"><span class="dot" style="background:${F[k].c}"></span>${F[k].n.replace("The ","")}</label>
+   <input type="range" id="st-${k}" data-k="${k}" min="0" max="9" step="1" value="${S.stones[k]}"><output id="o-${k}">${S.stones[k]}</output></div>`).join("");
+}
+function zone(){return [0,2,4,5][S.ct]+(S.bell?1:0);}
+function calc(){
+  let sum=0,parts=[];
+  keys.forEach(k=>{const v=+S.stones[k],m=(k==="choir"&&S.ritual)?2:1;sum+=v*m;parts.push(m>1?`${v}×2`:String(v));$("o-"+k).textContent=v;});
+  const d=sum%10,z=zone(),end=d<z;
+  $("digits").innerHTML=Array.from({length:10},(_,i)=>`<div class="${i<z?'sea':''} ${i===d?'hit':''}">${i}</div>`).join("");
+  $("sum").textContent=`${parts.join(" + ")} = ${sum}. Last digit ${d}. Sea zone: ${z===1?"0":"0 to "+(z-1)} (${z*10}% if anyone picks at random).`;
+  const v=$("verdict");v.textContent=end?"The sea returns. The game ends now.":"The sea holds back. Another tide.";v.className="verdict"+(end?" end":"");
+  ["c1","c2","c3"].forEach((id,i)=>$(id).setAttribute("aria-pressed",String(i+1===S.ct)));
+  $("ritual").checked=S.ritual;$("bell").checked=S.bell;
+}
+
+/* ---------- example tide ---------- */
+const ORD=[
+  {k:"marrow",tr:"Throne 5 · Causeway 3 · Outer Ruins 1 (6 own + 3 borrowed)",act:"Close the Causeway (names: the Fleet)",st:7},
+  {k:"fleet",tr:"Reef Fort 3 · Causeway 1",act:"Ferry: the Choir's 3 troops to the Throne",st:2},
+  {k:"court",tr:"Outer Ruins 2",act:"Expose House Marrow (with proof)",st:5},
+  {k:"choir",tr:"Throne 3 (if someone gets them there)",act:"Martyr at the Throne",st:2},
+  {k:"coin",tr:"Causeway 2",act:"Lend 3 gold to House Marrow",st:0}
+];
+const B=[
+  {n:"Throne of Vael",f:[["marrow",5,2],["choir",3,3]],r:"Marrow's 5 drop to 3 after the desertion. The Choir's 3 arrive by boat and die in the Martyr. <strong>Nobody holds the throne.</strong>"},
+  {n:"The Causeway",f:[["marrow",3,0],["coin",2,0],["fleet",1,0]],r:"Marrow holds the Causeway with 3."},
+  {n:"Outer Ruins",f:[["court",2,0],["marrow",1,0]],r:"The Lantern Court holds the ruins and salvages 2 gold."},
+  {n:"Reef Fort",f:[["fleet",3,0]],r:"The Fleet holds Reef Fort unopposed."}
+];
+const OUT=[["marrow","Victory","holds the Causeway"],["fleet","Victory","holds a sea site"],["court","Survival","1 of 2 secrets exposed, no Archive yet"],["choir","Triumph","the throne is empty"],["coin","Victory","3 gold + 6 owed = 9"]];
+const STEPS=[
+  {t:"The council",h:()=>`<p>Twenty minutes of talk. What players <em>said</em>:</p>
+   <ul><li><strong>Marrow</strong> to the Fleet: “Keep the Reef Fort, I'll keep the Causeway open for you. Stay off the throne.”</li>
+   <li><strong>The Coin</strong> to Marrow: “Three gold, three soldiers. Pay me back double when you're crowned.”</li>
+   <li><strong>The Choir</strong> to everyone: “Write a 2 on your stones. Let the sea decide quickly.”</li>
+   <li><strong>The Lantern Court</strong> to Marrow, privately: “We have the letter. Make us an offer.” Marrow offered nothing.</li>
+   <li><strong>The Fleet</strong> and <strong>the Choir</strong> were seen talking at the tide line. Both say it was about fish.</li></ul>`},
+  {t:"Sealed orders flip",h:()=>`<div class="tbl"><table class="stack"><thead><tr><th>Faction</th><th>Troops</th><th>Action</th><th>Stone</th></tr></thead><tbody>${ORD.map(o=>`<tr class="flip"><td class="f" style="color:${F[o.k].c}">${F[o.k].n}</td><td>${o.tr}</td><td>${o.act}</td><td>${o.st}</td></tr>`).join("")}</tbody></table></div>
+   <p class="dim">The table goes quiet. The Fleet ferried the <em>Choir</em> past Marrow's closed Causeway.</p>`},
+  {t:"Actions resolve",h:()=>`<ol><li><strong>Lend.</strong> Marrow gets 3 extra troops this tide and now owes the Coin 6.</li>
+   <li><strong>Close the Causeway.</strong> Only Marrow and the Fleet may reach the throne by land…</li>
+   <li><strong>Ferry.</strong> …but the Fleet carries the Choir's 3 troops by sea, straight past it.</li>
+   <li><strong>Expose.</strong> The Lantern Court reads the letter aloud: the old lord drowned the last rival in the throne room. With proof, 2 of Marrow's soldiers desert at the Throne.</li>
+   <li><strong>Martyr.</strong> The Choir's 3 troops walk into the water around the throne, singing.</li></ol>`},
+  {t:"Sites are decided",h:()=>`<div class="bars">${B.map(b=>`<div class="bar"><strong>${b.n}</strong><div>${b.f.map(([k,n,l])=>`<div class="track" style="color:${F[k].c};margin:3px 0" title="${F[k].n}">${Array.from({length:n},(_,i)=>`<i class="${i>=n-l?'lost':''}" style="background:${i>=n-l?'transparent':F[k].c}"></i>`).join("")}<span style="margin-left:8px;font-size:14px">${F[k].n.replace("The ","")}</span></div>`).join("")}</div><div class="res">${b.r}</div></div>`).join("")}</div>
+   <p class="note">Faded squares are troops lost to desertion or the Martyr.</p>`},
+  {t:"The tide count",h:()=>`<p>Stones: 7 + 2 + 5 + 2 + 0 = <strong>16</strong>. Last digit <strong>6</strong>. In tide 1 the sea zone is 0 to 1.</p>
+   <p class="verdict">The sea holds back. Another tide.</p>
+   <p class="dim">Only the Fleet followed the Choir's “everyone write a 2”. Marrow wrote 7: with an empty throne, they wanted more time. The Coin wrote 0, because a long game means debts grow.</p>`},
+  {t:"If the sea had returned",h:()=>`<p>Every tide could be the last, so the app shows where everyone stands right now:</p>
+   <div class="outs">${OUT.map(([k,r,w])=>`<div class="out ${r==="Triumph"?"tri":""}" style="--fc:${F[k].c}"><span style="color:${F[k].c};font-family:Marcellus,serif">${F[k].n}</span><b>${r}</b><span class="note">${w}</span></div>`).join("")}</div>
+   <p style="margin-top:14px">Going into tide 2: the Choir has no troops left (its Pilgrims bring 2 back). Marrow is exposed and in debt. The Fleet has shown it will ferry anyone, which makes it everyone's friend and nobody's ally.</p>`}
+];
+function drawStep(){
+  $("steps").innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.step}">${i+1}. ${s.t}</button>`).join("");
+  $("stage").innerHTML=`<h3>${STEPS[S.step].t}</h3>${STEPS[S.step].h()}`;
+  $("prev").disabled=S.step===0;$("next").disabled=S.step===STEPS.length-1;
+}
+
+/* ---------- events ---------- */
+document.querySelector(".tides").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){S.mt=+b.dataset.t;drawMap();}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){S.tab=b.dataset.k;drawTabs();drawSheet();}});
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){S.ct=+b.dataset.c;calc();}});
+$("stones").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){S.stones[k]=+e.target.value;calc();}});
+$("ritual").addEventListener("change",e=>{S.ritual=e.target.checked;calc();});
+$("bell").addEventListener("change",e=>{S.bell=e.target.checked;calc();});
+$("rand").addEventListener("click",()=>{keys.forEach(k=>{S.stones[k]=Math.floor(Math.random()*10);$("st-"+k).value=S.stones[k];});calc();});
+$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){S.step=+b.dataset.s;drawStep();}});
+$("prev").addEventListener("click",()=>{if(S.step>0){S.step--;drawStep();}});
+$("next").addEventListener("click",()=>{if(S.step<STEPS.length-1){S.step++;drawStep();}});
+
+drawMap();drawTabs();drawSheet();drawStones();calc();drawStep();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--sand);font-size:13px}}</style>
+</body>
+</html>

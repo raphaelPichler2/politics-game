@@ -1,0 +1,14 @@
+# Inbox after round 1 (Editor Lusk)
+
+- **Public, from President Dimas:** Friends, the Palace keeps its word: Treaty and Church lands are guaranteed in my envelope, nobody else can offer both. I also have one extra promise to give, Elections or the mine. It goes to whichever of Senator Kettle or Madame Fane commits to me first and votes NO on impeachment. Remember: ties go to the Palace. Stability, not adventure.
+- **Speaker Orsen to you:** Editor, Halloran will never stand behind me, I'm the one who closes the Grey House. So if I rule, half your wish is already done. The other half: I'll leak a secret tonight, guaranteed, so something gets printed. Back me, your 1 counts. And tell me which secrets you hold: we can coordinate so we don't publish the same thing twice.
+- **Senator Kettle to you:** Lusk, a friendly word from a Senator: some people say the Morning Bell has foreign friends. I don't believe it, of course. Let's be useful to each other. Who do you think is Wren? My money is on Pim; a waiter hears everything and nobody looks at him.
+- **Public, from General Varro:** The Army does not take sides in Senate quarrels. It takes the side of order. Whoever stands with me at dawn gets what the old men only promise: real promises, written in my envelope. Senators, come and talk to me before the Speaker sells you the same words twice.
+- **Madame Fane to you:** Mr Lusk, you need one secret printed and the Director left out in the cold. I can help with the second and maybe the first. Tell me which secrets you hold. If any of them concern my mine, let's agree now that you print something else; I'll make it worth your while with a better story.
+- **Result:** Archbishop Casimir's own secret: "The Archbishop's daughter in Karst" (id daughter, now in your app). If published: The Archbishop's strength can't go to the General.
+- **Director Halloran to you:** Editor Lusk. You want a front page tonight. I can give you a better one than anything about me: proof the Speaker took Karst money. A sitting Speaker bought by a foreign power sells more papers than a tired old policeman. Interested? Tell me what's already in your app and I'll make it worth your while.
+- **Public, from Pim:** Pim here, just the waiter, and no, I'm not Wren. Everyone knows what I want: Hollow Ford in print. Whoever holds that file, find me. I carry trays, and I also carry files worth trading. Good ones.
+- **Pim to you:** Editor, we want the same thing: secrets in the Morning Bell. Do you hold Hollow Ford? If you print it, I'll feed you something juicy on the Director too, which serves your other goal. Tell me what's in your app and I'll show you mine.
+
+Your app now holds: husband ("The Ambassador's husband at the Observatory"); str_director ("Fact: the Director's strength is 2"); daughter ("The Archbishop's daughter in Karst").
+Day ability used.

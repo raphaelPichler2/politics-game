@@ -1,0 +1,13 @@
+# Inbox after round 1 (Director Halloran)
+
+- **Public, from President Dimas:** Friends, the Palace keeps its word: Treaty and Church lands are guaranteed in my envelope, nobody else can offer both. I also have one extra promise to give, Elections or the mine. It goes to whichever of Senator Kettle or Madame Fane commits to me first and votes NO on impeachment. Remember: ties go to the Palace. Stability, not adventure.
+- **President Dimas to you:** Halloran, simple arithmetic: if the Speaker rules, the Grey House closes. The General won't need you once the Army is in the streets. The Palace always has. Stand with me. If you'd arrest the General tonight, he can't March and the Guard holds, and you'd stand behind the winner. What would you want written for you? Also: who holds dirt on me?
+- **Public, from General Varro:** The Army does not take sides in Senate quarrels. It takes the side of order. Whoever stands with me at dawn gets what the old men only promise: real promises, written in my envelope. Senators, come and talk to me before the Speaker sells you the same words twice.
+- **General Varro to you:** Director, you and I want the same dawn: not the Speaker. She closes the Grey House; I keep it open and your payroll stays in the drawer. Stand behind the General. And think about where your Arrest goes: anyone who would print scandal tonight (the Editor, perhaps a waiter with a grudge) is a danger to us both. What do you know about who holds what?
+- **Editor Lusk to you:** Director, a friendly word from the press. I hear a lot tonight. Which way are you leaning, the Palace or the Army? Tell me honestly and I'll make sure the Bell doesn't print anything that embarrasses your side. Everyone has a file somewhere; better we're on good terms.
+- **Result:** Editor Lusk's own secret: "The Morning Bell is secretly paid by Karst" (id bell, now in your app). If published: The Editor's Broadcast fails.
+- **Public, from Pim:** Pim here, just the waiter, and no, I'm not Wren. Everyone knows what I want: Hollow Ford in print. Whoever holds that file, find me. I carry trays, and I also carry files worth trading. Good ones.
+- **Pim to you:** Director, a quiet word. A file about your payroll is sitting in my app. I'm no friend of the Speaker, and I'd rather it stay buried. Two conditions: you don't touch me, and at midnight you arrest the General. Do that and it dies with me. Copies exist elsewhere if I vanish.
+
+Your app now holds: hollowford ("The General gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); str_ambassador ("Fact: the Ambassador's strength is 3"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

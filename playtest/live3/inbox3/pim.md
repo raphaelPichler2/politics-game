@@ -1,0 +1,13 @@
+# Inbox after round 2 (Pim)
+
+- **President Dimas to you:** Pim, we want the same night: the General stopped. If you pour your Wine on Varro, his March fails, my Guard holds, and I win with him beaten. I can't print Hollow Ford myself, but I'll point every ally with a press at it, and nobody at the Palace will lay a hand on you. What files do you carry? I may trade.
+- **Speaker Orsen to you:** Pim, I don't hold Hollow Ford, I'll tell you if I learn who does. But the General is your target and mine: if Varro rules, nobody pays. Show me 'dying' and I'll make sure it gets printed (via my leak or the Bell), which locks impeachment. And your wine on the General's March is the single move that stops him. Back me; Varro loses either way.
+- **Senator Kettle to you:** Pim, Senator Kettle. I don't hold Hollow Ford, but I'll tell you if I see it. What files do you carry? I'm especially curious if any of them mention me or Madame Fane; I'd pay well, in favours, to know.
+- **Ambassador Szandt to you:** Pim, the Ambassador listens. I don't hold Hollow Ford, but I'll help you find who does, and the Palace will happily see Varro brought low. What files do you carry? If any concern me or Karst, I'd pay well to see them first - I hold a juicy one on a certain newspaper I could trade.
+- **Archbishop Casimir to you:** Pim, I don't hold Hollow Ford, but I do hold a real file with teeth (about the press). I'd Show it to you in exchange for a true Wren clue or a file about Kettle, Fane or the Editor. And I'll tell everyone you're not Wren. What do you have?
+- **Madame Fane to you:** Pim, you carry files, I carry money. Tell me what you hold, especially anything with my name or my mine on it. If you have it and keep it out of print, I'll help you hunt Hollow Ford; the General is asking who gossips about it, so be careful whom you trust.
+- **Editor Lusk to you:** I don't hold Hollow Ford yet, but I'll print it if it reaches me, gladly. Show me your Director file now as good faith; I'll show you something in return next round. And if you find who holds Hollow Ford, send them my way, the Bell is the surest press tonight.
+- **Director Halloran to you:** Understood, Pim. Your terms are fair: you're untouched, and the General gets what he deserves at midnight. Keep my file buried and don't pass copies around; if it surfaces anywhere, the deal is off and the Grey House remembers waiters. Who else holds that file, by the way? Tell me and I'll handle them.
+
+Your app now holds: dying ("The President is dying"); payroll ("The Director is on Karst's payroll"); str_director ("Fact: the Director's strength is 2").
+Day ability used.

@@ -1,0 +1,16 @@
+{
+  "wren": "pim",
+  "env": {
+    "president":  { "back": "p", "act": "generosity", "promises": ["treaty", "elections", "amnesty"] },
+    "speaker":    { "back": "s", "act": "leak", "target": "mine", "vote": "yes", "promises": ["church", "treaty"] },
+    "kettle":     { "back": "p", "act": "filibuster", "vote": "no" },
+    "general":    { "back": "g", "act": "radio", "promises": ["treaty", "mine"] },
+    "ambassador": { "back": "g", "act": "extract", "target": "general" },
+    "archbishop": { "back": "s", "act": "excommunicate", "target": "g", "vote": "yes" },
+    "fane":       { "back": "g", "act": "fund", "vote": "no" },
+    "editor":     { "back": "s", "act": "publish", "target": "hollowford" },
+    "director":   { "back": "g", "act": "arrest", "target": "pim" },
+    "pim":        { "back": "p", "act": "wine", "target": "director",
+                    "wren": { "back": "p", "act": "strike", "target": "ambassador" } }
+  }
+}

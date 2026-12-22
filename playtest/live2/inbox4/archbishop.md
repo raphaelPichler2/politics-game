@@ -1,0 +1,11 @@
+# Inbox after round 3 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, your daughter stays quiet, on my honour. Secured: Szandt's 3, the Director's 2 and his Arrest on Varro, Pim's wine on Varro's March, the Editor's Broadcast, likely Fane. Church lands firmly promised. Please: stand behind me, vote no, and put Sanctuary on me tonight; a knife from Wren is the last thing that could undo us.
+- **Speaker Orsen to you:** Your Grace, a word. Dimas's Church-lands promise only matters if he survives; the Senate has the votes to impeach him. Your surer path is the Accuse. I won't touch Church property in my government, promise or not. At least don't spend your Sanctuary saving Dimas's men from the outcome. And if you vote yes, the new Senate remembers its friends.
+- **General Varro to you:** Your Grace, straight answer: Church lands untouched, and yes, I March, so the Guard won't matter. Now publish or share that health secret: if it helps impeachment, Dimas is finished and anyone behind him stood behind nobody. Vote yes and stand with me. On Wren: Pim talks most about bringing me down and asks around about Hollow Ford. That's a waiter with an agenda. Look hard at Pim.
+- **Ambassador Szandt to you:** Your Grace, I commit to the President. With you, Fane, the Director and me he has 10+ before Fund. Please vote NO on impeachment; it's the only way we lose. On Wren: Kettle, Fane, the Editor or Pim. The Editor and Pim both approached me with threats about my family tonight, which smells like someone with more to hide. I'd watch Pim.
+- **Madame Fane to you:** Your Grace, I won't lie: the Senate is turning against Dimas. Whatever you do with your vote, use your Accuse well. My guess is Pim. A waiter who goes everywhere, hears everything and hates Varro. Who did your sources clear? It may save you a wasted guess.
+- **Director Halloran to you:** Your Grace, my cleared name: Editor Lusk is not Wren. Yours? I'm keeping the Senate safe on my end. Please vote no and, if you're not Accusing, Sanctuary the President. Wren's likeliest covers, by my read: Kettle, Fane or Pim.
+
+Your app now holds: dying ("The President is dying"); daughter ("The Archbishop's daughter in Karst"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.
