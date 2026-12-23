@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball 18: example versions</title>
+<meta name="claude:search" content="Three example versions of an 18-player social strategy party game, played through on paper to find flaws: tokens and forgery, arms dealer and war endings, unrest and mirrors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,78px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{max-width:72ch}a{color:var(--frost)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(23px,2.8vw,30px);line-height:1.15;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:18px 0}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.bars{display:grid;gap:9px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:999px;padding:4px 11px;background:var(--panel2);border:1px solid var(--line)}
+.chip.w{background:#2e3a1f;border-color:var(--green);color:#dfeac4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stat span{font-size:13px;color:var(--dim)}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:920px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}.why.warn b{color:#ff8a9b}
+.why.good{background:#1f2a18;border-left-color:var(--green)}.why.good b{color:#cfe0a6}
+.night{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:960px}
+.night li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px}
+.night .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.night li.big{border-left:3px solid var(--red)}
+#chain{width:100%;height:auto;display:block;max-width:1100px}
+#chain .n rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#chain .n.end rect{fill:#3a1a20;stroke:var(--red)}
+#chain .n text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#chain .n .s{fill:var(--dim);font-weight:400;font-size:14px}
+#chain .e{stroke:var(--gold);stroke-width:2.5;fill:none}
+#chain .el{fill:var(--gold);font:14px "Libre Franklin",sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.y{background:#2e3a1f;color:#cfe0a6}.tag.n{background:#3a1a20;color:#ff9fae}.tag.p{background:#3a2a17;color:#f3d7ae}
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.fc{background:var(--paper);color:#241d1f;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;color:#7a1324;font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc h3 small{font:700 12px "Libre Franklin",sans-serif;border-radius:999px;padding:2px 8px;background:#7a1324;color:#fff}
+.fc h3 small.w{background:#4f6b26}
+.fc .mood{font-weight:700;font-size:14px;color:#6b5c60}
+.fc p{margin:0;font-size:15px}
+.fc q{font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-top-color:var(--gold)}
+.opt h3{margin:0;font-size:22px}
+.opt .src{font-size:13px;color:var(--dim)}
+.opt ul{margin:0;padding-left:18px}.opt li{font-size:15px;margin-bottom:5px}
+.opt .r{font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vd{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+.vd.half{border-top-color:var(--gold)}.vd.none{border-top-color:var(--dim)}
+.vd h3{margin:0;font-size:22px}.vd p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<style>
+.flow{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;max-width:980px}
+.flow li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;background:var(--panel2);border-radius:10px;padding:9px 13px;font-size:15px}
+.flow .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.flaw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:14px}
+.fl{background:var(--panel);border-radius:10px;padding:12px 15px;border-left:4px solid var(--gold);font-size:15px}
+.fl.hi{border-left-color:var(--red)}.fl.lo{border-left-color:var(--green)}
+.fl b{display:block;margin-bottom:3px}.fl .fix{color:var(--green);margin-top:5px}
+</style>
+<header class="band hero"><div class="wrap">
+<div class="kicker">The Winter Ball · 16–18 players · proposal, nothing decided</div>
+<h1>Three example versions, played through</h1>
+<p class="thesis">I built three versions from the new ideas, ran a typical game of each on paper and looked for holes. Fourteen flaws turned up; most have a simple fix, two need a decision from you.</p>
+<div class="stats">
+<div class="stat"><b>3</b><span>versions (A tokens + forger, B war, C unrest + mirror)</span></div>
+<div class="stat"><b>14</b><span>flaws found</span></div>
+<div class="stat"><b>4</b><span>serious (red)</span></div>
+<div class="stat"><b>2</b><span>new agent types for the next tests</span></div>
+</div>
+<nav class="scroll" aria-label="Sections"><a href="#hidden">Public vs hidden</a><a href="#base">Shared base</a><a href="#a">A: Forger</a><a href="#b">B: War</a><a href="#c">C: Unrest + mirror</a><a href="#agents">Liar and analyst</a><a href="#sum">All flaws</a><a href="#q">Questions</a></nav>
+</div></header>
+
+<section class="band alt" id="hidden"><div class="wrap">
+<h2>Public vs hidden: what it actually means</h2>
+<p>You're right: every action is secret in the envelope. The difference is only <b>whether people know the ability exists and who has it</b>.</p>
+<div class="two">
+<div class="card"><h3>Public ability</h3><p>Printed on the guest list. Everyone knows the Director can arrest. So people plan around it, beg for protection, threaten him.</p></div>
+<div class="card"><h3>Hidden ability</h3><p>On the rumour list: everyone knows that <i>someone</i> can do it, nobody knows who. That's where surprise lives, and it matters for the Forger (below).</p></div>
+</div>
+<div class="why"><b>Arms dealer, your version:</b> the double delivery is not an action but a <b>secret that already happened</b>: a token "He sold guns to the Front too". If it is published, his +3 fails tonight. That is cleaner than my open/hidden split, and I've used it below.</div>
+</div></section>
+
+<section class="band" id="base"><div class="wrap">
+<h2>Shared base for all three versions</h2>
+<ul>
+<li><b>Secrets are tokens.</b> Show = send a real copy to one guest per round. You can only publish tokens you hold. No chat in the app.</li>
+<li><b>Day actions in the app:</b> Show (everyone), the Editor's search (once), the Forger's forgery (once). Nothing else.</li>
+<li>Everything else as in rules 18.6, unless a version changes it.</li>
+</ul>
+</div></section>
+
+<section class="band alt" id="a"><div class="wrap">
+<div class="kicker">Version A</div>
+<h2>Tokens + the Forger</h2>
+<p><b>Cast change:</b> Banker Moll out, <b>the Archivist</b> in (public role, strength 1). He starts with 3 real files from the state archive. Once during the day he writes one forgery himself: free text, about one guest, plus one effect picked from a short list ("counts for nobody", "their action fails", "can't vote"). It lands in his app, looking exactly like the others. <b>Wins if his forgery is published.</b></p>
+<p><b>If a forgery is published:</b> nothing happens to the guest it names, even if it happens to be true. The guest who published it <b>counts for nobody and can't win tonight</b>.</p>
+<h3>A typical game</h3>
+<ol class="flow">
+<li><span class="st">Round 1</span><span>The Archivist writes: "Varro sold the northern forts to Karst" (effect: the General counts for nobody). He Shows a <i>real</i> file to the Editor to earn trust.</span></li>
+<li><span class="st">Round 2</span><span>He Shows the forgery to Speaker Orsen: "Use it, it ends the Army." She now has two files that both zero the General: Hollow Ford (real, from Vey) and the forts.</span></li>
+<li><span class="st">Round 3</span><span>Orsen asks around. Colonel Adler swears the forts story is false, but he would say that about Hollow Ford too. The analyst in the room notes: "Real files never have the same effect twice. One of these is fake."</span></li>
+<li><span class="st">Night</span><span>Orsen leaks Hollow Ford and keeps the forts as her fallback. Hollow Ford comes out, the fallback isn't needed. The Archivist loses, unless he also slipped the forgery to Vey, who publishes everything.</span></li>
+</ol>
+<h3>Flaws and what to watch</h3>
+<div class="flaw">
+<div class="fl hi"><b>The Forger is a known role.</b> If everyone knows the Archivist forges, anything he Shows is suspect and nobody publishes it.<div class="fix">Fix: he also holds 3 real files, so a file from him is a 1-in-4 risk; or forgery becomes a hidden ability of another role.</div></div>
+<div class="fl hi"><b>Vey has nothing to lose.</b> With strength 0, "counts for nobody" costs him nothing, so he publishes everything and becomes the forger's ideal victim.<div class="fix">Fix: the penalty is also "can't win tonight". Included above.</div></div>
+<div class="fl"><b>Free text gives itself away.</b> A forgery reads differently from house-style files, and an analyst will compare wording.<div class="fix">Fix: the app sets every file in the same format (title of at most 8 words, same font, same kind of id). The game master may reject an obvious tell.</div></div>
+<div class="fl"><b>Duplicate effects.</b> A forgery that copies the effect of a real file is spotted by anyone who holds both.<div class="fix">That's fine: it's skill. The forger should pick a target nobody has a file on.</div></div>
+<div class="fl lo"><b>"True by accident".</b> The forgery says "Kettle is Wren", and Kettle is Wren.<div class="fix">Rule: a forgery never works, even if it's true. Printed without proof.</div></div>
+</div>
+</div></section>
+
+<section class="band" id="b"><div class="wrap">
+<div class="kicker">Version B</div>
+<h2>The Arms dealer and three ways to war</h2>
+<p><b>Cast change:</b> Madame Fane out (so Kettle's debt goes too), <b>the Arms dealer</b> in (public, strength 1). Night action <b>Sell:</b> a named guest counts +3 for whichever power they back. Secret token "He sold guns to the Front too" starts in Pim's and the General's apps; if it's published, Sell fails. <b>Wins if there is war:</b> Karst invades, the Front rules, or civil war.</p>
+<div class="two">
+<div class="card"><h3>Karst invades: two options</h3>
+<p><b>B1, the Ambassador's "Call the fleet":</b> <span class="tag n">broken</span> If the ruler didn't promise the Treaty, she has nothing to lose by calling the fleet, so she always does. A dominant action is no choice.</p>
+<p><b>B2, a public trap:</b> <span class="tag y">better</span> Karst invades if the ruler promised the <b>Northern pact and Amnesty</b> together. Ysolde and Wren both want exactly that pair, the Ambassador hates it, and the dealer pushes the Speaker towards it.</p></div>
+<div class="card"><h3>Civil war, made reachable</h3><p>Today: the President is dead and there's a tie at the top. That has never happened. Proposal: the President is dead <b>or impeached</b>, and the top two are at most 1 apart. Then nobody rules.</p><p class="dim small">Must go into the public rules either way. Today it's only in the engine.</p></div>
+</div>
+<h3>A typical game</h3>
+<ol class="flow">
+<li><span class="st">Round 1</span><span>The dealer promises the General +3 in public. In private he tells the Speaker: "I'll keep it close." He gets an anonymous Front letter: "Guns for us too?"</span></li>
+<li><span class="st">Round 2</span><span>Pim holds the guns token and offers to bury it if the dealer sells to Pim's side instead. The General, who also holds it, threatens to publish if the +3 goes elsewhere.</span></li>
+<li><span class="st">Round 3</span><span>The Senate counts on impeachment. The dealer estimates Senate 14, Army 11. With +3 for the Army that's 14 to 14: civil war.</span></li>
+<li><span class="st">Night</span><span>The President is impeached, the count is 14 to 14, nobody rules. Only the dealer wins. Seventeen players lose to one, and that is fine by your rules.</span></li>
+</ol>
+<h3>Flaws and what to watch</h3>
+<div class="flaw">
+<div class="fl hi"><b>Civil war could become common.</b> Impeachment happens in most games, and the dealer's +3 is big enough to hit a gap of 1. Too many "nobody wins" nights would feel bad.<div class="fix">Test in sim. Fallbacks: a gap of 0 only, or "dead" only (not "impeached").</div></div>
+<div class="fl hi"><b>The dealer turns kingmaker.</b> If war looks impossible, his +3 still decides a lot, but he has nothing to win, so he sells it for favours.<div class="fix">Fix: a fallback goal, "or the guest you armed rules". He always has a stake.</div></div>
+<div class="fl"><b>The Front still can't win.</b> 3 (the Front) + 3 (the dealer) = 6, against winners at 14–15.<div class="fix">Either a Front lieutenant (+2, public) or accept that "the Front rules" is a long shot.</div></div>
+<div class="fl"><b>Spite civil war.</b> A camp that expects to come second may aim for a tie just to deny the leader.<div class="fix">Hard to aim at blind, but watch for it. It's close to conscious kingmaking.</div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="c"><div class="wrap">
+<div class="kicker">Version C</div>
+<h2>Unrest, the mirror, and right-hand pledges</h2>
+<p><b>Cast change:</b> Brother Anselm gets <b>Unrest</b> instead of Preach. The <b>Mirror</b> (reflect) becomes a hidden ability on the rumour list, held by Captain Brand. The right hands get <b>pledges</b>.</p>
+<div class="two">
+<div class="card"><h3>Unrest: two strengths</h3>
+<p><b>C1 global</b> (your version): every guest with strength 1 counts +1. That's 7 guests: President, Whip, Kettle, Fane, Editor, Pim, Anselm. Whip, Kettle and Fane usually back the Senate, so the net effect is about <b>+2 for the Senate</b>, which has already won every live game. <span class="tag n">too strong for one side</span></p>
+<p><b>C2 own side:</b> every strength-1 guest who backs <i>the same power as Anselm</i> counts double. Then he has to recruit the small guests, and the small guests matter. <span class="tag y">better</span></p></div>
+<div class="card"><h3>Mirror: where it breaks</h3>
+<p>Pim wines the mirror holder. Wine says "her action fails", but her action is the mirror, which says "the wine bounces back". <b>A paradox.</b></p>
+<p>Rule needed: the mirror resolves first, before the wine. Only a fixed list reflects: arrest, knife, wine, strike, foreclose. Protection and accusations don't.</p></div>
+</div>
+<h3>A typical game</h3>
+<ol class="flow">
+<li><span class="st">Round 2</span><span>The Director tells everyone he will arrest Speaker Orsen. Captain Brand (secretly holding the mirror) asks him: "Arrest me instead, I'm the real danger to you."</span></li>
+<li><span class="st">Round 3</span><span>Anselm goes from table to table recruiting the small guests: "Back the Army with me, and you each count twice."</span></li>
+<li><span class="st">Night</span><span>The Director arrests the Captain, the arrest reflects, and the Director is out (−2 for the Palace). Anselm's three small guests count double for the Army (+3).</span></li>
+</ol>
+<h3>Flaws and what to watch</h3>
+<div class="flaw">
+<div class="fl hi"><b>Right-hand pledges only work for the Senate.</b> Because of the rival pairs, the Palace and the Army can never keep more than 3 promises from their menus. A 4th, from the right hand, is useless for them; only the Senate's menu allows 4.<div class="fix">Fix: a <b>personal pledge</b>: the right hand promises one price guest directly ("you count as served"), even if her leader didn't write it.</div></div>
+<div class="fl"><b>The mirror paradox.</b> Mirror against wine, see above.<div class="fix">Fix: the mirror resolves first, and only a fixed list of hostile actions reflects.</div></div>
+<div class="fl"><b>A public mirror is passive.</b> If everyone knows who holds it, nobody targets her, and the ability never fires.<div class="fix">Keep it hidden (rumour list), so every attack becomes a gamble.</div></div>
+<div class="fl"><b>A reflected knife kills Wren.</b> That ends Wren's game by surprise.<div class="fix">Acceptable, if the rumour list says "someone can turn an attack back".</div></div>
+<div class="fl lo"><b>Unrest makes small roles matter.</b> That's good. Strength-1 players complained of being extras.<div class="fix">Keep C2, test win rates.</div></div>
+</div>
+</div></section>
+
+<section class="band" id="agents"><div class="wrap">
+<h2>Two new agent types for the next tests</h2>
+<div class="two">
+<div class="opt"><h3>The Liar</h3><ul>
+<li>Brief: "Your strategy is to lie about almost everything: your backing, your plans, who you've Shown what to, what others told you. Only your public goal is known."</li>
+<li><b>What tokens already stop:</b> lies about what a file says.</li>
+<li><b>What's left:</b> lies about promises, backing, night actions, and claiming hidden abilities ("I hold the mirror").</li>
+<li>We measure: does lying win more than honest play? Who gets fooled?</li></ul></div>
+<div class="opt"><h3>The Analyst (metagamer)</h3><ul>
+<li>Brief: "Plan everything you can. Look for clues the designers didn't intend: who must want what or the game would be unfair, odd file ids, who got which start files."</li>
+<li><b>Known leaks to fix first:</b>
+<ul><li>Wren was chosen in advance for balance. An analyst reasons "the designer picked the fairest cover". So the rules never say why or how Wren was chosen.</li>
+<li>A forgery's id or format must look identical to real ones.</li>
+<li>"Pim must have a real way to win, so someone must hold Hollow Ford." True, and mostly harmless.</li></ul></li>
+<li><b>Countermeasure option:</b> the rumour list says "<i>may</i> be at the ball tonight" and lists 2–3 abilities nobody has. A red herring, like on the map.</li></ul></div>
+</div>
+<p class="dim">Plan: in each live game, 2 liars and 2 analysts on random roles. The others aren't told who they are.</p>
+</div></section>
+
+<section class="band alt" id="sum"><div class="wrap">
+<h2>All flaws at a glance</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Flaw</th><th>Version</th><th>Proposed fix</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>The Forger is a known role</td><td>A</td><td>He holds 3 real files and 1 fake, or forgery becomes a hidden ability</td><td><span class="tag n">decide</span></td></tr>
+<tr><td>Vey immune to the forgery penalty</td><td>A</td><td>Penalty includes "can't win tonight"</td><td><span class="tag y">fixed</span></td></tr>
+<tr><td>Free text gives the forgery away</td><td>A</td><td>Fixed format in the app, game master can reject</td><td><span class="tag y">fixed</span></td></tr>
+<tr><td>Forgery that is accidentally true</td><td>A</td><td>A forgery never works</td><td><span class="tag y">fixed</span></td></tr>
+<tr><td>"Call the fleet" is a dominant action</td><td>B</td><td>Invasion as a public trap (Northern pact + Amnesty)</td><td><span class="tag p">test</span></td></tr>
+<tr><td>Civil war too frequent</td><td>B</td><td>Sim first; fall back to "gap 0" or "dead only"</td><td><span class="tag p">test</span></td></tr>
+<tr><td>Dealer becomes kingmaker</td><td>B</td><td>Fallback goal: the guest he armed rules</td><td><span class="tag y">fixed</span></td></tr>
+<tr><td>The Front still can't win</td><td>B</td><td>Front lieutenant, or accept it as a long shot</td><td><span class="tag n">decide</span></td></tr>
+<tr><td>Spite civil war</td><td>B</td><td>Watch in live games</td><td><span class="tag p">test</span></td></tr>
+<tr><td>Global unrest favours the Senate</td><td>C</td><td>Own-side version (C2)</td><td><span class="tag p">test</span></td></tr>
+<tr><td>Right-hand pledges only work for the Senate</td><td>C</td><td>Personal pledge to one price guest</td><td><span class="tag p">test</span></td></tr>
+<tr><td>Mirror versus wine paradox</td><td>C</td><td>Mirror resolves first; fixed list of hostile actions</td><td><span class="tag y">fixed</span></td></tr>
+<tr><td>A public mirror never fires</td><td>C</td><td>Hidden ability</td><td><span class="tag y">fixed</span></td></tr>
+<tr><td>Metagaming on how Wren was chosen</td><td>all</td><td>Never say how; optional red-herring rumours</td><td><span class="tag p">test</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="q"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+<li>Forger: a public role with real files mixed in, or a hidden ability of another role?</li>
+<li>The Front: a public lieutenant (+2), or leave "the Front rules" as a long shot?</li>
+<li>Red-herring rumours ("may be at the ball"): yes or no?</li>
+<li>Next test: one version at a time (A, then B, then C), or all together in one cast?</li>
+</ol>
+<p class="dim small">Status 2026-12-23. Live game 18-4 (old cast) is paused in round 4 because of the usage limit and will be finished as a baseline.</p>
+</div></section>
+<footer class="band"><div class="wrap">The Winter Ball · example versions for 16–18 players · nothing here is decided</div></footer>
+</body>
+</html>
