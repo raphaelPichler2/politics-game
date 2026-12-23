@@ -1,0 +1,8 @@
+1. **Feel:** Best: seeing Mara, Kettle and Orsen join a coalition I built. Worst: succeeding at my signature job (impeachment 5-0) and still losing. Fun kingmaker role.
+2. **Decisions:** Hard: Senate or Army, and where to send F-86. Obvious: voting yes and choosing Whip over Recount. Whipping Fane was on rails once she announced her No.
+3. **Negotiation:** Orsen, Kettle and Mara kept their word. Talking set the Senate's promises and changed the night. Szandt was the swing: her 3 decided it, and I could not outbid the Palace, because both offer Treaty.
+4. **Lies:** No flat lie caught me. Szandt said "I join the side that can win" and I counted her at "probably". I told her, and Kettle, a rosier total than I had. It convinced Kettle, not her. Orsen announced a Hollow Ford leak, then leaked F-86 after all.
+5. **Files:** I worried that F-90 (Hollow Ford) was forged because it came via the Editor. It was real.
+6. **Designer:** I guessed Wren was Pim or the Editor (about 50% together): Pim was right. I assumed files dealt at the start are real (about 95%): right for mine.
+7. **Fairness:** Yes, I had a real path. 12 to 15 was close: had F-86 landed, Moll's 2 and her two counting loans vanish and the Senate wins 12 to 11. The hidden Radio decided it, and I had even given the Editor a copy, but he printed Hollow Ford. Earned, though the Radio hit felt invisible beforehand.
+8. **Rules:** Impeachment looks weak: it removes only the Guard's 2, and an impeached President still rules with 15. That feels odd. **One change:** impeachment should also cost the Palace something directly, for example the President's own strength and his tie-break, or 2 points.

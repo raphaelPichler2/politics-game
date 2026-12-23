@@ -1,0 +1,257 @@
+{
+  "wren": "fane",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "general",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "prophet",
+    "archivist",
+    "vey"
+  ],
+  "env": {
+    "president": {
+      "back": "p",
+      "act": "dissolve",
+      "promises": [
+        "treaty",
+        "mine",
+        "debts"
+      ]
+    },
+    "captain": {
+      "back": "g",
+      "act": "hold",
+      "target": "president"
+    },
+    "speaker": {
+      "back": "s",
+      "act": "leak",
+      "target": "bankkarst",
+      "target2": "payroll",
+      "vote": "no",
+      "promises": [
+        "treaty",
+        "elections",
+        "wages"
+      ]
+    },
+    "whip": {
+      "back": "s",
+      "act": "whip",
+      "target": "fane",
+      "vote": "no"
+    },
+    "general": {
+      "back": "g",
+      "act": "radio",
+      "promises": [
+        "church",
+        "debts",
+        "mine"
+      ]
+    },
+    "colonel": {
+      "back": "g",
+      "act": "holdline"
+    },
+    "ambassador": {
+      "back": "s",
+      "act": "extract",
+      "target": "kettle"
+    },
+    "archbishop": {
+      "back": "g",
+      "act": "sanctuary",
+      "target": "general",
+      "vote": "no"
+    },
+    "kettle": {
+      "back": "s",
+      "act": "rally",
+      "vote": "yes"
+    },
+    "fane": {
+      "back": "s",
+      "act": "debt",
+      "vote": "yes",
+      "wrenBack": "s"
+    },
+    "banker": {
+      "back": "g",
+      "act": "loans",
+      "targets": [
+        "general",
+        "colonel",
+        "archbishop"
+      ]
+    },
+    "union": {
+      "back": "s",
+      "act": "strike",
+      "target": "p"
+    },
+    "director": {
+      "back": "g",
+      "act": "burn",
+      "target": "payroll"
+    },
+    "editor": {
+      "back": "p",
+      "act": "publish",
+      "target": "hollowford",
+      "target2": "bankkarst",
+      "wrenBack": null
+    },
+    "prophet": {
+      "back": "p",
+      "act": "miracle"
+    },
+    "archivist": {
+      "back": "p",
+      "act": "lock",
+      "target": "speaker"
+    },
+    "vey": {
+      "back": "s",
+      "act": "rumour",
+      "target": "strikefund",
+      "target2": "payroll"
+    }
+  },
+  "apps": {
+    "president": [
+      "daughter",
+      "debt",
+      "karstmoney"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "daughter",
+      "rosters",
+      "bankkarst",
+      "x1",
+      "payroll"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "strikefund"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell"
+    ],
+    "archbishop": [
+      "payroll",
+      "archive",
+      "mine"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters",
+      "hollowford",
+      "x1"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "hollowford",
+      "forged",
+      "daughter",
+      "rosters",
+      "brother",
+      "x2",
+      "bankkarst",
+      "karstmoney",
+      "x1",
+      "payroll"
+    ],
+    "pim": [
+      "dying",
+      "payroll"
+    ],
+    "prophet": [
+      "daughter",
+      "archive",
+      "x3"
+    ],
+    "archivist": [
+      "husband",
+      "mine",
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "archive",
+      "bell",
+      "x1",
+      "karstmoney",
+      "mine",
+      "strikefund",
+      "payroll",
+      "daughter"
+    ]
+  },
+  "forgeries": {
+    "x1": {
+      "t": "General's signed order to abandon Hollow Ford",
+      "about": "general",
+      "eff": "nobody"
+    },
+    "x2": {
+      "t": "Grey House payments to the Front",
+      "about": "director",
+      "eff": "nobody"
+    },
+    "x3": {
+      "t": "Colonel's secret pact with the mountain Front",
+      "about": "colonel",
+      "eff": "nobody"
+    }
+  }
+}

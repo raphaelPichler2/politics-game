@@ -1,0 +1,15 @@
+# Inbox after round 1 (President Dimas)
+
+- **Captain Brand to you:** Mr. President, the Guard is yours, body and soul. A warning: the Speaker is boasting she already has three yes votes to impeach you. Who have you secured in the Senate? Tell me your promises so I can bring people to you.
+- **Ambassador Szandt to you:** Mr President, Karst brings 3 strength, more than almost anyone. My price: the Treaty (no Amnesty, so no Northern pact either). Will it be on your sheet? Who else do you have, and will you survive the Senate? Extract can shield one guest tonight; that could be you.
+- **Archbishop Casimir to you:** Mr President, a warning in good faith: if you are killed tonight, the Front's fighters count double. Keep the Captain close. And a question: would your Generosity buy the Church lands (which rules out your Treaty)? My 2 and my Senate vote are open. Tell me your plan.
+- **Public, from Archbishop Casimir:** Friends, the Church's doors are open tonight. Anyone who fears the knife or an arrest may speak to me about sanctuary. And anyone who knows something about Commander Wren will find a discreet confessor, who has something to trade in return.
+- **Public, from Senator Kettle:** Friends, a toast from Senator Kettle! My Rally is worth +2 on top of my own vote, and it goes to whichever claimant writes ELECTIONS. No Elections, no Kettle. Simple as champagne. Come and court me.
+- **Madame Fane to you:** Mr President, my vote on impeachment is not yet spoken for, and neither is my Fund. Promise me the mine and I bring three strength to the Palace and a no in the Senate. How many senators do you believe you have? I hear Marsh is hunting for the third yes.
+- **An anonymous Front letter (from Commander Wren):** Mr President, your enemies are many and the Guard falls if you are impeached. Use your Generosity for a fourth promise: Amnesty. Our fighters would then stand for the Palace, two strength no one can arrest. Karst would be lost to you, but was she ever yours? Answer us. The Front. (You may answer anonymously with `wrenReply`.)
+- **Director Halloran to you:** Mr President, the Grey House stands with the Palace. I hear the Speaker is counting three yes votes against you already. I've sent you something that breaks her. In return: what are you promising, and to whom? I need to know whom not to arrest.
+- **Director Halloran Showed you a file:** **F-27**: "The Speaker took Karst money". If published: Kettle's and the Archbishop's strength can't go to the Speaker. (Now in your app.)
+- **Brother Anselm to you:** Excellency, an Army victory always carries Church lands, so I must oppose Varro whatever he says. That leaves you or the Speaker. I will stand where the Army is most surely beaten. Tell me honestly your count: have you the Ambassador and the Banker? Who carries your fourth promise? If you look stronger than Orsen by nine, my voice is yours.
+
+Your app now holds: F-97 ("The Archbishop's daughter in Karst"); F-42 ("Kettle owes Fane everything"); F-27 ("The Speaker took Karst money").
+
