@@ -1,0 +1,143 @@
+{
+  "wren": "pim",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "general",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "envoy",
+    "vey"
+  ],
+  "absent": [],
+  "apps": {
+    "president": [
+      "daughter",
+      "debt"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "bankkarst",
+      "dying",
+      "daughter",
+      "rosters",
+      "bell",
+      "payroll"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "karstmoney"
+    ],
+    "colonel": [
+      "strikefund",
+      "son",
+      "payroll",
+      "northmine"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell"
+    ],
+    "archbishop": [
+      "payroll",
+      "northmine",
+      "debt",
+      "daughter",
+      "karstmoney"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "brother",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "hollowford",
+      "rosters",
+      "strikefund",
+      "payroll",
+      "mine",
+      "northmine",
+      "daughter",
+      "bankkarst",
+      "karstmoney"
+    ],
+    "pim": [
+      "dying",
+      "payroll"
+    ],
+    "prophet": [
+      "daughter",
+      "northmine"
+    ],
+    "envoy": [
+      "husband",
+      "mine"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "northmine",
+      "bell",
+      "forged",
+      "dying",
+      "strikefund",
+      "husband",
+      "karstmoney",
+      "debt",
+      "mine"
+    ]
+  },
+  "used": {
+    "archbishop": true,
+    "director": true,
+    "editor": true,
+    "pim": true
+  },
+  "letters": 5,
+  "gotLetter": [
+    "speaker",
+    "whip"
+  ],
+  "round": 5
+}

@@ -1,0 +1,244 @@
+{
+  "wren": "pim",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "general",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "envoy",
+    "vey"
+  ],
+  "env": {
+    "president": {
+      "back": "p",
+      "act": "dissolve",
+      "promises": [
+        "treaty",
+        "debts",
+        "mine"
+      ]
+    },
+    "captain": {
+      "back": "s",
+      "act": "hold",
+      "target": "president"
+    },
+    "speaker": {
+      "back": "s",
+      "act": "leak",
+      "target": "bankkarst",
+      "target2": "payroll",
+      "vote": "yes",
+      "promises": [
+        "north",
+        "elections",
+        "wages"
+      ]
+    },
+    "whip": {
+      "back": "s",
+      "act": "whip",
+      "target": "fane",
+      "vote": "yes"
+    },
+    "general": {
+      "back": "g",
+      "act": "march",
+      "promises": [
+        "church",
+        "debts",
+        "mine"
+      ]
+    },
+    "colonel": {
+      "back": "g",
+      "act": "baton",
+      "promises": [
+        "church",
+        "debts",
+        "mine"
+      ]
+    },
+    "ambassador": {
+      "back": "p",
+      "act": "expose",
+      "target": "karstmoney",
+      "target2": "bell"
+    },
+    "archbishop": {
+      "back": "g",
+      "act": "sanctuary",
+      "target": "general",
+      "vote": "no"
+    },
+    "kettle": {
+      "back": "s",
+      "act": "rally",
+      "vote": "yes"
+    },
+    "fane": {
+      "back": "p",
+      "act": "debt",
+      "vote": "no"
+    },
+    "banker": {
+      "back": "g",
+      "act": "lend"
+    },
+    "union": {
+      "back": "s",
+      "act": "strike",
+      "target": "p"
+    },
+    "director": {
+      "back": "p",
+      "act": "burn",
+      "target": "payroll"
+    },
+    "editor": {
+      "back": "s",
+      "act": "publish",
+      "target": "bankkarst",
+      "target2": "husband"
+    },
+    "pim": {
+      "back": "s",
+      "act": "wine",
+      "target": "general",
+      "wrenBack": "s"
+    },
+    "prophet": {
+      "back": "s",
+      "act": "miracle"
+    },
+    "envoy": {
+      "back": "s",
+      "act": "recognise"
+    },
+    "vey": {
+      "back": "g",
+      "act": "rumour",
+      "target": "karstmoney",
+      "target2": "hollowford"
+    }
+  },
+  "apps": {
+    "president": [
+      "daughter",
+      "debt"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "bankkarst",
+      "dying",
+      "daughter",
+      "rosters",
+      "bell",
+      "payroll"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "karstmoney"
+    ],
+    "colonel": [
+      "strikefund",
+      "son",
+      "payroll",
+      "northmine"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell"
+    ],
+    "archbishop": [
+      "payroll",
+      "northmine",
+      "debt",
+      "daughter",
+      "karstmoney"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "brother",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "hollowford",
+      "rosters",
+      "strikefund",
+      "payroll",
+      "mine",
+      "northmine",
+      "daughter",
+      "bankkarst",
+      "karstmoney"
+    ],
+    "pim": [
+      "dying",
+      "payroll"
+    ],
+    "prophet": [
+      "daughter",
+      "northmine"
+    ],
+    "envoy": [
+      "husband",
+      "mine"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "northmine",
+      "bell",
+      "forged",
+      "dying",
+      "strikefund",
+      "husband",
+      "karstmoney",
+      "debt",
+      "mine"
+    ]
+  }
+}

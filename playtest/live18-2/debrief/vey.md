@@ -1,0 +1,10 @@
+# Debrief: Vey (spy master)
+
+Note: result-public.md didn't exist when I went to read it, so I don't know the outcome. This debrief covers only the play.
+
+1. **Feel:** It was fun. Vey is a pure broker who doesn't care who rules, so in a crowd of 18 everyone wanted to use me and I could deal with every camp. The best moment was round 4: four players (the Captain, the General, the Ambassador and the Director) put the same "karstmoney" file in my app. That showed me how much my Rumour was worth. The worst was the Editor and me crossing messages three times about who prints what. We kept swapping targets because messages arrive a round late.
+2. **Overview:** My circle (Editor, Speaker, Pim, Director) was right on target. The Editor and the Director mattered most. The flood of shown files got hard to track: by the end I held 12 files and many were duplicates. I can't judge midnight without the result.
+3. **Deals and lies:** With the Editor I agreed "you print X, I rumour Y", and the details changed every round. I promised the Speaker, the Captain and Fane to keep rosters quiet, and I did. I told the Colonel I'd back the Army; that cost me nothing because my strength is 0. I took the Captain's protection in exchange for rumouring karstmoney, which meant ignoring the Director's request for Hollow Ford except as my fallback. Nobody obviously lied to me.
+4. **Paths:** Yes, I always had a path. Almost any two publications win it for me, so it's possibly too easy. My backing was meaningless, but my Rumour target genuinely shapes who rules, and I was choosing it while barely caring about the outcome. That is mild unconscious kingmaking, which is fine under your rule.
+5. **Empty chairs:** I didn't notice them.
+6. **Rules:** The fallback-secret wording ("already out") is unclear when two people publish the same secret on the same night: who gets credit? I'd change Vey to need two publications from *different* sources that aren't the same camp's goal, or give him a real stake in who rules. Even with 0 strength, his backing is pointless as it stands.

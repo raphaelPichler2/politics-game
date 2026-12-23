@@ -1,0 +1,10 @@
+{"messages":[
+ {"to":"captain","text":"Captain, honestly: Whip, Kettle and Fane are yes with me; the Archbishop is being whipped. Impeachment passes. Dimas walks free under the Senate, my word, and I'll do nothing against his person. Varro is crippled by Hollow Ford tonight; the Palace is losing the bank and Karst is being cut to 1 in the Bell. Back the Senate, hold the gates over Dimas, and you win with us."},
+ {"to":"envoy","text":"Lady Ysolde: yes, done. The Northern pact is in the Senate's envelope, with Elections and Wages, no Treaty. Back the Senate and Recognise. Our count: me 2, Whip 1, Kettle 3, Mara 2, you 4 = 12, plus the Guard on impeachment, while I Leak the Palace's bank tonight. The North rules with us at dawn."},
+ {"to":"archbishop","text":"Your Grace, I don't believe Kettle: he's been the plainest dealer in the Senate, open about every file, nothing hidden. That rumour is a smokescreen. My name stays Pim: always pushing Amnesty, always knowing who holds what. Name Pim. And please vote yes: the Army is wrecked by Hollow Ford tonight, the Senate is your safe harbour."}
+],
+"shows":[],
+"ability":{"action":"leak","secret":"bankkarst","fallback":"payroll"},
+"letters":[],
+"wrenReply":"No Amnesty. The Senate wins without it; it won't hunt you either.",
+"notes":"Final envelope plan: back s, vote yes, promises Northern pact + Elections + Wages, action Leak bankkarst (fallback payroll). Ambassador to be cut to 1 by the Bell anyway, Treaty not worth it. Bodyguard considered; Mara and the Captain may protect me."}

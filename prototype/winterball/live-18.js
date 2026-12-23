@@ -51,6 +51,13 @@ if (cmd === "init") {
   const present = G.IDS.filter(x => !absent.includes(x));
   const state = { wren: W, present, absent, apps: Object.fromEntries(G.IDS.map(id => [id, [...G.START_FILES[id]]])), used: {}, letters: 0, gotLetter: [], round: 1 };
   wr(P("state.json"), state);
+  { // seal sheet generated from tonight's cast (live18-2 bug: a hand-copied sheet left out the Archbishop's vote)
+    const sen = present.filter(x => G.ROLES[x].senate).map(N).join(", ");
+    const cl = ["p", "s", "g"].map(k => (G.CHAIN[k] || []).find(x => present.includes(x))).filter(Boolean).map(N).join(", ");
+    let t = fs.readFileSync(path.join(__dirname, "seal-template-18.md"), "utf8");
+    t = t.replace(/only senators \([^)]*\)/, `only senators (${sen})`).replace(/only whoever carries a claim tonight \([^)]*\)/, `only whoever carries a claim tonight (${cl}; also the Colonel if he writes baton)`);
+    wr(P("seal-instructions.md"), t);
+  }
   wr(P("rules.md"), fs.readFileSync(RULES, "utf8") + (absent.length ? `\n\n## Tonight\n**${absent.map(N).join(" and ")} cancelled at the last minute.** Their sheets play their empty-chair lines (see above). Nobody is playing them.\n` : ""));
   const holders = s => present.filter(id => state.apps[id].includes(s)).length;
   for (const id of present) {
@@ -96,7 +103,7 @@ if (cmd === "route") {
       const t = typeof o.ability === "string" ? o.ability : o.ability.target; state.used[id] = true;
       if (!ids.includes(t) || (["confession", "dig"].includes(DAY[id]) && BIG.includes(t))) inbox[id].push(`(Day ability failed: bad target ${t}. It is used up.)`);
       else if (DAY[id] === "corridor") inbox[id].push(`**Service corridor:** ${N(t)}'s app holds: ${state.apps[t].map(f => `"${G.SECRETS[f].t}"`).join("; ")}.`);
-      else { const own = OWN[t]; if (!state.apps[id].includes(own)) state.apps[id].push(own); inbox[id].push(`**Result:** ${N(t)}'s own secret: "${G.SECRETS[own].t}" (id ${own}, now in your app). If published: ${G.SECRETS[own].eff || "nothing happens"}.`); }
+      else if (!OWN[t]) inbox[id].push(`**Result:** ${N(t)} has no weakness of their own in the files.`); else { const own = OWN[t]; if (!state.apps[id].includes(own)) state.apps[id].push(own); inbox[id].push(`**Result:** ${N(t)}'s own secret: "${G.SECRETS[own].t}" (id ${own}, now in your app). If published: ${G.SECRETS[own].eff || "nothing happens"}.`); }
     }
     if (id === W) for (const l of (o.letters || [])) { if (state.letters >= 5 || !inbox[l.to]) continue; state.letters++; if (!state.gotLetter.includes(l.to)) state.gotLetter.push(l.to); inbox[l.to].push(`**An anonymous Front letter (from Commander Wren):** ${l.text} (You may answer anonymously with \`wrenReply\`.)`); }
     if (o.wrenReply && id !== W && state.gotLetter.includes(id)) inbox[W].push(`**Anonymous reply to your Front letter, from ${N(id)}:** ${o.wrenReply}`);

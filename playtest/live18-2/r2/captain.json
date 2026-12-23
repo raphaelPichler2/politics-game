@@ -1,0 +1,14 @@
+{"messages":[
+ {"to":"president","text":"Mr President, the gates are yours tonight. No senator has shown their hand to me yet; I am working on Kettle and the Archbishop. I hold proof the Speaker took Karst money and that the Whip forged last year's votes; I am getting the second one into publishing hands so the Whip's trick fails. The Director offers to arrest a yes-voter. Please tell me whatever you hear of the General's plans."},
+ {"to":"director","text":"Director, agreed: Palace free, Senate out. The Speaker and the Whip are surely yes votes, and the Whip can make another senator's vote count as hers, so arresting the Whip kills two votes at once. I am also arranging for her forged-votes file to be published. I will keep the gates over the President; protect yourself if you can by staying useful to Dimas."},
+ {"to":"archbishop","text":"Your Grace, a quiet warning: I have shown you a file proving the Speaker took Karst money. If it comes out tonight, your strength cannot go to her at all. The Palace is the safer harbour, and only the Army can promise Church lands anyway. Vote No on impeachment; a Senate coup built on Karst money is no friend of the Church."},
+ {"to":"kettle","text":"Senator Kettle, the President is promising Elections in writing; the Senate may not deliver it, and the Speaker has a Karst-money problem that would stop your strength counting for her if it comes out. Vote No on impeachment and back the Palace: your price is paid and your Rally counts. What do you need to be sure?"}
+],
+"shows":[
+ {"to":"archbishop","file":"karstmoney"},
+ {"to":"vey","file":"forged"}
+],
+"ability":null,
+"letters":[],
+"wrenReply":null,
+"notes":"Plan: back Palace, hold gates on President. Forged to Vey so he can Rumour it (he needs 2 secrets out, wants his own). Karstmoney to Archbishop as deterrent. Director to arrest Whip. Still no word from General/Speaker; watch for march. Opengates stays unused unless I switch."}

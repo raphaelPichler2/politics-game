@@ -1,0 +1,12 @@
+# Inbox after round 3 (Madame Fane)
+
+- **Public, from President Dimas:** Final word from the Palace: Treaty, Debts, the mine. The Captain's gates and Karst's Extract cover me; the Guard, the Grey House, Karst and the mine stand with me. The General offers bishops land and soldiers in the ballroom; the Speaker offers a Senate the Guard will never serve. Brother Anselm, Banker Moll: the Palace is real. Senators: a No vote is the safe vote.
+- **President Dimas to you:** Madame, the mine is in my envelope, publicly, as you asked. I count on your No vote and Fund on the Palace. I have put Kettle's debt to you in your app: use it to make him vote No too, or publish it and his Rally dies. The General will dangle the mine at you; his throne needs soldiers, mine needs you.
+- **President Dimas Showed you a file:** "Kettle owes Fane everything" (id debt, now in your app; if published: Kettle's Rally fails).
+- **Public, from Speaker Orsen:** A correction, since the President has bought Karst outright: the Senate will not chase a Treaty the Palace already sold. Our envelope: the Northern pact, Elections, and Wages. Lady Ysolde, the North stands with the Senate. Senator Kettle, Red Mara: your price is written. Still no Amnesty. Senators, vote yes: the Palace bought foreigners and bankers; the Senate stands with the people.
+- **Senator Marsh (Whip) to you:** Thank you, Madame. Yes votes: Speaker, Kettle, me, and you makes four, so Dimas falls for certain and his Palace can't keep your mine either. Please vote YES. Whoever wins at dawn, I won't forget who helped bring Dimas down. I can't vote against my Speaker on promises, but I'd rather you and I end the night on the same side.
+- **General Varro to you:** Done, Madame: the mine is in my envelope, with Church lands and Debts. I can't take Wages: the Banker brings 4 to Mara's 2, and leaving her out also starves the Palace. Mara may Strike me; the Banker and the Colonel are working to defuse it. Back g and Fund. If you can peel Kettle off the Senate, or vote No on impeachment, even better.
+- **Ambassador Szandt to you:** Madame Fane, the Palace has publicly given you the mine; the Senate gave your rival Elections instead. Vote No on impeachment: if Dimas falls, the Guard's 2 go to the Speaker and your mine goes with him. Back the Palace and Fund it, and Karst stands beside you. Is the Archbishop voting No as well, do you know?
+
+Your app now holds: debt ("Kettle owes Fane everything"); rosters ("Captain Brand sold Guard rosters to the Front").
+

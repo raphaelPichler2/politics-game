@@ -101,3 +101,9 @@ The 10-role loop is paused (R2 implemented, unplayed). Engine `engine-18.js`, ro
 - **3. General 3 (marching 2), Miracle +2.** Sim full table: Palace 36 / Senate 38 / Army 26 % (was 35 / 45 / 21).
 - **4. Editor and Vey need a secret of their own** (printed by them or from their starting files). Sim: Editor 23 → 16 %, Vey 37 → 30 %.
 - Pairs sim: 6 flags, all whole-camp cancellations or mild.
+
+## 18-iteration 5 (after live game 18-2, all 18 agents)
+- Live 18-2 on rules 18.2: **Senate 16, Palace 3, Army 1**, 9 winners, only 3/189 replays flip. Army was a real third camp for 3 rounds (Church lands worked), then collapsed under Hollow Ford + wine + the Colonel's own baton. Senate won through impeachment again (Guard swings 4) and the Captain defected for free. Report: see CLAUDE.md. Summary: playtest/live18-2/SUMMARY.md.
+- **Change (18.3): on impeachment the Guard stands down (counts for nobody) instead of joining the Speaker; the Captain's goal also needs the President not impeached.** Sim full table: Palace 37 / Senate 35 / Army 28 % (was 36 / 38 / 26). Replay of 18-1 under 18.3 flips to the Palace 9–8; 18-2 stays a Senate landslide (14–3).
+- Process fixes: seal sheet generated from tonight's cast (the Archbishop's vote had been left off); debt log explains conditional strength.
+- Open: bandwagon / too many winners; publishing very strong; Wren and the North have one door each.

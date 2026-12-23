@@ -1,0 +1,13 @@
+# Inbox after round 2 (Pim)
+
+- **Public, from President Dimas:** The Palace's envelope is settled: the Treaty with Karst, repayment of the war Debts, and the mine stays with Madame Fane. The Guard, the Grey House, Karst, the Bank and the mine already stand with me: that is a winning Palace. Senators who vote No on impeachment keep their seat at my table. Lady Ysolde, Senator Kettle: I regret I cannot give you everything; talk to me.
+- **Public, from Speaker Orsen:** The Senate's envelope will carry three promises: the Treaty with Karst, Elections, and Wages for the docks. No Amnesty for men with guns. Karst gets its treaty, the people get their vote, the dockers get paid, and nobody's boots on the Palace steps. Senators: vote yes, and the Guard's strength passes to a lawful Senate. Back the Senate at midnight.
+- **Anonymous reply to your Front letter, from Speaker Orsen:** The Senate cannot write Amnesty: it would cost us Karst and our own Whip. But a Senate dawn hunts nobody in the hills, and I will not name or chase you. Lend us your quiet help and you lose nothing.
+- **Public, from General Varro:** The Army will restore order. My envelope will promise Church lands and repayment of the war Debts. The President may promise Debts too, but he cannot pay them: a dying Palace with a Guard that won't fight. My third promise, the mine or Elections, goes to whichever of Madame Fane or Senator Kettle shows me firmer support tonight. Back the Army.
+- **Colonel Adler to you:** Pim, I'm the General's man to the end. But if he falls by his own past, the Army doesn't vanish: someone must keep order, and I'd remember who kept wine off my glass. Pour carefully tonight, friend.
+- **Director Halloran to you:** Pim, a waiter with an ear is worth a lot to me. You say you know who has files on me: give me the names now and I'll keep my arrest off you, whatever the General asks. Arresting Varro is a big step; convince me the Palace has the numbers without him and I'll consider it.
+- **Editor Lusk to you:** Pim, yes on both. Hollow Ford is already on my desk and goes out tonight, so the General is finished. Show me the Director's file and I'll print or place it; with the Army sinking, the Grey House will try to crown the Palace, and I'd rather it didn't. Also: who is the Director planning to arrest?
+- **Vey the spy master to you:** Pim: Hollow Ford goes to print tonight via the Bell, my word. Your part: wine the Director if you hear he's arresting me or the Editor, otherwise wine the General's March. Tell me anything you overhear about arrests or the knife.
+
+Your app now holds: dying ("The President is dying"); payroll ("The Director is on Karst's payroll").
+Day ability used. Front letters left: 3.

@@ -226,7 +226,7 @@ function resolve(game) {
     if (recount && (E.kettle.act === "filibuster" || E.president.act === "dissolve")) say("senate", `The Whip demands a recount: tricks with the vote don't count.`);
     const need = Math.max(2, 3 + (dissolve ? 1 : 0) - (pub("dying") ? 1 : 0));
     impeached = yes >= need;
-    say("senate", `Votes: ${Object.entries(votes).map(([k, v]) => `${N(k)} ${v}`).join(", ")}. ${yes} yes, ${need} needed: ${impeached ? "THE PRESIDENT IS IMPEACHED (the Guard goes to the Speaker)" : "impeachment fails"}.`);
+    say("senate", `Votes: ${Object.entries(votes).map(([k, v]) => `${N(k)} ${v}`).join(", ")}. ${yes} yes, ${need} needed: ${impeached ? "THE PRESIDENT IS IMPEACHED (the Guard stands down)" : "impeachment fails"}.`);
   }
   // 8. Count
   const promisesOf = pw => {
@@ -241,12 +241,12 @@ function resolve(game) {
   const counts = (id, pw) => !(id === "ambassador" && karstFurious(pw)) && (!WANTS[id] || pw === "f" || promisesOf(pw).includes(WANTS[id]));
   const foreclosed = acts("banker", "foreclose") && !pub("bankkarst") ? E.banker.target : null;
   let kettleTo = E.kettle.back;
-  if (acts("fane", "debt") && here("kettle") && !out("kettle")) { kettleTo = E.fane.back; say("count", `Madame Fane calls in Kettle's debt: he counts for ${POWERS[kettleTo]}.`); }
+  if (acts("fane", "debt") && here("kettle") && !out("kettle")) { kettleTo = E.fane.back; say("count", `Madame Fane calls in Kettle's debt: he counts for ${POWERS[kettleTo]} (if that claimant promised Elections).`); }
   for (const id of IDS) {
     if (out(id) && !(here(id) === false && E[id].back)) continue;
     if (here(id) && out(id)) continue;
     let pw = id === "kettle" ? kettleTo : E[id].back, v = ROLES[id].str;
-    if (id === "captain" && impeached) pw = "s";
+    if (id === "captain" && impeached) continue; // 18-iter5: an impeached President's Guard stands down (was: goes to the Speaker, a 4-point swing that decided 18-1 and 18-2)
     if (id === "captain" && (marching || pub("rosters"))) v = 0;
     if (id === "president" && impeached) { /* the man keeps his own vote */ }
     if (id === "director" && pub("payroll")) v = 0;
@@ -291,7 +291,7 @@ function resolve(game) {
     president: rulerId === "president", director_rules: rulerId === "director", archbishop_rules: rulerId === "archbishop",
     speaker: rulerId === "speaker",
     general: rulerId === "general",
-    captain: rulerId === "captain" || (behind("captain") && !st.president.arrested && !st.president.killed && !marching),
+    captain: rulerId === "captain" || (behind("captain") && !impeached && !st.president.arrested && !st.president.killed && !marching), // 18-iter5: Dimas must also survive the vote (18-2: free switch to the Senate)
     whip: rulerId === "whip" || (behind("whip") && (impeached || (ruler === "s" && !P("amnesty")))),
     colonel: rulerId === "colonel" || (ruler === "g" && behind("colonel")), // sim v0.1: "or backs any ruler while Varro loses" made him a 55% follower
     ambassador: P("treaty") && !P("amnesty") && behind("ambassador"),

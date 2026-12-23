@@ -1,0 +1,14 @@
+{"messages":[
+ {"to":"editor","text":"Lusk, Vey here. I trade in paper, you trade in ink: natural partners. I hold proof the Army gave the order at Hollow Ford. Copy is in your app now. Print it tonight and I'll rumour a second story, so the Bell looks first and best informed. What's in your own app? Let's not both print the same thing; tell me your target and fallback."},
+ {"to":"speaker","text":"Speaker, Vey. You want the Senate to rule; I want secrets out. I hold proof Captain Brand sold Guard rosters to the Front. Published, the Captain's 2 count for nobody, and the Palace is gutted. Copy is in your app. Leak it tonight. I also hold something that halves the Army. Tell me what promises you plan and I'll aim my rumour where it helps you most."},
+ {"to":"pim","text":"Pim, I know what you want: Hollow Ford in the papers and the Army kept from power. I hold the proof and I'll make sure it comes out tonight, by me or the Bell. In return: keep your wine off me, the Editor and the Speaker, and tell me who you hear plotting arrests. Use your wine on the General's March if you can."},
+ {"to":"director","text":"Director, professional courtesy. I don't hold your payroll file and have no interest in it; my targets are the Army and the Guard. A spy master is worth more to you free than arrested: I'll pass you what I learn about who means to arrest or knife whom. If anyone offers you my name, ask me first. Who are you backing? The Senate isn't your friend; maybe we align."}
+],
+ "shows":[
+  {"to":"editor","file":"hollowford"},
+  {"to":"speaker","file":"rosters"}
+ ],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: 2+ secrets published, one by my Rumour or from my starting files; avoid arrest. Spread my files to publishers (Editor Publish, Speaker Leak) so their publications count as from my starting files. Plan rumour: hollowford (fallback rosters) unless others already cover it, then switch to northmine/son. Keep 'bell' as leverage over Lusk (kills his Broadcast) - don't show it to him. Watch Director (arrest) and whoever has 'seize the radio'/'bury'-type counters. Night action options: Rumour vs hidden Bury; Rumour is likely better for me. Ask Captain/Ambassador/Archbishop for protection later."}

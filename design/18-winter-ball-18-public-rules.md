@@ -1,4 +1,4 @@
-# The Winter Ball (16–18 players): public rules, version 18.2
+# The Winter Ball (16–18 players): public rules, version 18.3
 
 Everyone has these rules. Your private sheet adds your hidden action, your secrets and your own weakness.
 
@@ -22,7 +22,7 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
 | Guest | Strength | Wins if… (public) |
 |---|---|---|
 | **President Dimas** | 1 | the Palace rules |
-| **Captain Brand** (the Guard) | 2 | she backs the ruler, and the President is not arrested or killed, and the Army did not march on the Palace. **If the President is impeached, the Guard's 2 go to the Speaker.** |
+| **Captain Brand** (the Guard) | 2 | she backs the ruler, and the President is not impeached, arrested or killed, and the Army did not march on the Palace. **If the President is impeached, the Guard stands down (its 2 count for nobody).** |
 | **Speaker Orsen** (Senate seat) | 2 | the Senate rules |
 | **Senator Marsh, the Whip** (Senate seat) | 1 | she backs the ruler, and either the President was impeached or the Speaker rules without promising Amnesty |
 | **General Varro** | 3 | the Army rules under him |
@@ -49,7 +49,7 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
   claimant who promised Amnesty, or for the Front.
 - **One night action.**
 - **Senators** (Speaker, Whip, Archbishop, Kettle, Fane) vote yes or no on impeaching the President. **3 yes votes
-  impeach** (never fewer than 2). Then the Guard's 2 go to the Speaker. Voting is separate from backing.
+  impeach** (never fewer than 2). Then the Guard stands down: its 2 count for nobody. Voting is separate from backing.
 - **Claimants write 3 promises** from their menu:
   - Palace: Treaty, Elections, the mine, Debts, Northern pact.
   - Senate: Treaty, Amnesty, Elections, the mine, Wages, Northern pact.

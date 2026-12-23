@@ -1,0 +1,10 @@
+# Inbox after round 2 (Captain Brand)
+
+- **Public, from President Dimas:** The Palace's envelope is settled: the Treaty with Karst, repayment of the war Debts, and the mine stays with Madame Fane. The Guard, the Grey House, Karst, the Bank and the mine already stand with me: that is a winning Palace. Senators who vote No on impeachment keep their seat at my table. Lady Ysolde, Senator Kettle: I regret I cannot give you everything; talk to me.
+- **President Dimas to you:** Captain: Treaty, Debts, the mine. Hold the gates on me as planned. Senate likely yes: Speaker and Whip. Fane votes No for the mine; I am squeezing the Archbishop. Kettle is the swing: use your files on Speaker and Whip to make one vote No or freeze them. Can the Guard learn whether the General marches? That breaks everything.
+- **Public, from Speaker Orsen:** The Senate's envelope will carry three promises: the Treaty with Karst, Elections, and Wages for the docks. No Amnesty for men with guns. Karst gets its treaty, the people get their vote, the dockers get paid, and nobody's boots on the Palace steps. Senators: vote yes, and the Guard's strength passes to a lawful Senate. Back the Senate at midnight.
+- **Speaker Orsen to you:** Captain, read your own line: impeachment isn't arrest. If Dimas is impeached his person is safe, the Guard's 2 come to me, and you WIN by backing the Senate, as long as the Army doesn't march. Under an Army dawn you lose everything. So: back the Senate, Hold the gates over Dimas (or me), and keep that file in your drawer. I'll guarantee Dimas walks free. Your Guard and my Senate keep Varro out.
+- **Public, from General Varro:** The Army will restore order. My envelope will promise Church lands and repayment of the war Debts. The President may promise Debts too, but he cannot pay them: a dying Palace with a Guard that won't fight. My third promise, the mine or Elections, goes to whichever of Madame Fane or Senator Kettle shows me firmer support tonight. Back the Army.
+
+Your app now holds: karstmoney ("The Speaker took Karst money"); forged ("The Whip forged last year's votes").
+

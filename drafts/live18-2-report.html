@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball live game 18-2</title>
+<meta name="claude:search" content="Report on the second crowd playtest (18 agents) of a social strategy party game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,78px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{max-width:72ch}a{color:var(--frost)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(23px,2.8vw,30px);line-height:1.15;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:18px 0}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.bars{display:grid;gap:9px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:999px;padding:4px 11px;background:var(--panel2);border:1px solid var(--line)}
+.chip.w{background:#2e3a1f;border-color:var(--green);color:#dfeac4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stat span{font-size:13px;color:var(--dim)}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:920px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}.why.warn b{color:#ff8a9b}
+.why.good{background:#1f2a18;border-left-color:var(--green)}.why.good b{color:#cfe0a6}
+.night{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:960px}
+.night li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px}
+.night .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.night li.big{border-left:3px solid var(--red)}
+#chain{width:100%;height:auto;display:block;max-width:1100px}
+#chain .n rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#chain .n.end rect{fill:#3a1a20;stroke:var(--red)}
+#chain .n text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#chain .n .s{fill:var(--dim);font-weight:400;font-size:14px}
+#chain .e{stroke:var(--gold);stroke-width:2.5;fill:none}
+#chain .el{fill:var(--gold);font:14px "Libre Franklin",sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.y{background:#2e3a1f;color:#cfe0a6}.tag.n{background:#3a1a20;color:#ff9fae}.tag.p{background:#3a2a17;color:#f3d7ae}
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.fc{background:var(--paper);color:#241d1f;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;color:#7a1324;font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc h3 small{font:700 12px "Libre Franklin",sans-serif;border-radius:999px;padding:2px 8px;background:#7a1324;color:#fff}
+.fc h3 small.w{background:#4f6b26}
+.fc .mood{font-weight:700;font-size:14px;color:#6b5c60}
+.fc p{margin:0;font-size:15px}
+.fc q{font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-top-color:var(--gold)}
+.opt h3{margin:0;font-size:22px}
+.opt .src{font-size:13px;color:var(--dim)}
+.opt ul{margin:0;padding-left:18px}.opt li{font-size:15px;margin-bottom:5px}
+.opt .r{font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vd{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+.vd.half{border-top-color:var(--gold)}.vd.none{border-top-color:var(--dim)}
+.vd h3{margin:0;font-size:22px}.vd p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <div class="kicker">Winter Ball for 18 · live game 18-2 · all 18 agents</div>
+    <h1>A landslide</h1>
+    <p class="thesis">With all 18 seats filled, the Senate won 16–3–1, and only 3 of 189 one-change replays flip it. The new Army-only Church lands made the Army a real third camp for three rounds. Then the night crushed it, and impeachment moved the Guard to the Senate a second time.</p>
+    <p class="dim">18 separate AI agents, rules 18.2: Church lands only on the Army's menu, General 3, Miracle +2, and the Editor and Vey need a secret of their own. Nobody cancelled. Wren was Pim.</p>
+  </div>
+  <div class="card">
+    <h3>At a glance</h3>
+    <div class="stats">
+      <div class="stat"><b>16–3–1</b><span>Senate · Palace · Army</span></div>
+      <div class="stat"><b>3/189</b><span>single changes flip the ruler</span></div>
+      <div class="stat"><b>9/18</b><span>winners (too many)</span></div>
+      <div class="stat"><b>28%</b><span>Army in sim after the fix</span></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<section class="band" id="night">
+<div class="wrap">
+  <h2>The night</h2>
+  <div class="bars">
+    <div class="bar"><div>Senate</div><div class="t" style="width:100%;background:var(--pink)">16 · Guard 2 (impeachment), Speaker, Whip, Mara, Editor, Pim, Anselm, Ysolde, Recognise, Miracle</div></div>
+    <div class="bar"><div>Palace</div><div class="t" style="width:22%;background:var(--red)">3 · President, Ambassador, Fane, Director, minus the Strike</div></div>
+    <div class="bar"><div>Army</div><div class="t" style="width:10%;background:var(--green)">1 · Colonel</div></div>
+  </div>
+  <ul class="night">
+    <li class="big"><span class="st">Wine</span><span>Pim (secretly Wren) spills wine on the General: no March.</span></li>
+    <li class="big"><span class="st">Press</span><span>Four secrets go out: the bank file (Banker 0), "the Speaker took Karst money" (Kettle and the Archbishop can't count for the Senate), "husband" (Ambassador 1) and Hollow Ford (the Army gutted).</span></li>
+    <li><span class="st">Baton</span><span>The Colonel takes the baton as insurance, which zeroes his own General.</span></li>
+    <li class="big"><span class="st">Senate</span><span>Dissolve raises the bar to 4; the Whip leans on Fane: exactly 4 yes. Impeached, and the Guard goes to the Speaker. The Captain had already switched to the Senate.</span></li>
+  </ul>
+  <div class="chips"><span class="chip w">Speaker</span><span class="chip w">Whip</span><span class="chip w">Captain</span><span class="chip w">Kettle</span><span class="chip w">Red Mara</span><span class="chip w">Ysolde</span><span class="chip w">Editor</span><span class="chip w">Anselm</span><span class="chip w">Vey</span><span class="chip">President</span><span class="chip">General</span><span class="chip">Colonel</span><span class="chip">Ambassador</span><span class="chip">Archbishop</span><span class="chip">Fane</span><span class="chip">Banker</span><span class="chip">Director</span><span class="chip">Pim (Wren)</span></div>
+</div>
+</section>
+
+<section class="band alt" id="probs">
+<div class="wrap">
+  <h2>What we learned</h2>
+  <div class="scroll"><table class="tbl"><thead><tr><th></th><th>What happened</th><th>Raised by</th></tr></thead><tbody>
+  <tr><td><b>Worked: Army-only Church lands</b></td><td>The Archbishop and the Banker joined the Army; it was a real three-way race until midnight</td><td class="dim">Archbishop, Banker, General</td></tr>
+  <tr><td><b>Impeachment double swing</b></td><td>The Guard leaves the Palace and joins the Senate (4 points), the second game in a row; the Captain can defect for free</td><td class="dim">President, Captain, Whip</td></tr>
+  <tr><td><b>Bandwagon</b></td><td>Once the Senate looked ahead, everyone piled on: 9 winners, 3 flips</td><td class="dim">Whip, Speaker, Union</td></tr>
+  <tr><td><b>Publishing very strong</b></td><td>Weaknesses sit in 3+ apps; one print takes 2 strength with no counter</td><td class="dim">Ambassador, Banker, Editor</td></tr>
+  <tr><td>One door only</td><td>Wren needs Amnesty from the Senate; the North needs someone to drop the Treaty</td><td class="dim">Pim, Ysolde</td></tr>
+  <tr><td>Process</td><td>The seal sheet left out the Archbishop's vote (now generated from the cast); the debt log looked like a bug (clarified)</td><td class="dim">Whip, Fane, Director</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="next">
+<div class="wrap">
+  <h2>Changed for 18.3 (sim-tested)</h2>
+  <div class="opts">
+    <article class="opt rec"><h3>5. The Guard stands down</h3><div class="src">for: impeachment double swing, free Captain switch</div><ul><li>When the President is impeached, the Guard counts for nobody (it no longer joins the Speaker).</li><li>The Captain's goal also needs the President not impeached.</li><li>Sim: Palace 37 / Senate 35 / Army 28 %. Replaying 18-1 under 18.3 flips it to the Palace, 9–8.</li></ul></article>
+    <article class="opt"><h3>Next candidates</h3><div class="src">for: bandwagon, publishing</div><ul><li>Scarce spoils: the ruler names a few guests who share the win.</li><li>Each guest learns one hint about who holds their weakness.</li><li>A second door for Wren and the North.</li></ul></article>
+  </div>
+</div>
+</section>
+</body>
+</html>

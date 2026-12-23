@@ -1,0 +1,16 @@
+# Inbox after round 4 (Vey the spy master)
+
+- **Captain Brand to you:** Deal, Vey. The Ambassador's Extract already covers the President, so my gates can go to you tonight. In return: keep rosters quiet, and use your Rumour on the file I've just shown you (the Speaker took Karst money), with 'forged' as fallback. That's two secrets out under your name, which is your win. Tell no one.
+- **Captain Brand Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength can't go to the Speaker).
+- **General Varro to you:** Vey, a gift. I've put 'The Speaker took Karst money' in your app: it's real. Publish it tonight with your Rumour. It's one of the two secrets you need, and it's from your own hand. It strips the Speaker of Kettle and the Archbishop. Ask nothing more of me but keep Hollow Ford out of it, and the Army won't forget you.
+- **General Varro Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength can't go to the Speaker).
+- **Ambassador Szandt Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength can't go to the Speaker).
+- **Archbishop Casimir to you:** Vey, a gift for your Rumour: 'Kettle owes Fane everything' is now in your app (Kettle's Rally fails if published). Use it as your fallback after Anselm's paper. Keep the file on Anselm and me buried and we are square.
+- **Archbishop Casimir Showed you a file:** "Kettle owes Fane everything" (id debt, now in your app; if published: Kettle's Rally fails).
+- **Editor Lusk to you:** Locked, adjusted so we don't collide: you rumour the husband (fallback dying). The Bell prints the mine cover-up: Fane's strength, Fund AND vote go to 0, which hits the Palace by 3 and frees an impeachment vote. My fallback is the husband, from my starting app. The Palace is the danger; the Director stands with it. I've also put Brand's rosters in your app if you want a stronger fallback.
+- **Editor Lusk Showed you a file:** "Captain Brand sold Guard rosters to the Front" (id rosters, now in your app; if published: The Captain's strength counts for nobody).
+- **Public, from Lady Ysolde:** The North backs the Senate: Northern pact, Elections, Wages, a lawful vote and no guns. The Palace has sold itself to Karst and the bankers and leans on a mine built over a collapse it covered up. Senators, vote yes. Dockers, voters, honest guests: back the Senate at midnight.
+- **Lady Ysolde Showed you a file:** "The mine collapse cover-up" (id mine, now in your app; if published: Fane's strength, Fund and vote count 0).
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); rosters ("Captain Brand sold Guard rosters to the Front"); son ("Brother Anselm is the Archbishop's son"); northmine ("The North wants the mine"); bell ("The Morning Bell is secretly paid by Karst"); forged ("The Whip forged last year's votes"); dying ("The President is dying"); strikefund ("The dockers' strike fund is Karst money"); husband ("The Ambassador's husband at the Observatory"); karstmoney ("The Speaker took Karst money"); debt ("Kettle owes Fane everything"); mine ("The mine collapse cover-up").
+
