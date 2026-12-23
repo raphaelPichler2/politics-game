@@ -85,3 +85,19 @@ President 10, Speaker 6, General 3. Report: https://claude.ai/artifact/PP91aAv4N
 3. Choose the fixed Wren cover (data: live 3 Kettle, 4 Fane, 5 Editor, 6 Pim); possibly a dedicated Wren cover.
 4. K: a second goal for Wren (no buyer for Amnesty). N: a correct Accuse stops the knife.
 5. G: Director's peek = who holds a given secret. M: General can dig in.
+
+# 18-player track (since 2026-12-23)
+The 10-role loop is paused (R2 implemented, unplayed). Engine `engine-18.js`, router `live-18.js`, public rules `design/18-winter-ball-18-public-rules.md`, draft `design/17-winter-ball-18-draft.md`.
+
+## 18-iteration 1: live game 18-1 (first crowd game)
+- Setup: 18 sheets, **General and Archbishop cancelled** (random draw among pre-dealt roles), so 16 agents. Colonel Adler carries the Army's claim; no Archbishop (no Wren hunt, no Sanctuary). Wren = Red Mara (clue "not Kettle", unused).
+- Result: Senate 11, Palace 9, Army 3. 23/120 one-change replays flip, over 8 players. Report: https://claude.ai/artifact/EB3fR4AXZzdFuuJdLm6Zma. Summary: playtest/live18-1/SUMMARY.md.
+- Worked: "your circle" (16/16), empty chairs barely noticed (11/16), a close and open night.
+- Broke: Army has no unique pledge; hidden swings (+3) too big; impeachment fragile (dying + Recount + Guard); publishing goals too easy (secrets flood). Engine bug (absent General counted 0) fixed.
+- Verdict: keep the frame; fix below.
+
+## 18-iterations 2–4 (sim-tested, to be played in live 18-2)
+- **2. Church lands only for the Army** (Army had no unique pledge). Sim: Army 19 %, the bots don't value uniqueness; needs live test.
+- **3. General 3 (marching 2), Miracle +2.** Sim full table: Palace 36 / Senate 38 / Army 26 % (was 35 / 45 / 21).
+- **4. Editor and Vey need a secret of their own** (printed by them or from their starting files). Sim: Editor 23 → 16 %, Vey 37 → 30 %.
+- Pairs sim: 6 flags, all whole-camp cancellations or mild.

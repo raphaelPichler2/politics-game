@@ -1,0 +1,14 @@
+# Inbox after round 4 (Speaker Orsen)
+
+- **Senator Marsh (Whip) to you:** Orsen, Dimas means to stop Kettle's vote (arrest/Grey House). I'm asking Szandt to Extract Kettle; ask Captain or anyone with protection too. Leak bankkarst on Moll: it kills her 2 and her Lend for the Palace, about 4 off Dimas. I vote YES and back s. I'll cover vote tricks at night.
+- **Ambassador Szandt to you:** Confirmed: Karst backs s and I Extract you tonight. Dimas claims 16, but that counts the Guard he loses to impeachment. Make sure the three yes votes hold (Whip's Whip on Kettle as insurance), Red Mara Strikes the Palace (-2), and Pim Wines Lady Ysolde's Recognise or the Director's Arrest. Then the Palace is at 12 or less against our 15+. The Treaty will be signed at dawn.
+- **Senator Kettle to you:** Final: YES, back s, Rally. Dimas claims 16 for p. Your Leak matters. Mine (Fane: strength, Fund, vote to 0) is the best target. I've added the 'bell' file to your app as a fallback: it kills the Editor's Broadcast. Please ask someone with protection to cover me from the Director's arrest.
+- **Senator Kettle Showed you a file:** "The Morning Bell is secretly paid by Karst" (id bell, now in your app; if published: The Editor's Broadcast fails).
+- **Editor Lusk to you:** Change of plan to beat Dimas's 16: YOU Leak 'dying' (I Showed it to you), and I print 'the mine cover-up': Fane's 1, Fund and no vote all go to 0, so the Palace loses 3. The Director handed me your Karst file; it stays binned. Guard to you after impeachment, Mara strikes Dimas. Rosters and husband stay in my drawer.
+- **Editor Lusk Showed you a file:** "The mine collapse cover-up" (id mine, now in your app; if published: Fane's strength, Fund and vote count 0).
+- **Pim to you:** Speaker, agreed: I back s, and my wine is pointed at the Director as you asked. Good luck at dawn.
+- **Brother Anselm to you:** Dimas claims 16, but it rests on Ysolde (2 + Recognise 2) and the Guard. Leak 'The North wants the mine': she drops to 1. Impeachment (you, Marsh, Kettle) moves the Guard's 2 to you. Mara's Strike costs the Palace 2 (no Wages). And I'll bring hidden weight to s tonight. Do the sums: we win. Keep Kettle's vote safe; watch for someone 'calling in Kettle's debt'.
+- **Vey the spy master to you:** Speaker, agreed: you Leak bankkarst, I rumour Hollow Ford, I leave rosters alone. The Karst-money file did reach me, from both the Captain and the Director. It stays in my drawer. They're coming for you through it; expect someone else to try printing it.
+
+Your app now holds: mine ("The mine collapse cover-up"); husband ("The Ambassador's husband at the Observatory"); bankkarst ("Moll's bank financed Karst's guns"); rosters ("Captain Brand sold Guard rosters to the Front"); dying ("The President is dying"); northmine ("The North wants the mine"); bell ("The Morning Bell is secretly paid by Karst").
+

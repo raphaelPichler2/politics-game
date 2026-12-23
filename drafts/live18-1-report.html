@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball live game 18-1</title>
+<meta name="claude:search" content="Report on the first 16-agent playtest of a social strategy party game scaled to 18 players, with two random cancellations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,78px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{max-width:72ch}a{color:var(--frost)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(23px,2.8vw,30px);line-height:1.15;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:18px 0}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.bars{display:grid;gap:9px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:999px;padding:4px 11px;background:var(--panel2);border:1px solid var(--line)}
+.chip.w{background:#2e3a1f;border-color:var(--green);color:#dfeac4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stat span{font-size:13px;color:var(--dim)}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:920px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}.why.warn b{color:#ff8a9b}
+.why.good{background:#1f2a18;border-left-color:var(--green)}.why.good b{color:#cfe0a6}
+.night{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:960px}
+.night li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px}
+.night .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.night li.big{border-left:3px solid var(--red)}
+#chain{width:100%;height:auto;display:block;max-width:1100px}
+#chain .n rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#chain .n.end rect{fill:#3a1a20;stroke:var(--red)}
+#chain .n text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#chain .n .s{fill:var(--dim);font-weight:400;font-size:14px}
+#chain .e{stroke:var(--gold);stroke-width:2.5;fill:none}
+#chain .el{fill:var(--gold);font:14px "Libre Franklin",sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.y{background:#2e3a1f;color:#cfe0a6}.tag.n{background:#3a1a20;color:#ff9fae}.tag.p{background:#3a2a17;color:#f3d7ae}
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.fc{background:var(--paper);color:#241d1f;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;color:#7a1324;font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc h3 small{font:700 12px "Libre Franklin",sans-serif;border-radius:999px;padding:2px 8px;background:#7a1324;color:#fff}
+.fc h3 small.w{background:#4f6b26}
+.fc .mood{font-weight:700;font-size:14px;color:#6b5c60}
+.fc p{margin:0;font-size:15px}
+.fc q{font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-top-color:var(--gold)}
+.opt h3{margin:0;font-size:22px}
+.opt .src{font-size:13px;color:var(--dim)}
+.opt ul{margin:0;padding-left:18px}.opt li{font-size:15px;margin-bottom:5px}
+.opt .r{font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vd{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+.vd.half{border-top-color:var(--gold)}.vd.none{border-top-color:var(--dim)}
+.vd h3{margin:0;font-size:22px}.vd p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap herogrid">
+  <div>
+    <div class="kicker">Winter Ball for 18 · live game 18-1 · 16 agents, 2 empty chairs</div>
+    <h1>The crowd works</h1>
+    <p class="thesis">The first crowd game ended 11–9 for the Senate, and 23 of 120 one-change replays flip it, spread over 8 players. Every agent said "your circle" was enough to follow what mattered. Two cancellations (the General, the Archbishop) were barely noticed.</p>
+    <p class="dim">16 separate AI agents, each with only their own sheet and inbox: 4 talking rounds (4 messages each), one sealed envelope, a debrief. The two empty chairs were drawn at random among the pre-dealt roles. Wren was Red Mara.</p>
+  </div>
+  <div class="card">
+    <h3>At a glance</h3>
+    <div class="stats">
+      <div class="stat"><b>11–9</b><span>Senate over Palace (Army 3)</span></div>
+      <div class="stat"><b>23/120</b><span>single changes flip the ruler</span></div>
+      <div class="stat"><b>16/16</b><span>"my circle was enough"</span></div>
+      <div class="stat"><b>7/16</b><span>winners</span></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<section class="band" id="night">
+<div class="wrap">
+  <h2>The night</h2>
+  <div class="bars">
+    <div class="bar"><div>Senate</div><div class="t" style="width:100%;background:var(--pink)">11 · Guard 2 (impeachment), Speaker, Whip, Editor, Pim, Anselm, Miracle +3</div></div>
+    <div class="bar"><div>Palace</div><div class="t" style="width:82%;background:var(--red)">9 · President, Banker, Director, Ysolde, Recognise</div></div>
+    <div class="bar"><div>Army</div><div class="t" style="width:28%;background:var(--green)">3 · absent General 1, Colonel 2</div></div>
+  </div>
+  <ul class="night">
+    <li><span class="st">Absent</span><span>General Varro and Archbishop Casimir stay home; the Colonel carries the Army.</span></li>
+    <li class="big"><span class="st">Wine</span><span>Pim spills wine on the Director: his arrest of the Whip, the Palace's plan to stop the vote, never happens.</span></li>
+    <li class="big"><span class="st">Knife</span><span>Wren (Red Mara, secretly working for the Palace) kills Kettle, a yes vote.</span></li>
+    <li class="big"><span class="st">Press</span><span>"The President is dying" (impeachment needs one vote fewer), the mine cover-up (Fane counts 0), Hollow Ford.</span></li>
+    <li class="big"><span class="st">Senate</span><span>The Whip's hidden Recount cancels the President's Dissolve: 2 yes of 2 needed. Impeached: the Guard's 2 go to the Speaker.</span></li>
+    <li><span class="st">Count</span><span>The Banker forecloses the Ambassador (her 3 count for nobody); Anselm's Miracle +3 for the Senate.</span></li>
+  </ul>
+  <div class="chips"><span class="chip w">Speaker</span><span class="chip w">Whip</span><span class="chip w">Ambassador</span><span class="chip w">Editor</span><span class="chip w">Pim</span><span class="chip w">Anselm</span><span class="chip w">Vey</span><span class="chip">President</span><span class="chip">Captain</span><span class="chip">Colonel</span><span class="chip">Kettle (killed)</span><span class="chip">Fane</span><span class="chip">Banker</span><span class="chip">Red Mara (Wren)</span><span class="chip">Director</span><span class="chip">Ysolde</span></div>
+</div>
+</section>
+
+<section class="band alt" id="good">
+<div class="wrap">
+  <h2>What worked</h2>
+  <div class="opts">
+    <article class="opt rec"><h3>Your circle</h3><ul><li>All 16 said the 4–6 named guests were the right ones. Nobody felt lost in the crowd.</li><li>Claimants became hubs (13 messages in one inbox) and had to triage: "very much like a real party".</li></ul></article>
+    <article class="opt rec"><h3>Empty chairs</h3><ul><li>11 of 16 barely noticed the two cancellations. The stays-home lines and the Colonel stepping in worked.</li></ul></article>
+    <article class="opt rec"><h3>A close, open night</h3><ul><li>11–9, and 8 different players could each have flipped it with one change.</li><li>Pim decided the game without knowing it (unconscious, not conscious kingmaking).</li></ul></article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="probs">
+<div class="wrap">
+  <h2>Problems</h2>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Problem</th><th>What happened</th><th>Raised by</th></tr></thead><tbody>
+  <tr><td><b>The Army has no unique pledge</b></td><td>Its menu is a subset of the Palace's and Senate's; it was never a real option (also the weakest in the simulation)</td><td class="dim">Colonel, Banker, Pim</td></tr>
+  <tr><td><b>Hidden swings too big</b></td><td>Miracle +3 and Foreclose 3 decided an 11–9 night; public counts felt meaningless</td><td class="dim">Speaker, Envoy, Banker</td></tr>
+  <tr><td><b>Impeachment too fragile</b></td><td>"Dying", Recount and the Guard swing stack: 2 yes votes moved 4 points</td><td class="dim">President, Captain, Envoy</td></tr>
+  <tr><td><b>Publishing goals too easy</b></td><td>Secrets flood every app (the Editor held 13); Vey, Editor and Pim won without effort</td><td class="dim">Vey, Editor, Pim</td></tr>
+  <tr><td>Smaller</td><td>Foreclose beats Lend; the Ambassador is passive; Fane's debt is useless if Kettle dies; Wren has no recourse when lied to</td><td class="dim">several</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="next">
+<div class="wrap">
+  <h2>Next iterations (proposals)</h2>
+  <div class="opts">
+    <article class="opt rec"><h3>2. The Army's own pledge</h3><div class="src">for: the Army is a subset</div><ul><li>Church lands only on the Army's menu: the Archbishop and the preacher become an Army axis.</li></ul></article>
+    <article class="opt"><h3>3. Smaller hidden swings</h3><div class="src">for: hidden +3s</div><ul><li>Miracle +2; Foreclose only if the target backs a different claimant than the Banker.</li></ul></article>
+    <article class="opt"><h3>4. Own secrets only</h3><div class="src">for: easy publishing goals</div><ul><li>Vey, the Editor: the published secret must have come from their own app at the start or been Shown by them.</li></ul></article>
+  </div>
+</div>
+</section>
+</body>
+</html>

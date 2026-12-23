@@ -8,7 +8,7 @@ const ROLES = {
   captain:    { n: "Captain Brand",        str: 2, second: "p", tier: "core" },
   speaker:    { n: "Speaker Orsen",        str: 2, claim: "s", senate: true, tier: "core" },
   whip:       { n: "Senator Marsh (Whip)", str: 1, second: "s", senate: true, tier: "core" },
-  general:    { n: "General Varro",        str: 2, claim: "g", tier: "core" },
+  general:    { n: "General Varro",        str: 3, claim: "g", tier: "core" },
   colonel:    { n: "Colonel Adler",        str: 2, second: "g", tier: "core" },
   ambassador: { n: "Ambassador Szandt",    str: 3, tier: "core" },
   archbishop: { n: "Archbishop Casimir",   str: 2, senate: true, tier: "core" },
@@ -30,7 +30,7 @@ const ORDER = ["p", "s", "g", "f"];
 const PLEDGES = ["treaty", "north", "church", "elections", "mine", "debts", "wages", "amnesty"];
 const RIVALS = [["treaty", "north"], ["treaty", "church"], ["elections", "mine"], ["debts", "wages"], ["treaty", "amnesty"]];
 const MENUS = {
-  p: ["treaty", "church", "elections", "mine", "debts", "north"],
+  p: ["treaty", "elections", "mine", "debts", "north"], // 18-iter2: Church lands only on the Army menu (the Army had no unique pledge)
   s: ["treaty", "amnesty", "elections", "mine", "wages", "north"],
   g: ["elections", "mine", "church", "debts", "wages"],
 };
@@ -44,15 +44,15 @@ const ACTIONS = {
   kettle: ["rally", "filibuster"], fane: ["fund", "debt"],
   banker: ["lend", "foreclose"], union: ["strike", "barricade"],
   director: ["arrest", "burn"], editor: ["publish", "broadcast"], pim: ["wine", "note"], prophet: ["preach", "miracle"],
-  envoy: ["recognise", "embargo"], vey: ["sell", "bury"],
+  envoy: ["recognise", "embargo"], vey: ["rumour", "bury"],
   wren: ["knife", "hide"],
 };
 const TARGET = {
   decree: "guest", hold: "guest", arrest: "guest", wine: "guest", extract: "guest", sanctuary: "guest", accuse: "guest", knife: "guest",
-  barricade: "guest", foreclose: "guest", whip: "senator", sell: "guest", strike: "claimant",
+  barricade: "guest", foreclose: "guest", whip: "senator", strike: "claimant", rumour: "secret",
   leak: "secret", expose: "secret", publish: "secret", note: "secret", burn: "secret", bury: "secret",
 };
-const PUBLISH = ["leak", "expose", "publish", "note"];
+const PUBLISH = ["leak", "expose", "publish", "note", "rumour"];
 const SECRETS = {
   dying:      { t: "The President is dying", about: "president", eff: "Impeachment needs one yes vote fewer" },
   karstmoney: { t: "The Speaker took Karst money", about: "speaker", eff: "Kettle's and the Archbishop's strength can't go to the Speaker" },
@@ -191,23 +191,25 @@ function resolve(game) {
   }
   const presDead = st.president.killed;
   // 6. Press
+  const pubBy = {};
   const published = new Set(), buried = acts("vey", "bury") ? E.vey.target : null;
   const radio = acts("general", "radio");
   const burned = acts("director", "burn") ? E.director.target : null;
   const pubs = [];
-  for (const [id, a, w] of [["speaker", "leak", "The Speaker leaks"], ["ambassador", "expose", "The Ambassador exposes"], ["pim", "note", "An unsigned note reaches the press"], ["editor", "publish", "The Morning Bell prints"]])
-    if (acts(id, a)) pubs.push([w, E[id].target, E[id].target2]);
-  for (let [src, s, s2] of pubs) {
+  for (const [id, a, w] of [["speaker", "leak", "The Speaker leaks"], ["ambassador", "expose", "The Ambassador exposes"], ["pim", "note", "An unsigned note reaches the press"], ["editor", "publish", "The Morning Bell prints"], ["vey", "rumour", "A rumour sweeps the ballroom"]])
+    if (acts(id, a)) pubs.push([w, E[id].target, E[id].target2, id]);
+  for (let [src, s, s2, by] of pubs) {
     if (radio) { say("press", `${src}… but the Army holds the radio. Nothing goes out.`); continue; }
     if ((s === burned || published.has(s)) && s2 && s2 !== burned && !published.has(s2)) s = s2;
     if (s === burned) { say("press", `${src}… but the file has been burned.`); continue; }
     if (published.has(s)) { say("press", `${src} "${SECRETS[s].t}", already out: wasted.`); continue; }
-    published.add(s);
+    published.add(s); pubBy[s] = by;
     say("press", `${src}: "${SECRETS[s].t}." ${s === buried ? "Vey had it buried: no effect." : "Consequence: " + (SECRETS[s].eff || "none") + "."}`);
   }
   const pub = s => published.has(s) && s !== buried;
+  let batonTaken = false;
   // Baton: the Colonel takes the Army's claim
-  if (acts("colonel", "baton") && (out("general") || pub("hollowford")) && !out("colonel")) { C.g = "colonel"; say("arrest", `Colonel Adler takes the baton: the Army follows him now.`); }
+  if (acts("colonel", "baton") && (out("general") || pub("hollowford")) && !out("colonel")) { C.g = "colonel"; batonTaken = true; say("arrest", `Colonel Adler takes the baton: the Army follows him now.`); }
   // 7. Senate
   let impeached = false;
   if (presDead || out("president") && !C.p) say("senate", `There is no President to impeach.`);
@@ -239,7 +241,7 @@ function resolve(game) {
   const counts = (id, pw) => !(id === "ambassador" && karstFurious(pw)) && (!WANTS[id] || pw === "f" || promisesOf(pw).includes(WANTS[id]));
   const foreclosed = acts("banker", "foreclose") && !pub("bankkarst") ? E.banker.target : null;
   let kettleTo = E.kettle.back;
-  if (acts("fane", "debt") && here("kettle")) { kettleTo = E.fane.back; say("count", `Madame Fane calls in Kettle's debt: he counts for ${POWERS[kettleTo]}.`); }
+  if (acts("fane", "debt") && here("kettle") && !out("kettle")) { kettleTo = E.fane.back; say("count", `Madame Fane calls in Kettle's debt: he counts for ${POWERS[kettleTo]}.`); }
   for (const id of IDS) {
     if (out(id) && !(here(id) === false && E[id].back)) continue;
     if (here(id) && out(id)) continue;
@@ -252,8 +254,8 @@ function resolve(game) {
     if (id === "banker" && pub("bankkarst")) v = 0;
     if (id === "ambassador" && (pub("husband") || acts("envoy", "embargo"))) v = Math.min(v, 1);
     if (id === "envoy" && pub("northmine")) v = 1;
-    if (id === "general") v = pub("hollowford") ? 1 : (radio || marching) ? 1 : 2;
-    if (id === "general" && C.g === "colonel") v = 0;
+    if (id === "general") v = pub("hollowford") ? 1 : (radio || marching) ? 2 : 3; // 18-iter3: General 3 (Army weakest in sim and live 18-1)
+    if (id === "general" && batonTaken) v = 0; // live18-1 fix: only when the baton is taken, not when the Colonel stands in for an absent General
     if (id === "colonel" && pub("hollowford") && !acts("colonel", "holdline")) v = 1;
     if (id === "archbishop" && acts("prophet", "preach") && !pub("son")) v = 0;
     if (pw === "s" && pub("karstmoney") && (id === "kettle" || id === "archbishop")) v = 0;
@@ -272,7 +274,7 @@ function resolve(game) {
   if (acts("banker", "lend") && !pub("bankkarst") && counts("banker", E.banker.back)) add(E.banker.back, 2, "Lend");
   if (acts("envoy", "recognise") && counts("envoy", E.envoy.back)) add(E.envoy.back, 2, "Recognise");
   if (acts("editor", "broadcast") && !pub("bell")) add(E.editor.back, 2, "Broadcast");
-  if (acts("prophet", "miracle") && !promisesOf(E.prophet.back).includes("church")) add(E.prophet.back, 3, "Miracle");
+  if (acts("prophet", "miracle") && !promisesOf(E.prophet.back).includes("church")) add(E.prophet.back, 2, "Miracle") /* 18-iter3: +3 decided live 18-1; hidden swings capped at 2 */;
   if (acts("union", "strike") && !pub("strikefund") && !promisesOf(E.union.target).includes("wages")) add(E.union.target, -2, "the dockers' strike");
   for (const pw of ORDER) if (!eligible[pw] && tot[pw]) { parts[pw].push(`can't rule (was ${tot[pw]})`); tot[pw] = 0; }
   // 9. Dawn
@@ -299,11 +301,11 @@ function resolve(game) {
     fane: P("mine") && behind("fane"),
     banker: P("debts") && behind("banker"),
     union: P("wages") && behind("union"),
-    editor: !behind("director") && published.size > 0 && !out("editor"),
+    editor: !behind("director") && [...published].some(s => pubBy[s] === "editor" || START_FILES.editor.includes(s)) && !out("editor"), // 18-iter4: his own print or one of his own files (secrets flooded every app)
     director: behind("director") && ruler !== "s" && !pub("payroll"),
     pim: (pub("hollowford") || out("general") && here("general")) && ruler !== "g" && !out("pim"),
     prophet: !P("church") && behind("prophet") && !(behind("archbishop") && (P("church") || namedWren)), // sim v0.1: without "backs the ruler" he won 54%
-    vey: published.size >= 2 && !out("vey"), // pairs sim v0.1: 3 was impossible when 2 of the 4 publishers cancel
+    vey: published.size >= 2 && [...published].some(s => pubBy[s] === "vey" || START_FILES.vey.includes(s)) && !out("vey"), // 18-iter4: at least one must be his // pairs sim v0.1: 3 was impossible when 2 of the 4 publishers cancel
   };
   if (win.director_rules) win.director = true; if (win.archbishop_rules) win.archbishop = true; delete win.director_rules; delete win.archbishop_rules;
   if (here(W)) win[W] = (ruler === "f" || (ruler && P("amnesty") && E[W].wrenBack === ruler)) && !unmasked && !namedWren && !out(W);

@@ -1,0 +1,139 @@
+{
+  "wren": "union",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "colonel",
+    "ambassador",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "envoy",
+    "vey"
+  ],
+  "absent": [
+    "general",
+    "archbishop"
+  ],
+  "apps": {
+    "president": [
+      "daughter",
+      "debt",
+      "husband"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "bankkarst",
+      "rosters",
+      "dying",
+      "northmine",
+      "bell"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell",
+      "hollowford"
+    ],
+    "archbishop": [
+      "payroll",
+      "northmine"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters",
+      "mine"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "brother",
+      "dying",
+      "rosters",
+      "forged",
+      "mine",
+      "strikefund",
+      "hollowford",
+      "northmine",
+      "debt",
+      "karstmoney",
+      "bankkarst"
+    ],
+    "pim": [
+      "dying",
+      "payroll",
+      "hollowford"
+    ],
+    "prophet": [
+      "daughter",
+      "northmine"
+    ],
+    "envoy": [
+      "husband",
+      "mine"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "northmine",
+      "bell",
+      "strikefund",
+      "husband",
+      "karstmoney",
+      "mine"
+    ]
+  },
+  "used": {
+    "director": true,
+    "editor": true,
+    "pim": true
+  },
+  "letters": 5,
+  "gotLetter": [
+    "speaker",
+    "president",
+    "banker"
+  ],
+  "round": 5
+}

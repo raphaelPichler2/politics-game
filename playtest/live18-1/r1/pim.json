@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"editor","text":"Editor Lusk, a waiter hears everything. I'm sending you a file as a gift: 'The President is dying'. Print it if it suits you. In return: do you know anyone holding the Hollow Ford file? I want that story out more than anything. I also hold something on the Director you'd love. Let's work together."},
+ {"to":"director","text":"Director, a word from the help. I have a file with your name on it: your Karst payroll. It stays in my tray as long as I'm not arrested and you don't back the Army. Keep me safe and we never had this talk. Also: who holds Hollow Ford? Tell me and I'm your loyal waiter."},
+ {"to":"colonel","text":"Colonel, a glass? With the General gone, the Army's claim rests on you. Who's backing you tonight, and what are you promising? Asking for the staff, we like to know where the wind blows. Any rumours about Hollow Ford files floating around?"},
+ {"to":"speaker","text":"Speaker Orsen, the staff hope the Senate wins tonight, not the Army. I can help: my wine can stop one guest's action at the key moment. Do you hold anything on Hollow Ford? If you leak it, the Colonel is crippled and you're closer to dawn. Tell me who to stop."}
+],
+ "shows":[{"to":"editor","file":"dying"}],
+ "ability":"editor",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: Hollow Ford published, Army (Colonel) doesn't rule, I'm not arrested. General absent so arrest/kill route probably dead; need hollowford published. Keep payroll as leverage vs Director (arrest threat). Gave dying to Editor to build alliance (he wins if any secret published). Ability on Editor to see if he holds hollowford. Wine plan: likely wine the Director (protect myself) or Colonel/whoever buries/burns hollowford. Hidden Note can publish payroll if Director turns on me."}

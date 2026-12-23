@@ -1,0 +1,13 @@
+# Inbox after round 3 (Madame Fane)
+
+- **Public, from President Dimas:** President Dimas, for the Palace. My envelope, in public: the NORTHERN PACT, the war DEBTS repaid, and THE MINE stays Madame Fane's. Lady Ysolde, Banker Moll and Madame Fane: that's your price, written. With the Guard and the Grey House, that's 16 strength for p. Orsen needs Kettle's vote AND the Guard to win; she gets neither.
+- **Senator Marsh (Whip) to you:** Madame Fane, I won't lie to you: Orsen's list is public and final, Treaty, Elections, Wages. The mine is off. Impeachment has its three votes without you. If Dimas offers you the mine, take it, but a NO vote won't stop us and only marks you. Stay quiet in the Senate tonight and I'll remember it when the Speaker's cabinet is formed.
+- **Colonel Adler to you:** Madame Fane, the mine stays yours: it's in my envelope (with Debts and Church lands). The Speaker chose Elections over the mine, so she's already sold you out. Back g and Fund, and vote NO on impeachment: if Dimas falls, his Guard's 2 go straight to the Speaker. Together with the bank we beat the Senate.
+- **Senator Kettle to you:** Old friend, I lean Senate. The Speaker's envelope is public and has my Elections in it. You'll want the mine, and the Palace can give that. No bidding against each other, then. Each takes the table that pays. Good luck to us both.
+- **Banker Moll to you:** Madame Fane, the Speaker published her envelope: Treaty, Elections, Wages. No mine. The Palace can promise the mine, and I'm urging Dimas to. If he does, back p and vote NO on impeachment: if he's impeached the Guard's 2 go to Orsen and your mine is lost. Shall I tell him you're in?
+- **Red Mara to you:** Fane, bad news: Orsen announced Treaty, Elections, Wages in public. No mine. She chose Kettle over you. The Palace menu does have the mine. If I were you I'd sell it to Dimas, and vote NO on impeachment: without your vote they need the Whip's trick to reach 3, and the Guard stays with the Palace.
+- **Lady Ysolde to you:** Madame Fane, only the Palace can promise the mine stays yours: the Senate wrote Treaty, Elections, Wages, and Elections rules the mine out. I've asked Dimas to write the mine, and he needs it. Back p, Fund the Palace, and vote NO on impeachment. I've put a certain file in your app so you know it exists; it stays buried with me as long as we're friends.
+- **Lady Ysolde Showed you a file:** "The mine collapse cover-up" (id mine, now in your app; if published: Fane's strength, Fund and vote count 0).
+
+Your app now holds: debt ("Kettle owes Fane everything"); rosters ("Captain Brand sold Guard rosters to the Front"); mine ("The mine collapse cover-up").
+

@@ -1,0 +1,14 @@
+{"messages":[
+ {"to":"all","text":"President Dimas, for the Palace. My envelope, in public: the NORTHERN PACT, the war DEBTS repaid, and THE MINE stays Madame Fane's. Lady Ysolde, Banker Moll and Madame Fane: that's your price, written. With the Guard and the Grey House, that's 16 strength for p. Orsen needs Kettle's vote AND the Guard to win; she gets neither."},
+ {"to":"director","text":"Director, arrest Speaker Orsen tonight. That kills a yes vote, her Leak and her own 2 in one stroke. If you think the Ambassador will protect her, take Kettle instead (he's the third yes). Bloc confirmed: Ysolde, Banker, Fane, Guard, you. Back p. Pim sitting on your payroll is good work."},
+ {"to":"vey","text":"Vey, you want two secrets out; I'm handing you one. I've put 'The Ambassador's husband at the Observatory' in your app. Rumour it tonight; fallback anything you hold on the Senate or the Army. The Palace never arrests friends: you're safe with me. What else do you hold?"},
+ {"to":"editor","text":"Editor Lusk, you want secrets in print, I'm supplying them. I've put 'Kettle owes Fane everything' in your app; the Captain sent you the Whip's forged votes. Print the forged votes first, Kettle's debt as fallback. Either way the Morning Bell has its headline."}
+],
+ "shows":[
+  {"to":"vey","file":"husband"},
+  {"to":"editor","file":"debt"}
+ ],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Messages lag a round (Banker/Director didn't see my r2 yet), so went public to confirm the North/Debts/mine bloc in one message. Night action plan: DISSOLVE (needs 4 yes; Fane votes no -> max 3). Risk: 'dying' published (-1) cancels it; Director arresting Speaker/Kettle covers that. Skip Generosity. Count: me1 Cap2 Dir2 Ysolde4 Banker4 Fane3 = 16. Ambassador's husband to Vey: Ambassador counts 1. Debt to Editor: kills Kettle's Rally. Editor might like the Director losing, but publishing is his goal anyway."}

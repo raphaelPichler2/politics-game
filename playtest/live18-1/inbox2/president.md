@@ -1,0 +1,13 @@
+# Inbox after round 1 (President Dimas)
+
+- **Captain Brand to you:** Mr President, the Guard is yours. Tonight I hold the gates for you, so no arrest or knife touches you. The danger is the impeachment vote: if it passes, my 2 go to the Speaker. I hold proof the Whip forged last year's votes. Publishing it breaks her Whip. Who can we buy with promises? Treaty plus Debts brings the Ambassador and the Banker. Tell me your three.
+- **Senator Marsh (Whip) to you:** Mr President, a courtesy: the Senate is restless, but nothing is settled. What would you offer to keep the impeachment off the floor? I'm listening, quietly.
+- **Ambassador Szandt to you:** Mr President, Karst brings 3 strength, the largest single bloc in this room, and it can be yours. My price is simple: write the Treaty, and not the Northern pact. Add Debts for Banker Moll and you have your 1, the Guard's 2, my 3 and the bank's 4, and the Palace wins ties. Keep the Senate from impeaching you and we hold the night. Do we have an understanding?
+- **Madame Fane to you:** Mr President, Madame Fane. My price is simple: write 'the mine' stays mine. For that you get my 1, my Fund (+2), and my Senate vote against impeachment. Elections and the mine can't both be on your list, so Kettle and I are rivals. Pick me and I may bring you more than Kettle could. Who else is with you so far?
+- **Banker Moll to you:** Mr President, the bank stands with the Palace, for a price you can pay: write Debts into your envelope. My 2 plus Lend (+2) is 4 strength for you. Pair it with Lady Ysolde's Northern pact and you're nearly unbeatable. I also hold a file that could matter to impeachment; I'd rather it stays in my vault. Do we have a deal?
+- **Public, from Red Mara:** Red Mara for the dockers: the docks go to whoever writes Wages, nothing more, nothing less. The Palace can't offer it. Think about that.
+- **Director Halloran to you:** Mr President, the Grey House stands with the Palace. My 2 are yours and my arrest is at your disposal tonight: name the guest who threatens you most (the Speaker? the Editor?). I hold a file that cripples the Speaker's money men. Tell me your three promises early so I can bring the Ambassador or the Banker to you. Who in the Senate is voting yes?
+- **Lady Ysolde to you:** Mr President, the North offers you 4: my 2 plus Recognise (+2), if your envelope carries the Northern pact. Pair it with Debts for Banker Moll (another 4) and you hold the Palace with Captain Brand's 2. The Ambassador costs you Treaty and brings 3, and I happen to hold a file that cuts her to 1. Northern pact, Debts, plus one. Shall we?
+
+Your app now holds: daughter ("The Archbishop's daughter in Karst"); debt ("Kettle owes Fane everything").
+

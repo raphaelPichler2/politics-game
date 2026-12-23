@@ -1,0 +1,15 @@
+{"messages":[
+ {"to":"editor","text":"Deal, Lusk. Split: I rumour Hollow Ford (fallback northmine), you print rosters (fallback son). Two different secrets, two different hands, so one burn or wine can't stop us both. The Bell's money: nobody's asked me, and if they do, you hear first. Watch for whoever seizes the radio; if you learn who, tell me and we get Pim to wine them."},
+ {"to":"ambassador","text":"Ambassador, Vey. The Army can't promise your Treaty; I'm rumouring Hollow Ford tonight, which cuts the Army down (Colonel counts 1, the Church's people can't go there). That clears the field for a Treaty claimant. My price is small: Extract me tonight, so the Director's arrest can't touch me. Who's writing your Treaty, Palace or Senate?"},
+ {"to":"pim","text":"Pim, Hollow Ford goes out under my rumour tonight, as promised. Two favours: if you hear who plans to seize the radio or burn files, wine them, that protects your win as much as mine. And tell me if the Director is eyeing me. Who are you backing?"},
+ {"to":"speaker","text":"Speaker, Vey again. You have the rosters file. The Editor plans to print it, so if you Leak, pick something else, or hold your Leak as a backup if the Editor is wined. Hollow Ford comes from me. Both hit your rivals. What do you promise? I'll steer who I can your way."}
+],
+"shows":[
+ {"to":"editor","file":"northmine"},
+ {"to":"ambassador","file":"hollowford"}
+],
+"ability":null,
+"letters":[],
+"wrenReply":null,
+"notes":"Editor confirmed ally. Plan: I rumour hollowford (fallback northmine); Editor prints rosters (fallback son). Gave Editor northmine as extra fallback. Seek protection via Ambassador Extract. Never share bell. Bury in reserve - don't use it, it works against my goal unless needed."
+}

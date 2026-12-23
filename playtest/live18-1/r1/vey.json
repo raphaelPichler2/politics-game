@@ -1,0 +1,17 @@
+{"messages":[
+ {"to":"editor","text":"Lusk, Vey here. You want ink, I have files. I've dropped two real ones into your app: Captain Brand sold Guard rosters to the Front, and Brother Anselm is the Archbishop's son. Print one tonight, I'll rumour a different one, so we both win (two secrets out). Tell me which you'll print so we don't double up. I have more if you need."},
+ {"to":"speaker","text":"Speaker, Vey. A gift: the Guard rosters file is now in your app. Leak it and the Captain's 2 count for nobody: the Palace loses its muscle. I'm rumouring Hollow Ford myself, which cripples the Army. That leaves the Senate standing. All I ask: tell me what you leak (so we don't duplicate) and keep the Director's handcuffs off me."},
+ {"to":"pim","text":"Pim, Vey. I know what you want: Hollow Ford in print. I've copied the file into your app as proof it's real, and I intend to rumour it tonight. In return: keep your wine off me and the Editor, and if anyone plans to arrest me, I want to hear it from you. Waiters hear everything."},
+ {"to":"director","text":"Director, Vey. Professional courtesy: I have nothing on your payroll and I won't touch it. I'm aiming at the Army and the Guard, not the Grey House. Arresting me gains you nothing; I'd rather trade. Tell me who you're backing and I'll tell you what files are flying tonight before they land."}
+],
+"shows":[
+ {"to":"editor","file":"rosters"},
+ {"to":"editor","file":"son"},
+ {"to":"speaker","file":"rosters"},
+ {"to":"pim","file":"hollowford"}
+],
+"ability":null,
+"letters":[],
+"wrenReply":null,
+"notes":"Goal: 2+ secrets published, avoid arrest. Plan: rumour hollowford (fallback northmine). Recruit Editor and Speaker as second publishers with rosters/son. Keep bell (Editor leverage) and bury in reserve. Main threat: Director arrest; seek protection from Captain/Ambassador later if needed. Back whoever looks likely to win (I count 0 anyway)."
+}
