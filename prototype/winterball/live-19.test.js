@@ -30,8 +30,8 @@ test("afternoon: swap, announced radio, signed pledge", () => {
   assert.ok(s1.apps.editor.includes("x1")); assert.ok(!s1.apps.editor.includes("hollowford"));
   assert.match(box(2, "editor"), /Vey the spy master Showed you a file:.*Varro sold the forts/); assert.doesNotMatch(box(2, "vey"), /swap|forg/i); assert.match(box(2, "archivist"), /swap worked/);
   assert.match(box(2, "pim"), /Editor Lusk.* will not publish/); assert.match(box(2, "speaker"), /pledge/);
-  for (const id of G.IDS) put(2, id, {}); put(2, "speaker", { pledge: true }); run("route", d, "2");
-  assert.deepEqual(st().pledged, ["s"]); assert.match(box(3, "kettle"), /signed word/);
+  for (const id of G.IDS) put(2, id, {}); put(2, "speaker", { wrenReply: { text: "Agreed", pledge: true } }); /* live 19-3: this shape arrived as [object Object] */ run("route", d, "2");
+  assert.deepEqual(st().pledged, ["s"]); assert.match(box(3, "kettle"), /signed word/); assert.match(box(3, "kettle"), /from Speaker Orsen:\*\* Agreed/);
   const e = t => ({ envelope: { back: "g", act: "radio", target: t, promises: ["mine", "church", "debts"] } });
   assert.equal(put(5, "general", e("editor")).status, 0); assert.equal(put(5, "general", e("vey")).status, 1);
 });
