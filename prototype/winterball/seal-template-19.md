@@ -17,7 +17,7 @@ This envelope is final; everyone seals at the same moment. Write ONE JSON file:
 ```
 - `back`: p = the Palace, s = the Senate, g = the Army, f = the Front.
 - `act`: the id of one of the night actions in YOUR briefing.
-- Targets: decree, hold, arrest, wine, extract, barricade, foreclose, lock, knife take a guest id; loans takes `targets`, 3 other guest ids; whip takes another senator's id;
+- Targets: decree, hold, arrest, wine, extract, barricade, foreclose, lock, radio, knife take a guest id; loans takes `targets`, 3 other guest ids; whip takes another senator's id;
   strike takes p, s or g; leak, expose, publish, note, rumour take the code of a file in your app; authenticate takes the code of one of your forgeries; burn and bury take the code of any file.
 - `vote`: only senators (Speaker, Whip, Kettle, Fane). yes = impeach the President.
 - `promises`: only whoever carries a claim tonight (President, Speaker, and Colonel Adler for the Army; also the Colonel

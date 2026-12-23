@@ -25,3 +25,13 @@ skim the rules), 1 charmer. The rest play normally.
 ## What we want to learn
 Rules (unclear or broken), feeling, decisions (real choice or on rails), negotiation (do deals matter), whether
 forgeries travel, whether lying pays, and what the analysts can deduce that they shouldn't.
+
+## 19.2: changes after live 19-2 (approved by the user, 2026-12-23)
+| Change | Exact rule | Why |
+|---|---|---|
+| Secret swap | Quill may write a forgery with "swap: guest". The next file that guest Shows is replaced on the way; the receiver believes it came from that guest; neither is told | 19-2: everybody knew the source, 0 of 3 printed. (Swapping inside an app would show at once: a title changes) |
+| The Front's revenge | A leader who got a Front letter may give a signed word on Amnesty. Not writing it then costs that power 2, unless Wren is unmasked or out. Unsigned talk stays free | Wren was cheated for free in 19-1 and 19-2 |
+| Radio announced | The General names one guest in round 1-3, to everybody. Only that guest can be silenced; he may still do something else at night. No strength cost | Invisible block decided 19-2 |
+| Impeachment | The Palace loses 2 more (with the Guard: 4) | Impeached 5 to 4 and ruled anyway |
+
+**Unproven:** the bot sim now has the Palace at 25 % (Senate 36, Army 39). Bots vote at random, so impeachment is overrated there; the live game decides.

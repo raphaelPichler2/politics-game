@@ -1,4 +1,4 @@
-# The Winter Ball (16–18 players): public rules, version 19
+# The Winter Ball (16–18 players): public rules, version 19.2
 
 Everyone has these rules. Your private sheet adds your hidden action, your secrets and your own weakness.
 
@@ -51,7 +51,7 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
 - **One night action:** choose one, public or hidden, never both.
 - **"Backs the ruler"** means: you wrote that power in your envelope and you weren't arrested or killed. It still holds if your strength was cut to 0.
 - **Senators** (Speaker, Whip, Archbishop, Kettle, Fane) vote yes or no on impeaching the President. **3 yes votes
-  impeach** (never fewer than 2). Then the Guard stands down: its 2 count for nobody. An impeached President can still rule. Voting is separate from backing.
+  impeach** (never fewer than 2). Then the Guard stands down: its 2 count for nobody. The Palace loses 2 more. An impeached President can still rule. Voting is separate from backing.
 - **Claimants write 3 promises** from their menu:
   - Palace: Treaty, Elections, the mine, Debts.
   - Senate: Treaty, Amnesty, Elections, the mine, Wages.
@@ -60,6 +60,11 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
     Debts / Wages · Treaty / Amnesty (the President may, with Generosity, but then Karst is furious: the Ambassador
     counts for nobody).
 
+## The Front's word
+Commander Wren may write anonymous letters. A leader who got one may give the Front a **signed word** on Amnesty. If that
+leader then doesn't write Amnesty, the Front takes revenge: that power loses 2 (unless Wren is unmasked, arrested or
+killed). Anything said without a signed word binds nobody.
+
 ## Public night actions
 | Guest | Public action |
 |---|---|
@@ -67,7 +72,7 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
 | Captain | **Hold the gates:** protect one guest from arrest and the knife |
 | Speaker | **Leak:** publish a secret from her app |
 | Whip | **Whip:** one other senator's vote counts as hers |
-| General | **March:** if he backs the Army, the Guard counts for nobody and the President's Decree fails; the General then counts 2 |
+| General | **Seize the radio:** one guest can't publish tonight. He must announce the name to everybody during the afternoon, and may still do something else at night. Or **March:** if he backs the Army, the Guard counts for nobody and the President's Decree fails; the General then counts 2 |
 | Colonel | **Hold the line:** if Hollow Ford is published, it does nothing to the Army tonight (the General and the Colonel count full, and the Archbishop and Pim can still count for the Army) |
 | Ambassador | **Extract:** protect one guest |
 | Archbishop | **Sanctuary:** protect one guest |
@@ -89,7 +94,9 @@ Publishing actions may name a **fallback secret** (used if the first is burned o
 - Secrets are **files** in the app, each with a code (like F-27). During the afternoon you may **Show** one file to one
   guest per round (Vey: two). They get a full copy: they can publish it at night or Show it on to someone else.
 - The app tells you only who handed the file to **you**, never where it came from before that.
-- **Archivist Quill forges files.** Up to 3 in the afternoon, and he hands them to other guests. In the app a forgery
+- **Archivist Quill forges files.** Up to 3 in the afternoon. He can hand a forgery to a guest openly, or **swap a file while
+  another guest is Showing it**: the receiver then gets the forgery instead, seemingly from the guest who Showed it, and
+  neither of them is told. Comparing what was sent with what arrived is the only way to notice. In the app a forgery
   looks exactly like a real file. Everybody knows he does this; nobody can see which files are his.
 - **If a forgery is published, nothing happens to the guest it names. Whoever published it is disgraced: their strength
   counts for nobody and they can't win tonight** (if it was a leader, their camp can still rule).
@@ -101,7 +108,7 @@ Publishing actions may name a **fallback secret** (used if the first is burned o
 - Someone can **demand a recount** (tricks with the vote don't count).
 - Someone can **take the Army's baton** if the General falls or Hollow Ford comes out.
 - Someone can **surround herself with bodyguards**. Someone can **barricade** a guest.
-- Someone can **seize the radio** (the first publication of the night fails; the order is Speaker, Ambassador, Pim, Editor, Vey). Someone can **burn** a file. Someone can **bury** a published secret (no effect).
+- Someone can **burn** a file. Someone can **bury** a published secret (no effect).
 - Someone can **expose** or **slip an unsigned note** (two more ways to publish).
 - Someone can **filibuster** (one yes vote lost). Someone can **call in Kettle's debt**.
 - Someone can **foreclose** on a guest (their strength counts for nobody unless their claimant promised Debts).

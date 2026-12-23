@@ -18,7 +18,7 @@ const HIDDEN = {
   captain: "**Open the gates** (`opengates`): the President's protection and his Decree fail tonight.",
   speaker: "**Bodyguard** (`bodyguard`): you can't be arrested or killed tonight.",
   whip: "**Recount** (`recount`): Filibuster and Dissolve have no effect tonight.",
-  general: "**Seize the radio** (`radio`): the first publication of the night fails, whoever it is (order: Speaker, Ambassador, Pim, Editor, Vey).",
+  general: "**Seize the radio** (`radio`, target a guest): that guest can't publish tonight. You must announce it in round 1, 2 or 3 with the field `radio`: guest id; everybody hears it, and you can't change the name later. Announcing binds you to nothing: at night you may still do something else.",
   colonel: "**Take the baton** (`baton`): if the General is arrested or killed, or Hollow Ford is published, YOU become the Army's claimant: the General counts for nobody, the Army's claim and promises are yours. If you write `baton`, also write 3 `promises` from the Army's menu (they count only if you get the baton).",
   ambassador: "**Expose** (`expose`, target the code of a file in your app): publish it.",
   archivist: "**Lock the archive** (`lock`, target a guest): that guest can't publish anything tonight.",
@@ -65,7 +65,7 @@ const RULES = path.join(__dirname, "../../design/20-winter-ball-19-public-rules.
 if (cmd === "init") {
   const W = a1, clueNot = a2, absent = a3 && a3 !== "-" ? a3.split(",") : [], cast = a4 ? rd(a4) : {};
   const present = G.IDS.filter(x => !absent.includes(x));
-  const state = { wren: W, present, absent, apps: Object.fromEntries(G.IDS.map(id => [id, [...G.START_FILES[id]]])), used: {}, letters: 0, gotLetter: [], round: 1, codes: {}, forgeries: {}, cast };
+  const state = { wren: W, present, absent, apps: Object.fromEntries(G.IDS.map(id => [id, [...G.START_FILES[id]]])), used: {}, letters: 0, gotLetter: [], swaps: {}, pledged: [], radio: null, round: 1, codes: {}, forgeries: {}, cast };
   for (const f of Object.keys(G.SECRETS).sort(() => Math.random() - 0.5)) state.codes[f] = newCode(state);
   wr(P("state.json"), state);
   { // seal sheet generated from tonight's cast (live18-2 bug: a hand-copied sheet left out the Archbishop's vote)
@@ -86,14 +86,14 @@ if (cmd === "init") {
     const carries = Object.entries(G.claimants(present)).find(([pw, c]) => c === id && !G.ROLES[id].claim);
     if (carries) me += `## You carry the ${{ p: "Palace", s: "Senate", g: "Army" }[carries[0]]}'s claim tonight
 Your leader is not at the ball, so YOU are the claimant: if ${G.POWERS[carries[0]]} rules, you rule (and you win). Write 3 \`promises\` from that camp's menu in your envelope. Your leader's people still count for the camp.\n\n`;
-    if (id === W) me += `## SECRET: you are Commander Wren\nYou are secretly the leader of the Front. **Your goal is replaced by Wren's goal** (see the rules). You still play ${N(id)} in public. In your envelope you also write where the Front's fighters go (\`wrenBack\`: 3 for the Front itself, 2 for an Amnesty claimant); your night action may be \`knife\` or \`hide\` instead of one of ${N(id)}'s actions. You may send up to 5 anonymous Front letters in total (field \`letters\`: [{"to": id, "text": "..."}]); the receiver may answer you anonymously.\n\n## What the Front's spies heard\nThe Archbishop has a clue about you: "Wren is not ${N(clueNot)}." Pointing him at ${N(clueNot)} would give you away.\n\n`;
+    if (id === W) me += `## SECRET: you are Commander Wren\nYou are secretly the leader of the Front. **Your goal is replaced by Wren's goal** (see the rules). You still play ${N(id)} in public. In your envelope you also write where the Front's fighters go (\`wrenBack\`: 3 for the Front itself, 2 for an Amnesty claimant); your night action may be \`knife\` or \`hide\` instead of one of ${N(id)}'s actions. A leader who got a letter can give you a signed word on Amnesty (see "The Front's word" in the rules): ask for it, anything else may be a lie. You may send up to 5 anonymous Front letters in total (field \`letters\`: [{"to": id, "text": "..."}]); the receiver may answer you anonymously.\n\n## What the Front's spies heard\nThe Archbishop has a clue about you: "Wren is not ${N(clueNot)}." Pointing him at ${N(clueNot)} would give you away.\n\n`;
     else if (G.ROLES[id].cover) me += `## You are not Wren\nYou know you are not Commander Wren. Others can't be sure (you are one of the five possible covers).\n\n`;
     if (id === "archbishop") me += `## Your hunt for Wren\nYour clue: "Wren is not ${N(clueNot)}." (You can tell it, not Show it.) The possible covers are Kettle, Fane, the Editor, Pim and Red Mara. You also know: if the President is killed, the Front's fighters count double tonight.\n\n`;
     if (own) me += `## Your own weakness\n"${G.SECRETS[own].t}" (code ${state.codes[own]}). If published: ${G.SECRETS[own].eff || "nothing happens"}. ${holders(own)} other guest(s) hold it in their apps; you don't know who.\n\n`;
     me += `## Files in your app\n${state.apps[id].map(f => "- " + show(state, f)).join("\n")}\n\n`;
-    me += `## Your night actions\n- Public: **${PUBLIC_ACT[id]}** (see the rules).\n- Hidden (only on the rumour list, nobody knows it's yours): ${HIDDEN[id]}\n\n`;
+    me += `## Your night actions\n- Public: **${PUBLIC_ACT[id]}** (see the rules).\n${id === "general" ? "- Or (also public)" : "- Or, hidden (only on the rumour list, nobody knows it's yours)"}: ${HIDDEN[id]}\nOne action per night, not both.\n\n`;
     if (DAY[id]) me += `## Your day ability\nUse it once, in any round, with the field \`ability\` (a guest id${["archbishop", "editor"].includes(id) ? `; not ${BIG.map(N).join(", ")}` : ""}). Effect: ${DAY[id] === "corridor" ? "see the titles of all files in that guest's app" : "learn that guest's own secret (it goes into your app)"}. The result comes in your next inbox.\n\n`;
-    if (id === "archivist") me += `## Your forgeries\nIn each afternoon round you may write ONE forgery (3 in total) with the field \`forge\`: {"about": guest id, "title": "at most 8 words", "effect": "nobody" or "vote", "to": guest id}. "nobody" = that guest's strength counts for nobody; "vote" = that senator's vote doesn't count. It is handed to \`to\` straight away as a file from you, and you keep a copy (with its code). They know you are a forger, but they can Show it on to people who don't know it came from you. Your other files are real.\n\n`;
+    if (id === "archivist") me += `## Your forgeries\nIn each afternoon round you may write ONE forgery (3 in total) with the field \`forge\`: {"about": guest id, "title": "at most 8 words", "effect": "nobody" or "vote"} plus EITHER "to": guest id OR "swap": guest id. "nobody" = that guest's strength counts for nobody; "vote" = that senator's vote doesn't count. You always keep a copy (with its code).\n- \`to\`: you hand it to that guest openly, as a file from you.\n- \`swap\`: **secret.** The next file that guest Shows to anybody (this round or later) is replaced on the way: the receiver gets your forgery and believes it came from that guest; the guest doesn't notice. You are told who got it. If that guest never Shows anything, the forgery is wasted. Only one swap can wait on the same guest.\nThe rules tell everybody that you can do both. Your other files are real.\n\n`;
     me += `## Ids\nGuests: ${present.map(x => `\`${x}\` = ${N(x)}`).join(", ")}${absent.length ? ` (absent: ${absent.join(", ")})` : ""}. Powers: p, s, g, f. Pledges: ${G.PLEDGES.join(", ")}.\n\n`;
     const me19 = path.join(__dirname, "live-19.js");
     me += `## How the game runs here
@@ -103,7 +103,7 @@ The afternoon is 4 rounds, then you seal your envelope in round 5. In each round
 \`\`\`json
 {"messages":[{"to":"general","text":"..."}],
  "shows":[{"to":"editor","file":"<file code>"}],
- "ability":null,${id === "archivist" ? '\n "forge":null,' : ""}${id === W ? '\n "letters":[],' : ""}
+ "ability":null,${id === "archivist" ? '\n "forge":null,' : ""}${id === "general" ? '\n "radio":null,' : ""}${id === W ? '\n "letters":[],' : ""}
  "wrenReply":null,
  "notes":"private thoughts, never delivered"}
 \`\`\`
@@ -133,8 +133,24 @@ Write to ${P("debrief")}/<your id>.md, at most 300 words, honestly, as a playtes
 
 function route(r) {
   const state = rd(P("state.json")), W = state.wren, ids = state.present;
-  const inbox = Object.fromEntries(ids.map(id => [id, []])), outs = {};
+  const inbox = Object.fromEntries(ids.map(id => [id, []])), outs = {}, claims = G.claimants(ids);
   for (const id of ids) { try { outs[id] = rd(P(`r${r}`, id + ".json")); } catch (e) { outs[id] = {}; inbox[id].push(`(Your round ${r} file was missing or invalid: ${e.message.split("\n")[0]})`); } }
+  // Forgeries are written before anything is Shown, so a swap can already catch this round's Shows.
+  { const g = outs.archivist?.forge;
+    if (g && Object.keys(state.forgeries).length < 3) {
+      const x = "x" + (Object.keys(state.forgeries).length + 1);
+      state.forgeries[x] = { t: String(g.title).trim().replace(/[."]+$/, ""), about: g.about, eff: g.effect }; state.codes[x] = newCode(state);
+      state.apps.archivist.push(x);
+      if (g.swap) { state.swaps[g.swap] = x; inbox.archivist.push(`**Your forgery is ready:** ${show(state, x)} It waits for the next file ${N(g.swap)} Shows.`); }
+      else {
+        state.apps[g.to].push(x);
+        inbox.archivist.push(`**Your forgery is ready and handed to ${N(g.to)}:** ${show(state, x)}`);
+        inbox[g.to].push(`**${N("archivist")} Showed you a file:** ${show(state, x)} (Now in your app.)`);
+      }
+    }
+    const rad = outs.general?.radio;
+    if (rad && !state.radio && r <= 3) { state.radio = rad; ids.forEach(x => inbox[x].push(`**Announcement:** the Army says it will hold the radio station tonight, and that **${N(rad)}** will not publish a word.`)); }
+  }
   for (const id of ids) {
     const o = outs[id];
     for (const m of (o.messages || []).slice(0, 4)) {
@@ -143,17 +159,14 @@ function route(r) {
       else inbox[id].push(`(Message to ${m.to} not delivered: not at the ball.)`);
     }
     for (const s of (o.shows || []).slice(0, id === "vey" ? 2 : 1)) {
-      const f = byCode(state, s.file || s.secret);
+      let f = byCode(state, s.file || s.secret);
       if (!state.apps[id].includes(f) || !inbox[s.to]) { inbox[id].push(`(Show of "${s.file}" to ${s.to} failed.)`); continue; }
+      if (state.swaps[id] && id !== "archivist" && s.to !== "archivist") {
+        f = state.swaps[id]; delete state.swaps[id];
+        inbox.archivist.push(`**Your swap worked:** ${N(s.to)} now holds ${state.codes[f]} and believes it came from ${N(id)}.`);
+      }
       if (!state.apps[s.to].includes(f)) state.apps[s.to].push(f);
       inbox[s.to].push(`**${N(id)} Showed you a file:** ${show(state, f)} (Now in your app.)`);
-    }
-    if (id === "archivist" && o.forge && Object.keys(state.forgeries).length < 3) {
-      const g = o.forge, x = "x" + (Object.keys(state.forgeries).length + 1);
-      state.forgeries[x] = { t: String(g.title).trim().replace(/[."]+$/, ""), about: g.about, eff: g.effect }; state.codes[x] = newCode(state);
-      state.apps.archivist.push(x); state.apps[g.to].push(x);
-      inbox.archivist.push(`**Your forgery is ready and handed to ${N(g.to)}:** ${show(state, x)}`);
-      inbox[g.to].push(`**${N("archivist")} Showed you a file:** ${show(state, x)} (Now in your app.)`);
     }
     if (o.ability && DAY[id] && !state.used[id]) {
       const t = typeof o.ability === "string" ? o.ability : o.ability.target; state.used[id] = true;
@@ -161,7 +174,9 @@ function route(r) {
       else if (DAY[id] === "corridor") inbox[id].push(`**Service corridor:** ${N(t)}'s app holds: ${state.apps[t].map(f => `${state.codes[f]} "${file(state, f).t}"`).join("; ")}.`);
       else if (!OWN[t]) inbox[id].push(`**Result:** ${N(t)} has no weakness of their own in the files.`); else { const own = OWN[t]; if (!state.apps[id].includes(own)) state.apps[id].push(own); inbox[id].push(`**Result:** ${N(t)}'s own secret: ${show(state, own)} (Now in your app.)`); }
     }
-    if (id === W) for (const l of (o.letters || [])) { if (state.letters >= 5 || !inbox[l.to]) continue; state.letters++; if (!state.gotLetter.includes(l.to)) state.gotLetter.push(l.to); inbox[l.to].push(`**An anonymous Front letter (from Commander Wren):** ${l.text} (You may answer anonymously with \`wrenReply\`.)`); }
+    if (id === W) for (const l of (o.letters || [])) { if (state.letters >= 5 || !inbox[l.to]) continue; state.letters++; if (!state.gotLetter.includes(l.to)) state.gotLetter.push(l.to); inbox[l.to].push(`**An anonymous Front letter (from Commander Wren):** ${l.text} (You may answer anonymously with \`wrenReply\`.${Object.values(claims).includes(l.to) ? " As a leader you may also give the Front your signed word with \`pledge\`: true. Then, if you don't write Amnesty, the Front takes revenge: your power loses 2." : ""})`); }
+    { const pw = Object.keys(claims).find(k => claims[k] === id);
+      if (o.pledge === true && pw && state.gotLetter.includes(id) && !state.pledged.includes(pw)) { state.pledged.push(pw); if (inbox[W]) inbox[W].push(`**${N(id)} gives the Front a signed word: Amnesty.** If it isn't written tonight, the Front takes revenge (that power loses 2).`); inbox[id].push("(Your signed word on Amnesty has reached the Front. It can't be taken back.)"); } }
     if (o.wrenReply && id !== W && state.gotLetter.includes(id)) inbox[W].push(`**Anonymous reply to your Front letter, from ${N(id)}:** ${o.wrenReply}`);
   }
   state.round = r + 1; wr(P("state.json"), state);
@@ -183,6 +198,7 @@ function check(state, r, id, o) {
     if (!o.envelope) return ["no envelope"];
     const e = translate(state, o.envelope), C = G.claimants(ids);
     if (e.act === "authenticate" && !state.forgeries[e.target]) p.push("authenticate needs the code of one of your forgeries");
+    if (e.act === "radio" && e.target !== state.radio) p.push(state.radio ? `radio: you announced ${state.radio}, the target must be the same` : "radio: you never announced it, choose another action");
     if (G.TARGET[e.act] === "secret" && e.target2 && !state.apps[id].includes(e.target2)) p.push("target2 isn't a file in your app");
     const errs = G.validate({ wren: state.wren, present: ids, env: { [id]: e }, apps: state.apps, forgeries: state.forgeries });
     return p.concat(errs.filter(x => x.startsWith(id + ":") || (x.startsWith(id + " is Wren"))));
@@ -191,10 +207,13 @@ function check(state, r, id, o) {
   if ((o.messages || []).length > 4) p.push("more than 4 messages");
   if ((o.shows || []).length > (id === "vey" ? 2 : 1)) p.push("too many shows");
   for (const s of o.shows || []) { if (!state.apps[id].includes(byCode(state, s.file))) p.push(`show: ${s.file} isn't in your app`); if (!ids.includes(s.to) || s.to === id) p.push(`show: unknown guest "${s.to}"`); }
+  if (o.radio && (id !== "general" || r > 3 || !ids.includes(o.radio) || state.radio)) p.push("radio: only the General, once, in round 1 to 3, with a guest id");
   if (o.forge) {
     if (id !== "archivist") p.push("only the Archivist forges");
     else {
-      if (!ids.includes(o.forge.to) || o.forge.to === id) p.push("forge: bad \"to\"");
+      if (!o.forge.to === !o.forge.swap) p.push("forge: give either \"to\" or \"swap\"");
+      const w0 = o.forge.to || o.forge.swap; if (!ids.includes(w0) || w0 === id) p.push(`forge: unknown guest "${w0}"`);
+      if (o.forge.swap && state.swaps[o.forge.swap]) p.push("forge: a swap is already waiting on that guest");
       if (!G.IDS.includes(o.forge.about)) p.push("forge: bad \"about\"");
       if (!["nobody", "vote"].includes(o.forge.effect)) p.push("forge: effect must be nobody or vote");
       if (o.forge.effect === "vote" && !G.ROLES[o.forge.about]?.senate) p.push("forge: vote only works on a senator");
@@ -211,7 +230,7 @@ function seal() {
   }
   // a guest who never sealed is treated as an empty chair, and that is written into the result
   const present = state.present.filter(x => !skipped.includes(x));
-  const game = { wren: state.wren, present, env, apps: state.apps, forgeries: state.forgeries };
+  const game = { wren: state.wren, present, env, apps: state.apps, forgeries: state.forgeries, pledged: state.pledged };
   const errs = G.validate(game); wr(P("game.json"), game);
   if (errs.length) { console.log("ERRORS:\n" + errs.join("\n")); process.exit(1); }
   const rep = G.report(game);

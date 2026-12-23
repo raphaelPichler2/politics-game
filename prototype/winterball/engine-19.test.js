@@ -69,13 +69,27 @@ test("a loan doesn't revive strength a secret has wiped out", () => {
   const g = base(); g.env.banker = { back: "p", act: "loans", targets: ["director", "whip", "vey"] }; g.env.editor = { back: "s", act: "publish", target: "payroll" };
   assert.ok(!has(G.resolve(g), "p", "Director"));
 });
-test("Seize the radio stops only the night's first publication and costs no strength", () => {
-  const g = base(); g.env.general.act = "radio"; g.env.speaker = { ...g.env.speaker, act: "leak", target: "payroll" }; g.env.editor = { back: "s", act: "publish", target: "x1" };
-  const r = G.resolve(g); assert.deepEqual(r.published, []); assert.deepEqual(r.disgraced, ["editor"]); assert.ok(r.parts.g.includes("General Varro +3"));
+test("Seize the radio silences exactly the named guest and costs no strength", () => {
+  const g = base(); g.env.general = { ...g.env.general, act: "radio", target: "editor" }; g.env.speaker = { ...g.env.speaker, act: "leak", target: "payroll" }; g.env.editor = { back: "s", act: "publish", target: "x1" };
+  const r = G.resolve(g); assert.deepEqual(r.published, ["payroll"]); assert.deepEqual(r.disgraced, []); assert.ok(r.parts.g.includes("General Varro +3"));
+});
+test("impeachment costs the Palace 2 more", () => {
+  const g = base(); g.env.general = { ...g.env.general, act: "radio", target: "vey" }; const a = G.resolve(g); g.env.kettle.act = "rally"; // no march, or the Guard counts 0 anyway
+   for (const id of ["speaker", "whip", "archbishop", "kettle"]) g.env[id].vote = "yes";
+  const r = G.resolve(g); assert.ok(r.impeached); assert.equal(a.totals.p - r.totals.p, 4); // the Guard's 2 and the shame of 2
+});
+test("a broken pledge to the Front costs that power 2, a kept one nothing", () => {
+  const a = G.resolve(base()), g = base(); g.pledged = ["p"];
+  assert.equal(a.totals.p - G.resolve(g).totals.p, 2);
+  const h = base(); h.pledged = ["s"]; assert.equal(G.resolve(h).totals.s, a.totals.s); // the Speaker did write Amnesty
+});
+test("no revenge once Wren is unmasked", () => {
+  const g = base(); g.pledged = ["p"]; g.env.archbishop = { ...g.env.archbishop, act: "accuse", target: "kettle" };
+  assert.ok(!G.resolve(g).parts.p.some(x => /revenge/.test(x)));
 });
 test("the log says when Hold the line cancels Hollow Ford, and that an impeached President can still rule", () => {
   const g = base(); g.env.editor = { back: "s", act: "publish", target: "hollowford" };
   const log = G.resolve(g).log.join("\n"); assert.match(log, /Colonel Adler holds the line: Hollow Ford does nothing/); assert.doesNotMatch(log, /Consequence: The General and the Colonel count 1 each/);
   for (const id of ["speaker", "whip", "archbishop", "kettle"]) g.env[id].vote = "yes"; g.env.kettle.act = "rally";
-  assert.match(G.resolve(g).log.join("\n"), /IMPEACHED \(the Guard stands down; he can still rule\)/);
+  assert.match(G.resolve(g).log.join("\n"), /IMPEACHED \(the Guard stands down; the Palace loses 2 more; he can still rule\)/);
 });

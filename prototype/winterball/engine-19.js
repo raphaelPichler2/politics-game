@@ -1,5 +1,5 @@
 // The Winter Ball v19 (tokens, Forger, Loans; design/19-tokens-forger-loans-spec.md): resolution engine for ANY cast. Copied from engine-18.js (rules 18.6).
-// game = { wren, present: [roleIds] (default: all), env: { <present roleId>: envelope }, apps?, forgeries?: { <id>: { t, about, eff: "nobody"|"vote" } } }
+// game = { wren, present: [roleIds] (default: all), env: { <present roleId>: envelope }, apps?, forgeries?: { <id>: { t, about, eff: "nobody"|"vote" } }, pledged?: [claims that gave the Front their signed word on Amnesty] }
 // Absent roles play their stays-home line (STAY). A claimant's second takes over an empty claimant chair.
 // envelope = { back:"p"|"s"|"g"|"f", act, target, target2, vote (senators), promises (claimants or the acting second), wrenBack (Wren) }
 
@@ -50,7 +50,7 @@ const ACTIONS = {
 const TARGET = {
   decree: "guest", hold: "guest", arrest: "guest", wine: "guest", extract: "guest", sanctuary: "guest", accuse: "guest", knife: "guest",
   barricade: "guest", foreclose: "guest", whip: "senator", strike: "claimant", rumour: "secret",
-  leak: "secret", expose: "secret", publish: "secret", note: "secret", burn: "secret", bury: "secret", authenticate: "secret", lock: "guest", loans: "three",
+  leak: "secret", expose: "secret", publish: "secret", note: "secret", burn: "secret", bury: "secret", authenticate: "secret", lock: "guest", radio: "guest", loans: "three",
 };
 const PUBLISH = ["leak", "expose", "publish", "note", "rumour"];
 const SECRETS = {
@@ -196,14 +196,14 @@ function resolve(game) {
   const F = game.forgeries || {}, title = s => (SECRETS[s] || F[s]).t;
   const locked = acts("archivist", "lock") ? E.archivist.target : null, forgedOut = {};
   const published = new Set(), buried = acts("vey", "bury") ? E.vey.target : null;
-  let radio = acts("general", "radio"); // 19-iter1: stops only the first publication (live 19-1: silenced everybody, 5 debriefs)
+  const radio = acts("general", "radio") ? E.general.target : null; // 19-iter2: one named guest, announced in the afternoon (19-2: the invisible "first publication" decided the game)
   const burned = acts("director", "burn") ? E.director.target : null;
   const pubs = [];
   for (const [id, a, w] of [["speaker", "leak", "The Speaker leaks"], ["ambassador", "expose", "The Ambassador exposes"], ["pim", "note", "An unsigned note reaches the press"], ["editor", "publish", "The Morning Bell prints"], ["vey", "rumour", "A rumour sweeps the ballroom"]])
     if (acts(id, a)) pubs.push([w, E[id].target, E[id].target2, id]);
   for (let [src, s, s2, by] of pubs) {
     if (by === locked) { say("press", `${src}… but the archive is locked for ${N(by)}. Nothing goes out.`); continue; }
-    if (radio) { radio = false; say("press", `${src}… but the Army holds the radio: the first story of the night is lost.`); continue; }
+    if (by === radio) { say("press", `${src}… but the Army holds the radio and silences ${N(by)}, as announced.`); continue; }
     if ((s === burned || published.has(s)) && s2 && s2 !== burned && !published.has(s2)) s = s2;
     if (s === burned) { say("press", `${src}… but the file has been burned.`); continue; }
     if (published.has(s)) { say("press", `${src} "${title(s)}", already out: wasted.`); continue; }
@@ -240,7 +240,7 @@ function resolve(game) {
     if (recount && (E.kettle.act === "filibuster" || E.president.act === "dissolve")) say("senate", `The Whip demands a recount: tricks with the vote don't count.`);
     const need = Math.max(2, 3 + (dissolve ? 1 : 0) - (pub("dying") ? 1 : 0));
     impeached = yes >= need;
-    say("senate", `Votes: ${Object.entries(votes).map(([k, v]) => `${N(k)} ${v}`).join(", ")}. ${yes} yes, ${need} needed: ${impeached ? "THE PRESIDENT IS IMPEACHED (the Guard stands down; he can still rule)" : "impeachment fails"}.`);
+    say("senate", `Votes: ${Object.entries(votes).map(([k, v]) => `${N(k)} ${v}`).join(", ")}. ${yes} yes, ${need} needed: ${impeached ? "THE PRESIDENT IS IMPEACHED (the Guard stands down; the Palace loses 2 more; he can still rule)" : "impeachment fails"}.`);
   }
   // 8. Count
   const promisesOf = pw => {
@@ -297,6 +297,8 @@ function resolve(game) {
   if (acts("editor", "broadcast") && !pub("bell")) add(E.editor.back, 2, "Broadcast");
   if (acts("prophet", "miracle") && !promisesOf(E.prophet.back).includes("church")) add(E.prophet.back, 2, "Miracle") /* 18-iter3: +3 decided live 18-1; hidden swings capped at 2 */;
   if (acts("union", "strike") && !pub("strikefund") && !promisesOf(E.union.target).includes("wages")) add(E.union.target, -2, "the dockers' strike");
+  if (impeached) add("p", -2, "impeached"); // 19-iter2: 19-2, impeached 5 to 4 and ruled anyway
+  if (here(W) && !out(W) && !unmasked) for (const pw of game.pledged || []) if (!promisesOf(pw).includes("amnesty")) { add(pw, -2, "the Front's revenge"); say("count", `${POWERS[pw]} gave the Front a signed word on Amnesty and broke it: the Front takes revenge.`); }
   for (const pw of ORDER) if (!eligible[pw] && tot[pw]) { parts[pw].push(`can't rule (was ${tot[pw]})`); tot[pw] = 0; }
   // 9. Dawn
   let ruler = null, best = 0, civilWar = false;
