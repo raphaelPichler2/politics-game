@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Ball 18: role map</title>
+<meta name="claude:search" content="Systematic role map for an 18-player social strategy party game: tiers, ability palette, new role ideas, app publishing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141015;--bg2:#1a141a;--panel:#211a21;--panel2:#2b222b;--ink:#ece8e3;--dim:#b0a5ac;--frost:#c9d3d5;--red:#e0283f;--gold:#e2a24f;--green:#9fb36b;--pink:#e9b8c8;--line:#3d313c;--paper:#efe9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,78px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{max-width:72ch}a{color:var(--frost)}
+.dim{color:var(--dim)}.small{font-size:14px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding-bottom:4px;margin-top:20px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--frost)}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2d1a29,transparent 60%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.thesis{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(23px,2.8vw,30px);line-height:1.15;color:#fff;border-left:3px solid var(--red);padding-left:16px;margin:18px 0}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.bars{display:grid;gap:9px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}
+.bar .t{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#141015;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:999px;padding:4px 11px;background:var(--panel2);border:1px solid var(--line)}
+.chip.w{background:#2e3a1f;border-color:var(--green);color:#dfeac4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:34px;color:#fff;line-height:1}
+.stat span{font-size:13px;color:var(--dim)}
+.why{background:#2a2016;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;max-width:920px}
+.why b{color:var(--gold)}
+.why.warn{background:#2a1519;border-left-color:var(--red)}.why.warn b{color:#ff8a9b}
+.why.good{background:#1f2a18;border-left-color:var(--green)}.why.good b{color:#cfe0a6}
+.night{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:960px}
+.night li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px}
+.night .st{color:var(--gold);font-weight:700;font-size:13px;padding-top:2px}
+.night li.big{border-left:3px solid var(--red)}
+#chain{width:100%;height:auto;display:block;max-width:1100px}
+#chain .n rect{fill:var(--panel2);stroke:var(--frost);stroke-width:1.5}
+#chain .n.end rect{fill:#3a1a20;stroke:var(--red)}
+#chain .n text{fill:var(--ink);font:600 17px "Libre Franklin",sans-serif;text-anchor:middle}
+#chain .n .s{fill:var(--dim);font-weight:400;font-size:14px}
+#chain .e{stroke:var(--gold);stroke-width:2.5;fill:none}
+#chain .el{fill:var(--gold);font:14px "Libre Franklin",sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.y{background:#2e3a1f;color:#cfe0a6}.tag.n{background:#3a1a20;color:#ff9fae}.tag.p{background:#3a2a17;color:#f3d7ae}
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.fc{background:var(--paper);color:#241d1f;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;color:#7a1324;font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc h3 small{font:700 12px "Libre Franklin",sans-serif;border-radius:999px;padding:2px 8px;background:#7a1324;color:#fff}
+.fc h3 small.w{background:#4f6b26}
+.fc .mood{font-weight:700;font-size:14px;color:#6b5c60}
+.fc p{margin:0;font-size:15px}
+.fc q{font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-top-color:var(--gold)}
+.opt h3{margin:0;font-size:22px}
+.opt .src{font-size:13px;color:var(--dim)}
+.opt ul{margin:0;padding-left:18px}.opt li{font-size:15px;margin-bottom:5px}
+.opt .r{font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vd{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+.vd.half{border-top-color:var(--gold)}.vd.none{border-top-color:var(--dim)}
+.vd h3{margin:0;font-size:22px}.vd p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<div class="kicker">The Winter Ball · 16–18 players · proposal, nothing decided</div>
+<h1>Who is who at 18: a role map</h1>
+<p class="thesis">Four tiers: three leaders, their three right hands, the guests with a price, and the wild cards. Right now too many guests do the same thing.</p>
+<div class="stats">
+<div class="stat"><b>3</b><span>leaders (write the promises)</span></div>
+<div class="stat"><b>3</b><span>right hands (one per camp)</span></div>
+<div class="stat"><b>7</b><span>price guests (want one promise)</span></div>
+<div class="stat"><b>5</b><span>wild cards, plus Wren hidden</span></div>
+</div>
+<nav class="scroll" aria-label="Sections"><a href="#now">The cast today</a><a href="#same">What repeats</a><a href="#tiers">Proposed tiers</a><a href="#palette">Ability palette</a><a href="#new">New role ideas</a><a href="#ui">Publishing in the app</a><a href="#q">Open questions</a></nav>
+</div></header>
+
+<section class="band alt" id="now"><div class="wrap">
+<h2>The cast today (rules 18.6)</h2>
+<p class="dim">Strength in brackets. The action is the public night action. <span class="tag n">same</span> marks an action that another role also has.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Tier</th><th>Guest</th><th>Wants</th><th>Night action</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><b>Leaders</b></td><td>President Dimas (1)</td><td>the Palace rules</td><td>Generosity: a 4th promise</td></tr>
+<tr><td>Speaker Orsen (2)</td><td>the Senate rules</td><td>Leak a secret <span class="tag n">same</span></td></tr>
+<tr><td>General Varro (3)</td><td>the Army rules</td><td>March</td></tr>
+<tr><td rowspan="3"><b>Right hands</b></td><td>Captain Brand (2)</td><td>backs the ruler, the President survives</td><td>Hold the gates: protect <span class="tag n">same</span></td></tr>
+<tr><td>Senator Marsh, Whip (1)</td><td>impeachment, or the Speaker without Amnesty</td><td>Whip a vote</td></tr>
+<tr><td>Colonel Adler (2)</td><td>the Army rules</td><td>Hold the line</td></tr>
+<tr><td rowspan="7"><b>Price guests</b></td><td>Ambassador Szandt (3)</td><td>Treaty</td><td>Extract: protect <span class="tag n">same</span></td></tr>
+<tr><td>Lady Ysolde (2)</td><td>Northern pact</td><td>Recognise: +2 <span class="tag n">same</span></td></tr>
+<tr><td>Archbishop Casimir (2)</td><td>Church lands (or name Wren)</td><td>Sanctuary: protect <span class="tag n">same</span></td></tr>
+<tr><td>Senator Kettle (1)</td><td>Elections</td><td>Rally: +2 <span class="tag n">same</span></td></tr>
+<tr><td>Madame Fane (1)</td><td>the mine</td><td>Fund: +2 <span class="tag n">same</span></td></tr>
+<tr><td>Banker Moll (2)</td><td>Debts</td><td>Lend: +2 <span class="tag n">same</span></td></tr>
+<tr><td>Red Mara (2)</td><td>Wages</td><td>Strike</td></tr>
+<tr><td rowspan="5"><b>Wild cards</b></td><td>Director Halloran (2)</td><td>not the Speaker, payroll stays secret</td><td>Arrest</td></tr>
+<tr><td>Editor Lusk (1)</td><td>a scoop, the Director loses</td><td>Publish <span class="tag n">same</span></td></tr>
+<tr><td>Pim (1)</td><td>the General falls</td><td>Wine: an action fails</td></tr>
+<tr><td>Brother Anselm (1)</td><td>the Archbishop loses</td><td>Preach</td></tr>
+<tr><td>Vey (0)</td><td>2 secrets out</td><td>Rumour: publish <span class="tag n">same</span></td></tr>
+<tr><td><b>Hidden</b></td><td>Commander Wren (the Front, 3)</td><td>the Front rules, or Amnesty</td><td>Knife or Hide</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="same"><div class="wrap">
+<h2>What repeats</h2>
+<div class="two">
+<div class="why warn"><b>Four guests just add +2.</b> Ysolde, Kettle, Fane and the Banker have the same action and the same kind of goal. Only the name of the promise differs. That is the "boring" you noticed.</div>
+<div class="why warn"><b>Three guests protect, three publish.</b> Captain, Ambassador and Archbishop all protect one guest. Speaker, Editor and Vey all publish. Hidden actions add even more of both (Bodyguard, Barricade, Expose, Note).</div>
+</div>
+<div class="why good"><b>What already feels original:</b> March, Whip, Strike, Wine, Preach, Arrest, Generosity, Hold the line, the Knife. Each does something only that guest can do, and each points at a specific other guest. That is the pattern to copy.</div>
+</div></section>
+
+<section class="band alt" id="tiers"><div class="wrap">
+<h2>Proposed tiers</h2>
+<div class="opts">
+<div class="opt"><div class="src">Tier A · 3 seats · unchanged</div><h3>Leaders</h3>
+<ul><li>President, Speaker, General: each writes 3 promises from their menu.</li><li>They need about 4 other guests to win; nobody wins alone.</li></ul></div>
+
+<div class="opt rec"><div class="src">Tier B · 3 seats · your idea</div><h3>Right hands grant a promise</h3>
+<ul><li>Captain, Whip and Colonel each write <b>one extra promise</b> from their camp's menu (rival pairs still apply).</li>
+<li>It only counts if the right hand <b>backs her own camp</b> at midnight. If she defects, the promise is void, and so is every price guest's deal that leaned on it.</li>
+<li>Effect: a second person to bargain with in every camp, and defecting now costs the leader a promise, not just 2 strength.</li>
+<li>Open: does this replace their night action or come on top? Is the extra promise public?</li></ul>
+<div class="r">Recommended to test first: it adds talks without adding rules for anyone else.</div></div>
+
+<div class="opt"><div class="src">Tier C · 7 seats today, 4–5 proposed</div><h3>Price guests, fewer and different</h3>
+<ul><li>Keep the ones with their own twist: Ambassador (Treaty, hates Amnesty), Archbishop (Church lands, names Wren), Red Mara (Strike), and perhaps Ysolde (rival of the Treaty).</li>
+<li>Kettle, Fane and the Banker either leave or each get an action from the palette below instead of +2.</li>
+<li>Catch: Kettle and Fane are 2 of the 5 senators. If they leave, two new roles must take Senate seats, or impeachment needs fewer votes.</li></ul></div>
+
+<div class="opt"><div class="src">Tier D · 5 seats today, 7–8 proposed</div><h3>Wild cards with their own goal</h3>
+<ul><li>Keep: Director, Editor, Pim, Anselm, Vey.</li>
+<li>Add 2–3 from the ideas below (the underdog, the Front's lieutenant, the hostess, …).</li>
+<li>Each has <b>one</b> action that nobody else has, explained in one sentence on the sheet.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="palette"><div class="wrap">
+<h2>Ability palette: one each, no doubles</h2>
+<p class="dim">Building blocks so that 18 guests don't share 5 actions. The ones marked <span class="tag y">yours</span> came from you.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Ability</th><th>Exact effect</th><th>Why it's interesting</th></tr></thead>
+<tbody>
+<tr><td><b>Blessing</b> <span class="tag y">yours</span></td><td>Two named guests each count +1, wherever they stand.</td><td>Creates debts between people; can secretly strengthen the other side.</td></tr>
+<tr><td><b>Patronage</b> <span class="tag y">yours</span></td><td>Grant one extra promise, valid only if you back your starting camp.</td><td>Loyalty becomes something you sell.</td></tr>
+<tr><td><b>Underdog bet</b> <span class="tag y">yours</span></td><td>You win if the power you back has the fewest points of the three camps at dawn.</td><td>Works against the pile-on to the favourite, our biggest problem so far.</td></tr>
+<tr><td><b>Mirror</b></td><td>Copy the night action of one named guest (same target).</td><td>You need to know what someone else plans.</td></tr>
+<tr><td><b>Veto</b></td><td>One named promise of one claimant doesn't count tonight.</td><td>Price guests fear you; leaders court you.</td></tr>
+<tr><td><b>Expel</b></td><td>One named guest's envelope doesn't count (unless protected).</td><td>An arrest that also kills the vote; daytime leverage on everyone.</td></tr>
+<tr><td><b>Turncoat</b></td><td>One named guest's strength counts for the power <i>you</i> back.</td><td>A generalised version of Fane's debt.</td></tr>
+<tr><td><b>Forgery</b></td><td>Put a false file into someone's app. Whoever publishes it loses their own strength tonight.</td><td>Makes the press a gamble; Showing a file needs trust.</td></tr>
+<tr><td><b>Eavesdrop</b> (day)</td><td>Once: see whom one guest Showed a file to, or got a letter from.</td><td>Information to trade; catches double dealers.</td></tr>
+<tr><td><b>Hush</b></td><td>One named published secret has no effect (today: Bury, hidden).</td><td>A shield against the press for one ally.</td></tr>
+<tr><td><b>Delay</b></td><td>The Senate doesn't vote tonight: no impeachment.</td><td>The President's best friend; the Whip's worst enemy.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="new"><div class="wrap">
+<h2>New role ideas</h2>
+<div class="feel">
+<div class="fc"><h3>The Bookmaker <small class="w">yours</small></h3><div class="mood">Underdog bet</div><p>Backs one power and wins if it ends with the fewest points of the three camps. His own strength (1) counts there, so he has to judge exactly how weak "weak" is. Everybody wants to know where he really stands.</p></div>
+<div class="fc"><h3>The Front's lieutenant <small class="w">yours</small></h3><div class="mood">The guerrillas get a public face</div><p>A known Front fighter (strength 2) who negotiates openly while Wren stays hidden. She doesn't know who Wren is. Possible action: Escort (protect one guest; the Front's people count for nobody else tonight). She makes the Front a real fourth camp to bargain with.</p></div>
+<div class="fc"><h3>The Hostess <small class="w">yours</small></h3><div class="mood">Blessing</div><p>Owner of the house where the ball happens. Two guests of her choice count +1. Wins if both her blessed guests end up on the winning side, so she needs to read people, not camps.</p></div>
+<div class="fc"><h3>The Forger</h3><div class="mood">Forgery</div><p>Slips a false file into one app during the day. Wins if someone publishes it. Makes every Shown file suspicious.</p></div>
+<div class="fc"><h3>The Court physician</h3><div class="mood">Heal or "help along"</div><p>Knows the President is dying. At night either heals him (the "dying" secret has no effect) or lets him go (the President counts for nobody). Wins if the ruler is whoever he picked at dusk.</p></div>
+<div class="fc"><h3>The Master of ceremonies</h3><div class="mood">Expel</div><p>Throws one guest out before midnight: their envelope doesn't count. Wins if he backs the ruler and the expelled guest's side loses. Daytime power through threats alone.</p></div>
+<div class="fc"><h3>The Jester</h3><div class="mood">Mirror</div><p>Copies one guest's night action. Wins if the action he copied changed the result. Rewards guessing other people's plans.</p></div>
+<div class="fc"><h3>The Double agent</h3><div class="mood">Two masters</div><p>Secretly sworn to two camps (written on the sheet). Wins if either rules, unless a leader of either camp names him in their envelope.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="ui"><div class="wrap">
+<h2>Publishing in the app without spoiling secrets</h2>
+<div class="why warn"><b>The problem:</b> a dropdown of every secret would tell each player all the secrets that exist, including the ones they were never meant to know.</div>
+<div class="opts">
+<div class="opt rec"><h3>Only your own app</h3><ul><li>The publish picker lists only the files that are <b>in your app</b> at that moment: start files, files Shown to you, the Editor's finds.</li><li>The fallback is picked from the same list.</li><li>That is already how the playtests work: each agent sees "Files in your app", nothing else.</li></ul><div class="r">Recommended: no extra rules.</div></div>
+<div class="opt"><h3>Rumour list stays abstract</h3><ul><li>The public rumour list says only that <i>someone</i> can publish, burn or bury. It never names a secret.</li><li>Effects of a file show only once you hold it ("if published: …").</li></ul></div>
+<div class="opt"><h3>Paper fallback</h3><ul><li>Each file is a small card with a code number. Showing = handing over a copy.</li><li>In the envelope you write the code. The game master checks you hold that card.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="q"><div class="wrap">
+<h2>Open questions for you</h2>
+<ol>
+<li>Right hands grant a promise: on top of their night action, or instead of it?</li>
+<li>How many price guests: 4, 5, or keep 7 but give each a different action?</li>
+<li>Which new roles appeal: Bookmaker, Front's lieutenant, Hostess, Forger, Physician, Master of ceremonies, Jester, Double agent?</li>
+<li>If Kettle and Fane go, who takes their two Senate seats?</li>
+</ol>
+<p class="dim small">Status: proposal from 2026-12-23. Live game 18-4 (current cast) is paused in round 4 and will still be finished as a baseline.</p>
+</div></section>
+<footer class="band"><div class="wrap">The Winter Ball · role map for 16–18 players · nothing here is decided</div></footer>
+</body>
+</html>
