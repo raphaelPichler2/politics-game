@@ -255,12 +255,13 @@ function resolve(game) {
     if (id === "banker" && pub("bankkarst")) v = 0;
     if (id === "ambassador" && (pub("husband") || acts("envoy", "embargo"))) v = Math.min(v, 1);
     if (id === "envoy" && pub("northmine")) v = 1;
-    if (id === "general") v = pub("hollowford") ? 1 : (radio || marching) ? 2 : 3; // 18-iter3: General 3 (Army weakest in sim and live 18-1)
+    const hf = pub("hollowford") && !acts("colonel", "holdline"); // 18-iter8: Hold the line shields the whole Army from Hollow Ford (printed in all three 18-player games, 5-6 points)
+    if (id === "general") v = hf ? 1 : (radio || marching) ? 2 : 3; // 18-iter3: General 3 (Army weakest in sim and live 18-1)
     if (id === "general" && batonTaken) v = 0; // live18-1 fix: only when the baton is taken, not when the Colonel stands in for an absent General
-    if (id === "colonel" && pub("hollowford") && !acts("colonel", "holdline")) v = 1;
+    if (id === "colonel" && hf) v = 1;
     if (id === "archbishop" && acts("prophet", "preach") && !pub("son")) v = 0;
     if (pw === "s" && pub("karstmoney") && (id === "kettle" || id === "archbishop")) v = 0;
-    if (pw === "g" && pub("hollowford") && (id === "archbishop" || id === "pim")) v = 0;
+    if (pw === "g" && hf && (id === "archbishop" || id === "pim")) v = 0;
     if (pw === "g" && pub("daughter") && id === "archbishop") v = 0;
     if (id === foreclosed && !promisesOf(pw).includes("debts")) v = 0;
     if (!pw || !counts(id, pw)) continue;

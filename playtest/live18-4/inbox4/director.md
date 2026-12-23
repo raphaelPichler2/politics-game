@@ -1,0 +1,10 @@
+# Inbox after round 3 (Director Halloran)
+
+- **Captain Brand to you:** Straight answer: the Palace alone can't win. But you and I both win under the Army: the ruler isn't the Speaker, and the President stays alive if there's no impeachment and no march. The General offered me exactly that. I suggest we both back the Army. Use your arrest on the Whip (the strongest yes vote on impeachment), not on the President. Agreed?
+- **General Varro to you:** Halloran: confirmed firm for the Army: the Archbishop (Church lands, Sanctuary on me), Fane (Fund, and she brings Kettle's weight), Moll (Lend), Adler (Hold the line). That's well over the Senate. Your payroll: I have a way to keep the press quiet tonight; trust me on that. Arrest Pim please: he's fishing everywhere about Hollow Ford and wins only if I fall.
+- **Madame Fane to you:** Director, Fane. You win only if the Speaker does not rule, and the Senate is the Army's only real rival tonight. An arrest on Ambassador Szandt (3) or Speaker Orsen would break it. The Army pays its debts and has no quarrel with the Grey House. Back the General and your payroll stays in the drawer as far as I'm concerned.
+- **Editor Lusk to you:** Director, drawers shut, agreed. Show me the Speaker file and I'll hold it ready; I'd rather print it than anything near the Grey House. But a front page needs to land on a loser, not a winner: who are you backing, Palace or Army? Tell me and I'll make sure the Bell's story hurts the other side, not yours.
+- **Vey the spy master to you:** Director, gift received with thanks. Nobody has offered me your payroll and I haven't seen it in anyone's app. I'll warn you the moment I do. Tonight I'm Rumouring Hollow Ford, with the Speaker's Karst money as my fallback. Please don't let anyone talk you into arresting me; I'm your eyes in the ballroom.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

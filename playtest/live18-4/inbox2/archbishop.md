@@ -1,0 +1,13 @@
+# Inbox after round 1 (Archbishop Casimir)
+
+- **President Dimas to you:** Your Grace, a quiet word. Your daughter in Karst is in my files. If it came out, your strength could never go to the Army, so Church lands would be worthless to you. I have no wish to publish it. Vote NO on impeachment and it stays locked in my desk. If you can name Commander Wren, the Palace will help you; you win either way with me.
+- **Public, from Speaker Orsen:** Friends of Karst: the Senate will rule at dawn, lawfully. My envelope will carry Elections and Wages for the people, and one foreign pact: Treaty or the Northern pact. Ambassador Szandt, Lady Ysolde: whichever of you brings the most to the Senate (your strength, your friends, your guarantees) gets the pact. Come and talk to me.
+- **Senator Marsh (Whip) to you:** Your Grace, Church lands only comes from the Army, and Varro's Army may never rule. Your other road is naming Wren, which wins whoever rules, so backing the winner is what matters. The Senate is the likeliest winner. Vote YES to impeach Dimas and back the Senate; I'll share anything I hear about Wren's hiding place.
+- **Public, from General Varro:** General Varro speaks plainly: the Army will promise CHURCH LANDS, THE MINE and REPAYING THE WAR DEBTS. Only the Army can give the Church its lands. Archbishop, Madame Fane, Banker Moll: back the Army and your price is paid in full. Karst needs order by dawn, not another Senate talking-shop.
+- **Colonel Adler to you:** Your Grace, only the Army can promise Church lands, and we intend to. Back the Army and your win is in the envelope. One more thing: I hold proof concerning Brother Anselm that can stop his Preach against you. Stand with us and I'll see it reaches the press. Can you protect the General with Sanctuary tonight?
+- **Ambassador Szandt to you:** Your Grace, a quiet word. Church lands only comes from the Army, and the Army needs the Treaty's rivals out of the way; I'd rather we weren't enemies. If you plan to win by naming Wren instead, I can protect you with Extract tonight. How will you vote on impeachment, and whom do you lean toward backing?
+- **Result:** Pim's own secret: "Pim's brother died at Hollow Ford" (id brother, now in your app). If published: nothing happens.
+- **Brother Anselm to you:** Your Grace, whatever was between us, tonight the Church should stand united. Tell me where you lean and what you've been promised, and I'll not preach against you. Who do you think Commander Wren hides behind?
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); northmine ("The North wants the mine"); brother ("Pim's brother died at Hollow Ford").
+Day ability used.

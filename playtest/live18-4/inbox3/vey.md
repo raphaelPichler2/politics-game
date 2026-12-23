@@ -1,0 +1,13 @@
+# Inbox after round 2 (Vey the spy master)
+
+- **Captain Brand to you:** Vey, you want two secrets out, one of them yours. I'm handing you a real one: 'The Whip forged last year's votes', now in your app, proof included. Publish it tonight (Rumour) and you're halfway there. I may have a second one for you next round. In return: if you hold anything about me or the President, keep it buried.
+- **Captain Brand Showed you a file:** "The Whip forged last year's votes" (id forged, now in your app; if published: The Whip's Whip fails).
+- **Public, from Speaker Orsen:** The Senate's envelope, in public so nobody can say I changed it: TREATY, WAGES, ELECTIONS. No Amnesty. Ambassador, Red Mara, Senator Kettle: your price is paid by the Senate. Everyone who wants a lawful dawn instead of a general's boot or an old man's palace: back the Senate.
+- **Public, from General Varro:** The Army's envelope is settled: CHURCH LANDS, THE MINE, REPAY THE WAR DEBTS. Written in ink, not negotiable. Archbishop, Madame Fane, Banker Moll: your price is paid. Red Mara, I respect the docks, but I keep my word to those who came first. The Army brings order and pays its debts.
+- **Director Halloran to you:** Vey, courtesy accepted. A gift, real and proven: I'm Showing you 'The Speaker took Karst money'. Rumour it tonight and you get your published secret; it also keeps Kettle and the Archbishop away from the Senate. In return: if you see anyone holding or planning to publish my payroll, tell me who, at once.
+- **Director Halloran Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength can't go to the Speaker).
+- **Editor Lusk to you:** Vey, thank you, a fine story. The Bell will print tonight: rosters or Anselm's parentage, with the other as fallback, so you'll get ink. Your own Rumour should go on a different secret so we make two. Which one are you running? And please do keep anything on the Bell buried; tell me who else carries it and I owe you.
+- **Pim to you:** Agreed, Vey. Hollow Ford out and the Army off the throne suits me fine. I'll keep an eye on the Colonel and on anyone talking about seizing the radio or burning files, and tell you. Name a fallback secret too in case yours gets burned. Who else holds Hollow Ford? The Director has it in his app as well.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); rosters ("Captain Brand sold Guard rosters to the Front"); son ("Brother Anselm is the Archbishop's son"); northmine ("The North wants the mine"); bell ("The Morning Bell is secretly paid by Karst"); forged ("The Whip forged last year's votes"); karstmoney ("The Speaker took Karst money").
+

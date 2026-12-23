@@ -1,0 +1,12 @@
+# Inbox after round 2 (Archbishop Casimir)
+
+- **Public, from Speaker Orsen:** The Senate's envelope, in public so nobody can say I changed it: TREATY, WAGES, ELECTIONS. No Amnesty. Ambassador, Red Mara, Senator Kettle: your price is paid by the Senate. Everyone who wants a lawful dawn instead of a general's boot or an old man's palace: back the Senate.
+- **Public, from General Varro:** The Army's envelope is settled: CHURCH LANDS, THE MINE, REPAY THE WAR DEBTS. Written in ink, not negotiable. Archbishop, Madame Fane, Banker Moll: your price is paid. Red Mara, I respect the docks, but I keep my word to those who came first. The Army brings order and pays its debts.
+- **General Varro to you:** Your Eminence, terms accepted: Church lands is in my envelope, back the Army. Please use your Sanctuary on me (General Varro) tonight; the waiter and others would love me gone. Beware Brother Anselm, who's lobbying me to drop you, and may Preach against you. What's the file on the Grey House? Keep it ready, but don't use it unless Halloran turns.
+- **Colonel Adler to you:** Your Grace, the General has publicly written Church lands, so your price is set. Please Sanctuary the General: he's the one the knife and the Director's arrest would go for. Anselm is the Army's problem only because he wants you to lose. I've just handed proof about him to the press, so his Preach should fail. Back the Army.
+- **Madame Fane to you:** Your Grace, Fane. The General has publicly promised us both our price: Church lands for you, the mine for me. If we both stand with the Army, plus the Banker, it is hard to beat. Can I count on you? And if you hear anyone planning to leak or arrest against the Army camp, tell me; I'll do the same for you.
+- **Vey the spy master to you:** Your Grace, Vey. Brother Anselm plans to Preach against you, which would make your strength count for nobody. I hold proof he's your son, and once it's published his Preach fails. I've put it in your app. Whether you publish it or just hold it over him is your call. All I ask is that if you have any way to get paper out tonight, you use it.
+- **Vey the spy master Showed you a file:** "Brother Anselm is the Archbishop's son" (id son, now in your app; if published: Anselm's Preach fails).
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); northmine ("The North wants the mine"); brother ("Pim's brother died at Hollow Ford"); son ("Brother Anselm is the Archbishop's son").
+Day ability used.

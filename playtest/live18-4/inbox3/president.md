@@ -1,0 +1,12 @@
+# Inbox after round 2 (President Dimas)
+
+- **Captain Brand to you:** Gates are yours, sir. Intel: the Army bloc is big (Church lands, mine, Debts: Archbishop, Fane, Banker). Speaker wants Szandt or Ysolde plus Kettle and Mara. We must outbid the Senate for Szandt: promise Treaty (she's 3, and no Amnesty from us), Elections (Kettle) and Debts (contest the Banker). Generosity: Wages won't fit with Debts, so maybe the mine. Speaker ignored my threat, so expect impeachment: count our 'no' votes.
+- **Public, from Speaker Orsen:** The Senate's envelope, in public so nobody can say I changed it: TREATY, WAGES, ELECTIONS. No Amnesty. Ambassador, Red Mara, Senator Kettle: your price is paid by the Senate. Everyone who wants a lawful dawn instead of a general's boot or an old man's palace: back the Senate.
+- **Public, from General Varro:** The Army's envelope is settled: CHURCH LANDS, THE MINE, REPAY THE WAR DEBTS. Written in ink, not negotiable. Archbishop, Madame Fane, Banker Moll: your price is paid. Red Mara, I respect the docks, but I keep my word to those who came first. The Army brings order and pays its debts.
+- **Ambassador Szandt to you:** Deal, Mr President. My 3 back the Palace and Extract shields whoever you name. Your envelope: Treaty, Debts (keep Banker Moll away from Varro, who also offers Debts), and Elections to buy Senator Kettle's vote and Rally. The real danger is impeachment: it kills the Guard's 2. Who among the senators is yours? I hold a file that can hurt the Speaker if she pushes it.
+- **Archbishop Casimir to you:** Mr President, understood. Keep the desk locked and the Church will not lift a hand to impeach you; you'll have my NO. In turn, tell me plainly: who else holds that file? And if you learn who shelters Commander Wren, I will remember it.
+- **Senator Kettle to you:** Mr President, I hear you, and your Elections offer is the most sincere in the room. Keep that paper in the drawer; I'm keeping my options open and haven't promised the Senate anything final. Who backs you so far? I won't stake my Rally on a Palace that can't reach dawn.
+- **Banker Moll to you:** Mr President, silence is expensive. The General promised Debts in public. If you want the bank (2 plus Lend +2) and Lady Ysolde (North), write Debts and the Northern pact and tell me so this round. Otherwise I follow the money, and I can't promise where certain medical gossip ends up.
+
+Your app now holds: daughter ("The Archbishop's daughter in Karst"); debt ("Kettle owes Fane everything"); forged ("The Whip forged last year's votes").
+

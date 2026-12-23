@@ -1,4 +1,4 @@
-# The Winter Ball (16–18 players): public rules, version 18.5
+# The Winter Ball (16–18 players): public rules, version 18.6
 
 Everyone has these rules. Your private sheet adds your hidden action, your secrets and your own weakness.
 
@@ -67,7 +67,7 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
 | Speaker | **Leak:** publish a secret from her app |
 | Whip | **Whip:** one other senator's vote counts as hers |
 | General | **March:** if he backs the Army, the Guard counts for nobody and the President's Decree fails; the General then counts 2 |
-| Colonel | **Hold the line:** he still counts 2 if Hollow Ford is published |
+| Colonel | **Hold the line:** if Hollow Ford is published, it does nothing to the Army tonight (the General and the Colonel count full, and the Archbishop and Pim can still count for the Army) |
 | Ambassador | **Extract:** protect one guest |
 | Lady Ysolde | **Recognise:** +2 for the power she backs |
 | Archbishop | **Sanctuary:** protect one guest |

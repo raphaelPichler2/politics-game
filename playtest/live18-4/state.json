@@ -1,0 +1,137 @@
+{
+  "wren": "pim",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "general",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "envoy",
+    "vey"
+  ],
+  "absent": [],
+  "apps": {
+    "president": [
+      "daughter",
+      "debt",
+      "forged",
+      "northmine"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "rosters",
+      "daughter",
+      "hollowford",
+      "bankkarst",
+      "dying",
+      "bell",
+      "northmine"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell",
+      "northmine"
+    ],
+    "archbishop": [
+      "payroll",
+      "northmine",
+      "brother",
+      "son"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "rosters",
+      "mine",
+      "daughter",
+      "bankkarst",
+      "karstmoney"
+    ],
+    "pim": [
+      "dying",
+      "payroll"
+    ],
+    "prophet": [
+      "daughter",
+      "northmine"
+    ],
+    "envoy": [
+      "husband",
+      "mine"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "northmine",
+      "bell",
+      "forged",
+      "karstmoney",
+      "bankkarst",
+      "strikefund"
+    ]
+  },
+  "used": {
+    "archbishop": true,
+    "director": true,
+    "editor": true,
+    "pim": true
+  },
+  "letters": 5,
+  "gotLetter": [
+    "speaker",
+    "union",
+    "envoy",
+    "president"
+  ],
+  "round": 5
+}

@@ -1,0 +1,11 @@
+# Inbox after round 2 (Director Halloran)
+
+- **President Dimas to you:** Halloran, our interests are identical. The yes votes are the Speaker and the Whip; the Archbishop and Fane are wavering, Kettle is mine. Best target for your arrest: Speaker Orsen. Arrested, she has no vote, no Leak, and the Senate falls to the Whip. If she is protected, take the Whip. What file do you hold on the Speaker's coalition? Back the Palace.
+- **Captain Brand to you:** Agreed. The biggest threat is Speaker Orsen herself: arrest her and the Senate loses 2 strength, her Leak and her yes vote in one stroke. I'll hold the gates on the President. I'm also putting the Whip's forged-votes file in play so her Whip fails. If I learn who holds dirt on you, you'll hear it first. Do you know who has files on me or the President?
+- **Public, from Speaker Orsen:** The Senate's envelope, in public so nobody can say I changed it: TREATY, WAGES, ELECTIONS. No Amnesty. Ambassador, Red Mara, Senator Kettle: your price is paid by the Senate. Everyone who wants a lawful dawn instead of a general's boot or an old man's palace: back the Senate.
+- **Public, from General Varro:** The Army's envelope is settled: CHURCH LANDS, THE MINE, REPAY THE WAR DEBTS. Written in ink, not negotiable. Archbishop, Madame Fane, Banker Moll: your price is paid. Red Mara, I respect the docks, but I keep my word to those who came first. The Army brings order and pays its debts.
+- **General Varro to you:** Halloran, we're friends; keep that drawer shut. The Army writes Church lands, mine, Debts: the Archbishop, Fane (with Kettle), Moll, Adler and I already commit. That beats the Speaker comfortably, so back the Army and you win. For your arrest: Pim. He gains if I fall and he's offering wine to anyone. Arresting him protects us both.
+- **Editor Lusk to you:** Director, interested. My app holds Brother Anselm's parentage and a file on the Captain's Guard rosters; nothing on your office, and I won't go looking. Send the Speaker file and I'll keep it ready. Where does the Grey House stand: Palace or Army? I hear the Senate is shakier than it sounds, and the General's offer is drawing price supporters.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

@@ -117,3 +117,7 @@ The 10-role loop is paused (R2 implemented, unplayed). Engine `engine-18.js`, ro
 - Worked: the circle, one Show per round (Shows went to people who could use them), empty chair felt fair. Broke: blind dogpile (no counterplay vs stacked prints), Amnesty dominant, Vey/Pim/Wren too easy, weak hidden actions (Preach, Embargo, Barricade, Foreclose, Bury), Red Mara on rails.
 - **Change (18.5): the Front lends an Amnesty claimant 2 (its own claim stays 3).** Bug fix: a called debt moves Kettle whatever was promised. Sim: Palace 38.0 / Senate 33.4 / Army 28.4 %; pairs 5 flags (whole-camp). Replay 18-3: Senate 14, Palace 10, 7/196 flips.
 - Next: soften Hollow Ford (printed in all three games, 5-6 points off the Army).
+
+## 18-iteration 8 (sim only)
+- **Change (18.6): Hold the line shields the whole Army from Hollow Ford** (General and Colonel count full, the Archbishop and Pim can still count for the Army). Was: only the Colonel kept 2. Why: Hollow Ford printed in all three 18-player games, 5-6 points off the Army each time, no counterplay (Colonel, Archbishop debriefs: "blind dogpile").
+- Sim: Palace 38.0 / Senate 33.3 / Army 28.5 % (bots barely use it); pairs 6 flags (whole-camp). Replays: 18-1 Army 3 -> 7 (Palace still 9-8), 18-3 Army 1 -> 5 (Senate 14-10-5). Verdict: keep, test live in 18-4.

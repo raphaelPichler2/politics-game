@@ -1,0 +1,11 @@
+# Inbox after round 3 (Vey the spy master)
+
+- **Speaker Orsen to you:** Vey, secrets will get out tonight, many of them. Colonel Adler can blunt Hollow Ford with Hold the line, so I'm Showing you 'bankkarst': please Rumour it (Banker's strength and Lend vanish), fallback hollowford. The Editor prints the mine, I'll leak too. That gives you well over 2 published, one yours. Who's shown you a Karst-money file on me? The Director is peddling it.
+- **Speaker Orsen Showed you a file:** "Moll's bank financed Karst's guns" (id bankkarst, now in your app; if published: The Banker's strength and Lend count for nobody).
+- **Colonel Adler to you:** Vey, you need secrets published, one of them by your Rumour. I've copied one into your app: 'The dockers' strike fund is Karst money.' Use it as your Rumour tonight. It's true and nobody else is guarding it. The Editor is printing another story (Anselm), so that makes your two. Easy win for you, and a quiet favour to the Army.
+- **Colonel Adler Showed you a file:** "The dockers' strike fund is Karst money" (id strikefund, now in your app; if published: Red Mara's Strike fails).
+- **Archbishop Casimir to you:** Thank you, Vey; a kindness I won't forget. Two things for you. The Director is on Karst's payroll, and the President holds my daughter's file. If you hear of anyone planning to print the daughter, warn me or burn it. Who do you think hides Commander Wren: the docks, the press, or Kettle?
+- **Editor Lusk to you:** Partner: I print the mine cover-up tonight, rosters as fallback; you Rumour Hollow Ford. Two stories, both on the Army's side of the room. Careful, the Director also holds Hollow Ford and the Bell file. Keep the Bell buried and tell me if he moves on either. My app: Anselm, rosters, the mine, the Archbishop's daughter.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); rosters ("Captain Brand sold Guard rosters to the Front"); son ("Brother Anselm is the Archbishop's son"); northmine ("The North wants the mine"); bell ("The Morning Bell is secretly paid by Karst"); forged ("The Whip forged last year's votes"); karstmoney ("The Speaker took Karst money"); bankkarst ("Moll's bank financed Karst's guns"); strikefund ("The dockers' strike fund is Karst money").
+

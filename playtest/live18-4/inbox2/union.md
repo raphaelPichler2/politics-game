@@ -1,0 +1,12 @@
+# Inbox after round 1 (Red Mara)
+
+- **Public, from Speaker Orsen:** Friends of Karst: the Senate will rule at dawn, lawfully. My envelope will carry Elections and Wages for the people, and one foreign pact: Treaty or the Northern pact. Ambassador Szandt, Lady Ysolde: whichever of you brings the most to the Senate (your strength, your friends, your guarantees) gets the pact. Come and talk to me.
+- **Speaker Orsen to you:** Red Mara, the Senate promises Wages, in writing, no conditions. The Palace can't even offer it and the Army will sell you out for the Banker's Debts. Back the Senate and Strike the General: Varro loses 2. Together with Kettle and an envoy we out-count the Army. What else do your dockers need to hear?
+- **Public, from General Varro:** General Varro speaks plainly: the Army will promise CHURCH LANDS, THE MINE and REPAYING THE WAR DEBTS. Only the Army can give the Church its lands. Archbishop, Madame Fane, Banker Moll: back the Army and your price is paid in full. Karst needs order by dawn, not another Senate talking-shop.
+- **Madame Fane to you:** Red Mara, Fane. The Army and the Senate menus can carry both Wages and the mine. Let's push the same claimant together: you strike whoever refuses Wages, I fund whoever grants us both. I'm talking to Varro now. Who are you leaning toward, and what are they offering?
+- **Banker Moll to you:** Mara, Debts and Wages can't sit in the same envelope, so let's not fight over one claimant. The Senate offers Wages and can't offer Debts; the Palace offers Debts and can't offer Wages. You work the Speaker, I work the President, and neither of us burns the other. Deal? And please don't Strike the Palace; I'll stay out of your way too.
+- **An anonymous Front letter (from Commander Wren):** From the mountains. The Front and the dockers want the same thing: no General, no old President. The Speaker can promise Wages; we are pressing her to write Amnesty and Wages together. If she does, back the Senate and strike the Army. Answer anonymously if you are with us. (You may answer anonymously with `wrenReply`.)
+- **Brother Anselm to you:** Mara, the docks and the street pulpit want the same thing: bread, wages, and no fat bishops getting land back. Whoever promises Wages and not Church lands gets my backing too. Which claimant is courting you hardest? Let's stand together and move as one bloc.
+
+Your app now holds: bankkarst ("Moll's bank financed Karst's guns"); forged ("The Whip forged last year's votes").
+

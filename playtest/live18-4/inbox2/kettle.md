@@ -1,0 +1,13 @@
+# Inbox after round 1 (Senator Kettle)
+
+- **President Dimas to you:** Senator, the Palace will promise Elections; the Army and Speaker may trade them away. Back the Palace, Rally for us, and vote NO on impeachment. I'll be honest: I also hold a paper about your debt to Fane that would sink your Rally if printed. It stays in my drawer as long as we are friends. Elections at dawn, and you win with me.
+- **Public, from Speaker Orsen:** Friends of Karst: the Senate will rule at dawn, lawfully. My envelope will carry Elections and Wages for the people, and one foreign pact: Treaty or the Northern pact. Ambassador Szandt, Lady Ysolde: whichever of you brings the most to the Senate (your strength, your friends, your guarantees) gets the pact. Come and talk to me.
+- **Speaker Orsen to you:** Senator Kettle, Elections will be in my envelope, guaranteed: the Army and Palace can't both give you that and the mine. Back the Senate, Rally for us, vote yes on impeachment. Your +2 and your vote decide this night. If anyone whispers stories about me and Karst money, ignore it and tell me who is spreading it.
+- **Senator Marsh (Whip) to you:** Senator Kettle, the Speaker can promise Elections; Palace and Army barely mean it. Vote YES on impeachment and back the Senate with your Rally, and Elections is yours. I'm counting yes votes now: can I count yours? Also, beware: someone may try to call in your debt tonight.
+- **Public, from General Varro:** General Varro speaks plainly: the Army will promise CHURCH LANDS, THE MINE and REPAYING THE WAR DEBTS. Only the Army can give the Church its lands. Archbishop, Madame Fane, Banker Moll: back the Army and your price is paid in full. Karst needs order by dawn, not another Senate talking-shop.
+- **Archbishop Casimir to you:** Senator, a quiet word between Senate seats. How are you voting on impeachment? I have not decided. I would like Elections and Church lands to sit together (the Army can promise both). If you push the General toward Elections, I will push for it too. What do you hear about the Front?
+- **Madame Fane to you:** Kettle, old friend. We should move together tonight, as we always have. Who is courting you, and with what? Don't commit your Rally anywhere before we talk again. I'll make sure you land on the winning side.
+- **Red Mara to you:** Kettle, Red Mara. The Senate can promise both Elections and Wages, which is exactly what you and I need. Let's push Orsen together to write both. If she does, we both back the Senate and the Senate wins. Can I count on you to press her? I'll do the same for Elections.
+
+Your app now holds: mine ("The mine collapse cover-up"); bell ("The Morning Bell is secretly paid by Karst").
+

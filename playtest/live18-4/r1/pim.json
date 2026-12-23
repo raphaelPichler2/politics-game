@@ -1,0 +1,14 @@
+{"messages":[
+ {"to":"editor","text":"Editor, a waiter hears things. I carry a file that would sink Director Halloran: his strength would count for nobody, and your Bell would have the story of the night. You want the Director out of the winning side; so do I. What's in your app, and who is the Director backing? Trade me news and the file may find its way to your press."},
+ {"to":"director","text":"Director, Pim here, refilling glasses. Who are you backing tonight? The Grey House always lands on its feet, and I'd like to land next to it. I hear a lot between the tables; tell me what you need watched and I'll tell you what I hear."},
+ {"to":"general","text":"General, a humble waiter salutes you. Everyone asks where the Army stands. Who have you got so far: the Colonel, the Archbishop, the Banker? I can make one guest's plan fail tonight with a well-poured glass. Tell me whose, and what's in it for a waiter."},
+ {"to":"colonel","text":"Colonel, quietly: is the General as solid as he looks? There's talk of Hollow Ford and of someone able to take the Army's baton if he falls. If that someone were you, would you still need the General? A waiter can pour wine for whoever you like."}
+],
+ "shows":[],
+ "ability":"director",
+ "letters":[
+  {"to":"speaker","text":"From the mountains. The Front offers its fighters to the Senate at dawn if the Speaker writes Amnesty among her three promises. Amnesty + Wages + Northern pact would also bring Red Mara and Lady Ysolde to you; the Army and Palace cannot match that. We also have quiet means to help the impeachment. Answer anonymously: will you write Amnesty?"},
+  {"to":"union","text":"From the mountains. The Front and the dockers want the same thing: no General, no old President. The Speaker can promise Wages; we are pressing her to write Amnesty and Wages together. If she does, back the Senate and strike the Army. Answer anonymously if you are with us."}
+ ],
+ "wrenReply":null,
+ "notes":"I am Wren. Best path: Speaker writes Amnesty, I send wrenBack=2 to s. Senate coalition: Speaker, Whip (needs impeachment), Mara (Wages), Ysolde (North), Kettle (Elections). Ambassador lost (Treaty/Amnesty). 'dying' helps impeachment: show to Speaker or Whip later. 'payroll' kills Director's strength (Director wants non-Speaker ruler) - leverage via Editor or Note action. Never point Archbishop at Fane (his clue clears her). Avoid Director arrest: maybe hide at night. Ability on Director to see if he holds my 'brother' or anything about Wren."}

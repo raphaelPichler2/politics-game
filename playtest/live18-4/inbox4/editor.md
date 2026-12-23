@@ -1,0 +1,14 @@
+# Inbox after round 3 (Editor Lusk)
+
+- **Speaker Orsen to you:** Lusk, thank you, truly. Please print 'mine' (Fane zero) with fallback 'daughter' (Archbishop can't go to the Army). Vey takes the Banker, I take the rest. The Director has the Karst-money file and wants anyone but me ruling; if it lands on your desk again, sit on it. Do you know if he plans to arrest me tonight?
+- **Senator Marsh (Whip) to you:** Editor Lusk, a gift for the Morning Bell: I'm Showing you 'bankkarst', proof that Moll's bank financed Karst's guns. Print it tonight. You win when the Bell's story goes out; we win when the Banker's money stops propping up the General. Everybody's happy except Moll.
+- **Senator Marsh (Whip) Showed you a file:** "Moll's bank financed Karst's guns" (id bankkarst, now in your app; if published: The Banker's strength and Lend count for nobody).
+- **Colonel Adler to you:** Editor, reminder: Brother Anselm is the Archbishop's son. It's in your app, so make it the Bell's headline tonight. Vey is carrying a second story, so the papers will be full. Name it as your main secret (or as your fallback if you have something bigger).
+- **Director Halloran to you:** Lusk, Showing you the Speaker's Karst money now, proven. Print it tonight: it's a clean front page and it keeps Kettle and the Archbishop away from the Senate. I'm keeping my options open between Palace and Army until the last glass. Who else have you heard holds files on the Grey House?
+- **Director Halloran Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength can't go to the Speaker).
+- **Pim to you:** Thanks, Editor. The file is safe with me and it will come to you at the right moment; tell me first where the Director finally lands. On Hollow Ford: Vey and the Director both hold it, and the Colonel boasts he'll Hold the line. The rosters rumour I haven't heard. Watch your own back: the Director holds the Bell-Karst file.
+- **Lady Ysolde Showed you a file:** "The mine collapse cover-up" (id mine, now in your app; if published: Fane's strength, Fund and vote count 0).
+- **Vey the spy master to you:** I'm Rumouring Hollow Ford, so that's two different stories. One request: lead with Anselm's parentage and keep rosters as your fallback. The Captain is useful to us both alive and grateful. The Bell file stays buried with me, and I haven't seen anyone else carrying it. If someone offers you paper on the Grey House payroll, tell me first.
+
+Your app now holds: husband ("The Ambassador's husband at the Observatory"); son ("Brother Anselm is the Archbishop's son"); rosters ("Captain Brand sold Guard rosters to the Front"); mine ("The mine collapse cover-up"); daughter ("The Archbishop's daughter in Karst"); bankkarst ("Moll's bank financed Karst's guns"); karstmoney ("The Speaker took Karst money").
+Day ability used.
