@@ -186,6 +186,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 <div class="fc"><h3>The Bookmaker <small class="w">yours</small></h3><div class="mood">Underdog bet</div><p>Backs one power and wins if it ends with the fewest points of the three camps. His own strength (1) counts there, so he has to judge exactly how weak "weak" is. Everybody wants to know where he really stands.</p></div>
 <div class="fc"><h3>The Front's lieutenant <small class="w">yours</small></h3><div class="mood">The guerrillas get a public face</div><p>A known Front fighter (strength 2) who negotiates openly while Wren stays hidden. She doesn't know who Wren is. Possible action: Escort (protect one guest; the Front's people count for nobody else tonight). She makes the Front a real fourth camp to bargain with.</p></div>
 <div class="fc"><h3>The Hostess <small class="w">yours</small></h3><div class="mood">Blessing</div><p>Owner of the house where the ball happens. Two guests of her choice count +1. Wins if both her blessed guests end up on the winning side, so she needs to read people, not camps.</p></div>
+<div class="fc"><h3>The Arms dealer <small class="w">yours</small></h3><div class="mood">Sell weapons: +3</div><p>Openly sells to the General, secretly also to the Front. At night one named guest counts +3. Wins if there is war: <b>Karst invades</b>, or <b>the Front takes the city</b> under Wren, or <b>civil war</b> (the President is dead and the top two are level). Needs work first: Karst can't invade today, the Front has never ruled, and civil war is in the engine but not in the public rules.</p></div>
 <div class="fc"><h3>The Forger</h3><div class="mood">Forgery</div><p>Slips a false file into one app during the day. Wins if someone publishes it. Makes every Shown file suspicious.</p></div>
 <div class="fc"><h3>The Court physician</h3><div class="mood">Heal or "help along"</div><p>Knows the President is dying. At night either heals him (the "dying" secret has no effect) or lets him go (the President counts for nobody). Wins if the ruler is whoever he picked at dusk.</p></div>
 <div class="fc"><h3>The Master of ceremonies</h3><div class="mood">Expel</div><p>Throws one guest out before midnight: their envelope doesn't count. Wins if he backs the ruler and the expelled guest's side loses. Daytime power through threats alone.</p></div>
@@ -201,6 +202,35 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 <div class="opt rec"><h3>Only your own app</h3><ul><li>The publish picker lists only the files that are <b>in your app</b> at that moment: start files, files Shown to you, the Editor's finds.</li><li>The fallback is picked from the same list.</li><li>That is already how the playtests work: each agent sees "Files in your app", nothing else.</li></ul><div class="r">Recommended: no extra rules.</div></div>
 <div class="opt"><h3>Rumour list stays abstract</h3><ul><li>The public rumour list says only that <i>someone</i> can publish, burn or bury. It never names a secret.</li><li>Effects of a file show only once you hold it ("if published: …").</li></ul></div>
 <div class="opt"><h3>Paper fallback</h3><ul><li>Each file is a small card with a code number. Showing = handing over a copy.</li><li>In the envelope you write the code. The game master checks you hold that card.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="exact"><div class="wrap">
+<h2>Exact rules: secrets as tokens, Forgery, Mirror</h2>
+<div class="opts">
+<div class="opt rec"><div class="src">The app</div><h3>Secrets are tokens</h3><ul>
+<li>No chat in the app. All talking happens face to face.</li>
+<li>A secret is a token in your app. <b>Show</b> = send a copy of the token to one guest (once per round). They now hold the real thing.</li>
+<li>Your envelope can publish only tokens you hold. Nobody ever sees a list of secrets they don't hold.</li>
+<li>Effect: what a file says can't be lied about any more. You can still lie about whether you hold one and what you'll do with it.</li>
+<li>The only lie on paper left is the Forger's. That makes him valuable.</li></ul></div>
+<div class="opt"><div class="src">The Forger</div><h3>Forgery</h3><ul>
+<li>Once, during the day, the Forger makes a forged token: he picks a guest and one effect from a short list (e.g. "counts for nobody", "their action fails").</li>
+<li>It lands in his app and looks exactly like a real token. To spread it he Shows it like any file.</li>
+<li>If anyone publishes it: nothing happens to the named guest, and <b>the publisher's own strength counts for nobody</b> (caught printing a lie).</li>
+<li>The Forger wins if his forgery is published.</li>
+<li>The public rumour list says "someone can forge a file", so everyone knows it can happen.</li>
+<li>Open: should the named guest be told that a forgery about them exists?</li></ul></div>
+<div class="opt"><div class="src">Mirror, version A</div><h3>Reflect (clearest)</h3><ul>
+<li>Every action that names <b>you</b> as its target tonight hits its user instead.</li>
+<li>Arrest you → the Director is arrested. Knife → Wren dies. Wine → the winer's own action fails. Foreclose → the Banker counts for nobody.</li>
+<li>Actions that don't name a guest (+2, Leak, March) are not affected. A published secret about you is not an action against you: it works normally.</li>
+<li>Protection on you stops the action first, so nothing reflects.</li></ul></div>
+<div class="opt"><div class="src">Mirror, version B</div><h3>Copy (needs a list)</h3><ul>
+<li>Name a guest: you do their action tonight, with the same target and the same file, for the power <b>you</b> back.</li>
+<li>Only adding effects copy: +2 actions, Strike, Arrest, Protect, Wine, the Knife.</li>
+<li>Nothing happens for: an action that was blocked, a Publish of a secret already out, actions bound to a role (March, Hold the line, Generosity, Whip, Hide, Mirror).</li>
+<li>The copy happens at the same step of the night as the original.</li></ul></div>
 </div>
 </div></section>
 
