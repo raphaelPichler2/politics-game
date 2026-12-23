@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
     <h1>Eighteen guests, two empty chairs</h1>
     <p class="thesis">The game grows from 10 to 16–18 players, and up to 2 may cancel at the last minute. Nobody will be able to follow everyone, and that can be the point: you play your own circle, and midnight surprises you with the rest.</p>
     <p class="dim">What we keep from 8 live games: price supporters must be bought (rival pairs), followers join the likely winner, hidden actions on a public rumour list, Wren fixed in advance and told the Archbishop's clue, one sealed envelope at midnight.</p>
-    <nav class="scroll" aria-label="Chapters"><a href="#learned">What carries over</a><a href="#cast">A cast for 18</a><a href="#absent">Empty chairs</a><a href="#fog">Too many to follow</a><a href="#options">Options</a><a href="#ask">Questions for you</a></nav>
+    <nav class="scroll" aria-label="Chapters"><a href="#draft">Draft cast</a><a href="#learned">What carries over</a><a href="#cast">A cast for 18</a><a href="#absent">Empty chairs</a><a href="#fog">Too many to follow</a><a href="#options">Options</a><a href="#ask">Questions for you</a></nav>
   </div>
   <div class="card">
     <h3>The new frame</h3>
@@ -173,13 +173,38 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 </div>
 </section>
 
-<section class="band" id="ask">
+<section class="band" id="draft">
+<div class="wrap">
+  <h2>Step 1: the draft cast for 18</h2>
+  <p class="dim">You picked C and roles probably go out on the day (sure players may get sheets earlier). Full text: design/17-winter-ball-18-draft.md. Proposal, untested.</p>
+  <div class="scroll"><table class="tbl">
+  <thead><tr><th>Tier</th><th>Roles</th><th>Dealt</th><th>Empty chair</th></tr></thead><tbody>
+  <tr><td><b>Core 12</b></td><td>President, Captain of the Guard, Speaker, the Whip, General, Colonel, Ambassador, Archbishop, Kettle, Fane, Banker, Union</td><td>in advance, to sure players</td><td>stays-home line; a second takes over a claim</td></tr>
+  <tr><td><b>Spoilers 4</b></td><td>Director, Editor, Pim, the street preacher</td><td>in advance or at the door</td><td>they do nothing</td></tr>
+  <tr><td><b>Flex 2</b></td><td>Envoy of the North, the spy master</td><td>at the door, only with 17–18</td><td>not dealt</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table class="tbl">
+  <thead><tr><th>New role</th><th>Public / hidden action</th><th>Wins if</th></tr></thead><tbody>
+  <tr><td><b>Captain Brand</b> (the Guard, 2)</td><td>Hold the gates / Open the gates</td><td>backs the ruler and the Guard isn't humiliated (President not arrested or killed, no march)</td></tr>
+  <tr><td><b>The Whip</b> (senator, 1)</td><td>Whip a senator's vote / Count again</td><td>the President is impeached and she backs the ruler</td></tr>
+  <tr><td><b>Colonel Adler</b> (half the Army, 2)</td><td>Hold the line / Take the baton</td><td>the Army rules (Varro or himself), or Varro loses and Adler backs the ruler</td></tr>
+  <tr><td><b>Banker Moll</b> (2)</td><td>Lend +2 / Foreclose</td><td>War debts repaid and she backs the ruler</td></tr>
+  <tr><td><b>Red Mara</b>, union (2)</td><td>Strike / Barricade</td><td>Wages in force and she backs the ruler</td></tr>
+  <tr><td><b>Brother Anselm</b>, preacher (1)</td><td>Preach / Miracle</td><td>no Church lands and the Archbishop loses</td></tr>
+  <tr><td><b>Lady Ysolde</b>, the North (2)</td><td>Recognise +2 / Embargo</td><td>Northern pact in force and she backs the ruler</td></tr>
+  <tr><td><b>Vey</b>, spy master (0)</td><td>Sell a file / Bury a secret</td><td>3+ secrets published, he isn't arrested</td></tr>
+  </tbody></table></div>
+  <div class="why"><b>Rival pairs:</b> Treaty or Northern pact · Treaty or Church lands · Elections or the mine · Debts or Wages. Each claimant writes 3 promises. Wren hides behind a cover that is always dealt in advance.</div>
+  <p class="dim">Next: a general engine for any cast, the 153 two-chair cancellations by simulation, then a live game with 18 agents where two cancel just before sealing.</p>
+</div>
+</section>
+<section class="band alt" id="ask">
 <div class="wrap">
   <h2>Questions for you</h2>
   <div class="scroll"><table class="tbl"><tbody>
-  <tr><td><b>1</b></td><td>Do players get their role sheets <b>in advance</b> (days before) or <b>at the door</b>? This decides how cancellations are handled (E1/E2 vs. E3).</td></tr>
-  <tr><td><b>2</b></td><td>Which direction to grow: A houses, B wider ballroom, or C mix?</td></tr>
-  <tr><td><b>3</b></td><td>Keep the Winter Ball world (Karst, the Front, the mine) and extend it, or are you open to reshaping it for 18?</td></tr>
+  <tr><td><b>1</b></td><td><i>Answered: probably on the day, sure players earlier.</i> Do players get their role sheets <b>in advance</b> (days before) or <b>at the door</b>? This decides how cancellations are handled (E1/E2 vs. E3).</td></tr>
+  <tr><td><b>2</b></td><td><i>Answered: C.</i> Which direction to grow: A houses, B wider ballroom, or C mix?</td></tr>
+  <tr><td><b>3</b></td><td><i>Answered: may be reshaped.</i> Keep the Winter Ball world (Karst, the Front, the mine) and extend it, or are you open to reshaping it for 18?</td></tr>
   </tbody></table></div>
   <p class="dim">Next step once answered: generalise the engine to any cast, simulate every two-chair cancellation, then a live game with 16–18 agents.</p>
 </div>
