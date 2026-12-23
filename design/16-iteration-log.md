@@ -107,3 +107,13 @@ The 10-role loop is paused (R2 implemented, unplayed). Engine `engine-18.js`, ro
 - **Change (18.3): on impeachment the Guard stands down (counts for nobody) instead of joining the Speaker; the Captain's goal also needs the President not impeached.** Sim full table: Palace 37 / Senate 35 / Army 28 % (was 36 / 38 / 26). Replay of 18-1 under 18.3 flips to the Palace 9–8; 18-2 stays a Senate landslide (14–3).
 - Process fixes: seal sheet generated from tonight's cast (the Archbishop's vote had been left off); debt log explains conditional strength.
 - Open: bandwagon / too many winners; publishing very strong; Wren and the North have one door each.
+
+## 18-iteration 6 (router only)
+- **Change (18.4): one Show per round (Vey two), was two (Vey four).** Why: in 18-1/18-2 weaknesses sat in 3+ apps, the Editor held 11-13 secrets, publishing goals were free and every print had no counter (Ambassador, Banker, Editor, Vey debriefs). Not in the bot sim (bots don't Show); test in live 18-3.
+
+## Live game 18-3 (17 agents, the General cancelled, Wren = Editor) and 18-iteration 7
+- Rules 18.4 (+ one Show per round). **Senate 15, Palace 7, Army 1**, 7 winners, only 2/196 replays flip (Decree/Knife on the Speaker). Report: https://claude.ai/artifact/MQ6pDnkiqwY3i1mfpn5XFL. Summary: playtest/live18-3/SUMMARY.md.
+- Army 14 on paper -> 1: bank leak, Hollow Ford (3rd game in a row), the Strike, and Kettle's debt landing nowhere (bug). Senate stacked the Front +3 (Amnesty), Recognise, Miracle: 18-9-9 even with no publishing.
+- Worked: the circle, one Show per round (Shows went to people who could use them), empty chair felt fair. Broke: blind dogpile (no counterplay vs stacked prints), Amnesty dominant, Vey/Pim/Wren too easy, weak hidden actions (Preach, Embargo, Barricade, Foreclose, Bury), Red Mara on rails.
+- **Change (18.5): the Front lends an Amnesty claimant 2 (its own claim stays 3).** Bug fix: a called debt moves Kettle whatever was promised. Sim: Palace 38.0 / Senate 33.4 / Army 28.4 %; pairs 5 flags (whole-camp). Replay 18-3: Senate 14, Palace 10, 7/196 flips.
+- Next: soften Hollow Ford (printed in all three games, 5-6 points off the Army).

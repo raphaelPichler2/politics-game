@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"speaker","text":"Speaker, simple arithmetic. I've copied you a file: 'The North wants the mine'. Once it's out, Ysolde counts only 1; Karst counts 3, and Kettle backs your Treaty too. Treaty + Elections + Wages (no Amnesty, no North) and I back the Senate and Extract Kettle against the Director. Write the North pact instead and the Karst-money file goes out and Kettle's 3 leave you. Your choice."},
+ {"to":"kettle","text":"Senator Kettle, deal: if the Speaker writes the Treaty, I back the Senate, Extract you against the Director, and the Karst-money file stays in the drawer. Lady Ysolde is telling people the Senate writes the Northern pact; please make sure Orsen writes Treaty, not North. If North goes in, I can't protect anyone."},
+ {"to":"president","text":"Mr President, the Senate looks to have its impeachment votes and claims the Treaty too. I keep my word to whoever writes it with no Amnesty; you have it in writing, so you remain my fallback. If you can still turn Fane or the Archbishop against impeachment, do it tonight; that's the Palace's only road."},
+ {"to":"envoy","text":"Thank you, Lady Ysolde. No Army for either of us. May the better house win."}
+],
+ "shows":[{"to":"speaker","file":"northmine"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Conflict: Kettle says Senate = Treaty, Ysolde says Senate = North pact. Showed northmine to Speaker to make Treaty strictly better (Ysolde -> 1; Speaker can also Leak it). Envelope plan: if confident Senate writes Treaty -> back s, Extract Kettle. If Senate likely North -> back p, Expose karstmoney (strips Kettle/Archbishop from Speaker). Vey may publish northmine anyway."}

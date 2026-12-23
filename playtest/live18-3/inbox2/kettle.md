@@ -1,0 +1,12 @@
+# Inbox after round 1 (Senator Kettle)
+
+- **Public, from President Dimas:** Friends of Karst: the Palace still stands, and it pays its debts. My envelope will carry the Treaty, Repayment of the war Debts and Elections, and with Generosity a fourth promise for whoever stands with me tonight. The Senate offers Amnesty to the men in the mountains; the Army offers boots. I offer order and payment. Come and talk to me before midnight.
+- **Speaker Orsen to you:** Senator Kettle, I will write Elections into the Senate's envelope. In return: back the Senate, Rally for us, and vote YES on impeaching Dimas. The Army can't give you Elections without abandoning Fane's mine; the Palace is a dying old man. With Treaty and Wages too, the Senate has the numbers to win. Are you with me?
+- **Senator Marsh (Whip) to you:** Senator Kettle, the Speaker can write Elections, and Dimas's Palace can't hold without the Guard. Vote yes on impeachment with me and the Speaker: three yes votes and the Guard stands down. Back the Senate and Rally for it, and your Elections are in the envelope that wins. What do you need to hear from me to commit?
+- **Colonel Adler to you:** Senator Kettle, the Army will promise Elections: a soldier's word that Karst votes again. Back the Army and Rally your +2, and you get exactly what you've campaigned for, with the strongest camp in the room behind it. The Speaker has to buy half the ballroom; I don't. Interested?
+- **Archbishop Casimir to you:** Senator, we both sit in the Senate and we both hear whispers about Commander Wren hiding among us. I have one piece of the puzzle; I suspect you have another. Trade? Also: which claimant has promised you Elections so far? The Army may be willing, and I would like us on the same side at dawn.
+- **Madame Fane to you:** Kettle, my dear. Let's not fight over the menu tonight. Elections and the mine can't go in the same envelope, so let's not both chase the same claimant. Who are you courting? Tell me and I'll stay out of your way. We've always been good friends, haven't we?
+- **Red Mara to you:** Kettle, Red Mara here. You want Elections, I want Wages. The Speaker can write both. Let's push her together: your 2 Rally plus your 1, my 2 plus my Strike on her rival. I'll keep naming you in every conversation if you name Wages in yours. Deal? Who else have you heard is leaning Senate?
+
+Your app now holds: mine ("The mine collapse cover-up"); bell ("The Morning Bell is secretly paid by Karst").
+

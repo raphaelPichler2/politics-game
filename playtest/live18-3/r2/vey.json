@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"editor","text":"Gladly, Lusk. You already hold my Hollow Ford file; show me one of yours this round and we're square. My other files touch the Guard, the Church and the North. Nothing on the Bell has crossed my desk that I'd use against you, and if anyone hawks one, you'll hear first. Plan: you print Hollow Ford, I rumour another. Two out, we both win. Deal?"},
+ {"to":"archbishop","text":"Your Grace, Vey. Brother Anselm means to Preach tonight so your strength counts for nobody. I've copied you the cure: proof he is your son. If it's published, his Preach fails. I'll even rumour it myself if you like. My price is small: grant me Sanctuary tonight so the Director can't arrest me. Agreed?"},
+ {"to":"ambassador","text":"Ambassador, Vey. Lady Ysolde is your rival: Treaty and the Northern pact can't stand together. I've copied you proof that the North wants the mine; once it's out, she counts only 1. Publish it, or tell me to and I will. In return, Extract me tonight: protect me from arrest. The Palace offers your Treaty; I'd back that."},
+ {"to":"pim","text":"Pim, still on: Hollow Ford goes to print tonight through the Editor, and I'll rumour a second secret as well. Keep your wine for whoever tries to arrest me or stop the press (watch the Director, and anyone talking of seizing the radio). What have you heard?"}
+],
+ "shows":[{"to":"archbishop","file":"son"},{"to":"ambassador","file":"northmine"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Editor fears the bell file: keep it hidden as leverage, never show it to him. Rumour target at night: probably rosters or son (whichever buys protection), with a fallback. Editor prints hollowford = second secret, and it came from my starting files. Seeking protection from the Archbishop (Sanctuary) and the Ambassador (Extract) against the Director. Halloran didn't reply: suspicious."
+}

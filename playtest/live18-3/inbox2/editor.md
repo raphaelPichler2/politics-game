@@ -1,0 +1,14 @@
+# Inbox after round 1 (Editor Lusk)
+
+- **Public, from President Dimas:** Friends of Karst: the Palace still stands, and it pays its debts. My envelope will carry the Treaty, Repayment of the war Debts and Elections, and with Generosity a fourth promise for whoever stands with me tonight. The Senate offers Amnesty to the men in the mountains; the Army offers boots. I offer order and payment. Come and talk to me before midnight.
+- **Captain Brand to you:** Editor Lusk, a gift for the Morning Bell: proof that Senator Marsh forged last year's votes. It's now in your app. Print it tonight; the Whip's vote tricks collapse and the Bell gets its scoop. In return, keep anything you hear about the Guard out of print. Deal?
+- **Captain Brand Showed you a file:** "The Whip forged last year's votes" (id forged, now in your app; if published: The Whip's Whip fails).
+- **Director Halloran to you:** Editor Lusk, the Bell and the Grey House have always had an understanding. I know what you print and I know who feeds you. Let's not make each other enemies tonight: tell me what you plan to print and I'll keep my men away from your presses. A quiet night profits us both.
+- **Result:** Archbishop Casimir's own secret: "The Archbishop's daughter in Karst" (id daughter, now in your app). If published: The Archbishop's strength can't go to the Army.
+- **Pim to you:** Editor, a waiter hears things. I carry two files you'd love to print: one about the President's health, one about a certain Grey House man. I want one thing: Hollow Ford in print tonight. Do you hold it, or know who does? Work with me and you get a front page that keeps the Director out of the winners' circle. Here's a taste of good faith.
+- **Pim Showed you a file:** "The President is dying" (id dying, now in your app; if published: Impeachment needs one yes vote fewer).
+- **Vey the spy master to you:** Lusk, Vey here. You need secrets in print; I need secrets out. Natural partners. I've just copied you a real file: Hollow Ford, the Army gave the order. Print it tonight and the Army crumbles. I have more, including some that would hurt people you'd rather not hurt. Tell me who you want damaged and who the Director is courting. Keep me off any arrest list.
+- **Vey the spy master Showed you a file:** "The Army gave the order at Hollow Ford" (id hollowford, now in your app; if published: The General and the Colonel count 1 each; the Archbishop's and Pim's strength can't go to the Army).
+
+Your app now holds: husband ("The Ambassador's husband at the Observatory"); son ("Brother Anselm is the Archbishop's son"); forged ("The Whip forged last year's votes"); daughter ("The Archbishop's daughter in Karst"); dying ("The President is dying"); hollowford ("The Army gave the order at Hollow Ford").
+Day ability used. Front letters left: 4.

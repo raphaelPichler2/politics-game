@@ -1,0 +1,12 @@
+# Inbox after round 1 (Archbishop Casimir)
+
+- **Public, from President Dimas:** Friends of Karst: the Palace still stands, and it pays its debts. My envelope will carry the Treaty, Repayment of the war Debts and Elections, and with Generosity a fourth promise for whoever stands with me tonight. The Senate offers Amnesty to the men in the mountains; the Army offers boots. I offer order and payment. Come and talk to me before midnight.
+- **President Dimas to you:** Your Grace, the Army alone can promise Church lands, and the Army has no General tonight. Back the Palace and vote no on impeachment, and I will help you name Commander Wren: I hear things in the Palace. I would also hate for certain family matters in Karst to become ballroom talk. Let us be friends; what do you need?
+- **Senator Marsh (Whip) to you:** Your Grace, a quiet word. The Senate can't offer Church lands (only the Army can, and the General isn't even here). Your other road is naming Commander Wren correctly. I'll share what I learn about who Wren hides behind if you vote yes on impeachment and keep your Sanctuary for a Senate friend. Do you have any suspicion yet?
+- **Colonel Adler to you:** Your Grace, only the Army can promise Church lands, and I will. Back the Army and the lands are the Church's at dawn. I also know something about Brother Anselm that can stop his sermon against you cold, and I'll use it on your behalf. Your Sanctuary and your 2 would make us very hard to beat. Shall we shake on it?
+- **Ambassador Szandt to you:** Your Grace, Church lands only comes from the Army, and the Army without Varro is a gamble. Your other road is naming Commander Wren, which works under any ruler. Back a Treaty ruler (Palace or Senate) and I'll share whatever I learn about who hides behind the Front. I can also protect you from arrest with Extract if you need it. Who do you suspect?
+- **Result:** Senator Kettle's own secret: "Kettle owes Fane everything" (id debt, now in your app). If published: Kettle's Rally fails.
+- **Brother Anselm to you:** Your Grace, whatever our differences, I am still of the Church. Tell me plainly where you mean to stand tonight and what you need. I hear many things in the street and can carry word to the Speaker or the docks for you. Have you any idea who hides behind Commander Wren? The street whispers names; we could compare.
+
+Your app now holds: payroll ("The Director is on Karst's payroll"); northmine ("The North wants the mine"); debt ("Kettle owes Fane everything").
+Day ability used.

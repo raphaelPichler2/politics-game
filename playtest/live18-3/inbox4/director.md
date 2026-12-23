@@ -1,0 +1,10 @@
+# Inbox after round 3 (Director Halloran)
+
+- **President Dimas to you:** Halloran, change of target: arrest the Speaker tonight, not the Whip. The Whip's trick is already burned by the forged-votes file, while the Speaker votes, carries the Senate claim, and can Leak my health. One arrest that removes a yes vote, a Leak and the rival claimant. The Captain's gates cover me. You stay in office, my word.
+- **Captain Brand to you:** Swing vote: Senator Marsh. She's a certain yes, and her Whip can hijack another senator's vote, so arresting her takes out two votes at once. Fane and the Archbishop lean yes too; Kettle should be no. Careful with Lusk: he's fishing about the President's health, so he probably holds something on Dimas as well as on you. My gates go to the President; ask the Ambassador to Extract you.
+- **Colonel Adler to you:** Real numbers: Army 5, Archbishop 2, Kettle 3, Banker 4 = 14, and the Palace loses its Guard once the impeachment passes. You win if you back the ruler and it isn't the Speaker, so back the Army and you're on the winning side. Arrest Brother Anselm: he's plotting to Preach away the Archbishop's strength. Under me your payroll stays sealed, and the Grey House keeps its budget.
+- **Editor Lusk to you:** Director, understood: mutual silence. Your payroll stays out of my pages; the Bell stays off your list. A piece of free advice: Dimas looks strong on paper, but if the President is impeached the Guard stands down, and the Palace collapses. 'Whoever wins' may not be who you think. Keep your arrests away from the senators.
+- **Pim to you:** Received, Director, and thank you. The payroll file stays in my apron, tonight and after; nobody gets a copy from me. If I hear the Colonel or anyone plotting against either of us, you'll hear first. One ask: if you arrest someone, make it someone who would stop the press tonight.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

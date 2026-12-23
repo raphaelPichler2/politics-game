@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"speaker","text":"Speaker, a humble street preacher offers the Senate his voice and his flock. The Archbishop serves only the Army: Church lands is the only price he accepts, and only the Colonel can pay it. I've put a file in your app that cuts his strength off from the Army entirely. Leak it at the right moment. Promise Wages and the docks march with us. What do you need from me?"},
+ {"to":"union","text":"Sister Mara, the poor of the docks and the poor of the street want the same thing: wages, not Church estates. The Army will sell the land to the bishops; the Senate can promise Wages. I'm backing the Speaker and pushing her to put Wages in her envelope. If she does, will you stand with the Senate and Strike the Colonel? Tell me what you hear from the Army camp."},
+ {"to":"archbishop","text":"Your Grace, whatever our differences, I am still of the Church. Tell me plainly where you mean to stand tonight and what you need. I hear many things in the street and can carry word to the Speaker or the docks for you. Have you any idea who hides behind Commander Wren? The street whispers names; we could compare."},
+ {"to":"colonel","text":"Colonel, a word from the street: Church lands is poison. Promise it and the docks, the Senate and half the ballroom unite against you, and the Archbishop's men may not even reach you. If the Army must rule, rule on Wages and Debts, not on bishops' estates. What are you planning to promise?"}
+],
+ "shows":[{"to":"speaker","file":"daughter"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: Church lands not in force, Archbishop loses, I back ruler. Plan: back Senate (Speaker), push Wages for Mara, Strike Army. Showed 'daughter' to Speaker so she can leak it (Archbishop can't count for Army). Fish Archbishop for Wren guess - if he names Wren correctly and backs ruler he wins; consider misleading him or alerting Wren candidates. Keep 'son' hidden; Preach the Archbishop at night, or Miracle (+2 for Senate if no Church lands). Keep northmine as trade bait."}

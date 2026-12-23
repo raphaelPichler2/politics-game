@@ -238,10 +238,11 @@ function resolve(game) {
   const tot = { p: 0, s: 0, g: 0, f: 0 }, parts = { p: [], s: [], g: [], f: [] };
   const add = (pw, v, why) => { if (v && pw) { tot[pw] += v; parts[pw].push(`${why} ${v > 0 ? "+" : ""}${v}`); } };
   const karstFurious = pw => pw === "p" && promisesOf("p").includes("amnesty");
-  const counts = (id, pw) => !(id === "ambassador" && karstFurious(pw)) && (!WANTS[id] || pw === "f" || promisesOf(pw).includes(WANTS[id]));
+  const counts = (id, pw) => !(id === "ambassador" && karstFurious(pw)) && (!WANTS[id] || pw === "f" || promisesOf(pw).includes(WANTS[id]) || (id === "kettle" && debtCalled));
   const foreclosed = acts("banker", "foreclose") && !pub("bankkarst") ? E.banker.target : null;
-  let kettleTo = E.kettle.back;
-  if (acts("fane", "debt") && here("kettle") && !out("kettle")) { kettleTo = E.fane.back; say("count", `Madame Fane calls in Kettle's debt: he counts for ${POWERS[kettleTo]} (if that claimant promised Elections).`); }
+  let kettleTo = E.kettle.back, debtCalled = false;
+  // 18-iter7 fix: a called debt moves Kettle whatever his price (sheet: "whatever he wrote"); was still gated on Elections, a rival of Fane's own mine
+  if (acts("fane", "debt") && here("kettle") && !out("kettle")) { kettleTo = E.fane.back; debtCalled = true; say("count", `Madame Fane calls in Kettle's debt: he counts for ${POWERS[kettleTo]}, whatever was promised.`); }
   for (const id of IDS) {
     if (out(id) && !(here(id) === false && E[id].back)) continue;
     if (here(id) && out(id)) continue;
@@ -267,7 +268,9 @@ function resolve(game) {
   }
   if (here(W) && !out(W) && !unmasked) {
     const wb = E[W].wrenBack;
-    if (wb === "f" || promisesOf(wb).includes("amnesty")) add(wb, presDead ? 6 : 3, "the Front");
+    // 18-iter7: the Front lends an Amnesty claimant 2 (its own claim still 3); live 18-3: Amnesty was the Senate's unblockable +3
+    if (wb === "f") add(wb, presDead ? 6 : 3, "the Front");
+    else if (promisesOf(wb).includes("amnesty")) add(wb, presDead ? 4 : 2, "the Front");
   }
   if (acts("kettle", "rally") && !pub("debt") && !(kettleTo === "s" && pub("karstmoney")) && counts("kettle", kettleTo)) add(kettleTo, 2, "Rally");
   if (acts("fane", "fund") && !pub("mine") && counts("fane", E.fane.back)) add(E.fane.back, 2, "Fund");

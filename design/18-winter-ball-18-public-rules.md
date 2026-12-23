@@ -1,4 +1,4 @@
-# The Winter Ball (16–18 players): public rules, version 18.3
+# The Winter Ball (16–18 players): public rules, version 18.5
 
 Everyone has these rules. Your private sheet adds your hidden action, your secrets and your own weakness.
 
@@ -39,14 +39,15 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
 | **Pim** (a waiter) | 1 | Hollow Ford is published or the General is arrested or killed, the Army doesn't rule, and Pim isn't arrested |
 | **Brother Anselm** (street preacher) | 1 | Church lands is not in force, the Archbishop loses, and Anselm backs the ruler |
 | **Vey** (spy master) | 0 | at least 2 secrets are published, one of them by his Rumour or from his own starting files, and Vey isn't arrested |
-| **Commander Wren** (the Front; hidden behind Kettle, Fane, the Editor, Pim or Red Mara) | the Front: 3 | the Front rules, or the ruler promised **Amnesty** and the Front's 3 went to that ruler; and Wren isn't unmasked, named, arrested or killed |
+| **Commander Wren** (the Front; hidden behind Kettle, Fane, the Editor, Pim or Red Mara) | the Front: 3 | the Front rules, or the ruler promised **Amnesty** and the Front's fighters went to that ruler; and Wren isn't unmasked, named, arrested or killed |
 
 ## Your envelope
 - **Back** one power: p = the Palace, s = the Senate, g = the Army, f = the Front. Your strength counts there.
 - **Support has a price.** The Ambassador (Treaty), Lady Ysolde (Northern pact), the Archbishop (Church lands), Kettle
   (Elections), Fane (the mine), the Banker (Debts) and Red Mara (Wages) only count, with their bonus actions too, for
-  a claimant who promised what they want. Everyone else counts wherever they stand. The Front's 3 only count for a
-  claimant who promised Amnesty, or for the Front.
+  a claimant who promised what they want. Everyone else counts wherever they stand. The Front counts 3 for itself,
+  but only **2** for a claimant who promised Amnesty (the fighters don't fully trust a politician's pardon).
+  (Exception: Kettle's debt. If Fane calls it in, Kettle counts for Fane's power whatever was promised.)
 - **One night action.**
 - **Senators** (Speaker, Whip, Archbishop, Kettle, Fane) vote yes or no on impeaching the President. **3 yes votes
   impeach** (never fewer than 2). Then the Guard stands down: its 2 count for nobody. Voting is separate from backing.
@@ -82,6 +83,8 @@ If a leader is not at the ball (or a second takes the baton, see the rumours), t
 | Wren | **Knife:** kill one guest unless protected. Or **Hide:** can't be arrested, and an accusation doesn't unmask Wren |
 
 Publishing actions may name a **fallback secret** (used if the first is burned or already out).
+
+**Showing a file:** during the afternoon you may Show one file from your app to one guest per round (Vey: two). They now hold it too and can publish it.
 
 ## Rumours of the night (these exist; nobody is told who has them)
 - Someone can **arrest a guest in the Palace's name**. Someone can **dissolve the Senate** (one more yes vote needed).

@@ -1,0 +1,140 @@
+{
+  "wren": "editor",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "envoy",
+    "vey"
+  ],
+  "absent": [
+    "general"
+  ],
+  "apps": {
+    "president": [
+      "daughter",
+      "debt"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "rosters",
+      "daughter",
+      "bankkarst",
+      "dying",
+      "northmine",
+      "debt"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell",
+      "northmine"
+    ],
+    "archbishop": [
+      "payroll",
+      "northmine",
+      "debt",
+      "son"
+    ],
+    "kettle": [
+      "mine",
+      "bell",
+      "karstmoney"
+    ],
+    "fane": [
+      "debt",
+      "rosters"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged",
+      "daughter"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "forged",
+      "daughter",
+      "dying",
+      "hollowford",
+      "karstmoney",
+      "rosters",
+      "northmine"
+    ],
+    "pim": [
+      "dying",
+      "payroll",
+      "hollowford",
+      "son"
+    ],
+    "prophet": [
+      "daughter",
+      "northmine"
+    ],
+    "envoy": [
+      "husband",
+      "mine"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "northmine",
+      "bell",
+      "strikefund",
+      "karstmoney",
+      "husband",
+      "forged"
+    ]
+  },
+  "used": {
+    "archbishop": true,
+    "director": true,
+    "editor": true,
+    "pim": true
+  },
+  "letters": 4,
+  "gotLetter": [
+    "speaker",
+    "envoy",
+    "union"
+  ],
+  "round": 5
+}

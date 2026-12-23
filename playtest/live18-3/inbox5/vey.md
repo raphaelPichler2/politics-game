@@ -1,0 +1,12 @@
+# Inbox after round 4 (Vey the spy master)
+
+- **Public, from President Dimas:** A correction from the Palace before midnight: my envelope carries the Treaty, repayment of the war Debts, and the mine stays Fane's. Elections is out, since it can't share an envelope with the mine. Karst, the bank, the mine and the Guard stand with the Palace. Senators: an impeachment tonight hands Karst to the Front or the Colonel. Vote no.
+- **Captain Brand Showed you a file:** "The Whip forged last year's votes" (id forged, now in your app; if published: The Whip's Whip fails).
+- **Colonel Adler to you:** Second gift copied: 'son' (Anselm is the Archbishop's son). Use it as your fallback if strike fund gets burned. My envelope: Church lands, Debts, Elections. With me: the Archbishop, Kettle, the Banker. I've heard nothing about an arrest on you. The Director has been asked to arrest Anselm, and I don't know who holds the radio. Back the Army if you can.
+- **Colonel Adler Showed you a file:** "Brother Anselm is the Archbishop's son" (id son, now in your app; if published: Anselm's Preach fails).
+- **Archbishop Casimir to you:** Vey, I'll be honest rather than sweet: my Sanctuary is pledged and I keep my word. But please rumour the son file anyway; it's your own path to winning, and the Editor may print it too, which only helps you reach two secrets. I'll urge the Captain to hold the gates for you.
+- **Editor Lusk to you:** Vey, a gem, thank you. Between Hollow Ford and the rosters, the Bell has its front page. My suggestion for the night: you Rumour 'husband' (or Hollow Ford as fallback). Then two secrets are out and one is yours, so you win and the Palace loses its Karst muscle. Stay away from the Director's arrests: back the Senate and keep quiet.
+- **Pim to you:** Spy master, thank you, I hold the key too now. Hollow Ford goes out tonight one way or another. I still haven't heard who has the radio; nobody has admitted it. My wine will go where it protects the press. Good luck at dawn.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); rosters ("Captain Brand sold Guard rosters to the Front"); son ("Brother Anselm is the Archbishop's son"); northmine ("The North wants the mine"); bell ("The Morning Bell is secretly paid by Karst"); strikefund ("The dockers' strike fund is Karst money"); karstmoney ("The Speaker took Karst money"); husband ("The Ambassador's husband at the Observatory"); forged ("The Whip forged last year's votes").
+

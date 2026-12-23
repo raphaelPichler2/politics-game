@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"director","text":"Swing vote: Senator Marsh. She's a certain yes, and her Whip can hijack another senator's vote, so arresting her takes out two votes at once. Fane and the Archbishop lean yes too; Kettle should be no. Careful with Lusk: he's fishing about the President's health, so he probably holds something on Dimas as well as on you. My gates go to the President; ask the Ambassador to Extract you."},
+ {"to":"president","text":"Gates on you tonight, I back the Palace. The Director has been told to arrest Marsh, the key yes vote. Warning: Editor Lusk asked me whether your health is as bad as people whisper. He may hold something on you and print it. If you have a Generosity promise to spare, Fane (the mine) can't be had with Elections, so aim it at the Archbishop or another waverer. Hold firm."},
+ {"to":"editor","text":"The President is as stubborn as ever, and stubborn men live long. As for my 2: the Guard goes where it's always gone. I've added a second story to your app: the Speaker took Karst money. Print Marsh's forgery first and keep that one as your fallback. The Bell gets two scoops and the Senate looks like what it is."},
+ {"to":"speaker","text":"Speaker, last word from the Guard. If Dimas isn't impeached and you take the count, my 2 can come to you. If you impeach, they count for nobody and I'll make sure the Karst money story is in print by dawn. You lose nothing by voting no and keeping your senators off it. Choose the cheaper road."}
+],
+ "shows":[{"to":"editor","file":"karstmoney"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Director arrests Marsh hopefully. Editor holds forged+karstmoney. Editor likely holds 'dying' about President and payroll on Director. Night: hold president, back p (switch to s only if Senate clearly winning without impeachment)."
+}

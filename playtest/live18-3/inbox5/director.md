@@ -1,0 +1,11 @@
+# Inbox after round 4 (Director Halloran)
+
+- **Public, from President Dimas:** A correction from the Palace before midnight: my envelope carries the Treaty, repayment of the war Debts, and the mine stays Fane's. Elections is out, since it can't share an envelope with the mine. Karst, the bank, the mine and the Guard stand with the Palace. Senators: an impeachment tonight hands Karst to the Front or the Colonel. Vote no.
+- **President Dimas to you:** Halloran, final word, so we don't waste it: arrest Senator Marsh (the Whip), as the Captain asked. I'll handle the Speaker by other means. That leaves the Senate short of yes votes. Back the Palace; you stay in office.
+- **Captain Brand to you:** Right arithmetic. Still arrest Marsh: she's the only senator whose Whip can steal a second vote, so she's the one arrest that can't be worked around. I'm hitting the Archbishop and Fane hard tonight, since neither gains anything from impeachment (his price is Army-only, and the Senate can win for Fane without it). The Speaker has my threat too. If one flips, your arrest breaks it.
+- **Archbishop Casimir to you:** Director, my vote is between me and God until midnight. Please do keep Brother Anselm quiet; I'd count that a kindness and remember it. As for the Speaker's purse, I'm not standing beside her at dawn. Let's not be enemies tonight; I hold a few files myself and prefer to leave them sleeping.
+- **Pim to you:** Director, we're square. Your file stays in my apron and goes nowhere. I peeked at the Editor's app earlier with my own eyes: your file was NOT in it (he holds the Whip's forgery, the Archbishop's family, the Ambassador's husband, the President's health). He has asked me for yours twice; I refused. Who else holds it I can't say.
+- **Vey the spy master to you:** Director, accepted, and thank you. Your name stays out of my rumours; I hold nothing on your payroll and won't touch it. Who else holds it I can't swear to, but the Editor has been fishing for files all afternoon; watch his press. Keep me off your warrant and we both sleep well.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

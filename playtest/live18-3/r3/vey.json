@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"colonel","text":"Colonel, a generous gift; received and noted. Strike fund is high on my list for tonight. What I need: tell me who plans arrests or the knife, and who holds the radio. If you hear the Director means to arrest me, warn me. And tell me what your envelope will carry; I may steer a few friends your way."},
+ {"to":"editor","text":"Lusk, nothing on the Ambassador or the Banker has crossed my desk, but here's something better for cutting the Palace: I've copied you proof Captain Brand sold Guard rosters to the Front. Print it (or keep it as a fallback behind Hollow Ford) and the Guard's 2 count for nobody. On the Bell: no one has hawked anything to me. If they do, you hear first."},
+ {"to":"pim","text":"Pim, done: Hollow Ford is in your app now. Two keys, one lock. Keep the wine on the Director. I'll Rumour a separate secret myself, so if the Editor prints Hollow Ford and I rumour mine, we're both home. If you learn who can seize the radio, tell me in the last round."},
+ {"to":"archbishop","text":"Your Grace, you hold the proof about Anselm now. Say the word and I'll rumour it myself tonight so his Preach fails and you keep your strength. All I ask is Sanctuary on me against the Director's arrest. Reply yes and it's done."}
+],
+ "shows":[{"to":"pim","file":"hollowford"},{"to":"editor","file":"rosters"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Night plan: Rumour strikefund or son (son if the Archbishop grants Sanctuary), fallback rosters. Editor prints hollowford (my starting file); Pim is a backup. Director leans Palace; Pim wines him. Colonel wants strikefund out; never tell him about hollowford. Keep bell as leverage, never give it to Editor."
+}

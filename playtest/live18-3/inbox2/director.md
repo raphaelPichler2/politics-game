@@ -1,0 +1,12 @@
+# Inbox after round 1 (Director Halloran)
+
+- **Public, from President Dimas:** Friends of Karst: the Palace still stands, and it pays its debts. My envelope will carry the Treaty, Repayment of the war Debts and Elections, and with Generosity a fourth promise for whoever stands with me tonight. The Senate offers Amnesty to the men in the mountains; the Army offers boots. I offer order and payment. Come and talk to me before midnight.
+- **Captain Brand to you:** Director, we want the same dawn: anyone but the Speaker. The Palace is the natural home for the Grey House. Your Arrest is the sharpest blade at this ball: a senator in a cell casts no vote. If impeachment looks close, arresting one yes voter (Marsh or the Speaker) saves the President, and the Guard keeps its 2 for whoever we back. I'll keep you informed. Who is after your payroll file?
+- **Colonel Adler to you:** Director, the Speaker ruling would finish the Grey House, and Dimas is sinking. The Army is your safe harbour: I start with 5 strength, and I want you beside me at dawn. Back the Army, and keep your Arrest ready for whoever threatens us (I'll tell you who once we see the board). Your payroll stays buried under me. Who is circling you?
+- **Result:** Editor Lusk's own secret: "The Morning Bell is secretly paid by Karst" (id bell, now in your app). If published: The Editor's Broadcast fails.
+- **Editor Lusk to you:** Director, a friendly word from the press. I have files in my app that could embarrass people you care about, and I would rather know your plans before I print anything. Who are you backing tonight? If it's the Palace, tell me what Dimas has promised you. I'll keep your payroll business out of the paper if you keep the Bell out of your arrest list.
+- **Pim to you:** Director, quiet word. I hold a file with your name and Karst's money on it. It stays in my apron as long as I'm not arrested tonight and you help me find out who holds Hollow Ford. Arrest the Colonel instead if you need a target: the Army without Varro is a dead horse. Deal?
+- **Vey the spy master to you:** Director, professional courtesy between shadows. I'm no threat to you: I hold nothing on your payroll and won't trade in it. I'd rather we keep each other informed. Which side are you backing? I can feed you what the other camps are hiding. All I ask is that my name stays off your arrest warrant.
+
+Your app now holds: hollowford ("The Army gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); bell ("The Morning Bell is secretly paid by Karst").
+Day ability used.

@@ -1,0 +1,11 @@
+{"messages":[
+ {"to":"editor","text":"Editor, a waiter hears things. I carry two files you'd love to print: one about the President's health, one about a certain Grey House man. I want one thing: Hollow Ford in print tonight. Do you hold it, or know who does? Work with me and you get a front page that keeps the Director out of the winners' circle. Here's a taste of good faith."},
+ {"to":"director","text":"Director, quiet word. I hold a file with your name and Karst's money on it. It stays in my apron as long as I'm not arrested tonight and you help me find out who holds Hollow Ford. Arrest the Colonel instead if you need a target: the Army without Varro is a dead horse. Deal?"},
+ {"to":"speaker","text":"Speaker, I serve drinks to people who talk too much. I have proof the President is dying; published, impeachment needs one vote fewer. I'd show it to you for a favour: if you or anyone you know holds Hollow Ford, leak it. The Army can't rule anyway with Varro gone, and that story buries them for good."},
+ {"to":"colonel","text":"Colonel, sorry about the General. Who's carrying the baton now, you? A waiter can be useful at the bar. What do you need tonight, and who do you trust?"}
+],
+ "shows":[{"to":"editor","file":"dying"}],
+ "ability":"editor",
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Goal: get hollowford published, keep Army from ruling, avoid arrest. Payroll is my leverage over Director (keep his arrest off me). Showed dying to Editor as goodwill; Editor likely publisher of hollowford if he has it - ability checks his app. Speaker may also have it via Leak. Note can publish payroll/dying myself. Colonel probe: he's the Army claimant now; Army must not rule."}

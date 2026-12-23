@@ -1,0 +1,15 @@
+# Inbox after round 3 (Editor Lusk)
+
+- **Captain Brand to you:** The President is as stubborn as ever, and stubborn men live long. As for my 2: the Guard goes where it's always gone. I've added a second story to your app: the Speaker took Karst money. Print Marsh's forgery first and keep that one as your fallback. The Bell gets two scoops and the Senate looks like what it is.
+- **Captain Brand Showed you a file:** "The Speaker took Karst money" (id karstmoney, now in your app; if published: Kettle's and the Archbishop's strength can't go to the Speaker).
+- **Archbishop Casimir to you:** Editor, a gift for the Bell: I'm Showing you that Brother Anselm is my son. Print it tonight; it's a true story from your own app, which serves your goal. In return, please don't print anything about my family in Karst if the Palace hands it to you. Later I may have a far juicier file on the Director for you.
+- **Archbishop Casimir Showed you a file:** "Brother Anselm is the Archbishop's son" (id son, now in your app; if published: Anselm's Preach fails).
+- **Pim to you:** Lusk, glad Hollow Ford is safe with you. On the Grey House file: I can't, I've bought my own safety with it and a waiter keeps his word. But I'll repay you otherwise: tell me who plans to seize the radio or burn files, and my wine goes on them. I'm leaning to back the Senate, like you suggest.
+- **Brother Anselm to you:** Editor, a gift for the Morning Bell: I've put a file in your app about the Archbishop's daughter in Karst. Print it on the night and the Church can't hand its men to the Army. A real story, and it's yours to break. In return, just tell me what you hear about where the Speaker and the Colonel stand.
+- **Brother Anselm Showed you a file:** "The Archbishop's daughter in Karst" (id daughter, now in your app; if published: The Archbishop's strength can't go to the Army).
+- **Anonymous reply to your Front letter, from Lady Ysolde:** The North agrees. I back the Senate and am pressing the Speaker to write the Northern pact with Amnesty and Wages. Put your 3 behind her.
+- **Vey the spy master to you:** Lusk, nothing on the Ambassador or the Banker has crossed my desk, but here's something better for cutting the Palace: I've copied you proof Captain Brand sold Guard rosters to the Front. Print it (or keep it as a fallback behind Hollow Ford) and the Guard's 2 count for nobody. On the Bell: no one has hawked anything to me. If they do, you hear first.
+- **Vey the spy master Showed you a file:** "Captain Brand sold Guard rosters to the Front" (id rosters, now in your app; if published: The Captain's strength counts for nobody).
+
+Your app now holds: husband ("The Ambassador's husband at the Observatory"); son ("Brother Anselm is the Archbishop's son"); forged ("The Whip forged last year's votes"); daughter ("The Archbishop's daughter in Karst"); dying ("The President is dying"); hollowford ("The Army gave the order at Hollow Ford"); karstmoney ("The Speaker took Karst money"); rosters ("Captain Brand sold Guard rosters to the Front").
+Day ability used. Front letters left: 1.

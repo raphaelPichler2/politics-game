@@ -1,0 +1,229 @@
+{
+  "wren": "editor",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "envoy",
+    "vey"
+  ],
+  "env": {
+    "president": {
+      "back": "p",
+      "act": "dissolve",
+      "promises": [
+        "treaty",
+        "debts",
+        "mine"
+      ]
+    },
+    "captain": {
+      "back": "p",
+      "act": "hold",
+      "target": "president"
+    },
+    "speaker": {
+      "back": "s",
+      "act": "leak",
+      "target": "bankkarst",
+      "target2": "dying",
+      "vote": "yes",
+      "promises": [
+        "wages",
+        "north",
+        "amnesty"
+      ]
+    },
+    "whip": {
+      "back": "s",
+      "act": "recount",
+      "vote": "yes"
+    },
+    "colonel": {
+      "back": "g",
+      "act": "holdline",
+      "promises": [
+        "church",
+        "debts",
+        "elections"
+      ]
+    },
+    "ambassador": {
+      "back": "p",
+      "act": "expose",
+      "target": "karstmoney",
+      "target2": "northmine"
+    },
+    "archbishop": {
+      "back": "g",
+      "act": "sanctuary",
+      "target": "colonel",
+      "vote": "yes"
+    },
+    "kettle": {
+      "back": "g",
+      "act": "rally",
+      "vote": "yes"
+    },
+    "fane": {
+      "back": "p",
+      "act": "debt",
+      "vote": "no"
+    },
+    "banker": {
+      "back": "g",
+      "act": "lend"
+    },
+    "union": {
+      "back": "s",
+      "act": "strike",
+      "target": "g"
+    },
+    "director": {
+      "back": "p",
+      "act": "arrest",
+      "target": "whip"
+    },
+    "editor": {
+      "back": "s",
+      "act": "publish",
+      "target": "rosters",
+      "target2": "dying",
+      "wrenBack": "s"
+    },
+    "pim": {
+      "back": "s",
+      "act": "note",
+      "target": "hollowford",
+      "target2": "dying"
+    },
+    "prophet": {
+      "back": "s",
+      "act": "miracle"
+    },
+    "envoy": {
+      "back": "s",
+      "act": "recognise"
+    },
+    "vey": {
+      "back": "s",
+      "act": "rumour",
+      "target": "northmine",
+      "target2": "son"
+    }
+  },
+  "apps": {
+    "president": [
+      "daughter",
+      "debt"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "rosters",
+      "daughter",
+      "bankkarst",
+      "dying",
+      "northmine",
+      "debt"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell",
+      "northmine"
+    ],
+    "archbishop": [
+      "payroll",
+      "northmine",
+      "debt",
+      "son"
+    ],
+    "kettle": [
+      "mine",
+      "bell",
+      "karstmoney"
+    ],
+    "fane": [
+      "debt",
+      "rosters"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged",
+      "daughter"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "forged",
+      "daughter",
+      "dying",
+      "hollowford",
+      "karstmoney",
+      "rosters",
+      "northmine"
+    ],
+    "pim": [
+      "dying",
+      "payroll",
+      "hollowford",
+      "son"
+    ],
+    "prophet": [
+      "daughter",
+      "northmine"
+    ],
+    "envoy": [
+      "husband",
+      "mine"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "northmine",
+      "bell",
+      "strikefund",
+      "karstmoney",
+      "husband",
+      "forged"
+    ]
+  }
+}

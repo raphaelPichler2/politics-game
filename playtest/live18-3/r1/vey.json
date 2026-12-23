@@ -1,0 +1,12 @@
+{"messages":[
+ {"to":"editor","text":"Lusk, Vey here. You need secrets in print; I need secrets out. Natural partners. I've just copied you a real file: Hollow Ford, the Army gave the order. Print it tonight and the Army crumbles. I have more, including some that would hurt people you'd rather not hurt. Tell me who you want damaged and who the Director is courting. Keep me off any arrest list."},
+ {"to":"speaker","text":"Speaker, Vey. With the General absent, the Colonel and the Palace are your rivals. I've sent you proof: Captain Brand sold Guard rosters to the Front. Leak it and the Guard's 2 count for nobody. I ask little: a second secret going out tonight, and your protection if the Director turns on me. What secrets do you hold? I can help you choose."},
+ {"to":"pim","text":"Pim, the spy master. I hold proof the Army gave the order at Hollow Ford, and I'm making sure it gets printed tonight. That's your win. In return: if anyone plans an arrest on me, wine them. And tell me whatever you overhear among the trays; waiters hear everything."},
+ {"to":"director","text":"Director, professional courtesy between shadows. I'm no threat to you: I hold nothing on your payroll and won't trade in it. I'd rather we keep each other informed. Which side are you backing? I can feed you what the other camps are hiding. All I ask is that my name stays off your arrest warrant."}
+],
+ "shows":[{"to":"editor","file":"hollowford"},{"to":"speaker","file":"rosters"}],
+ "ability":null,
+ "letters":[],
+ "wrenReply":null,
+ "notes":"Win: 2 secrets out, one from my files, not arrested. Plan: Rumour a file myself at night (hollowford or rosters, fallback another) and get Editor/Speaker to publish shown ones for a second. Bell file = leverage over Editor (kills his Broadcast); son = leverage vs Anselm, useful to Archbishop. Northmine useful to Treaty side (Ambassador). Main danger: Director's arrest -> seek protection (Captain/Ambassador/Archbishop). Consider Bury as hidden action instead only if needed; Rumour seems better. Watch for radio-seize rumour (nothing published)."
+}
