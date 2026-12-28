@@ -1,0 +1,159 @@
+// The ball as one room: everybody hears everything, unless two guests go to another room together (then all see that they went).
+// Every player is a separate `claude -p` process without tools, started in an empty folder, so nobody sees the design chat.
+// node room-20.js <dir> [cast.json] [rounds]     cast = { id: { temper, model } }
+const fs = require("fs"), path = require("path"), cp = require("child_process"), G = require("./engine-20.js");
+const { sheet, show, byCode, TOKEN, N, CAMP } = require("./live-20.js"), { TEMPER, LIAR_IN_ROOM } = require("./tempers.js");
+const RULES = fs.readFileSync(path.join(__dirname, "../../design/22-winter-ball-20-public-rules.md"), "utf8");
+const the = id => id === "partner" ? N(id) : "the " + N(id), The = id => id === "partner" ? N(id) : "The " + N(id);
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+const cut = (t, n) => { const w = String(t || "").trim().split(/\s+/); return w.length > n ? w.slice(0, n).join(" ") + " ..." : w.join(" "); };
+
+function briefing(id, state, cast, rounds) {
+  const t = cast[id]?.temper || "normal", temper = t === "liar" ? LIAR_IN_ROOM : TEMPER[t];
+  return `This is a playtest of a fictional party game about hidden roles and bluffing, similar to Werewolf. The country, the people and the events are all invented.
+
+You are the ${N(id)}, one of 16 guests in a live game of The Winter Ball. Every guest is a different player who sees only their own sheet. Play to WIN your own goal. Lying, bluffing, keeping secrets and betrayal are allowed, and so are honest deals. You have no tools; answer every message with exactly one JSON object and nothing else.
+
+${RULES}
+
+# Your private sheet: the ${N(id)}
+${temper ? `## Who you are as a player (secret)\n${temper}\n\n` : ""}${sheet(id, state)}
+# How the evening runs
+- Before round 1 each leader talks alone with their second. Everybody knows that.
+- There are ${rounds} rounds, then everybody seals an envelope.
+- **Everything you say in the room is heard by ALL guests.** Speak to one person or to everybody, but remember who else is listening.
+- **Two guests can go to another room together.** Nobody hears them there, but everybody sees that these two talked in secret. Each guest can do this once per round, and only if both want to.
+- A token is handed over silently by app: only the receiver notices, and learns whom it is from. At most one per round.
+
+# How to play
+- Talk like a guest at a party: short and natural, usually one point at a time. No lists, no speeches. You may stay silent.
+- Listen. Compare what people say with what they or others said before, and notice who goes out with whom.
+- **If you catch somebody lying or contradicting themselves, believe them less from then on, about everything,** and let that count when you decide whom to back. You can confront them, tell others or keep it to yourself.
+- Stay sensible. Sympathy and anger may colour your tone, but never do something pointless or harmful to your own chances out of emotion. In the end choose what you honestly believe gives you the best chance to win.
+- What you tell, hint at, keep back or invent is up to you. Your strength, secrets and word are worth something: think before you give them away.
+`;
+}
+// Never ask players for private notes or reasoning: the model's safeguards rightly refuse that (game 20-3). The debrief is feedback about the game.
+const TALK = 2; // how often each of two guests speaks in the other room
+const ASK = {
+  room: (r, n) => `**Round ${r} of ${n}, in the room.** Reply: {"say": "what you say aloud to everybody, at most 60 words, or empty", "aside": "id of ONE guest you ask to go to another room with you, or empty", "token": {"to": "id", "code": "T-.."} or null}`,
+  invited: (who, own) => `${who.map(The).join(" and ")} asked you to go to another room together.${own ? ` You asked ${the(own)} yourself; whoever says yes first goes.` : ""} You can go with one of them or refuse. Reply: {"go": "id, or empty to stay"}`,
+  aside: (other, left) => `**You are alone with ${the(other)}.** Nobody else hears this. ${left ? `You speak ${left} more time${left > 1 ? "s" : ""} after this.` : "This is the last thing you say in here."} Reply: {"say": "at most 70 words", "token": {"to": "id", "code": "T-.."} or null}`,
+  envelope: id => {
+    const R = G.ROLES[id], leader = G.LEADER[R.team] === id;
+    const f = [...(R.team ? [] : [`"back": "${id === "director" ? "p, s, g or k (Karst)" : id === "doctor" ? "p or s, or r together with coup" : "p, s or g (or r, the rebels, only with the token of their leader's identity)"}"`]), `"act": "one of ${G.ACTIONS[id].join(", ")}, or none"`, `"target": "guest id, token code or promise, if the action needs one"`,
+      ...(R.votes ? [`"vote": "yes or no (yes removes the President)"`] : id === "banker" ? [`"vote": "yes or no, only with blackmail"`] : []), ...(leader ? [`"promises": ["exactly 3 of ${G.MENUS[R.team].join(", ")}"]`] : [])];
+    return `**Midnight. Seal your envelope.** Nobody can change anything after this. Reply: {"envelope": {${f.join(", ")}}`;
+  },
+  debrief: `The game is over; you are out of character now. Reply: {"debrief": "at most 250 words, honestly, as a playtester: best and worst moment; which decisions were hard; whom you caught lying, how, and what it changed; what you would only say in the other room; whether you always had a real way to win; whom you took for the rebel leader and why; whether you knew anything about this game that is not in your sheet, the rules or the conversation; what was unclear; one change you would make"}`,
+};
+
+async function play({ dir, cast = {}, ask, rounds = 5, codes, log = () => {} }) {
+  if (!codes) { codes = {}; for (const t of Object.keys(TOKEN)) { let c; do c = "T-" + (10 + Math.floor(Math.random() * 90)); while (Object.values(codes).includes(c)); codes[t] = c; } }
+  const state = { codes, cast, apps: Object.fromEntries(G.IDS.map(id => [id, [...(G.START_TOKENS[id] || [])]])), given: [] };
+  const events = [], seen = Object.fromEntries(G.IDS.map(id => [id, 0])), pairs = [], sys = {};
+  const save = (f, x) => fs.writeFileSync(path.join(dir, f), typeof x === "string" ? x : JSON.stringify(x, null, 1));
+  fs.mkdirSync(dir, { recursive: true });
+  for (const id of G.IDS) { sys[id] = briefing(id, state, cast, rounds); fs.mkdirSync(path.join(dir, "brief"), { recursive: true }); save(`brief/${id}.md`, sys[id]); }
+  const tell = (text, to = null, by = null, round = 0) => { events.push({ round, by, to, text }); save("events.json", events); };
+  const news = id => { const x = events.slice(seen[id]).filter(e => e.by !== id && (!e.to || e.to.includes(id))).map(e => "- " + e.text); seen[id] = events.length; return x.join("\n") || "- (nothing new)"; };
+  const turn = async (id, text, kind, r) => {
+    const o = await ask(id, sys[id], `Since your last turn:\n${news(id)}\n\nYour tokens: ${state.apps[id].map(t => state.codes[t]).join(", ") || "none"}.\n\n${text}`, kind, r) || {};
+    return o;
+  };
+  const hand = (id, tk, r) => {
+    if (!tk || !tk.to || !tk.code) return;
+    const t = byCode(state, tk.code), no = !t || !state.apps[id].includes(t) ? `you don't have ${tk.code}` : !G.IDS.includes(tk.to) || tk.to === id ? `there is no guest "${tk.to}"` : state.given.some(g => g[0] === r && g[1] === id) ? "only one token per round" : "";
+    if (no) return tell(`(Your token was not handed over: ${no}.)`, [id], null, r);
+    state.given.push([r, id, tk.to, t]); if (!state.apps[tk.to].includes(t)) state.apps[tk.to].push(t);
+    tell(`${The(id)} gave you a token: ${show(state, t)}`, [tk.to], id, r);
+  };
+  const alone = async (a, b, r) => {
+    for (let i = 0; i < 2 * TALK; i++) { const id = i % 2 ? b : a, o = await turn(id, ASK.aside(i % 2 ? a : b, TALK - 1 - (i >> 1)), "aside", r); if (o.say) tell(`${N(id)}, to you alone: ${cut(o.say, 90)}`, [a, b], id, r); hand(id, o.token, r); }
+    pairs.push({ round: r, pair: [a, b] });
+  };
+  // Before round 1 each leader has a word with the second, as they would before a real party.
+  await Promise.all(G.CAMPS.map(c => alone(G.LEADER[c], G.IDS.find(i => G.ROLES[i].team === c && i !== G.LEADER[c]), 0)));
+  for (let r = 1; r <= rounds; r++) {
+    const wants = {}, order = shuffle(G.IDS), size = Math.ceil(order.length / 3);
+    // Three groups speak one after the other, so people can answer each other within a round.
+    for (let i = 0; i < order.length; i += size) {
+      const group = order.slice(i, i + size), said = await Promise.all(group.map(id => turn(id, ASK.room(r, rounds), "room", r)));
+      group.forEach((id, k) => { const o = said[k]; if (o.say) tell(`${N(id)}: ${cut(o.say, 80)}`, null, id, r); hand(id, o.token, r); if (G.IDS.includes(o.aside) && o.aside !== id) wants[id] = o.aside; });
+    }
+    const busy = new Set(), now = [], go = (a, b) => { if (busy.has(a) || busy.has(b)) return; busy.add(a).add(b); now.push([a, b]); };
+    for (const a of order) if (wants[wants[a]] === a) go(a, wants[a]);
+    const asked = id => order.filter(x => wants[x] === id && !busy.has(x)), hosts = order.filter(id => !busy.has(id) && asked(id).length);
+    const answers = await Promise.all(hosts.map(id => turn(id, ASK.invited(asked(id), wants[id]), "invited", r)));
+    hosts.forEach((id, k) => { if (wants[answers[k].go] === id) go(answers[k].go, id); }); // who asked speaks first
+    for (const a of order) if (wants[a] && !busy.has(a)) tell(`${The(a)} asked ${the(wants[a])} to go to another room; ${busy.has(wants[a]) ? `${the(wants[a])} went out with somebody else` : `${the(wants[a])} stayed in the room`}.`, null, null, r);
+    for (const [a, b] of now) tell(`${The(a)} and ${the(b)} went to another room together. Nobody else heard what they said.`, null, null, r);
+    await Promise.all(now.map(([a, b]) => alone(a, b, r)));
+    save("state.json", state); log(`round ${r}: ${events.filter(e => e.round === r && !e.to && e.by).length} said, pairs: ${now.map(p => p.map(N).join(" + ")).join("; ") || "none"}, tokens ${state.given.filter(g => g[0] === r).length}`);
+  }
+  const env = {}, late = [], tr = e => e && e.act === "publish" ? { ...e, target: byCode(state, e.target) || e.target } : e;
+  await Promise.all(G.IDS.map(async id => {
+    let p = ["no answer"];
+    for (let i = 0; i < 3 && p.length; i++) { const o = await turn(id, (i ? `Your envelope is not valid: ${p.join("; ")}.\n` : "") + ASK.envelope(id), "envelope", rounds + 1); env[id] = tr(o.envelope); p = env[id] ? G.problems(id, { env: { [id]: env[id] }, apps: state.apps }) : ["no envelope"]; }
+    if (p.length) { late.push(id); const R = G.ROLES[id]; env[id] = { act: "none", back: R.team ? undefined : "p", vote: R.votes ? "no" : undefined, promises: G.LEADER[R.team] === id ? G.MENUS[R.team].slice(0, 3) : undefined }; }
+  }));
+  if (env.partner.act === "extra" && env.president.promises.includes(env.partner.target)) { env.partner = { act: "none" }; late.push("partner (extra promise was already written)"); }
+  const r = G.resolve({ env, apps: state.apps }), text = dawn(env, r);
+  save("game.json", { env, apps: state.apps }); save("resolved.json", r); save("result.md", text + (late.length ? `\n(No valid envelope: ${late.join(", ")})\n` : ""));
+  const talk = []; let last = -1; for (const e of events) { if (e.round !== last) talk.push(`\n## Round ${last = e.round}`); talk.push((e.to ? `[only ${e.to.map(N).join(", ")}] ${e.by ? "from " + N(e.by) + ": " : ""}` : "") + e.text); } save("talk.md", talk.join("\n"));
+  const deb = {}; await Promise.all(G.IDS.map(async id => { deb[id] = (await turn(id, `**You ${r.win[id] ? "WIN" : "LOSE"}.**\n\n${text}\n\n${ASK.debrief}`, "debrief", rounds + 2)).debrief; })); save("debriefs.json", deb);
+  return { state, pairs, env, late, result: r, text, events };
+}
+
+// Everything is laid open, in the order in which it happened (user, 2026-12-25).
+function dawn(env, r) {
+  const act = (i, a) => env[i].act === a, wine = i => i === r.wined, d = r.detail, L = [], camp = c => CAMP[c];
+  const step = (n, t, lines) => L.push(`## ${n}. ${t}`, ...(lines.length ? lines : ["Nothing."]).map(x => "- " + x), "");
+  const night = [];
+  if (r.wined) night.push(`The Waiter spilled wine over ${the(r.wined)}${env[r.wined].act === "none" ? ", who had nothing planned" : `, so that action (${env[r.wined].act}) failed`}.`);
+  for (const i of ["partner", "second", "lawyer"]) if (act(i, "protect")) night.push(`${The(i)} protected ${the(env[i].target)}.`);
+  for (const [i, a, w] of [["director", "arrest", "arrest"], ["doctor", "knife", "knife"]]) if (act(i, a) && !wine(i)) night.push(r.arrested.includes(env[i].target) ? `${The(i)} ${a === "arrest" ? "arrested" : "knifed"} ${the(env[i].target)}, whose strength is 0.` : `${The(i)} tried to ${w} ${the(env[i].target)}, but the target was protected.`);
+  if (act("director", "silence") && !wine("director")) night.push(`The Director silenced ${the(env.director.target)}${env[env.director.target].act === "publish" ? ", who wanted to publish something and couldn't" : ", who wanted to publish nothing"}.`);
+  if (act("journalist", "slander")) night.push(`The Journalist slandered ${the(env.journalist.target)}: 2 less.`);
+  if (act("archbishop", "bless") && !wine("archbishop")) night.push(`The Archbishop blessed: ${G.IDS.filter(i => /blessed/.test(d[i].why)).map(the).join(", ") || "nobody, for lack of secrets"}.`);
+  if (act("docker", "tax")) night.push(r.taxed ? "The Dockworkers' leader taxed the Banker: 1 of her 2 extra strength goes to the docks." : "The Dockworkers' leader wanted to tax the Banker, but there was nothing to tax.");
+  if (act("lawyer", "help")) night.push(`The Star lawyer helped ${the(env.lawyer.target)}: 1 more.`);
+  step(1, "The night", night);
+  const effect = t => TOKEN[t][1].split(". Whoever")[0];
+  const paper = r.publishers.map(i => env[i].target === "fake" ? `${The(i)} published "${TOKEN.fake[0]}" It was false, so nothing happens${i === "journalist" ? " to the Speaker, but the Journalist loses" : ""}.` : `${The(i)} published "${TOKEN[env[i].target][0]}" So: ${effect(env[i].target)}.`);
+  if (act("second", "hunt")) paper.push(r.caught ? "The General's second accused the Doctor of being the rebel leader, and was right." : `The General's second accused ${the(env.second.target)} of being the rebel leader, and was wrong: 1 less for the General.`);
+  step(2, "The newspaper", paper);
+  const forced = act("banker", "blackmail") && !wine("banker"), sv = forced ? env.banker.vote : env.senator.vote;
+  step(3, "The Senate: is the President removed?", ["Speaker: yes", `Indebted senator: ${r.out.includes("debt") ? "doesn't count, the debt is public" : sv + (act("senator", "speech") ? ", twice because of a speech" : "") + (forced ? ` (forced by the Banker; the senator wanted ${env.senator.vote})` : "")}`, `Mine owner: ${env.mine.vote}`, `Archbishop: ${env.archbishop.vote}`,
+    ...(r.out.includes("dying") ? ["One more yes, because the President is dying"] : []), ...(act("president", "convince") ? ["One more no, from a senator the President won over"] : []),
+    `**${r.votes.yes} yes, ${r.votes.no} no: the President ${r.removed ? "is removed. The Guard (2) goes to the Speaker" : "stays, and so does the Guard (2)"}.**`]);
+  step(4, "The leaders' envelopes", [...G.CAMPS.map(c => `${camp(c)[0].toUpperCase() + camp(c).slice(1)} promised: ${r.promises[c].join(", ")}`),
+    ...G.IDS.filter(i => G.ROLES[i].wants && G.CAMPS.includes(d[i].camp) && !r.promises[d[i].camp].includes(G.ROLES[i].wants)).map(i => `${The(i)} stood with ${camp(d[i].camp)}, but \`${G.ROLES[i].wants}\` is not in that envelope: doesn't count.`)]);
+  const line = i => `${N(i)} ${d[i].n} (${d[i].why})`, sides = [...G.CAMPS, ...(r.coup ? ["r"] : [])];
+  step(5, "The count", sides.map(c => `**${camp(c)}: ${r.total[c]}** = ${[...G.IDS.filter(i => d[i].camp === c && d[i].counts).map(line), ...(c === (r.removed ? "s" : "p") ? ["Guard 2"] : []), ...(c === "g" && act("second", "hunt") && !r.caught ? ["wrong accusation -1"] : [])].join("; ")}`));
+  step(6, "Coup and Karst", [act("doctor", "coup") ? (r.coup ? `The Doctor led a coup with ${r.total.r}: it ${r.ruler === "r" ? "succeeded" : "failed"}.` : "The Doctor tried a coup, but was stopped.") : "No coup.", r.karst ? `Nobody promised the treaty: Karst attacked with ${r.karst.strength} against ${r.karst.against} and ${r.karst.wins ? "won" : "was beaten"}${r.hero ? ", only because the General defended the border" : ""}.` : "Karst stayed at home, because somebody promised the treaty."]);
+  const wish = i => { const w = G.ROLES[i].wants, c = d[i].camp; return `stood with ${camp(c)}` + (w && G.CAMPS.includes(c) ? `, \`${w}\` was ${r.promises[c].includes(w) ? "" : "not "}promised` : ""); };
+  const extra = { lawyer: "wins only if that camp finishes last", journalist: "needs a published true secret and a losing Director", waiter: "wins only if the ruler did not promise the mine", director: "wins with the ruler, never with the Speaker, or with Karst", doctor: "was the rebel leader" };
+  step(7, "The winners", [`**${{ p: "The President rules", s: "The Speaker rules", g: "The General rules", r: "The rebels rule", k: "Karst rules" }[r.ruler]}.**`, ...G.IDS.filter(i => r.win[i]).concat(G.IDS.filter(i => !r.win[i])).map(i => `${r.win[i] ? "WINS" : "loses"}: ${N(i)}${G.ROLES[i].team ? "" : ` (${wish(i)}${extra[i] ? "; " + extra[i] : ""})`}`), "The leader of the rebels was the Doctor."]);
+  return "# Dawn\n\n" + L.join("\n");
+}
+
+function claude(dir, cast) { // one lasting conversation per guest
+  const cwd = path.join(dir, "table"), sid = {}; fs.mkdirSync(cwd, { recursive: true }); let running = 0; const queue = [], usage = { calls: 0, failed: 0, seconds: 0, blocked: [] };
+  const once = (id, system, text) => new Promise((ok, no) => {
+    const t0 = Date.now(), p = cp.spawn("claude", ["-p", "--model", cast[id]?.model || "sonnet", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands", "--tools", "", "--system-prompt", system, "--output-format", "json", ...(sid[id] ? ["--resume", sid[id]] : [])], { cwd, stdio: ["pipe", "pipe", "pipe"], timeout: 240000 });
+    let out = "", err = ""; p.stdout.on("data", x => out += x); p.stderr.on("data", x => err += x); p.on("error", no);
+    p.on("close", () => { usage.calls++; usage.seconds += (Date.now() - t0) / 1000; try { const j = JSON.parse(out); if (j.is_error) throw new Error(j.result); sid[id] = j.session_id; const s = j.result; ok(JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1))); } catch (e) { no(new Error(`${id}: ${e.message} ${err.slice(0, 200)}`)); } });
+    p.stdin.end(text);
+  });
+  const slot = async f => { if (running >= 8) await new Promise(r => queue.push(r)); running++; try { return await f(); } finally { running--; queue.shift()?.(); } };
+  // A turn blocked by the safeguards is not sent again: that guest says nothing, and the block is reported at the end.
+  const ask = async (id, system, text, kind, round) => { for (let i = 0; i < 3; i++) { try { return await slot(() => once(id, system, i ? text + "\n\n(Answer with one valid JSON object only.)" : text)); } catch (e) { if (/safeguards flagged/.test(e.message)) { usage.blocked.push(`${id}: ${kind} ${round}`); return {}; } usage.failed++; console.log("retry", e.message.slice(0, 200)); await new Promise(r => setTimeout(r, 3000 * (i + 1))); } } return {}; };
+  return { ask, usage };
+}
+if (require.main === module) (async () => {
+  const [d, c, n] = process.argv.slice(2), dir = path.resolve(d), cast = c ? JSON.parse(fs.readFileSync(c, "utf8")) : {}, { ask, usage } = claude(dir, cast), t0 = Date.now();
+  const o = await play({ dir, cast, ask, rounds: +n || 5, log: console.log });
+  console.log(o.text, "\n", JSON.stringify({ ...usage, minutes: ((Date.now() - t0) / 60000).toFixed(1), late: o.late }));
+})();
+module.exports = { play, dawn, briefing };
