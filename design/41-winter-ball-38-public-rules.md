@@ -92,6 +92,7 @@ Some guests here hide something. Whoever is able to publish (see below) can accu
 ## The uprising
 If the three camps wear each other down, the rebels have an easy game. Their leader can call an uprising at midnight.
 - **It succeeds if the first and the third camp end at most 2 apart, counted without the revenge.** With weapons from the right guest it is 3.
+  Example: the camps end 11, 10 and 9, but one leader lost 2 to revenge; without it they are 12, 11 and 9, so 3 apart. So nobody can bring the camps closer by backing a leader on purpose without his promise.
 - Whoever has chosen the rebels helps an uprising by making the camps more equal: give strength to the camp that looks weakest.
 - **Then the rebels rule. All three leaders and their teams lose. Everybody without a team wins.**
 - Without an uprising, or if it fails, whoever chose the rebels is simply without a team.
