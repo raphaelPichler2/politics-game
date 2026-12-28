@@ -2,6 +2,7 @@
 // New since 37 (draft, 2026-12-28): the rules of the variant rebels3 are the basis, and two guests more: the Weapons trader (`arms`) and the Singer (`opera`).
 // Twelve guests want a promise and there are ten seats, so at least two are without a team.
 // Round 2 of the draft (user, 2026-12-28): the trader can play a double game (two teams, 0 for both, wins with either) or give his strength away (+3, he counts 0);
+// the Journalist's abilities all need a real secret out tonight and no Director in her team (scoop +2, publish +1, double only then);
 // the Singer has strength 0, a song for four guests, and an invented scandal about the President's partner that takes the publisher's strength.
 // New since 35: a broken promise costs the leader 2, and a guest who isn't where a leader wrote their promise counts 1 less (not for the treaty).
 // New since 34: the General's second and the Archbishop can silence, the Archbishop can't publish; the sermon gives 2 to any guest; everybody without a leader's team can choose the rebels (r; n is only kept as another word for it).
@@ -130,10 +131,11 @@ function resolve(game) {
   };
   const goesTo = id => counts(id) ? back(id) : alone(env[id]) ? env[id].gift : null; // left out: wasted
   const apart = (id, other) => !(counts(other) && back(other) === goesTo(id));
-  const adds = id => does(id, "plus1") ? 1 : does(id, "plus2") ? 2 : does(id, "plus3") ? 3 : does(id, "scoop") && out.length > 0 && apart(id, "director") ? N.scoop : 0;
+  const scoopOn = out.some(s => !SECRETS[s].fake) && apart("journalist", "director"); // the Journalist's condition: a real secret came out, and the Director is not in her team
+  const adds = id => does(id, "plus1") ? 1 : does(id, "plus2") ? 2 : does(id, "plus3") ? 3 : does(id, "scoop") && scoopOn ? N.scoop : 0;
   // strength
   const attack = !CAMPS.some(c => promises[c].includes("treaty"));
-  const blessed = does("archbishop", "bless") ? Object.values(SECRETS).map(x => x.about) : [];
+  const blessed = does("archbishop", "bless") ? Object.values(SECRETS).filter(x => !x.fake).map(x => x.about) : [];
   const taxed = does("docker", "tax") && does("banker", "plus3");
   const heard = env.archbishop.target, sermonFor = does("archbishop", "sermon") && !(heard === "archbishop" && does("docker", "strike")) && !(counts("banker") && counts(heard) && back("banker") === back(heard)) ? heard : null;
   const why = {}; // the same steps in words, for the dawn
@@ -151,6 +153,7 @@ function resolve(game) {
     if (does("lawyer", "help") && env.lawyer.target === id) { n += 1; w.push("+1 from the Star lawyer"); }
     if (does("trader", "deliver") && env.trader.target === id) { n += N.deliver; w.push(`+${N.deliver} weapons from the Weapons trader`); }
     if (does("singer", "song") && SONG.includes(id)) { n += 1; w.push("+1 for the Singer's song"); }
+    if (id === "journalist" && does(id, "publish") && !silenced.includes(id) && scoopOn) { n += 1; w.push("+1 for her story"); }
     if (id === "trader" && (does("trader", "deliver") || also())) { n = 0; w.push(also() ? "0, playing a double game" : "0, gave his weapons away"); }
     if (sermonFor === id) { n += N.special; w.push(`+${N.special} from the Archbishop's sermon`); }
     if (blessed.includes(id)) { n += N.bless; w.push(`+${N.bless} blessed`); }
@@ -161,7 +164,7 @@ function resolve(game) {
     if (raw) return n;
     if (fakeBy.includes(id) && n > 0) { w.push(`0, the scandal was invented: ${n} goes to the Singer`); n = 0; }
     if (id === "singer") for (const p of fakeBy) { const x = Math.max(0, strength(p, true)); if (x) { n += x; w.push(`+${x} taken from the ${ROLES[p].name}, who published her invented scandal`); } }
-    if (n > 0 && IDS.some(i => does(i, "double") && env[i].target === id)) { n *= 2; w.push("doubled"); } // last of all, and only once
+    if (n > 0 && IDS.some(i => does(i, "double") && env[i].target === id && (i !== "journalist" || scoopOn))) { n *= 2; w.push("doubled"); } // last of all, and only once
     return n;
   };
   const total = { p: 0, s: 0, g: 0 }, parts = { p: [], s: [], g: [] };
@@ -196,6 +199,6 @@ function resolve(game) {
     if (exposed) win.doctor = false;
     if (also() && served(also(), "arms") && also() === ruler) win.trader = true; // the double game wins with either camp
   }
-  return { ruler, apart: distance, also: also(), fakeBy, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, uprising, karst, win, detail, wined, voided, fourth: fourth || null, taxed, left, close, gifts, betrayed, noShow, sermonFor };
+  return { ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, uprising, karst, win, detail, wined, voided, fourth: fourth || null, taxed, left, close, gifts, betrayed, noShow, sermonFor };
 }
 module.exports = { SONG, ROLES, IDS, CAMPS, LEADER, ACTIONS, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, truth, problems, validate, resolve };
