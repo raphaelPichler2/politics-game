@@ -148,10 +148,12 @@ function dawn(env, r) {
   return "# Dawn\n\n" + L.join("\n");
 }
 
+// On Windows `claude` is a .cmd starter that spawn() can't run, so use the exe behind it.
+const CLAUDE_BIN = process.env.CLAUDE_BIN || (() => { const x = process.platform === "win32" && path.join(process.env.APPDATA || "", "npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe"); return x && fs.existsSync(x) ? x : "claude"; })();
 function claude(dir, cast) { // one lasting conversation per guest
   const cwd = path.join(dir, "table"), sid = {}; fs.mkdirSync(cwd, { recursive: true }); let running = 0; const queue = [], usage = { calls: 0, failed: 0, seconds: 0, blocked: [] };
   const once = (id, system, text) => new Promise((ok, no) => {
-    const t0 = Date.now(), p = cp.spawn("claude", ["-p", "--model", cast[id]?.model || "sonnet", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands", "--tools", "", "--system-prompt", system, "--output-format", "json", ...(sid[id] ? ["--resume", sid[id]] : [])], { cwd, stdio: ["pipe", "pipe", "pipe"], timeout: 240000 });
+    const t0 = Date.now(), p = cp.spawn(CLAUDE_BIN, ["-p", "--model", cast[id]?.model || "sonnet", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands", "--tools", "", "--system-prompt", system, "--output-format", "json", ...(sid[id] ? ["--resume", sid[id]] : [])], { cwd, stdio: ["pipe", "pipe", "pipe"], timeout: 240000 });
     let out = "", err = ""; p.stdout.on("data", x => out += x); p.stderr.on("data", x => err += x); p.on("error", no);
     p.on("close", () => { usage.calls++; usage.seconds += (Date.now() - t0) / 1000; try { const j = JSON.parse(out); if (j.is_error) throw new Error(j.result); sid[id] = j.session_id; const s = j.result; ok(JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1))); } catch (e) { no(new Error(`${id}: ${e.message} ${err.slice(0, 200)}`)); } });
     p.stdin.end(text);
