@@ -44,7 +44,7 @@ const SECRETS = { // what is true tonight, and who else knows it from the start
   payroll: { about: "director", charge: "treason", knows: ["waiter"] }, identity: { about: "doctor", charge: "rebel", knows: [] },
 };
 const truth = e => Object.keys(SECRETS).find(s => SECRETS[s].about === e.target && SECRETS[s].charge === e.charge);
-const NUM = { rebelGift: 0, revenge: 2, noShow: 1, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, arm: 1, helper: 1, illness: 2, close: 1, rise: 2, special: 2, scoop: 2, guard: 3, speech: 3, pre: 0 }; // pre: distances are counted before revenge, and a guest without a team who didn't turn up has their distance shrunk by noShow
+const NUM = { rebelGift: 0, revenge: 2, noShow: 1, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, arm: 1, helper: 1, illness: 2, close: 1, rise: 2, special: 2, scoop: 2, guard: 3, speech: 3, pre: 0, mineSelf: 0 }; // mineSelf: the Mine owner choosing r widens only her own distance, and her weapons always widen the uprising's. pre: distances are counted before revenge, and a guest without a team who didn't turn up has their distance shrunk by noShow
 
 const alone = e => e.back === "n" || e.back === "r";
 // What is wrong with one character's envelope ([] = fine).
@@ -161,7 +161,7 @@ function resolve(game) {
   const by = () => [...CAMPS].sort((a, b) => total[b] - total[a]);
   const detail = Object.fromEntries(IDS.map(id => [id, { camp: back(id), counts: counts(id), n: strength(id), why: why[id].join(", ") }]));
   // ruler and Karst
-  const rank = by(), top = total[rank[0]], base = N.pre && N.revenge ? resolve({ ...game, num: { ...game.num, revenge: 0, pre: 0 } }).total : total, sorted = CAMPS.map(c => base[c]).sort((a, b) => b - a), distance = sorted[0] - sorted[2], helpers = back("mine") === "r" ? ["mine"] : [], limit = N.rise + N.helper * helpers.length + (does("mine", "arm") && !helpers.includes("mine") ? N.arm : 0);
+  const rank = by(), top = total[rank[0]], base = N.pre && N.revenge ? resolve({ ...game, num: { ...game.num, revenge: 0, pre: 0 } }).total : total, sorted = CAMPS.map(c => base[c]).sort((a, b) => b - a), distance = sorted[0] - sorted[2], helpers = back("mine") === "r" && !N.mineSelf ? ["mine"] : [], limit = N.rise + N.helper * helpers.length + (does("mine", "arm") && !helpers.includes("mine") ? N.arm : 0);
   const uprising = rising ? { limit, distance, helpers, wins: distance <= limit } : null;
   let ruler = uprising?.wins ? "r" : rank[0], karst = null;
   if (attack) {
@@ -176,7 +176,7 @@ function resolve(game) {
   else {
     for (const id of IDS) if (ROLES[id].team) win[id] = ROLES[id].team === ruler;
     if (exposed) win.second = true;
-    for (const id of IDS) if (ROLES[id].wants) win[id] = counts(id) ? back(id) === ruler && CAMPS.includes(ruler) : (N.pre ? distance <= N.close - N.noShow * (noShow[id]?.length || 0) : close) || ruler === "r";
+    for (const id of IDS) if (ROLES[id].wants) win[id] = counts(id) ? back(id) === ruler && CAMPS.includes(ruler) : (N.pre ? distance <= N.close + (N.mineSelf && id === "mine" && back(id) === "r" ? N.helper : 0) - N.noShow * (noShow[id]?.length || 0) : close) || ruler === "r";
     if (exposed) win.doctor = false;
   }
   return { ruler, apart: distance, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, uprising, karst, win, detail, wined, voided, fourth: fourth || null, taxed, left, close, gifts, betrayed, noShow, sermonFor };
