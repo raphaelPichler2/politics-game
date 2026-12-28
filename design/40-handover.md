@@ -1,0 +1,34 @@
+# Handover, 2026-12-28
+
+Start here on a new computer. Details of every test and its verdict: `design/16-iteration-log.md` (newest at the bottom).
+
+## Where we are
+- **The game:** The Winter Ball, 16 characters, played once per person. Current rules: `design/39-winter-ball-37-public-rules.md` (version 37). Code: `prototype/winterball/{engine,sheets,room,sim}-37.js`. Older versions are kept with their numbers.
+- **Decided by the user:** 8 rounds. A leader loses 2 for every guest who backs them without finding their promise. Distances: 1 without an uprising, 2 with one, 3 with the Mine owner's help. The Speaker keeps publishing, the tax stays 3, no absolution for the Archbishop, no public refusals to avoid the revenge.
+- **Probable, not final:** three guests who can silence (General, second, Archbishop). It is set in `variants.js`; the plain engine and rules of version 37 still let the Director silence as well.
+- **Best variant so far:** `closehard` (a guest who doesn't turn up pays 2, not 1). Three games only.
+
+## Open question to the user (asked, not answered)
+1. Make "guest pays 2" the basis, with an example in the rules, because several players misread it?
+2. Drop "every rebel gives 2"? In 3 games it made the last camp first, or helped the camp that led already.
+3. Test **rebels as a force of their own**: they give no camp any points; the uprising succeeds if their added strength is greater than the lead of the first camp over the second by at least 2 (5 of 9 games, an upper limit; by 3: 3 of 9). Without a team you would then win only through an uprising. Numbers: `what-if-rebel-camp.js`.
+
+Reason: in passes 3 to 5 the uprising was called 4 times and never succeeded, and rebels call it a last resort because nobody can estimate the camps. User's concern: being strong must never be a disadvantage, and gifts must not decide who rules.
+
+Other ideas without an answer: a clue for the General ("this person knows somebody's secret"), a clue about the camps' strength for rebels, at most 2 lost by revenge per leader, a second rebel needed for an uprising, more characters for 17 to 20 people, names revealed last.
+
+## How to go on
+```
+cd prototype/winterball
+node --test engine-37.test.js room-37.test.js variants.test.js   # must be green
+node sim-37.js 20000                                             # random envelopes
+node compare.js games                                            # compares all playtest/vary-* games
+caffeinate -i tools/loop.sh 6 8 closehard                        # new test games in passes 6 to 8
+```
+- The loop needs `claude` logged in (`claude auth login`). A game takes about 420 calls and 8 to 20 minutes; the usage limit comes after about five or six games and the loop then waits by itself.
+- `tools/kern.js` builds the page `drafts/winter-ball-18-core.html` ("Winter Ball Kern", https://claude.ai/artifact/3hjMtycEkb1BSSstYDQPaY). **The page is out of date (version 31, game 59)**, and the script still has version 31 built in.
+
+## How the user wants to work
+- Step by step; think along and propose, but make no decisions for them. Short answers in simple German, tables welcome.
+- Call characters by role, never by name.
+- Judge test games first by how the players felt and what they criticised, then by how many decisions would have changed the game, then by which roles win too often or too rarely. Perfect balance matters less, as long as everybody felt they could really have won.
