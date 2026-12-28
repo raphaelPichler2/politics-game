@@ -1,0 +1,1 @@
+Note (2026-12-28): played with a bug in the variant: the Doctor's sheet still said the uprising succeeds at 2 apart (3 with the Mine owner), while the rules said 3 (4). The Doctor chose the knife partly because of it. Fixed in variants.js afterwards.
