@@ -17,6 +17,7 @@ function game({ clash = .15, stray = .1, coup = .4, help = .3, cover = .3 }) {
     if (e.act === "publish") { const t = Object.values(G.SECRETS).filter(s => side(s.about) !== c && s.about !== i), s = R() < .7 && t.length ? pick(t) : { about: pick(G.IDS), charge: pick(G.CHARGES) }; e.target = s.about; e.charge = s.charge; }
     if (G.ROLES[i].votes || i === "banker") e.vote = c === "p" ? "no" : c === "s" ? "yes" : pick(["yes", "no"]);
   }
+  if (env.trader.act === "twoface") { const c = env.trader.back; if (!"psg".includes(c)) env.trader.act = "plus1"; else { const o = "psg".split("").filter(x => x !== c), w = o.filter(x => wrote[x].includes("arms")); env.trader.also = pick(w.length && R() < .8 ? w : o); } }
   env.president.promises = wrote.p.slice(0, 3); env.speaker.promises = wrote.s; env.general.promises = wrote.g; return { env };
 }
 function run(o, label) {
