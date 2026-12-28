@@ -52,7 +52,7 @@ const SECRETS = { // what is true tonight, and who else knows it from the start
 };
 const truth = e => Object.keys(SECRETS).find(s => SECRETS[s].about === e.target && SECRETS[s].charge === e.charge);
 const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer's song: each counts 1 more if she sings
-const NUM = { rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, arm: 1, helper: 1, illness: 2, close: 2, rise: 3, special: 2, scoop: 2, guard: 3, speech: 3, pre: 1, mineSelf: 1, deliver: 3 }; // mineSelf: the Mine owner choosing r widens only her own distance, and her weapons always widen the uprising's. pre: distances are counted before revenge, and a guest without a team who didn't turn up has their distance shrunk by noShow
+const NUM = { rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, arm: 1, helper: 1, illness: 2, close: 2, rise: 2, special: 2, scoop: 2, guard: 3, speech: 3, pre: 1, mineSelf: 1, deliver: 3 }; // mineSelf: the Mine owner choosing r widens only her own distance, and her weapons always widen the uprising's. pre: distances are counted before revenge, and a guest without a team who didn't turn up has their distance shrunk by noShow
 
 const alone = e => e.back === "n" || e.back === "r";
 // What is wrong with one character's envelope ([] = fine).
