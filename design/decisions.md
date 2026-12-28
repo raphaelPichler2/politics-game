@@ -56,3 +56,4 @@ Record a decision here when it's actually made, with the date and a one-line rea
 | 2026-12-28 | **Journalist:** all three abilities need her condition (a *real* secret out tonight, no Director in her team): scoop +2, publish +1, and doubling works only then (option A). An invented scandal is no real secret | User |
 | 2026-12-28 | **New characters must not shift the balance** strongly towards a camp or favour particular characters, since they may or may not be in the game | User (requirement to check) |
 | 2026-12-29 | **Uprising:** succeeds at most 2 apart by default (counted without revenge), 3 with the Mine owner's weapons (was 3 / 4) | User |
+| 2026-12-29 | **Ambassador exemption removed:** like everybody else she counts 2 less per leader who wrote `treaty` but whom she does not back (from version 38) | User |

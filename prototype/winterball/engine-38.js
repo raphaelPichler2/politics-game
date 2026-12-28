@@ -115,8 +115,8 @@ function resolve(game) {
   const served = (c, w) => CAMPS.includes(c) && promises[c].includes(w);
   // left out by the leader they backed; whoever got the hospital was written into the envelope, even if it isn't what the doctor needs
   const betrayed = Object.fromEntries(CAMPS.map(c => [c, IDS.filter(i => ROLES[i].wants && (back(i) === c || (i === "trader" && also() === c)) && !served(c, ROLES[i].wants) && !(i === "doctor" && served(c, "hospital")))]));
-  // which other leaders wrote a promise for this guest; the treaty is needed against Karst, so it costs the Ambassador nothing
-  const noShow = Object.fromEntries(IDS.filter(i => ROLES[i].wants).map(i => [i, i === "ambassador" ? [] : CAMPS.filter(c => c !== back(i) && !(i === "trader" && c === also()) && (served(c, ROLES[i].wants) || (i === "doctor" && served(c, "hospital"))))]));
+  // which other leaders wrote a promise for this guest (the Ambassador too, since 2026-12-29)
+  const noShow = Object.fromEntries(IDS.filter(i => ROLES[i].wants).map(i => [i, CAMPS.filter(c => c !== back(i) && !(i === "trader" && c === also()) && (served(c, ROLES[i].wants) || (i === "doctor" && served(c, "hospital"))))]));
   // senate
   const votes = { yes: 1 + (isOut("dying") ? N.illness : 0), no: does("president", "convince") ? 1 : 0 };
   for (const id of ["mine", "archbishop"]) votes[env[id].vote]++;
