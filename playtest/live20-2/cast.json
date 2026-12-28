@@ -1,0 +1,66 @@
+{
+ "partner": {
+  "temper": "liar",
+  "model": "sonnet"
+ },
+ "mine": {
+  "temper": "liar",
+  "model": "sonnet"
+ },
+ "ambassador": {
+  "temper": "analyst",
+  "model": "opus"
+ },
+ "general": {
+  "temper": "analyst",
+  "model": "opus"
+ },
+ "director": {
+  "temper": "shy",
+  "model": "sonnet"
+ },
+ "second": {
+  "temper": "shy",
+  "model": "sonnet"
+ },
+ "docker": {
+  "temper": "simple",
+  "model": "haiku"
+ },
+ "waiter": {
+  "temper": "charmer",
+  "model": "sonnet"
+ },
+ "doctor": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "lawyer": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "archbishop": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "journalist": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "president": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "speaker": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "banker": {
+  "temper": "normal",
+  "model": "sonnet"
+ },
+ "senator": {
+  "temper": "normal",
+  "model": "sonnet"
+ }
+}

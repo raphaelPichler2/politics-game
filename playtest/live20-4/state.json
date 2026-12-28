@@ -1,0 +1,159 @@
+{
+ "codes": {
+  "massacre": "T-45",
+  "dying": "T-52",
+  "debt": "T-61",
+  "payroll": "T-81",
+  "identity": "T-69",
+  "fake": "T-93"
+ },
+ "cast": {
+  "president": {
+   "temper": "charmer",
+   "model": "sonnet"
+  },
+  "partner": {
+   "temper": "shy",
+   "model": "sonnet"
+  },
+  "speaker": {
+   "temper": "normal",
+   "model": "haiku"
+  },
+  "docker": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "general": {
+   "temper": "liar",
+   "model": "sonnet"
+  },
+  "second": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "ambassador": {
+   "temper": "simple",
+   "model": "opus"
+  },
+  "archbishop": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "banker": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "lawyer": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "doctor": {
+   "temper": "shy",
+   "model": "sonnet"
+  },
+  "senator": {
+   "temper": "normal",
+   "model": "haiku"
+  },
+  "mine": {
+   "temper": "analyst",
+   "model": "opus"
+  },
+  "journalist": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "director": {
+   "temper": "analyst",
+   "model": "sonnet"
+  },
+  "waiter": {
+   "temper": "liar",
+   "model": "sonnet"
+  }
+ },
+ "apps": {
+  "president": [
+   "dying",
+   "fake",
+   "massacre"
+  ],
+  "partner": [],
+  "speaker": [
+   "massacre"
+  ],
+  "docker": [],
+  "general": [
+   "massacre",
+   "payroll"
+  ],
+  "second": [],
+  "ambassador": [
+   "payroll"
+  ],
+  "archbishop": [
+   "dying"
+  ],
+  "banker": [
+   "debt"
+  ],
+  "lawyer": [],
+  "doctor": [
+   "identity"
+  ],
+  "senator": [
+   "debt"
+  ],
+  "mine": [],
+  "journalist": [
+   "massacre"
+  ],
+  "director": [
+   "payroll",
+   "fake"
+  ],
+  "waiter": [
+   "massacre",
+   "fake"
+  ]
+ },
+ "given": [
+  [
+   1,
+   "director",
+   "waiter",
+   "fake"
+  ],
+  [
+   3,
+   "waiter",
+   "president",
+   "fake"
+  ],
+  [
+   5,
+   "waiter",
+   "president",
+   "massacre"
+  ],
+  [
+   5,
+   "ambassador",
+   "general",
+   "payroll"
+  ],
+  [
+   5,
+   "president",
+   "journalist",
+   "massacre"
+  ],
+  [
+   5,
+   "journalist",
+   "speaker",
+   "massacre"
+  ]
+ ]
+}

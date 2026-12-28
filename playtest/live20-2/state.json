@@ -1,0 +1,153 @@
+{
+  "round": 5,
+  "codes": {
+    "massacre": "T-63",
+    "dying": "T-46",
+    "debt": "T-68",
+    "payroll": "T-32",
+    "identity": "T-21",
+    "fake": "T-72"
+  },
+  "cast": {
+    "partner": {
+      "temper": "liar",
+      "model": "sonnet"
+    },
+    "mine": {
+      "temper": "liar",
+      "model": "sonnet"
+    },
+    "ambassador": {
+      "temper": "analyst",
+      "model": "opus"
+    },
+    "general": {
+      "temper": "analyst",
+      "model": "opus"
+    },
+    "director": {
+      "temper": "shy",
+      "model": "sonnet"
+    },
+    "second": {
+      "temper": "shy",
+      "model": "sonnet"
+    },
+    "docker": {
+      "temper": "simple",
+      "model": "haiku"
+    },
+    "waiter": {
+      "temper": "charmer",
+      "model": "sonnet"
+    },
+    "doctor": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "lawyer": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "archbishop": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "journalist": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "president": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "speaker": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "banker": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "senator": {
+      "temper": "normal",
+      "model": "sonnet"
+    }
+  },
+  "apps": {
+    "president": [
+      "dying"
+    ],
+    "partner": [],
+    "speaker": [
+      "dying",
+      "fake"
+    ],
+    "docker": [],
+    "general": [
+      "massacre",
+      "fake"
+    ],
+    "second": [],
+    "ambassador": [
+      "payroll"
+    ],
+    "archbishop": [
+      "dying"
+    ],
+    "banker": [
+      "debt"
+    ],
+    "lawyer": [],
+    "doctor": [
+      "identity"
+    ],
+    "senator": [
+      "debt"
+    ],
+    "mine": [],
+    "journalist": [
+      "fake",
+      "payroll"
+    ],
+    "director": [
+      "payroll",
+      "fake"
+    ],
+    "waiter": [
+      "massacre"
+    ]
+  },
+  "given": [
+    [
+      2,
+      "director",
+      "general",
+      "fake"
+    ],
+    [
+      3,
+      "general",
+      "journalist",
+      "fake"
+    ],
+    [
+      4,
+      "ambassador",
+      "journalist",
+      "payroll"
+    ],
+    [
+      4,
+      "archbishop",
+      "speaker",
+      "dying"
+    ],
+    [
+      4,
+      "journalist",
+      "speaker",
+      "fake"
+    ]
+  ]
+}

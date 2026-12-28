@@ -1,0 +1,14 @@
+# Inbox after round 2 (General)
+
+- **Speaker to everybody:** Friends: with me the General and the President lose their grip. Free elections are in my envelope. Two places remain; they go to those who pledge a Yes on removal or real strength, and prove it first. Treaty will not be forgotten: I want no Karst march. Lawyer, Doctor, Mine owner, Archbishop, Journalist: bring me your numbers and your tokens.
+- **Dockworkers' leader to you:** General, you say you have three promises for those who commit first. Dockers want better wages, and your camp doesn't name that. What can you give us in writing? Then I'll talk about my 2.
+- **General's second to you:** Known to me: Ambassador strength 3, can add 1. Banker 2, can blackmail the senator or add 2. You can hold off Karst. No tokens, no rebel name yet, no Hollow Ford whispers so far; I'll report at once. Don't accuse on a hunch. Commit treaty to the Ambassador and debts to the Banker early: that is 4+2+3+2 before anyone else.
+- **Banker to you:** General, I am listening: strength 2, with means to add more tonight. I commit where debts is surely written and the camp surely wins. So show me you can win: who has committed to you, and which two other promises go in your envelope?
+- **Star lawyer to you:** I commit early, General: write courts and I am a solid, real addition plus a night action that can strengthen your side. Independent courts also reassure waverers. Is courts one of your three? Say yes and I tell you who I hear things from.
+- **Mine owner to you:** I commit first, to you. I bring 4 tonight, as much as you, and I am refusing both politicians. Write 'mine' and I am yours. I also have a lead on the rebel leader, which I will share once I have your word.
+- **Journalist to you:** General: Strength 1, and I can publish secrets (or slander a rival: -2). That could sink an opposing camp. Is the Director with you? If he isn't, I'm open. If you hold a token you want printed, give me a copy.
+- **Director to you:** Fair trade. I want the Speaker beaten, and I lean to you. Here is a paper about her. I cannot be seen with it: hand it to the Journalist as your own find, she offers to publish anonymously. It guts the Speaker's strength. My silence or arrest is available at midnight. Journalist: weak herself, can slander and publish. Rebel leader: still hunting. Do you write the treaty?
+- **Director gave you a token:** **T-72**: "The Mine owner pays the Speaker for her decisions." If published: the Speaker's strength is 0.
+- **Waiter to you:** General, I hear you're handing out promises to those who commit first. I commit my glass and my silence: keep the mine out of your envelope. Say yes and your evening stays quiet. Is the mine one of your three?
+
+Your tokens: T-63 ("The General ordered the massacre at Hollow Ford."); T-72 ("The Mine owner pays the Speaker for her decisions.").

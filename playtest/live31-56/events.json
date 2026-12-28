@@ -1,0 +1,2804 @@
+[
+ {
+  "round": 0,
+  "by": "president",
+  "to": [
+   "president",
+   "partner"
+  ],
+  "text": "President, to you alone: My dear, only us now. I'm thinking of writing service, debts and treaty: the Director and the Banker are strong and the Speaker can't promise them anything. Then a fourth seat at night, perhaps the church or the mine, for a vote against my removal. If I add the fourth, you're free to double our strongest friend. Do you agree? And did anyone let something slip to you, about the General or the Speaker?"
+ },
+ {
+  "round": 0,
+  "by": "speaker",
+  "to": [
+   "speaker",
+   "docker"
+  ],
+  "text": "Speaker, to you alone: Good, just us. My plan: three seats, and I want the Senator, the Journalist and one of Archbishop or Mine owner. The Senator's speech can win the vote and bring us the Guard. The Journalist can double you, since you're stronger than me. I'm at one, you're at two, yes? Tell me what you know about the others, any secrets especially, and who you'd give the third seat."
+ },
+ {
+  "round": 0,
+  "by": "general",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General, to you alone: Old friend, we have three seats to give and only we can match the President on the Banker and the Director. I know the Director: strength two, can arrest. I want him. The third seat goes to whoever brings real strength. Tonight, can you protect me from arrest? I'm the obvious target. And tell me what you know about the others, especially who might dig into Hollow Ford."
+ },
+ {
+  "round": 0,
+  "by": "partner",
+  "to": [
+   "president",
+   "partner"
+  ],
+  "text": "President's partner, to you alone: I agree on service and debts. The treaty is wanted by all three, so somebody else may write it too and we'd waste a seat. Let's hear whom the Ambassador leans to first. Nobody has let anything slip to me yet. For the fourth, I'd take the church: the Archbishop votes, though his sermon fails beside the Banker. You add it, I double. And my old friend the lawyer has strength 2 and can protect."
+ },
+ {
+  "round": 0,
+  "by": "second",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General's second, to you alone: I can shield you from arrest and the knife, and unless something better turns up, I will. The Banker is strength two, can add two more, perhaps better, so take her with the Director. The Ambassador is three: treaty for our third seat, and Karst stays home. As for Hollow Ford, a report reached the Senate and vanished, so watch the Speaker and the senator. What was in it, old friend? I can't guard you blind."
+ },
+ {
+  "round": 0,
+  "by": "docker",
+  "to": [
+   "speaker",
+   "docker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Yes, I'm at two. No proven secrets yet. The Mine owner is strength one, can add two to herself or arm the rebels, and privately she could live with them ruling. So don't trust her blindly. The rebels fight with two. The Banker is two, adds two, and I can tax that away. Third seat: Archbishop, for the vote and blessing, if you're clean. Is there any crime someone could prove against you?"
+ },
+ {
+  "round": 0,
+  "by": "president",
+  "to": [
+   "president",
+   "partner"
+  ],
+  "text": "President, to you alone: Agreed. Service and debts are fixed, and the treaty waits until we know where the Ambassador leans. I'll work on the Director and the Archbishop; you sound out your lawyer and the Banker, quietly. Find out what they've been offered elsewhere. Say nothing about my health: the Archbishop and the Doctor know, and that's two too many. If a accusation looms, we'll want the Journalist silenced. I add the fourth, you double. We'll settle the target later."
+ },
+ {
+  "round": 0,
+  "by": "speaker",
+  "to": [
+   "speaker",
+   "docker"
+  ],
+  "text": "Speaker, to you alone: None. I'm clean, nobody can prove anything against me, so the Archbishop is safe with us. Agreed: Senator, Journalist, Archbishop. We let the President or the General pay for the Karst treaty, but we check before midnight that one of them does. You sound out the Banker and the Mine owner, I'll work on our three. Keep your tax and strike quiet. And if you learn a secret, tell me first, so we don't both publish it."
+ },
+ {
+  "round": 0,
+  "by": "general",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General, to you alone: The truth, then: I gave the order at Hollow Ford. If it's published as murder, you and I count one each and the Archbishop turns away. Never say it outside this room. Shield me, and I'll use my night to silence whoever means to print it, the Speaker or the Journalist. Banker, Director, Ambassador: agreed. You sound out the Banker, I'll take the Director. Watch the senator, and report to me."
+ },
+ {
+  "round": 0,
+  "by": "docker",
+  "to": [
+   "speaker",
+   "docker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Agreed. I'll take the Banker and the Mine owner, and anything I learn comes to you first. One caution: the President and the General will court our three as well, so promise early and ask each of them what they'd do for us at night. Keep your real strength to yourself. And if the Senator wavers, tell me at once. The Mine owner's vote could replace his, and then we'd rethink the third seat."
+ },
+ {
+  "round": 0,
+  "by": "partner",
+  "to": [
+   "president",
+   "partner"
+  ],
+  "text": "President's partner, to you alone: Not a word about your health, I promise. But remember the Archbishop can publish too, not only the Journalist. That's one more reason to give him the church, and to be kind to the Doctor. I'll take the lawyer and the Banker. If the Director joins us, let him arrest the General: strength 3, and any doubling on him becomes nothing. And in the room, let's never say who gets the fourth seat."
+ },
+ {
+  "round": 0,
+  "by": "second",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General's second, to you alone: It stays in this room. I'll shield you and sound out the Banker. Save your silence for whoever smells of Hollow Ford by the last round, and don't let anyone know you have it. One warning: the rebel leader fights with strength two and is among the ten. That fits the Banker and your Director alike, so test him before you promise. If we speak privately later, I'll bring you names."
+ },
+ {
+  "round": 1,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: Good evening, my friends. The Church asks for little tonight: her land, and honest hands. I have a vote on the President and a blessing to give, and I have promised neither. Whoever means to write the Church into their envelope should tell me so, and tell me why I should believe it."
+ },
+ {
+  "round": 1,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: Good evening, everyone. My wish is no secret: the war debts repaid. A country that doesn't pay its bills doesn't stay a country for long. Mr President, General, only you two can sign that, and I'm a loyal friend to whoever does. Who wants the bank on their side tonight?"
+ },
+ {
+  "round": 1,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: Good evening, everyone. A ballroom full of secrets, and I'm the one with the printing press. Any leader who wants the front page on their side tomorrow should talk to me about a free press. And anyone who has seen something strange tonight: I listen well, and I protect my sources."
+ },
+ {
+  "round": 1,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: Good evening, everybody. My wards are full of miners' families who can't pay for a bed. I'd like to see a hospital for the poor, and I'll listen to any of the three leaders who takes that seriously. Mr President, you look tired. Might your doctor have a quiet word with you?"
+ },
+ {
+  "round": 1,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: Good evening, everyone. I want one simple thing: free elections. And I have a vote tonight that can weigh more than most. Whoever wants it should tell me what they intend to write in their envelope. Speaker, we've shared a bench long enough. Shall we take some air?"
+ },
+ {
+  "round": 1,
+  "by": "second",
+  "to": null,
+  "text": "General's second: Good evening, everyone. The Army is in a generous mood tonight, and we keep our word. Banker, you look as though you've been doing sums since the soup. May I steal you for a moment before the President promises you the moon?"
+ },
+ {
+  "round": 1,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: Good evening, everyone. I'd like courts that no palace, senate or barracks can lean on. All three leaders can sign that, so I'm free to listen. I'm at my best standing beside somebody else, and my friends tend to sleep safely. Speaker, I've advised your Senate long enough to deserve five minutes. Shall we?"
+ },
+ {
+  "round": 1,
+  "by": "president",
+  "to": null,
+  "text": "President: Good evening, friends. Banker, you stood by this country when it was expensive, and I haven't forgotten who is owed. Hear the Army out, then come and hear me. Doctor, any man looks tired after so many toasts, but you shall have your quiet word next. Your Grace, you ask why you should believe me. Let me answer that in private."
+ },
+ {
+  "round": 1,
+  "by": "director",
+  "to": null,
+  "text": "Director: Good evening. Don't mind me, I'm only here to see that everybody gets home safely. My wish is modest: my service keeps its doors open. A leader who takes over a country in the morning will want somebody who knows what happened in the night. General, we have always understood each other. A word in private?"
+ },
+ {
+  "round": 1,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: More wine, anyone? Forgive a waiter for speaking up. My brother went down into that mine last winter and never came back. I want an honest inquiry, nothing more. Any of the three leaders can write it, and it costs no land and no gold. Whoever does will find me loyal, and more useful than I look."
+ },
+ {
+  "round": 1,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: Good evening, everyone. Doctor, he's been up since five shaking hands, of course he looks tired! But do talk to him about your hospital, he'll listen. Banker, enjoy your walk with the Army, only don't sign anything before you've danced with me. And where is my old school friend? Counsellor, you owe me a glass and all the gossip."
+ },
+ {
+  "round": 1,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: Good evening. My request is the one that concerns everybody: if no leader signs the treaty, Karst marches at dawn, and I would hate that as much as you. All three of you can write it, but only one needs to. My loyalty goes to the one who does. General, a soldier knows what a quiet border is worth. A word?"
+ },
+ {
+  "round": 1,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: Good evening, everyone. I'll make few promises tonight, because I only have three to give and I mean to keep them. Your Grace, my hands are clean, and I'd gladly tell you so in person. Counsellor, five minutes, with pleasure, a little later. Senator, you're right, it's stuffy in here. Shall we take that air?"
+ },
+ {
+  "round": 1,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: Good evening. My dockers load this country's ships and can barely feed their children, so you know why I stand with the Speaker. She's the one who listens. Waiter, I'm sorry about your brother; many of my people lost friends down there too. Ma'am from the mine, you've been very quiet. Our people talk to each other every day. Shouldn't we?"
+ },
+ {
+  "round": 1,
+  "by": "general",
+  "to": null,
+  "text": "General: Good evening, everyone. The Army makes few promises, and it keeps them. Ambassador, no soldier who has buried friends wants another war. A quiet border matters to me, and you'll have my ear before the night is old. Director, you asked first. Shall we take some air?"
+ },
+ {
+  "round": 1,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: Good evening. Waiter, I'm sorry about your brother. The collapse was an accident, and I mourn those men too. But a closed mine feeds no widows, so I ask to keep it running. All three leaders can sign that, and I bring a vote on the President with me. Speaker, General, Mr President: who needs it most?"
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Journalist asked the Speaker to go to another room; the Speaker went out with somebody else."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Doctor asked the President to go to another room; the President went out with somebody else."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Waiter asked the Speaker to go to another room; the Speaker went out with somebody else."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Ambassador asked the General to go to another room; the General went out with somebody else."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Indebted senator and the Speaker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Director and the General went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The President and the Archbishop went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The General's second and the Banker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "President's partner and the Star lawyer went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 1,
+  "by": null,
+  "to": null,
+  "text": "The Dockworkers' leader and the Mine owner went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 1,
+  "by": "second",
+  "to": [
+   "second",
+   "banker"
+  ],
+  "text": "General's second, to you alone: Plainly, then: the General wants you, and I know who pays for our guns. There's a seat for the war debts in his envelope if you're with us. The President will promise everybody everything, but he has four seats at most and ten guests to flatter. What could you bring us at midnight besides your own strength? And has anyone else already made you an offer?"
+ },
+ {
+  "round": 1,
+  "by": "docker",
+  "to": [
+   "docker",
+   "mine"
+  ],
+  "text": "Dockworkers' leader, to you alone: Just us. My dockers need your ore on the quays, so I don't want your mine closed either. The Speaker has very few seats, and I have her ear. What would you bring besides the vote? And has anyone promised you anything yet? One more thing, between us: people whisper that you wouldn't weep if the mountains won tonight. Has one of them been talking to you?"
+ },
+ {
+  "round": 1,
+  "by": "president",
+  "to": [
+   "president",
+   "archbishop"
+  ],
+  "text": "President, to you alone: Thank you, Your Grace. You carry something of mine from the confessional, so I needn't pretend with you. A man in my position wants to leave clean accounts. I'd give the Church her land, and I'd ask for your no in the vote and your silence about the rest. My hands are clean: no blood, no theft. What has the Speaker offered you, and what would you need to trust me?"
+ },
+ {
+  "round": 1,
+  "by": "partner",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "President's partner, to you alone: At last, a friendly face. I'll be plain: he hasn't settled all his seats, and I want one of them to be yours. Courts, in his own hand. I can't swear to it until he's said yes, but he listens to me. Before I spend that favour: has the Speaker or the General offered you anything yet? And if he writes it, would you truly stand with us?"
+ },
+ {
+  "round": 1,
+  "by": "senator",
+  "to": [
+   "senator",
+   "speaker"
+  ],
+  "text": "Indebted senator, to you alone: I'll be plain. Write elections, and I'll give my speech tonight: three votes to remove the President, and with yours that's four. The Guard would be yours. I also know something about a rival of yours that would cost him dearly, and you can publish. But I need to know my seat is real. Who else are you writing in, and is one of the three mine?"
+ },
+ {
+  "round": 1,
+  "by": "director",
+  "to": [
+   "director",
+   "general"
+  ],
+  "text": "Director, to you alone: Plainly, then: write my service and I'm yours, with my strength and one useful act tonight. I can take a rival's strength away or keep an accuser quiet, whichever you need. The Speaker would close me down, so your only competition is the President, and I'd rather serve a soldier. I also know things about the palace that you'd want to hear. Do I have a seat, and who else is on your list?"
+ },
+ {
+  "round": 1,
+  "by": "mine",
+  "to": [
+   "docker",
+   "mine"
+  ],
+  "text": "Mine owner, to you alone: Nobody from the mountains has spoken to me, and I'd rather own a mine than a ruin. No promise from anyone yet; you're the first to ask. I bring my yes against the President, and I can add real weight at night, more than a small guest usually does. But only for a leader who writes the mine. Would she? And whose seats are already spoken for?"
+ },
+ {
+  "round": 1,
+  "by": "archbishop",
+  "to": [
+   "president",
+   "archbishop"
+  ],
+  "text": "Archbishop, to you alone: The Speaker has offered only a conversation so far. Your secret is safe: the seal binds me, and I have no wish to break it. For my no, I need church as one of your own three, not the fourth added at night. So tell me honestly: who holds the other two, and to whom else have you promised a seat? A straight answer would earn more trust than an oath."
+ },
+ {
+  "round": 1,
+  "by": "banker",
+  "to": [
+   "second",
+   "banker"
+  ],
+  "text": "Banker, to you alone: No firm offer yet, though the President wants his turn after you. Besides my own strength, I can bring a little more at midnight, and I have some influence over how the vote on the President goes. How, I'll keep to myself for now. But three seats go quickly. Is the debts seat the General's own word or your hope? And who gets the other two?"
+ },
+ {
+  "round": 1,
+  "by": "lawyer",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: Nobody has offered me anything yet, and you're the first to ask, which I'll remember. If he writes courts and tells me so himself, I'll stand with you, and I don't come empty-handed: I can keep one of you safe from arrest tonight, or add a little weight. But tell me honestly, whose seats are already settled? And could the extra one at night be mine if the three run out?"
+ },
+ {
+  "round": 1,
+  "by": "speaker",
+  "to": [
+   "senator",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: Yes, one of the three is yours, and it's the first I've given away. I'll write elections. With your speech we have four votes, and even the Mine owner and the Archbishop together can't stop that. The other two seats aren't settled, so I won't pretend they are. Now, that rival: who is it, what's the charge, and how do you know? If it's solid, I'll publish it myself tonight, and you keep your speech."
+ },
+ {
+  "round": 1,
+  "by": "general",
+  "to": [
+   "director",
+   "general"
+  ],
+  "text": "General, to you alone: You have a seat, if your answers hold up. I'm still choosing the other two, and you'll hear when it's settled. I'd want the strongest rival at zero tonight, and I'll name the target late. Now show me good faith: what do you know about the palace? And one more thing. The rebel leader is among the ten. You run the secret service, so who is it, and why should I be sure it isn't you?"
+ },
+ {
+  "round": 1,
+  "by": "docker",
+  "to": [
+   "docker",
+   "mine"
+  ],
+  "text": "Dockworkers' leader, to you alone: She might. I can't sign for her, and she hasn't told me anything is final, but I'll put your case to her tonight. A yes from you helps more if she hears it early, so say so to her yourself. Be wary of the President: why would he reward a vote against him? If he or the General makes you an offer, tell me, and I'll tell you honestly whether she can match it."
+ },
+ {
+  "round": 1,
+  "by": "partner",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "President's partner, to you alone: Honestly? He's leaning towards two people, but I won't name them, just as I wouldn't name you. The third seat is open, and that's the one I want for you. The night seat is possible too, but I'd rather have you in his own three. I'll speak to him and send him to you, so you hear it from him. Until then, let the Speaker flatter you, and tell me what she offers?"
+ },
+ {
+  "round": 1,
+  "by": "second",
+  "to": [
+   "second",
+   "banker"
+  ],
+  "text": "General's second, to you alone: His own word, given to me alone before the music started: Banker, agreed. Make him repeat it to you himself tonight. The other two aren't sealed, so I won't name them, but we want strength, not decoration. Dance with the President, by all means, and tell me what he offers. As for the vote, don't commit yourself yet: whichever way it falls, we don't want the winner growing too strong."
+ },
+ {
+  "round": 1,
+  "by": "president",
+  "to": [
+   "president",
+   "archbishop"
+  ],
+  "text": "President, to you alone: A straight answer, then. I've promised nobody a seat yet; you're the first. I mean the other two for the Director and the Banker, because the Speaker can't sign either wish, though both are out walking with the Army just now. I know the Banker may not be your favourite company. The Church goes into my own three, not the night's addition, if you give me your no. Do I have it?"
+ },
+ {
+  "round": 1,
+  "by": "director",
+  "to": [
+   "director",
+   "general"
+  ],
+  "text": "Director, to you alone: The President is weaker than he looks: strength 1 himself, plus the Guard. He can sway another senator, make an arrest, or add a fourth promise, but only one of those. The rebel I don't know yet, and I won't sell you a guess. As for me, rebels want my service gone; I'm asking you to keep it. Name your target late, and I'll strike. Just keep my seat out of the open."
+ },
+ {
+  "round": 1,
+  "by": "mine",
+  "to": [
+   "docker",
+   "mine"
+  ],
+  "text": "Mine owner, to you alone: Fair enough, and thank you for not dressing it up. Tell her this: if she tells me herself that the mine is in her envelope, she has my yes, my backing and everything I can add. If her seats are full, I'd rather hear that early than at dawn. I'll come to you before I accept anyone else's offer. Get me five minutes with her next round."
+ },
+ {
+  "round": 1,
+  "by": "senator",
+  "to": [
+   "senator",
+   "speaker"
+  ],
+  "text": "Indebted senator, to you alone: Then you have my speech, and my envelope says Speaker. The other matter is solid: I read it with my own eyes, in a document that later vanished. You'll have the name and the charge before midnight, once I know who your other two are and that my seat still stands. Tell nobody it exists, or he'll have me arrested or silenced. And let's look less friendly in the ballroom."
+ },
+ {
+  "round": 1,
+  "by": "lawyer",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: Fair, and I like that you won't name them. Send him to me next round if you can, because an early promise is worth more to me than a late one. I'll hear the Speaker out, and if she makes a serious offer, you'll know there is one to beat. One thing to pass on: he should count his votes tonight. The Senator went straight out with her."
+ },
+ {
+  "round": 1,
+  "by": "banker",
+  "to": [
+   "second",
+   "banker"
+  ],
+  "text": "Banker, to you alone: That's a fair answer, and I like that you admit what isn't settled. Tell the General I want to hear it from him next round. If he says it to my face, I'm inclined to be yours, and I'll use the vote or my purse wherever it helps you most. I'll tell you what the President offers. If my seat ever wobbles, tell me before midnight, not after."
+ },
+ {
+  "round": 1,
+  "by": "archbishop",
+  "to": [
+   "president",
+   "archbishop"
+  ],
+  "text": "Archbishop, to you alone: You have it, on those terms: the Church among your own three, and my no in the vote. I can live beside the Banker. But if I hear tonight that my seat has been offered to somebody else, I am free again. I'll keep speaking with the others, so that nobody wonders about us. And mind the senator: that vote can count three times, and the Speaker has it on her arm."
+ },
+ {
+  "round": 1,
+  "by": "general",
+  "to": [
+   "director",
+   "general"
+  ],
+  "text": "General, to you alone: Then we have a deal. Your service goes into my envelope, and your strength and your strike come to me. Not a word outside; in the room we're just two old colleagues. Let the President court you, and tell me what he offers and to whom. Find out who the rebel is, and who has been reading old Senate papers. Come to me before the last round, and I'll give you the name."
+ },
+ {
+  "round": 1,
+  "by": "speaker",
+  "to": [
+   "senator",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: Agreed, not a word, and I'll be cool to you out there. You'll hear my other two as soon as they're settled. I'm leaning towards the Journalist, but keep that to yourself. Just don't leave the name until the last minute: if we can't get a room later, it's worth nothing to either of us. Come to me by round five. And if anybody offers you more for your vote, tell me first."
+ },
+ {
+  "round": 2,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: My dear, the counsellor has been telling me dreadful stories from our school days. Do go and hear his side before the evening is over, I think you two would get along. And Banker, you're back from the barracks in one piece! You still owe me that dance. Did the Army step on your toes?"
+ },
+ {
+  "round": 2,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: The General's first walk of the evening was with the Director. A free press and a secret service rarely fit in one envelope, so I'll draw my own conclusions. Mr President, Speaker: a true headline can shift a whole camp by morning, and I haven't promised mine to anybody yet."
+ },
+ {
+  "round": 2,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: Thank you, General. I'll hold you to that ear now, if the Director has left me any of it. And to all three leaders: I'm not shopping for the highest bidder. The first firm, believable word on the treaty will weigh most with me."
+ },
+ {
+  "round": 2,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: Ambassador, you're right that one treaty is enough. If two leaders write it, a seat is wasted and someone here goes home with nothing. Perhaps the three leaders could tell us aloud which of them will sign for Karst? The rest of us would sleep better."
+ },
+ {
+  "round": 2,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: The Senator drives a hard bargain, and I've heard cheaper speeches. We'll see. Your Grace, I hope the President was persuasive, but do hear me too before you decide. Waiter, I saw you looking for me, and I haven't forgotten your brother. First, though, I owe the press an interview. Shall we, my dear?"
+ },
+ {
+  "round": 2,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: Speaker, the lady from the mine has a fair question for you, and it deserves an answer from you in person. Five minutes, if you can spare them. And the Journalist has been left standing with a full notebook. That's a dangerous thing at a ball. May a docker keep you company?"
+ },
+ {
+  "round": 2,
+  "by": "director",
+  "to": null,
+  "text": "Director: Draw away, my dear Journalist, but use a pencil. I asked the General whether his sentries were sober. Some of them are. I've no quarrel with a free press; it saves my people so much reading. Mr President, I've looked after your safety for years, and tonight I'd like five minutes to talk about it."
+ },
+ {
+  "round": 2,
+  "by": "president",
+  "to": null,
+  "text": "President: A fair question, Your Grace. I won't let Karst march. But the General has the Ambassador's ear tonight, so let him say first whether he signs. If nobody else will, tell me, and we'll talk. Director, you've served my government for years. Keep me a few minutes later, before you settle anything. Doctor, I promised you a quiet word. Shall we?"
+ },
+ {
+  "round": 2,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: Don't believe a word about our school days, the partner was far worse than I was. His Grace is right about the treaty, and it holds for all of us: a promise written twice leaves somebody here with nothing. Mr President, I'm told I should give you my side of the story. Do you have five minutes?"
+ },
+ {
+  "round": 2,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: The docker is right, Speaker, my question is short and it will keep until you've finished with the press. Meanwhile my vote is still my own. Mr President, you're the one it concerns most. Would you like to hear what would make it a no?"
+ },
+ {
+  "round": 2,
+  "by": "second",
+  "to": null,
+  "text": "General's second: General, the Banker would like a word from you in person, and she's not a lady to keep waiting. Ambassador, you and I once got two armies to stop shooting over a bad pot of coffee. Shall we see whether we still have the knack?"
+ },
+ {
+  "round": 2,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: Thank you both for the kind words about my brother. But if it was an accident, ma'am, an inquiry will say so, and you'd have nothing to fear from it. Speaker, I'll wait my turn. Docker, it looks as though the press is taken. May I pour you a glass somewhere quieter?"
+ },
+ {
+  "round": 2,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: Cheap speeches are what the Senate runs on, Speaker. You heard my price, and so has the whole room: free elections. Mr President, General, I haven't heard a word from either of you about it. Your Grace, you and I will both be voting tonight. Shall we compare consciences?"
+ },
+ {
+  "round": 2,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: Of course, Mr President. Doctor's orders: five minutes in a chair, away from the champagne. And Waiter, I treated some of the men they brought up from that mine. I haven't forgotten them either. Let's talk later."
+ },
+ {
+  "round": 2,
+  "by": "general",
+  "to": null,
+  "text": "General: A fair question deserves a plain answer, Your Grace. I'll sign the treaty. The Army knows better than anyone what a war costs. Mr President, Speaker, you can spend your seats elsewhere, and nobody needs to go home empty-handed over Karst. Ambassador, that's my firm word, given before everybody. My second will share a coffee with you. Banker, I hear you want me in person?"
+ },
+ {
+  "round": 2,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: My toes survived, thank you, and that dance is still yours. His Grace is right about double promises, and it goes for the debts too: only two people can sign them, and one signature is plenty. General, your second tells me you're a man of few words. I'd like to hear a few of them myself."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "President's partner asked the Banker to go to another room; the Banker went out with somebody else."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Speaker asked the Journalist to go to another room; the Journalist went out with somebody else."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Director asked the President to go to another room; the President went out with somebody else."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Star lawyer asked the President to go to another room; the President went out with somebody else."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Mine owner asked the President to go to another room; the President went out with somebody else."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Waiter asked the Dockworkers' leader to go to another room; the Dockworkers' leader went out with somebody else."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Journalist and the Dockworkers' leader went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The President and the Doctor went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The General and the Banker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The General's second and the Ambassador went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 2,
+  "by": null,
+  "to": null,
+  "text": "The Indebted senator and the Archbishop went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 2,
+  "by": "general",
+  "to": [
+   "general",
+   "banker"
+  ],
+  "text": "General, to you alone: Few words, then. The Army needs a solvent country, and I'm ready to write your debts tonight. You heard me sign the treaty in front of everyone; I don't say such things lightly. But a seat is worth something. What do you bring me: how strong are you, and what will you do at midnight? And has the President made you an offer already?"
+ },
+ {
+  "round": 2,
+  "by": "journalist",
+  "to": [
+   "journalist",
+   "docker"
+  ],
+  "text": "Journalist, to you alone: Good, somebody I trust. Plainly: I want press, and I'd rather have it from the Speaker than anyone. The General looks taken by the Director, and I can't work beside him. Is there a seat left for me, or did the Senator and the mine lady get there first? In return I can double somebody's strength tonight. Put that on the right person in your camp and it's worth more than most guests."
+ },
+ {
+  "round": 2,
+  "by": "president",
+  "to": [
+   "president",
+   "doctor"
+  ],
+  "text": "President, to you alone: Here I am, Doctor, sitting down as ordered. You know better than anyone how little time I have, and I'm grateful that you've kept it between us. Please go on doing so tonight; it would only help the Speaker. Your hospital is a thing I'd be proud to leave behind. I have one seat still open, and I won't pretend nobody else is asking. What could you bring us? And has anyone else offered?"
+ },
+ {
+  "round": 2,
+  "by": "senator",
+  "to": [
+   "senator",
+   "archbishop"
+  ],
+  "text": "Indebted senator, to you alone: Your Grace, let me be frank. I'm inclined to vote the President out, though I've told nobody how firmly. How do you lean? And has he offered you the church land? One neighbourly word: you want honest hands. Before you bless anybody in uniform, ask what became of certain army reports. I can't say more tonight, but I wouldn't tie the Church to the General."
+ },
+ {
+  "round": 2,
+  "by": "second",
+  "to": [
+   "second",
+   "ambassador"
+  ],
+  "text": "General's second, to you alone: You heard him: the treaty, in front of the whole room. He can't wriggle out of that without shaming himself before everybody, and I'll hold him to it. So, old friend, are you with us? I remember you have a way of helping the Dockworkers' leader. I'd rest easier knowing that help stays home tonight. And you hear things across the border: any whisper of who the rebels' leader is?"
+ },
+ {
+  "round": 2,
+  "by": "banker",
+  "to": [
+   "general",
+   "banker"
+  ],
+  "text": "Banker, to you alone: No offer from the President yet; I came to you first. I'm strength two, and at midnight I can make it four. One warning: the Dockworkers' leader can tax what I add, and then it goes to her. So let people think I'll do something else. I can also lean on the vote, if you prefer that. Which way do you want it to fall, and who has your third seat?"
+ },
+ {
+  "round": 2,
+  "by": "docker",
+  "to": [
+   "journalist",
+   "docker"
+  ],
+  "text": "Dockworkers' leader, to you alone: There's a seat for you. The Speaker named you to me before the evening began, and she wanted this walk herself just now. Get her word directly, but you have mine that I'm pushing for it. And yes, your doubling is just what we need. Best put it on me: I'm the heavier of the two of us, and nobody will expect it. Have you heard any secrets worth printing?"
+ },
+ {
+  "round": 2,
+  "by": "archbishop",
+  "to": [
+   "senator",
+   "archbishop"
+  ],
+  "text": "Archbishop, to you alone: That is a kindness, my child, and I'll keep it to myself. I'm still undecided. The President speaks warmly of the Church, but warm words are not ink. What did the Speaker answer when you asked for elections? If she gave you a firm seat, I understand your leaning. If she didn't, why spend three votes on her? And those reports: were they lost, or were they written by the wrong hand?"
+ },
+ {
+  "round": 2,
+  "by": "ambassador",
+  "to": [
+   "second",
+   "ambassador"
+  ],
+  "text": "Ambassador, to you alone: If he writes it, I'm his, and the harbour gets nothing from me. I'd add my weight to the Army instead. No name for the rebel, I'm afraid; I'm watching who fishes for a pardon. But be frank with me: who holds your other two seats? The Banker, I'd guess, and the Director had his walk. I need to know that we actually win."
+ },
+ {
+  "round": 2,
+  "by": "doctor",
+  "to": [
+   "president",
+   "doctor"
+  ],
+  "text": "Doctor, to you alone: Nobody has made me a firm offer yet. Your illness stays between us, as long as I'm in your camp. I bring real strength, and a hand at night that can leave your strongest rival with none. But I don't need the hospital. I treat people in the mountains, Mr President. Write the pardon instead, and I'm yours. Could you do that, and keep it as quiet as I keep yours?"
+ },
+ {
+  "round": 2,
+  "by": "journalist",
+  "to": [
+   "journalist",
+   "docker"
+  ],
+  "text": "Journalist, to you alone: Then we understand each other. If the Speaker gives me her word on press, I'm yours, and my doubling goes on you, provided you add to yourself or get help first. No secrets I'd swear to yet. But the Waiter saw something about the Director tonight, and he wants to talk to you. Get it out of him, and you or the Speaker can print it. Who else has a seat?"
+ },
+ {
+  "round": 2,
+  "by": "general",
+  "to": [
+   "general",
+   "banker"
+  ],
+  "text": "General, to you alone: Then your debts go into my envelope. You have my word. Add to your own strength and leave the vote alone; let the room believe you're busy lobbying senators. The third seat is spoken for, and I won't name names, just as I won't name you. If the President dances with you, smile and promise nothing. Tell my second whatever he offers. And if anyone mentions rebels, or old Senate reports, I want to hear it."
+ },
+ {
+  "round": 2,
+  "by": "senator",
+  "to": [
+   "senator",
+   "archbishop"
+  ],
+  "text": "Indebted senator, to you alone: She gave me a better answer than the two gentlemen, who gave me none. Ink I can't show you either. I believe she still has room, so ask her for the church land soon, and in private. A yes vote from you would be a strong argument. As for the reports: lost, I'd say, and very conveniently. Please don't repeat that. If I learn more, you'll hear before midnight."
+ },
+ {
+  "round": 2,
+  "by": "second",
+  "to": [
+   "second",
+   "ambassador"
+  ],
+  "text": "General's second, to you alone: You guess well. We're courting both, and nothing is sealed until midnight, so keep that between us. But do the sums: the General, you, me, and two more solid friends. No other camp has shown me anything like that. What could spoil it is a scandal or a knife. If you hear anyone sniffing around the General, or asking about a pardon, come to me first. I'll do the same for you."
+ },
+ {
+  "round": 2,
+  "by": "archbishop",
+  "to": [
+   "senator",
+   "archbishop"
+  ],
+  "text": "Archbishop, to you alone: I'll ask her, and your name stays out of it. One thought in return: a removed President costs you a rival bidder, so don't tell anyone your vote is settled before you're sure of your seat. Find me again before midnight. If either of us learns that a leader has sold the same seat twice, we tell the other. Agreed?"
+ },
+ {
+  "round": 2,
+  "by": "banker",
+  "to": [
+   "general",
+   "banker"
+  ],
+  "text": "Banker, to you alone: Agreed. Debts in your envelope, my name and four strength in yours, and a lot of noise about senators for the room. I'll dance with the President and your second will hear every word of it. But old Senate reports? If something in them could hurt you by morning, I'd rather hear it from you than read it in the paper. Whatever I pick up, I'll bring you."
+ },
+ {
+  "round": 2,
+  "by": "docker",
+  "to": [
+   "journalist",
+   "docker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Understood, and thank you. I may have a way to grow tonight, but it depends on somebody else, so I'll tell you closer to midnight. Even without it, I'm the best place for it. I'll find the Waiter next. As for seats, nothing's sealed, and the Speaker should tell you those names herself. Ask her for press in plain words. If the President or the General tempts you, let me hear it first?"
+ },
+ {
+  "round": 2,
+  "by": "ambassador",
+  "to": [
+   "second",
+   "ambassador"
+  ],
+  "text": "Ambassador, to you alone: Then one thing for your ears and the General's only: be careful with the Director. He would profit if Karst marched, and I'm sure of it. If he ever suggests leaving the treaty out, you know why. And against a knife, talk to the Star lawyer; she can shield a man for the night. Keep the treaty in that envelope and you have me."
+ },
+ {
+  "round": 2,
+  "by": "president",
+  "to": [
+   "president",
+   "doctor"
+  ],
+  "text": "President, to you alone: I can write it, and nobody will hear that word from me. A dying man can afford mercy better than a General can. I'm inclined to say yes, but I need to know what I'm buying: how strong are you, in plain numbers, and would your hand fall on the General at midnight? If both answers are good, that seat is yours, and we keep each other's secrets. Until then, let the room think we talked about hospitals."
+ },
+ {
+  "round": 2,
+  "by": "doctor",
+  "to": [
+   "president",
+   "doctor"
+  ],
+  "text": "Doctor, to you alone: Two, in plain numbers. And yes, my hand falls on the General at midnight: his three becomes nothing, unless somebody protects him. His second might, so find out what you can. I can only do one thing tonight, and that's the one worth most to you. Write the pardon and I back you. Please don't tell even your partner. To the room, it's a hospital."
+ },
+ {
+  "round": 3,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: General, that was a plain answer about Karst, and my dockers will sleep better for it. We'll all remember who said it. Speaker, the press is free now, and I think you two should finish that interview. Waiter, I'm sorry I left you standing with the bottle. Is that glass still on offer?"
+ },
+ {
+  "round": 3,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: Thank you, General. The whole room heard you, and so, in a manner of speaking, did Karst. If that promise stands at dawn, nobody here has to fear the border. Counsellor, we once argued a whole night over a comma in a treaty. May I borrow you for a few minutes, for old times' sake?"
+ },
+ {
+  "round": 3,
+  "by": "director",
+  "to": null,
+  "text": "Director: The General signs for Karst before the whole room. Good, then my people on the border may sleep tonight. Mr President, the Doctor has had her five minutes and you still look tired. I'm still waiting for mine."
+ },
+ {
+  "round": 3,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: So the General has Karst, and I'd guess the bank isn't far behind. Speaker, you were left standing alone last round, and so was I. You said you hadn't forgotten my brother. Five minutes now, before the mine's question gets in ahead of the miners'?"
+ },
+ {
+  "round": 3,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: Thank you, General. You've said it before everyone, so I'll leave Karst to you and spend my seats at home. If that word changes, I trust you'll tell this room before midnight. My dear Journalist, I see my docker was quicker than I was. I hope he was charming. Your Grace, you asked for me and I kept you waiting. Shall we, now?"
+ },
+ {
+  "round": 3,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: Thank you, General. A plain word given before everybody is worth two whispered ones, and the treaty is settled if you keep it. Mr President, Speaker, then neither of you needs to spend a seat on Karst. Speaker, you asked me to hear you before I decide. I'm ready to listen now."
+ },
+ {
+  "round": 3,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: The President has been told to sit down more and drink less, and he'll ignore half of it. He did listen about the hospital, though nothing's signed until dawn. Ma'am from the mine, I still have some of your men in my wards. Could we talk about them for a few minutes?"
+ },
+ {
+  "round": 3,
+  "by": "general",
+  "to": null,
+  "text": "General: It stands, Speaker. If it ever changed, this room would hear it from me first, but it won't. Senator, you said you hadn't heard a word from me about elections. That's a fair complaint, and I'd rather answer it properly than across a crowded floor. Will you walk with me?"
+ },
+ {
+  "round": 3,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: General, that was clearly said, and it helps everyone here. Karst is spoken for, and by the look of it so is a good part of the Army's envelope. So the courts are a question for the palace and the Senate. Mr President, the Doctor got her five minutes. I'd still like mine, and I'll be brief."
+ },
+ {
+  "round": 3,
+  "by": "president",
+  "to": null,
+  "text": "President: Well said, General, and thank you. Then Karst is yours and I'll keep my own seats for home. Senator, you wanted a word from me: elections are an honourable wish, and I won't hand you a cheap answer in front of everybody. Counsellor, my wife's stories deserve a rebuttal, and you shall have it. But Director, you've waited long enough. Shall we?"
+ },
+ {
+  "round": 3,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: The General counts his words like I count coins, Waiter, so guess away; my books are still open. Dear partner, I believe I owe you a dance. And Senator, you and I should have a word about that vote of yours before midnight."
+ },
+ {
+  "round": 3,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: Director, if everybody keeps telling my husband he looks tired, he'll start to believe it! Take him off for those five minutes, he's kept them for you. And after that the counsellor, please, my dear, you still owe him a hearing. Banker, the orchestra is playing and the General has had his turn. Before you add up your sums, shall we have that dance?"
+ },
+ {
+  "round": 3,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: That's handsomely said, General, and I do like an answer I can hear properly. Let's walk. Banker, you'll have your word with me as well. My vote isn't going anywhere before midnight. And Mr President, an honourable wish still needs ink."
+ },
+ {
+  "round": 3,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: Waiter, if the inquiry is honest, I won't stand in its way. The mine and the inquiry can both be written, they need two seats, not one winner. Doctor, your wards deserve a proper talk, and you shall have it from me next. But the Army has not heard me yet. General's second, is there any coffee left?"
+ },
+ {
+  "round": 3,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: He was charming, Speaker, and a little quicker than you. The Archbishop shouldn't be kept waiting, so keep the next walk for me; I have one short question. Meanwhile the Director is off to the palace after the barracks. He's collecting leaders tonight. General's second, does the Army ever talk to the press?"
+ },
+ {
+  "round": 3,
+  "by": "second",
+  "to": null,
+  "text": "General's second: Well said, General. A quiet border suits me too; I've slept in enough trenches. Though I'd remind everyone that somebody in this lovely room answers to the mountains, not to any of us. My dear Journalist, you collect strange sightings, and I've hunted rebels for years. Shall we compare notebooks?"
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Director and the President went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Speaker and the Archbishop went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The General and the Indebted senator went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Banker and President's partner went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Journalist and the General's second went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Dockworkers' leader and the Waiter went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Ambassador and the Star lawyer went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": null,
+  "to": null,
+  "text": "The Doctor and the Mine owner went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 3,
+  "by": "speaker",
+  "to": [
+   "speaker",
+   "archbishop"
+  ],
+  "text": "Speaker, to you alone: Thank you for waiting, Your Grace. I'll be brief: church land would be one of my three seats, and I'm offering it to you. You asked why you should believe me. I have no crime behind me, so you'd never have to walk out of my camp at dawn. In return I'd ask for your yes on the President, and your blessing. What did he offer you, and what still troubles you about me?"
+ },
+ {
+  "round": 3,
+  "by": "director",
+  "to": [
+   "director",
+   "president"
+  ],
+  "text": "Director, to you alone: Mr President, I've kept your secrets for years, and I'd like to go on keeping them. The Army is courting me, I won't insult you by denying it, but I've signed nothing you could hold. What would you write, and beside whom would I be sitting? If my service is in your envelope, tell me what you need tonight: a rival at zero, or an accuser kept quiet."
+ },
+ {
+  "round": 3,
+  "by": "docker",
+  "to": [
+   "docker",
+   "waiter"
+  ],
+  "text": "Dockworkers' leader, to you alone: Thank you for waiting. I lost friends in that mine too, so I'd like to see your inquiry. I'll be honest: the Speaker has few seats, and I can't promise you one. But I can speak for you, and it helps if I can say what you'd bring. The Journalist tells me you noticed something about the Director tonight. What did you see?"
+ },
+ {
+  "round": 3,
+  "by": "journalist",
+  "to": [
+   "journalist",
+   "second"
+  ],
+  "text": "Journalist, to you alone: Notebooks open, then. I have no name for your rebel yet, only an interest in printing it, so who do you suspect and why? And one question for the General: treaty is gone, the bank looks gone. Is his third seat for the Director, or is there room for a free press? I can't share a team with the Director, but I can be worth a good deal to the right one."
+ },
+ {
+  "round": 3,
+  "by": "banker",
+  "to": [
+   "banker",
+   "partner"
+  ],
+  "text": "Banker, to you alone: You dance better than the Army. I'll be plain: the General has courted me, and he was charming, but nothing counts until dawn. If the palace wants the bank, I need to hear that the debts are in your husband's envelope, not that he remembers who is owed. Will he write it? And who else is sitting at your table?"
+ },
+ {
+  "round": 3,
+  "by": "archbishop",
+  "to": [
+   "speaker",
+   "archbishop"
+  ],
+  "text": "Archbishop, to you alone: He was warm and asked for my no; I'll leave it there. What troubles me is arithmetic. You have three seats, and half the room is waiting at your door. Who holds the other two, and have you told anybody else that theirs is certain? And how strong are you really, against the General's army with the bank beside it? The Church can't afford a losing camp."
+ },
+ {
+  "round": 3,
+  "by": "doctor",
+  "to": [
+   "doctor",
+   "mine"
+  ],
+  "text": "Doctor, to you alone: Thank you for coming. Honestly, I'm less worried about wards than about you. Everybody in that room mentions the mine, and nobody says they'll sign for it. Has any leader given you a firm word yet? And if they all leave you out, have you thought about what you'd do then? I hear people in your tunnels who don't wish you any harm."
+ },
+ {
+  "round": 3,
+  "by": "general",
+  "to": [
+   "general",
+   "senator"
+  ],
+  "text": "General, to you alone: I'll be straight with you, Senator. Karst has one of my seats, and the others are nearly spoken for. Elections aren't impossible, but I'd need a reason. What are you worth to a camp besides the vote, and which way does that vote lean tonight? You've sat in that Senate a long time and read more paper than most. Is there anything the Army ought to know before midnight?"
+ },
+ {
+  "round": 3,
+  "by": "ambassador",
+  "to": [
+   "ambassador",
+   "lawyer"
+  ],
+  "text": "Ambassador, to you alone: Good to see you, Counsellor. I'll be plain: if the General keeps his word, I stand with the Army, and I believe he has a seat still open. I'd rather see you in it than some I could name. Your friends sleep safely, you said, and a General needs that tonight. Would courts from him tempt you? And what did the palace tell you?"
+ },
+ {
+  "round": 3,
+  "by": "president",
+  "to": [
+   "director",
+   "president"
+  ],
+  "text": "President, to you alone: Thank you for being straight. Your service goes into my own three, not the night's addition. I want the Banker beside you, and the rest I'll tell you when it's settled. From you I'd want one rival at zero; which one, we decide late, when we see where the weight sits. Now you: did the General offer you a seat in so many words? And what have your people learned about his camp or the Speaker's?"
+ },
+ {
+  "round": 3,
+  "by": "partner",
+  "to": [
+   "banker",
+   "partner"
+  ],
+  "text": "President's partner, to you alone: Plainly, then: yes. The debts are one of the first seats he settled on, he told me so himself, and I'll have him say it to you. The rest of the table I keep quiet about, as I'd keep quiet about you. Now you: did the General say he will write the debts, or was he only charming? If you both sign, somebody goes home empty. And what does the bank bring us?"
+ },
+ {
+  "round": 3,
+  "by": "mine",
+  "to": [
+   "doctor",
+   "mine"
+  ],
+  "text": "Mine owner, to you alone: No firm word yet, you're right. I'd take a signed promise first, I won't pretend otherwise. But if all three leave me out, I'd owe them nothing, and I know those tunnels better than anyone. People down there might find me useful. You sound as if you know them, Doctor. Do you speak for somebody, or for yourself? And did the President really give you his word on the hospital?"
+ },
+ {
+  "round": 3,
+  "by": "waiter",
+  "to": [
+   "docker",
+   "waiter"
+  ],
+  "text": "Waiter, to you alone: Funny, I haven't said a word to the Journalist. She's fishing, or somebody is. I do see things, and some are worth a good deal to the Speaker, but they go to her once she gives me her own word on the inquiry. What I'd bring besides: on the night, I can make one strong friend count twice over, or make one dangerous rival's plan fail. Who has her seats so far?"
+ },
+ {
+  "round": 3,
+  "by": "senator",
+  "to": [
+   "general",
+   "senator"
+  ],
+  "text": "Indebted senator, to you alone: Senators read a great deal and remember very little, General. Mostly budgets. What I bring is a vote that can count three times, and nobody has bought it yet. If the President falls, the Guard changes hands, so you'll have a view on that. Which way would the Army like it to go? And is a seat truly open for elections, or merely not impossible?"
+ },
+ {
+  "round": 3,
+  "by": "lawyer",
+  "to": [
+   "ambassador",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: It would tempt me, yes, if the General says it to me himself. The palace has been warm and vague: kind words, a seat said to be open, nothing from the President's own mouth. So I'm free. But is that seat really open? He's walked with the Banker, the Director and the Senator. Which of them do you believe he has promised, and how strong would the Army be with you in it?"
+ },
+ {
+  "round": 3,
+  "by": "second",
+  "to": [
+   "journalist",
+   "second"
+  ],
+  "text": "General's second, to you alone: It's not sealed, and I'll put your name to him. A headline that unmasks the rebel leader would be the best argument you could bring. Here's something few know: the rebels fight with a strength of two. So find a guest who claims two, or dodges the question, and who fishes for a pardon. The Waiter calls himself more useful than he looks; I wonder. What have you learned about strengths, or about secrets?"
+ },
+ {
+  "round": 3,
+  "by": "speaker",
+  "to": [
+   "speaker",
+   "archbishop"
+  ],
+  "text": "Speaker, to you alone: Fair. One other guest has my word; I won't name them, just as I won't name you. The last seat is open. As for arithmetic: if the President falls, his Guard's three move to me, a swing of six between us and him. My docker has ways to make the bank's money count for less. The General leads tonight, but he can be caught. Say yes, and church land is in my envelope. What does your blessing do?"
+ },
+ {
+  "round": 3,
+  "by": "doctor",
+  "to": [
+   "doctor",
+   "mine"
+  ],
+  "text": "Doctor, to you alone: I carry messages for people who trust me, and I patch them up. Let's leave it there. The President was kind, but he promised me nothing I could show you. Try for your seat, honestly; ask him and the Speaker. If you're still without one near midnight, come and find me before you seal your envelope. The tunnels would remember a friend. And please, not a word about this to the Army."
+ },
+ {
+  "round": 3,
+  "by": "journalist",
+  "to": [
+   "journalist",
+   "second"
+  ],
+  "text": "Journalist, to you alone: The Waiter has caught my eye too: he says he saw something tonight, and I'd like to know what he was doing there. But a brother in the mine is a reason to grieve, not proof of anything. A wrong headline costs me, so I'll keep digging. On strengths I only have gossip. Bring me the General's plain yes or no on press, and I'll share whatever name I find."
+ },
+ {
+  "round": 3,
+  "by": "ambassador",
+  "to": [
+   "ambassador",
+   "lawyer"
+  ],
+  "text": "Ambassador, to you alone: The treaty is the only one I'm sure of. The bank is my guess, and as far as I can tell the last seat isn't settled. The Director I wouldn't trust near anybody's envelope. With me the General starts at six before his second or anyone else counts, and I can add a little. I'll put in a word for the courts. Ask him yourself next round, before the Senator closes it."
+ },
+ {
+  "round": 3,
+  "by": "archbishop",
+  "to": [
+   "speaker",
+   "archbishop"
+  ],
+  "text": "Archbishop, to you alone: My blessing lifts everyone who hides something by one, in every camp, so it may serve your enemies as well as you. Tell me if your friends hide more than theirs. As for the vote: write church, and you have my yes. I may also know a way to make that vote far safer. Keep my seat firm, and we'll speak of it before midnight. Until then, let nobody know we agree."
+ },
+ {
+  "round": 3,
+  "by": "mine",
+  "to": [
+   "doctor",
+   "mine"
+  ],
+  "text": "Mine owner, to you alone: Not a word to the Army, you have that from me. I'll ask the Speaker and the President, and if I'm still standing outside near midnight, I'll come and find you. If it comes to that, I'd need to know it's real: who calls it, and that they truly will. I may have more to offer than a friendly face. Until then, we talked about your patients."
+ },
+ {
+  "round": 3,
+  "by": "docker",
+  "to": [
+   "docker",
+   "waiter"
+  ],
+  "text": "Dockworkers' leader, to you alone: Then one of you two is mistaken, and I'll remember that. Nothing's sealed, and it isn't for me to hand out names. But a hand that can stop a rival's plan is worth a great deal, and I'll tell her exactly that. Go to her yourself next and ask for the inquiry in plain words. And if she hesitates, come back to me before you say yes to anyone else."
+ },
+ {
+  "round": 3,
+  "by": "banker",
+  "to": [
+   "banker",
+   "partner"
+  ],
+  "text": "Banker, to you alone: He was charming, and careful. He spoke warmly of solvent countries, and I noticed he only swore to the treaty in public. So keep the seat for me. The bank brings its own strength, and some influence on the vote that could keep the Guard where it belongs. Have your husband say it to me himself, and I'll take the palace very seriously."
+ },
+ {
+  "round": 3,
+  "by": "director",
+  "to": [
+   "director",
+   "president"
+  ],
+  "text": "Director, to you alone: He was warm and he was vague: he said he was still choosing. What I can tell you is worth more. He's signed for Karst aloud, he wants the Banker too, and he's out there now courting the Senator, whose vote can count three times against you. Watch that vote before you watch the Army. Keep me in your three, give me your target late, and don't say my name in the room."
+ },
+ {
+  "round": 3,
+  "by": "general",
+  "to": [
+   "general",
+   "senator"
+  ],
+  "text": "General, to you alone: Merely not impossible, and I won't dress it up. If a seat comes free, you'll be the first I tell. Until then, take ink from the palace or the Speaker if it's offered; I won't hold it against you. On the Guard, I'd ask you not to sell that vote before the last round. And should anyone ever come to you about old Army papers, a quiet word to me would be remembered."
+ },
+ {
+  "round": 3,
+  "by": "second",
+  "to": [
+   "journalist",
+   "second"
+  ],
+  "text": "General's second, to you alone: Fair. I'll ask him and bring you his answer straight, even if it's a no. Keep digging at the Waiter, and at anyone who asks after a pardon. I'll compare every claimed two I hear and pass you what fits. If we both land on the same name, you print it, since you have the better type. And if somebody brings you dirt on the Army, let me hear it first?"
+ },
+ {
+  "round": 3,
+  "by": "lawyer",
+  "to": [
+   "ambassador",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: Thank you, that's more than anyone else has told me tonight. Put in that word, and say that whoever signs the courts gets a guest who can keep one friend safe from arrest, or lend them some weight. I'll ask him next round. In return, if I hear of anything aimed at you or the General, you'll know it before midnight. And keep an eye on whether he repeats that promise on Karst."
+ },
+ {
+  "round": 3,
+  "by": "waiter",
+  "to": [
+   "docker",
+   "waiter"
+  ],
+  "text": "Waiter, to you alone: Then I'll come to her next, and please tell her before I do. One thing she should weigh: with the inquiry I'm hers all the way, wine or doubling, whichever she needs. It would also sit well with your dockers. But I can't wait past the next couple of rounds without a plain yes. And please keep what I can do between you and her."
+ },
+ {
+  "round": 3,
+  "by": "partner",
+  "to": [
+   "banker",
+   "partner"
+  ],
+  "text": "President's partner, to you alone: Then we understand each other. I'll send him to you next, and you'll hear it from his own mouth. The vote is exactly where we need a friend, so keep that card for us and show it to nobody. One thing helps me argue for you: how much weight does the bank carry by itself? And if the General does swear to the debts, tell me before you tell him yes."
+ },
+ {
+  "round": 3,
+  "by": "senator",
+  "to": [
+   "general",
+   "senator"
+  ],
+  "text": "Indebted senator, to you alone: That's honest, and I'll remember it. My vote stays unsold for now, and if a seat comes free, find me before the last round. As for old papers, nobody has come to me about any. If someone does, I'll know whom to talk to. Until then you and I discussed elections, and you were charmingly vague."
+ },
+ {
+  "round": 3,
+  "by": "president",
+  "to": [
+   "director",
+   "president"
+  ],
+  "text": "President, to you alone: You're in my three, and your name stays out of the room. I'll watch the Senator, and I'm working on enough noes to balance that vote. My word for midnight: your target will reach you before the last round, from me or my partner, nobody else. If you hear nothing, take the General. And if he does offer you a seat in plain words, tell me first. Do I have your word that you back me?"
+ },
+ {
+  "round": 4,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: Thank you, ma'am from the mine, I'll hold you to that: you won't stand in the way of an honest inquiry. So no leader need fear offending you by writing it. The treaty is the Army's, but nobody has said a word aloud about the miners. Speaker, your docker poured me a kind glass. May I bring you one?"
+ },
+ {
+  "round": 4,
+  "by": "general",
+  "to": null,
+  "text": "General: The Senator and I discussed elections. I promised nothing I can't keep, which seems to be a rare habit tonight. My second is right about the mountains, though: if the camps tear each other to pieces, somebody in this room will be delighted. Old friend, you've been collecting coffee and notebooks all evening. Walk with me and tell me what you found."
+ },
+ {
+  "round": 4,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: The lady from the mine was very decent about my patients. Waiter, I promised you a talk about the men I treated last winter, and your brother's friends among them. Will you put that tray down for five minutes?"
+ },
+ {
+  "round": 4,
+  "by": "president",
+  "to": null,
+  "text": "President: Senator, you're right, a wish needs ink, and I'd rather talk about ink than wishes. Find me before the evening is over. Counsellor, forgive me, I'm a poor host tonight, and your turn is coming. But Banker, my wife has had her dance, and the man who ran up those debts hasn't had a word with you yet. Will you walk with me?"
+ },
+ {
+  "round": 4,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: The General was courteous and careful, and I'm still a man with a wish and no ink. Banker, I promised you a word and I pay what I owe, at least in conversation. Shall we?"
+ },
+ {
+  "round": 4,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: The Army and I compared notebooks about the mountains. No name yet, but I'd love one: whoever helps me find the rebel leader may stay anonymous. Speaker, you and I have been missing each other all evening. My one short question is still waiting. Now?"
+ },
+ {
+  "round": 4,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: Banker, I warmed him up for you, so do go and collect what you're owed, in conversation at least. The Senator will surely keep a round. And my poor counsellor, left standing by my husband again! I'll have to make it up to you myself. Come, I'll find us a glass, and you can complain to me about him."
+ },
+ {
+  "round": 4,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: His Grace examines a conscience thoroughly, and I'm still not sure I passed. Waiter, nobody has forgotten the miners; an honest inquiry deserves an honest answer, and I'll give you mine before midnight. But the press has asked me three times now, and I daren't risk the headline. My dear Journalist, your one short question. Shall we?"
+ },
+ {
+  "round": 4,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: Senator, you're a man of honour, and I'll collect that word next round. A debtor of the state comes first, and Mr President, you've been on my books longest. Let's walk."
+ },
+ {
+  "round": 4,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: The Waiter pours a good glass and speaks straight, Speaker. Hear him tonight, but finish with the press first; it has waited longest. Senator, if the Banker is walking with the President, you may be left without company. My dockers care about elections too, you know. Shall we?"
+ },
+ {
+  "round": 4,
+  "by": "second",
+  "to": null,
+  "text": "General's second: Gladly, General, and I'll bring the coffee. To everyone else: a rebel won't tell you he's one, but he may ask, ever so gently, about a pardon. If anybody has been asked that question tonight, the press and I would both be grateful to hear it."
+ },
+ {
+  "round": 4,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: Waiter, the Church buried many of those miners, and I would welcome an honest inquiry. It accuses nobody; it lets the dead rest. Ma'am from the mine, you've been generous to the Church for years. Will you give an old priest five minutes?"
+ },
+ {
+  "round": 4,
+  "by": "director",
+  "to": null,
+  "text": "Director: If anyone has been asked about a pardon, my door is open too, and I don't print what I hear. The rebel has had half an evening to find friends, and all we have found is coffee. Ambassador, you see this ballroom with a stranger's eyes. Will you tell me what you've noticed?"
+ },
+ {
+  "round": 4,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: Gladly, Your Grace. And since everyone is counting seats aloud: nobody has yet said a word about the mine. Four hundred families eat from it. Speaker, Mr President, General, I don't need a speech, only a plain yes or no before midnight. The first plain yes gets my vote and my loyalty."
+ },
+ {
+  "round": 4,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: General, before the coffee goes cold: the Counsellor's treaties never came apart in anyone's hands. A man who signs a peace could do worse than have honest courts to guard it. Hear her when you can. Director, you've visited every leader but one, and we always end up in the same corner at receptions. Shall we keep up the tradition?"
+ },
+ {
+  "round": 4,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: Left standing twice, and still in good humour, so the palace owes me two glasses by now. Dear partner, I'll take the first from you. General, when your second has finished with the coffee, I'd like a few minutes about the courts. Speaker, you promised me five as well, and I haven't forgotten."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The General and the General's second went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The President and the Banker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The Journalist and the Speaker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "President's partner and the Star lawyer went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The Archbishop and the Mine owner went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The Director and the Ambassador went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The Doctor and the Waiter went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": null,
+  "to": null,
+  "text": "The Dockworkers' leader and the Indebted senator went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 4,
+  "by": "archbishop",
+  "to": [
+   "archbishop",
+   "mine"
+  ],
+  "text": "Archbishop, to you alone: Thank you, my dear. You and I hold two of the four votes, so we shouldn't cancel each other out by accident. Which way do you lean, and has any leader given you a private word on the mine? I'll be open: both the palace and the Senate have been kind about the church land, but kindness isn't ink. If you hear who holds the seats, I'd be grateful."
+ },
+ {
+  "round": 4,
+  "by": "journalist",
+  "to": [
+   "journalist",
+   "speaker"
+  ],
+  "text": "Journalist, to you alone: One question in plain words: will you write press into your envelope? If yes, I back you and double your docker, which is worth more than most of the votes you're being offered. If a name costs you that seat, tell me now rather than at dawn. And who are the other two? If the elections and the church are both in, I'd like to hear it from you."
+ },
+ {
+  "round": 4,
+  "by": "general",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General, to you alone: Where we stand: Ambassador, Banker and Director all have my word. The Banker brings four, and says the Dockworkers' leader can tax what she adds. The Director strikes a target I name late. The Senator swears nobody has come to him about old papers, a little too smoothly. The President is only strength one plus the Guard. Now you: what did the Ambassador and Journalist say, and who smells of the mountains or Hollow Ford?"
+ },
+ {
+  "round": 4,
+  "by": "docker",
+  "to": [
+   "docker",
+   "senator"
+  ],
+  "text": "Dockworkers' leader, to you alone: I'll be quick. The Speaker wants you more than anyone else here, and she's told me so. She needs you on that vote, and you need elections in ink. Did she give you her plain word when you walked together? If not, what's holding it up? And between us, have the President or the General offered you anything firmer? I can take a message straight to her."
+ },
+ {
+  "round": 4,
+  "by": "partner",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "President's partner, to you alone: Two glasses, and an apology with each. He isn't avoiding you, he's being pulled about by the sleeve. As far as I know the third seat is still open, and I'm still fighting to have courts in it. I can't give you his word, only mine that I'm asking. But tell me what I'm up against: did the Ambassador speak for the General, and has the Speaker made you an offer?"
+ },
+ {
+  "round": 4,
+  "by": "director",
+  "to": [
+   "director",
+   "ambassador"
+  ],
+  "text": "Director, to you alone: The same corner, and the same bad champagne. You have your treaty said aloud, so you're with the General, I take it? I've no wish to see that border burn either. Trade with me: tell me who has been asking about pardons or old Senate papers, and I'll tell you if I hear the General's word is going soft. And has anybody been saying anything about me tonight?"
+ },
+ {
+  "round": 4,
+  "by": "president",
+  "to": [
+   "president",
+   "banker"
+  ],
+  "text": "President, to you alone: You paid for my war when nobody else would, and I'd like to settle that before anything else. The debts go into my own three tonight, in ink, not as an afterthought. The General has spent one seat on Karst and is flirting with half the room for the others. Has he given you a plain yes? And if I give you mine now, will you back me and nobody else?"
+ },
+ {
+  "round": 4,
+  "by": "doctor",
+  "to": [
+   "doctor",
+   "waiter"
+  ],
+  "text": "Doctor, to you alone: You bring food to people who can't come to a ball, and I patch the same people up. So we needn't pretend much with each other. Tell me honestly: has anybody promised you the inquiry? I think the palace may be the kinder house for our sort. And if somebody dangerous wanted to hurt us tonight, could a careless glass of wine land on the right sleeve?"
+ },
+ {
+  "round": 4,
+  "by": "mine",
+  "to": [
+   "archbishop",
+   "mine"
+  ],
+  "text": "Mine owner, to you alone: Openly, then: nobody has given me a private word, not one. I lean yes for the Speaker if she writes the mine, no if the President does it first. What I count: the General has Karst, and I'd guess the debts too. The Speaker's docker says her seats are few. Shall we ask as a pair? Two votes for two seats, church and mine. Which of them sounded more solid to you?"
+ },
+ {
+  "round": 4,
+  "by": "ambassador",
+  "to": [
+   "director",
+   "ambassador"
+  ],
+  "text": "Ambassador, to you alone: I lean to the General as long as his word holds, no further. Nobody has asked me about a pardon, truly. About you, only what the room says aloud: that you've walked with two leaders and told us nothing. Old Senate papers, though? That's an oddly exact thing to ask about. Whose papers, and what's wrong with them? And did the General offer to keep your service?"
+ },
+ {
+  "round": 4,
+  "by": "senator",
+  "to": [
+   "docker",
+   "senator"
+  ],
+  "text": "Indebted senator, to you alone: We understand each other, she and I, and I'd rather hear the details from her. The General offered nothing: 'not impossible', no more. The President wants to talk about ink, but hasn't. Tell her I'm steady, and that I'd like to walk with her next round, as agreed. And you: who does she want for the other two seats? I'd hate to see us short of strength."
+ },
+ {
+  "round": 4,
+  "by": "waiter",
+  "to": [
+   "doctor",
+   "waiter"
+  ],
+  "text": "Waiter, to you alone: No, nobody has promised it. The Speaker owes me an answer before midnight, and the President hasn't given me a word yet. A glass can always slip, for a friend. If you can get him to say plainly that he'll write the inquiry, I'd be very glad of it. Has he truly promised you the hospital, or only listened? And who is it you're afraid of tonight?"
+ },
+ {
+  "round": 4,
+  "by": "second",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General's second, to you alone: The Ambassador is ours if the treaty is written; she'll put her weight on you, not the docks. She's certain the Director would profit if Karst marched, so if he ever suggests dropping the treaty, refuse. The Journalist wants a plain yes or no on press, and won't sit with the Director. She hunts the rebel, not Hollow Ford, so far. My guess is the Waiter, but it's only a guess. Whom will the Director strike?"
+ },
+ {
+  "round": 4,
+  "by": "speaker",
+  "to": [
+   "journalist",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: Yes. I'll write press, and your seat is the last of my three, so I won't be taking anyone else. The other two asked me to keep quiet, and I'd protect you the same way; your guesses are your own. Doubling my docker is exactly what I need. Now help me with one thing: who worries you most tonight? And did you learn anything from the Army's notebook, or from anybody's secrets?"
+ },
+ {
+  "round": 4,
+  "by": "lawyer",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: The Ambassador put in a good word for me with the General, as you heard. The General himself hasn't promised me anything, and the Speaker still owes me her five minutes. So the palace isn't late yet, but it will be soon. If he can't settle it, can you? You could write courts yourself at night. Would you give me your word on that, whatever he does with his three?"
+ },
+ {
+  "round": 4,
+  "by": "archbishop",
+  "to": [
+   "archbishop",
+   "mine"
+  ],
+  "text": "Archbishop, to you alone: A pair, then: I like it. The Speaker told me she still had one seat open, and I'd put the mine there before somebody else fills it. She needs votes most, so press her next and ask for a plain yes. The President sounded sincere, but he has more guests in mind than chairs. Tell me what she answers, and I'll hold my vote until I hear from you."
+ },
+ {
+  "round": 4,
+  "by": "banker",
+  "to": [
+   "president",
+   "banker"
+  ],
+  "text": "Banker, to you alone: He gave me courtesies about solvent countries, nothing I could take to a counter. Write the debts in your own three and I'm with you. But a banker looks at the whole balance: who else sits at your table, and do you expect to survive the vote? If you're counting on the Archbishop or the lady from the mine, I'd like to know what they were promised."
+ },
+ {
+  "round": 4,
+  "by": "director",
+  "to": [
+   "director",
+   "ambassador"
+  ],
+  "text": "Director, to you alone: Only a whisper that somebody has been reading old Senate papers tonight. Whose, and why, I don't know, and I'd rather ask an exact question than spread a loose rumour. As for my service, nobody has given me anything I could frame. The General is polite to me, as he is to everybody. If his word on your treaty softens, I'll find you. If you hear my name, find me."
+ },
+ {
+  "round": 4,
+  "by": "docker",
+  "to": [
+   "docker",
+   "senator"
+  ],
+  "text": "Dockworkers' leader, to you alone: I'll tell her: you're steady, and you want the next walk. She'll have to name the others herself; two people are still being weighed, and I don't want a loose name costing us either of them. We won't be short of strength if you give that speech tonight, because the Guard comes with it. Will you? And be careful with the Banker. She gets nothing from us, so she'll try to turn you."
+ },
+ {
+  "round": 4,
+  "by": "doctor",
+  "to": [
+   "doctor",
+   "waiter"
+  ],
+  "text": "Doctor, to you alone: He said he'd write what I asked, if I keep my side; I'll believe it at dawn. I'll put in a word for your inquiry with him. The one I fear is the General's second. He's hunting our friends in the mountains, and he'll publish somebody tonight, right or wrong. If your glass slipped over his sleeve at midnight, it could save lives. Keep that between us, please."
+ },
+ {
+  "round": 4,
+  "by": "journalist",
+  "to": [
+   "journalist",
+   "speaker"
+  ],
+  "text": "Journalist, to you alone: Then you have me. The Director worries me most: one arrest on your docker and my doubling is worth nothing. Get him protected; the Counsellor hints that her friends sleep safely. And tell nobody whom I double. The Army's second says the rebel leader has a strength of two and suspects the Waiter. That's gossip, not proof. If you print anything, be sure first. And tell me if that seat ever moves."
+ },
+ {
+  "round": 4,
+  "by": "general",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General, to you alone: Likely the Dockworkers' leader, if the Speaker is our main rival by then; I'll decide in the last round. The treaty stays, whatever the Director says. You keep your shield on me, because everything rests on my strength now, and I'll keep my silence for whoever holds the report. Try the Waiter next: ask about pardons and see if he flinches. And let the Journalist hope a little longer. An angry press prints."
+ },
+ {
+  "round": 4,
+  "by": "mine",
+  "to": [
+   "archbishop",
+   "mine"
+  ],
+  "text": "Mine owner, to you alone: Agreed. I'll go to the Speaker next and ask for a plain yes on the mine, and I'll put in that your vote and mine travel together if the church is written too. You'll hear her answer from me, true either way. If she dodges, we go to the palace with the same offer. And please, if she tells you that open seat has gone, let me know at once."
+ },
+ {
+  "round": 4,
+  "by": "partner",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "President's partner, to you alone: I won't give you a word I might have to break. Only one night seat counts, and if we both write one, it's his, not mine. So the honest way is to get it from him. I'm taking him aside next, and I'll ask for a plain yes or no on courts. You'll hear the answer from me either way, before you have to choose. Will you hold off saying yes to anybody until then?"
+ },
+ {
+  "round": 4,
+  "by": "ambassador",
+  "to": [
+   "director",
+   "ambassador"
+  ],
+  "text": "Ambassador, to you alone: Agreed. Then a fair warning from an old acquaintance: if that treaty isn't in an envelope, Karst comes with more than this country can stop, and I'd be ruined along with it. So I'll be watching anyone who tries to talk the General out of it. If you hear who is reading those papers, I'd pay for the name with something as good."
+ },
+ {
+  "round": 4,
+  "by": "president",
+  "to": [
+   "president",
+   "banker"
+  ],
+  "text": "President, to you alone: Then it's done: the debts in my own three, and you with me. The table is small and serious. I won't give you names, for the same reason I won't give yours to anybody. The vote will be close, and the Senator is the danger. I have a no I trust and I'm working on more. I hear a good banker can insure a man against losing. Would you insure me? And please keep this from the General."
+ },
+ {
+  "round": 4,
+  "by": "speaker",
+  "to": [
+   "journalist",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: If it ever moves, you'll hear it from me first, but I don't expect it to. You're right about the Director, so I won't let anyone see that the docker matters. The Counsellor wants a seat I no longer have, so I'll have to find her another reason. Keep hunting the rebel, and tell me before you name anyone. And let the room think you're still undecided. An open notebook hears more."
+ },
+ {
+  "round": 4,
+  "by": "second",
+  "to": [
+   "general",
+   "second"
+  ],
+  "text": "General's second, to you alone: The shield is yours. I'll try the Waiter next and keep the Journalist warm without giving her a promise in your name. Remember, my shield stops arrest and knife, not ink, so your silence has to land on the right person. The Speaker just had the Journalist alone; if the Senate kept that report, that's how it would reach the press. If nobody clearer turns up, silence her."
+ },
+ {
+  "round": 4,
+  "by": "senator",
+  "to": [
+   "docker",
+   "senator"
+  ],
+  "text": "Indebted senator, to you alone: I mean to, as long as my seat stands. And thank you for the warning about the Banker; I'll be watching her. It would help to have the Mine owner or the Archbishop voting yes too, so it doesn't all hang on me. The mine asks only for a plain yes. Tell the Speaker I'd rather talk to her directly next round, and that it matters."
+ },
+ {
+  "round": 4,
+  "by": "lawyer",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: That's honest, and I respect it more than an easy yes. I'll listen to everybody, and I won't bind myself next round before I've heard from you. I can't wait longer than that, because the other envelopes are filling up. If it's a no, tell me straight and we stay friends. If it's a yes, let him say it to me himself, and I'll use my night to keep one of you safe."
+ },
+ {
+  "round": 4,
+  "by": "waiter",
+  "to": [
+   "doctor",
+   "waiter"
+  ],
+  "text": "Waiter, to you alone: \"Our friends in the mountains\"? I heard that, Doctor, and I'll repeat it to nobody. My brother died underground; I've no love for palaces. Get me the President's plain word on the inquiry and I'll gladly be in your house. If every leader leaves me out, I'd be glad to see all three fall, and then my glass goes where you need it. Tell me honestly when you know more."
+ },
+ {
+  "round": 4,
+  "by": "banker",
+  "to": [
+   "president",
+   "banker"
+  ],
+  "text": "Banker, to you alone: You're well informed; I'd love to know who told you that. Yes, I can arrange cover for a man who loses a vote, and nobody will hear it from me, least of all the General. Keep the debts in ink and don't let the night's extra promise be the one that carries me. If your three change, tell me before midnight."
+ },
+ {
+  "round": 5,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: Nobody has asked me for a pardon, only for headache powder. If the rebel is as clever as the Army says, I doubt he'd put the question where it could be repeated. Mr President, you've danced, walked and argued for hours. As your doctor, I insist on one more look at you."
+ },
+ {
+  "round": 5,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: Speaker, you've asked for votes all evening, and mine has been standing here unclaimed. You've heard the Senator, the press and His Grace. My question takes one minute, and the answer is one word. Shall we?"
+ },
+ {
+  "round": 5,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: I've been lent out to half the ballroom tonight, and very pleasant it was. Now I'd like my own husband back for five minutes. My dear, there's something I need a plain yes or no on, and I won't be put off with a waltz. Counsellor, keep that second glass cold for me."
+ },
+ {
+  "round": 5,
+  "by": "second",
+  "to": null,
+  "text": "General's second: The coffee is finished and the General is still standing, so the Army is in good order. Waiter, you've been carrying that tray all evening and nobody from the barracks has properly asked about your brother. I'd like to. Will you put it down for five minutes?"
+ },
+ {
+  "round": 5,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: The President was gracious about old bills, and I'm still counting. Senator, I said I'd collect that word this round, and I'm punctual. Shall we?"
+ },
+ {
+  "round": 5,
+  "by": "president",
+  "to": null,
+  "text": "President: You ask for a plain answer, ma'am from the mine, and that's fair. Four hundred families deserve better than a shrug, and you'll hear from me before midnight. General's second, hunt your rebels, but let's not suspect everybody who speaks of mercy. Senator, I owe you a conversation about ink, and I'd like to pay it now. Shall we?"
+ },
+ {
+  "round": 5,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: Ma'am from the mine, you deserve better than a shrug, and I'll owe you that answer in person, not across a dance floor. Counsellor, your five minutes stand too. But first, Senator: the palace wants to talk ink and the bank wants to talk bills, and you and I still have an unfinished quarrel. Come and finish it with me before they outbid us both."
+ },
+ {
+  "round": 5,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: Ma'am from the mine asks for one word, and she's right. A leader who can't say yes by now is telling us something too. Friends, when midnight comes, weigh who answered you plainly. Docker, I've blessed your ships often enough. Will you spare me a few minutes?"
+ },
+ {
+  "round": 5,
+  "by": "director",
+  "to": null,
+  "text": "Director: Every guest here has been asked about the mountains except the ones who keep answering for them. My dear Journalist, you've been drawing conclusions about me all evening, and it seems only fair that I should see the sketch. Five minutes? I'll bring something for your notebook."
+ },
+ {
+  "round": 5,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: The second glass is on ice, my dear, bring me good news with it. General, you've finished your coffee and the Ambassador has been kind about my treaties. May I have those few minutes now? One question, and a short answer will do."
+ },
+ {
+  "round": 5,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: Speaker, the Senator would like that walk with you now, and I'd take it before the palace does. The lady from the mine deserves her one word right after. And Banker, you and I have fought over every wage in this country and never once over a drink. If the Senator is busy, will you risk it?"
+ },
+ {
+  "round": 5,
+  "by": "general",
+  "to": null,
+  "text": "General: Ambassador, you've been patient, and I still owe you that ear I promised. Shall we take a turn on the terrace, before the coffee and the counsellor both claim me? Counsellor, I haven't forgotten you. Good courts deserve better than a hurried answer."
+ },
+ {
+  "round": 5,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: With pleasure, General; patience is half a diplomat's salary. Counsellor, forgive me for cutting in. I'll keep him short and return him in good condition."
+ },
+ {
+  "round": 5,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: The Director offers me something for my notebook. In all these years he has never given me so much as the time of day, so naturally I'm curious. My notebook is still open to every camp, by the way. Come along, Director, you may see the sketch, but not the ending."
+ },
+ {
+  "round": 5,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: Three invitations at once! I haven't been this popular since the budget debate. Mr President, Banker, you'll both have your turn, I promise. But the Speaker and I have a quarrel to finish, and I'd rather lose it in private."
+ },
+ {
+  "round": 5,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: The barracks asking after my brother, that's kind, sir. My tray can rest a while. But let me say it plainly, like the lady from the mine: Mr President, Speaker, General, will one of you write the inquiry, yes or no? The Church would welcome it, and she says she won't stand in its way. Speaker, you owe me an answer."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Doctor asked the President to go to another room; the President went out with somebody else."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Mine owner asked the Speaker to go to another room; the Speaker went out with somebody else."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Archbishop asked the Dockworkers' leader to go to another room; the Dockworkers' leader went out with somebody else."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Star lawyer asked the General to go to another room; the General went out with somebody else."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Speaker and the Indebted senator went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Director and the Journalist went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The General and the Ambassador went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The Dockworkers' leader and the Banker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "President's partner and the President went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 5,
+  "by": null,
+  "to": null,
+  "text": "The General's second and the Waiter went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 5,
+  "by": "general",
+  "to": [
+   "general",
+   "ambassador"
+  ],
+  "text": "General, to you alone: Madam, my word on the treaty holds; it's going into my envelope, and nobody will talk me out of it. My second tells me you'll put your weight on me tonight. I'd like to hear it from you: what exactly will you do at midnight, and what are you worth? And you were just alone with the Director. Did he say anything about Karst, or about me, that I should know?"
+ },
+ {
+  "round": 5,
+  "by": "director",
+  "to": [
+   "director",
+   "journalist"
+  ],
+  "text": "Director, to you alone: Here's my gift, then. The President asked the room not to suspect people who speak of mercy. Nobody had accused him of anything. Only he and the Speaker can write a pardon, so ask yourself who has been asking him for one. Now the sketch: what have you heard about me, from whom, and which leader has actually given you a yes on the free press?"
+ },
+ {
+  "round": 5,
+  "by": "partner",
+  "to": [
+   "partner",
+   "president"
+  ],
+  "text": "President's partner, to you alone: Quickly, my dear. Treaty is off our list, the General took it. Give the third seat to courts: the counsellor brings strength 2 and will protect one of us, but she needs your yes from your own mouth next round, or she's gone. The Banker says she can sway the vote, and that the General hasn't sworn to the debts. Yes or no on courts? And what did the Director and the Archbishop tell you?"
+ },
+ {
+  "round": 5,
+  "by": "second",
+  "to": [
+   "second",
+   "waiter"
+  ],
+  "text": "General's second, to you alone: I lost men too, so I'm sorry about your brother. What was his name? And I'll say something I wouldn't say out there: I'm tired of hunting. If someone could bring the mountain boys home under a pardon, I'd not stand in the way. Do you know anyone who'd want that? They also tell me you saw something odd tonight. A waiter sees everything. What was it?"
+ },
+ {
+  "round": 5,
+  "by": "speaker",
+  "to": [
+   "speaker",
+   "senator"
+  ],
+  "text": "Speaker, to you alone: Here's what you asked for: press and church are the other two. That's in confidence, because both asked me to keep it quiet, so please don't mention it even to them. Your seat stands, elections, in ink. Now your side: the name and the charge, please. We may not get another room before midnight. And what did the General offer you? I'd rather hear it from you than guess."
+ },
+ {
+  "round": 5,
+  "by": "docker",
+  "to": [
+   "docker",
+   "banker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Thank you for risking it. Let's not pretend: my camp can't sign your debts, so I won't sell you that. But I'd like one quiet night between us. You're worried about the port tax. I've got better things to do tonight than chase your purse; there's a story I'd rather see in print. In return, leave our Senator's vote alone. Has the General given you his word on the debts?"
+ },
+ {
+  "round": 5,
+  "by": "ambassador",
+  "to": [
+   "general",
+   "ambassador"
+  ],
+  "text": "Ambassador, to you alone: I back you, I'm worth three, and I'll add one: four for the Army, none for the harbour. The Director asked who's fishing for pardons and offered to warn me if your word went soft. I didn't like that: he gains if Karst wins, so don't lean on him. Now you: who gets the other two seats? The Counsellor can shield you from arrest and knives. She asks only for courts."
+ },
+ {
+  "round": 5,
+  "by": "journalist",
+  "to": [
+   "director",
+   "journalist"
+  ],
+  "text": "Journalist, to you alone: A fine gift, thank you. The sketch: you've walked with the General and the President, so you're selling to both. And a certain guest claims to have seen something about you tonight; I don't know what yet. As for me, plenty of smiles and no ink. The Army is asking its General about my seat, and I'm waiting. So which of them gave you your yes? Then I'll stop aiming at that seat."
+ },
+ {
+  "round": 5,
+  "by": "banker",
+  "to": [
+   "docker",
+   "banker"
+  ],
+  "text": "Banker, to you alone: A quiet night suits me. I'll leave the Senator's vote alone, and you'd be taxing an empty purse anyway: I don't mean to spend on myself tonight. So print your story. As for the General, he talks kindly about solvent countries, and so does the President. I believe whoever I see at dawn. But tell me, whose name is in that story? I'd hate to be standing next to him."
+ },
+ {
+  "round": 5,
+  "by": "senator",
+  "to": [
+   "speaker",
+   "senator"
+  ],
+  "text": "Indebted senator, to you alone: The General offered 'not impossible', and asked for a quiet word if old Army papers surfaced. Now you know why: he ordered the massacre at Hollow Ford. Murder. I read the report before it vanished. Publish it, and he and his second count one each. It must be you, so I'm free for the vote. Will the Archbishop vote yes? And is there anything that could be printed about you?"
+ },
+ {
+  "round": 5,
+  "by": "general",
+  "to": [
+   "general",
+   "ambassador"
+  ],
+  "text": "General, to you alone: Then we understand each other, and I'm grateful for the four. I've given my word on both other seats, and I promised those guests I'd keep their names quiet, just as I'd keep a confidence of yours. The counsellor I respect, but I can't honestly offer her a seat now. I'll keep an eye on the Director. If he, or anyone, says my word is going soft, come to me first."
+ },
+ {
+  "round": 5,
+  "by": "waiter",
+  "to": [
+   "second",
+   "waiter"
+  ],
+  "text": "Waiter, to you alone: Josef. He was twenty-four. Thank you for asking. As for the mountains, nobody has asked me about a pardon, and I'd not guess at names. I did see something tonight, and it concerns the General's own company, so it matters to you. But it has a price: his plain word on the inquiry. Does he have a seat left? Tell me honestly and I'll be honest back."
+ },
+ {
+  "round": 5,
+  "by": "director",
+  "to": [
+   "director",
+   "journalist"
+  ],
+  "text": "Director, to you alone: No ink for me either, only smiles, so aim where you like; I won't speak against you to the General. But take care with your certain guest. Tonight somebody would love to use your front page for a private grudge, and a false headline costs you, not them. Find out what they claim to have seen, and tell me who it is. I'll owe you a true name in return, and I pay."
+ },
+ {
+  "round": 5,
+  "by": "docker",
+  "to": [
+   "docker",
+   "banker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Nobody you'd be standing next to, I think. A name in the wrong ear spoils a good story, so you'll read it at dawn like everyone else. A quiet night, then, and the Senator's vote left in peace. One friendly word: two people being kind about your debts isn't the same as one signature. If both of them write it, fine for you. If each thinks the other will, you get nothing."
+ },
+ {
+  "round": 5,
+  "by": "president",
+  "to": [
+   "partner",
+   "president"
+  ],
+  "text": "President, to you alone: Service, debts and church are all promised in my own three, and each has given me their word. His Grace insists on that, and gives his no. The Director wants a target late; if he hears nothing, he takes the General. So only the fourth is open. Somebody else asks for it, with strength 2 and a hand against the General; I swore not to say who. What would the counsellor do that beats that?"
+ },
+ {
+  "round": 5,
+  "by": "ambassador",
+  "to": [
+   "general",
+   "ambassador"
+  ],
+  "text": "Ambassador, to you alone: Fair, keep their names. I'd ask only this: if either is the Director, think again, because he does better if you leave me out. And is there anything a newspaper could truthfully print about you that would cost us the night? I needn't know what, only whether. If so, somebody should keep the Journalist's pen busy or quiet before midnight. My word is given."
+ },
+ {
+  "round": 5,
+  "by": "second",
+  "to": [
+   "second",
+   "waiter"
+  ],
+  "text": "General's second, to you alone: Josef. I'll remember it. Honestly: his seats are spoken for, and I won't sell you a promise that isn't there. But a seat is only as safe as the one sitting in it. If what you saw shows one of his friends is false, that seat opens, and I'd put your inquiry before him first. That's all I can honestly offer. Who was it? If not now, find me before midnight."
+ },
+ {
+  "round": 5,
+  "by": "speaker",
+  "to": [
+   "speaker",
+   "senator"
+  ],
+  "text": "Speaker, to you alone: Nothing at all, I'm clean. Murder at Hollow Ford, then: it will be printed tonight, and your name never comes up. I'll see to it myself, so keep your action for the speech. I expect his yes, but don't count on it; with your three and mine we don't need it. Keep the General hopeful, stay polite to the palace, and watch out for the Director. If anyone threatens you, come straight to me."
+ },
+ {
+  "round": 5,
+  "by": "journalist",
+  "to": [
+   "director",
+   "journalist"
+  ],
+  "text": "Journalist, to you alone: I protect my sources, even from you, and I print nothing I can't stand behind. But I like the trade: bring me the true name first, with a reason I can test, and I'll tell you what is being said about you. One free observation: everyone has courted the Banker, and the General and the President both took her walking. If anybody grows fat tonight, it's her. Goodnight, Director."
+ },
+ {
+  "round": 5,
+  "by": "banker",
+  "to": [
+   "docker",
+   "banker"
+  ],
+  "text": "Banker, to you alone: That's a fair warning, and kinder than your last three wage demands. I'll make sure somebody has actually picked up the pen. Then we have a deal: your hands off my purse, mine off the Senator. And if your story should turn out to be about the bank's friends after all, a word before midnight would be worth something to you at the next wage talks."
+ },
+ {
+  "round": 5,
+  "by": "senator",
+  "to": [
+   "speaker",
+   "senator"
+  ],
+  "text": "Indebted senator, to you alone: Then we have a deal. One warning: I expect the Banker to go after my vote tonight, by fair means or foul, and votes can be turned. If any friend of ours could spill a glass over her at midnight, it would be worth a great deal. And do get a firm yes from His Grace, and the Mine owner if possible, so we don't hang on me alone."
+ },
+ {
+  "round": 5,
+  "by": "partner",
+  "to": [
+   "partner",
+   "president"
+  ],
+  "text": "President's partner, to you alone: The Director already takes the General, so a second hand may be wasted. The counsellor can keep our doubled friend safe from arrest and knife, and that's what we lack. Two sworn and secret, though: did they ask for a pardon? Then be careful. I say courts. If yes, tell her yourself next round. If no, touch your ring when we're back, and I'll tell her straight. I'll double the Director unless you name another."
+ },
+ {
+  "round": 5,
+  "by": "waiter",
+  "to": [
+   "second",
+   "waiter"
+  ],
+  "text": "Waiter, to you alone: That's an honest answer, and I like you better for it. So let's do it in order: ask the General to walk with me himself next round. If he tells me to my face that the inquiry takes the seat if it opens, he gets the name there and then, and the reason. It's a man he'd rather not wake up next to at dawn. Until then, not a word."
+ },
+ {
+  "round": 5,
+  "by": "president",
+  "to": [
+   "partner",
+   "president"
+  ],
+  "text": "President, to you alone: Then it's courts, and I'll tell her myself next round. I'll add it at night, so you're free. Double the Banker, not the Director: she can add two to herself, and he'll be spending his night on an arrest. Have the counsellor stand guard over the Banker. The other one I'll keep hopeful, and you're right to be careful. If the General gets struck anyway, the Director could take the Speaker instead. I'll tell you before midnight."
+ },
+ {
+  "round": 6,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: The quarrel is over, and nobody won it. Banker, you've been patient, and punctual people deserve to be paid. Mr President, I haven't forgotten your ink. If there's a drop left, keep it wet for me until the last round."
+ },
+ {
+  "round": 6,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: I've been promised five minutes by all three leaders tonight, and so far I've had them from none. I'm not offended, but I am counting. Courts, yes or no: whoever tells me first and plainly has a loyal friend, and my friends sleep safely. Mr President, your wife has had her answer. May I hear mine from you?"
+ },
+ {
+  "round": 6,
+  "by": "general",
+  "to": null,
+  "text": "General: Counsellor, you asked for a short answer, so here's an honest one: my envelope is nearly full, and I'd rather disappoint you now than at dawn. The palace and the Speaker still have seats. Waiter, the same goes for you. Your question deserves a yes, but you should get it from someone with room to keep it. Director, you've visited everyone tonight. My turn again?"
+ },
+ {
+  "round": 6,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: Your Grace, forgive me, the Banker got to me first, and I'd have liked that walk. I hope you'll still have a minute for me before midnight. Ma'am from the mine, Waiter, you both asked for plain answers, and you've both been patient. Speaker, before you give them, will you lend your docker five minutes? I've been carrying messages for you all evening."
+ },
+ {
+  "round": 6,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: The General and I had our turn on the terrace, and the treaty stands. Counsellor, he speaks of you with real respect, but do get your answer from him directly, and soon. My dear Journalist, you've interviewed half this ballroom and never once asked the foreigner. Shall we correct that?"
+ },
+ {
+  "round": 6,
+  "by": "second",
+  "to": null,
+  "text": "General's second: General, the Waiter has a question about his brother that only you can answer, and I gave him my word I'd ask you to walk with him now. Please do it; it won't take long. My dear Journalist, I believe you've had a tour of the Director's sketchbook. Shall we compare notebooks once more?"
+ },
+ {
+  "round": 6,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: Ambassador, shame on me, you're right: nobody has asked the foreigner. Keep me the last walk of the evening. But the Army's second owes me an answer, and I collect my debts in order. The Director's sketchbook was mostly blank pages, by the way, beautifully bound."
+ },
+ {
+  "round": 6,
+  "by": "president",
+  "to": null,
+  "text": "President: Counsellor, I've kept you waiting all evening and it's a disgrace. You shall have your answer now, from my own mouth, and then your glass. Senator, my ink is still wet; let's speak before midnight. And Doctor, I haven't forgotten your orders. You needn't worry about me."
+ },
+ {
+  "round": 6,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: General, that was honestly said, and it helps us all to count. Docker, no forgiveness needed; the bank is quick on its feet. If the Speaker can spare you, I have that minute now."
+ },
+ {
+  "round": 6,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: Counsellor, that second glass is yours, and so is my husband. Off you go, both of you, before somebody else cuts in. And Banker, you left me in the middle of a very good dance. I hear the Senator is a slow payer. Shall we finish ours while he looks for his purse?"
+ },
+ {
+  "round": 6,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: Waiter, for what it's worth, you've had a doctor on your side all evening. Those men deserve an inquiry. Mr President, I was turned away last time because your wife outranks me, and quite right too. But I have something for you that shouldn't wait until midnight, and it takes only a few minutes."
+ },
+ {
+  "round": 6,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: General, thank you for being honest about your seats. That leaves two. Speaker, you owe me an answer in person, and there are only two rounds left. Docker, you said I'd have my word right after the Senator: will you lend me her five minutes? The vote is close, and I'd hate to decide it by guessing."
+ },
+ {
+  "round": 6,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: Dear partner, I never leave a dance unfinished, only postponed. The Senator has finally found his purse, and I'd better collect before he changes his mind. Senator, that word you owe me?"
+ },
+ {
+  "round": 6,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: Thank you, Doctor, that means a lot. General, I heard your answer and I don't resent it. But your second gave me his word, and mine is a short matter that won't keep. Give me five minutes before you walk with anybody else. Mr President, Speaker, the inquiry still needs a plain yes from one of you."
+ },
+ {
+  "round": 6,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: Ma'am from the mine, you'll have the last walk of my evening, if you'll still take it, and a straight answer with it. Counsellor, I'm glad the palace has found its manners at last. Hear him out. But my docker has carried my messages all evening, and I haven't even asked whether her feet hurt. Come, five minutes, before His Grace steals you."
+ },
+ {
+  "round": 6,
+  "by": "director",
+  "to": null,
+  "text": "Director: Blank pages, beautifully bound: that's the nicest thing the press has ever printed about my service. General, my turn again, with pleasure. The Waiter's question about his brother shouldn't be kept waiting long, so I'll be brief."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Ambassador asked the Journalist to go to another room; the Journalist went out with somebody else."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Archbishop asked the Dockworkers' leader to go to another room; the Dockworkers' leader went out with somebody else."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "President's partner asked the Banker to go to another room; the Banker went out with somebody else."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Doctor asked the President to go to another room; the President went out with somebody else."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Mine owner asked the Speaker to go to another room; the Speaker went out with somebody else."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Waiter asked the General to go to another room; the General went out with somebody else."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Indebted senator and the Banker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Star lawyer and the President went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The General and the Director went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The Dockworkers' leader and the Speaker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 6,
+  "by": null,
+  "to": null,
+  "text": "The General's second and the Journalist went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 6,
+  "by": "lawyer",
+  "to": [
+   "lawyer",
+   "president"
+  ],
+  "text": "Star lawyer, to you alone: Thank you, Mr President. Then plainly: will you write courts in your own hand, as one of your three? If it's yes, I'll back you, and I'll spend my night protecting you or your wife, or adding weight where you need it. If it's no, say so and I'll think no less of you. And who else stands with you? I'd like to know we can win."
+ },
+ {
+  "round": 6,
+  "by": "senator",
+  "to": [
+   "senator",
+   "banker"
+  ],
+  "text": "Indebted senator, to you alone: Well, here I am with an empty purse. Let's not dance around it: you hold my debts and you want my vote. Which way, and for whom? I'd rather agree something than be squeezed. A squeezed man might ask the press to print his own ledger, and then the vote is worth nothing to either of us. Has somebody signed your debts?"
+ },
+ {
+  "round": 6,
+  "by": "second",
+  "to": [
+   "second",
+   "journalist"
+  ],
+  "text": "General's second, to you alone: No yes yet, but he hasn't said no either. You heard him: nearly full, and nearly isn't full. I won't sell you more than that. What did the Speaker give you when you asked your short question? And have you a name for the mountains? A headline that lands on the rebel leader hurts no camp here and makes your name for good. Tell me who you're leaning towards."
+ },
+ {
+  "round": 6,
+  "by": "general",
+  "to": [
+   "general",
+   "director"
+  ],
+  "text": "General, to you alone: Your seat stands, but I hear things. You offered to warn the Ambassador if my word on the treaty went soft. It won't, so why sow that doubt? And then five minutes with the Journalist. What did you give her, and what did she give you? Also, what did the President offer you when you walked? Straight answers, please. This is likely our last talk, so I'll name your target before we leave."
+ },
+ {
+  "round": 6,
+  "by": "docker",
+  "to": [
+   "docker",
+   "speaker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Quickly. The Senator says he's steady and will give his speech. The Waiter wants the inquiry and can double someone or ruin a rival's plan with wine; keep that secret. The Journalist will double me, so he could double you after you add one. The mine offers her yes and two added. The Banker claims she won't add to herself. What did the Journalist, the Senator and His Grace tell you? Who's third?"
+ },
+ {
+  "round": 6,
+  "by": "president",
+  "to": [
+   "lawyer",
+   "president"
+  ],
+  "text": "President, to you alone: A plain answer: yes, courts, in my own hand. My first three are given, so yours is the seat I add tonight, and I'm spending my whole night's work on it instead of on the vote. You're not an afterthought; you're the reason I kept it. As for winning: the palace, the Guard, and three guests who have given me their word, two of them strong. With you I believe we lead. Can you live with that?"
+ },
+ {
+  "round": 6,
+  "by": "journalist",
+  "to": [
+   "second",
+   "journalist"
+  ],
+  "text": "Journalist, to you alone: The Speaker gave me what the General gives: nice words and no signature, so my notebook stays open. On the mountains I lean towards nobody I'd risk a strength point on. The Waiter asks for his inquiry too openly to be hiding much. You've had him alone since: did he claim a two, or mention a pardon? And who else has told you two? The Doctor, perhaps, with those urgent words for the President?"
+ },
+ {
+  "round": 6,
+  "by": "banker",
+  "to": [
+   "senator",
+   "banker"
+  ],
+  "text": "Banker, to you alone: No squeezing, then. I won't touch your vote, and you leave our ledger out of the papers. That costs you nothing and me very little. As for my debts, I've had two kind answers and I trust ink more than either. Now you: has anyone given you a plain yes on elections? And which way were you leaning before I walked in? I may be able to help you, if we want the same dawn."
+ },
+ {
+  "round": 6,
+  "by": "director",
+  "to": [
+   "general",
+   "director"
+  ],
+  "text": "Director, to you alone: Straight, then. I flattered the Ambassador to learn whether anyone was asking about me; clumsy, and I'm sorry. The Journalist got a hint that the President speaks softly of mercy, and she said somebody claims to have seen something about me, no name. The President promised me a seat among his three and told me to hit you if I hear nothing more. I won't. Protect yourself anyway. Whom do I strike, and is my seat written?"
+ },
+ {
+  "round": 6,
+  "by": "lawyer",
+  "to": [
+   "lawyer",
+   "president"
+  ],
+  "text": "Star lawyer, to you alone: I can live with that, thank you. Then I'm yours. One worry: a spilled glass could ruin your night's work, and my seat with it. Could your wife write courts too, as a safety net, or is she needed elsewhere? And the vote is close, so win the Senator or the mine's lady if you can. Tell me whom to protect: you, her, or one of your strong friends?"
+ },
+ {
+  "round": 6,
+  "by": "senator",
+  "to": [
+   "senator",
+   "banker"
+  ],
+  "text": "Indebted senator, to you alone: Agreed: hands off my vote, and the ledger stays shut. A plain yes? I've had kind answers too, 'not impossible' among them. I haven't settled which way I go; the President still wants to show me his ink, and I'd like to see it first. You'd do more for yourself tonight by putting your own weight behind whoever signs your debts. Which of the two sounded firmer to you?"
+ },
+ {
+  "round": 6,
+  "by": "second",
+  "to": [
+   "second",
+   "journalist"
+  ],
+  "text": "General's second, to you alone: He claimed no two and brushed the pardon off: said nobody had asked him, and that he'd not guess at names. Hardly a confession. The Doctor's urgency may only be medicine; the President does look poorly. But only the palace and the Senate can sign a pardon, so watch who presses those two and never the Army. The Ambassador promised you a walk. Ask her who fished for one, then ask the Doctor her strength."
+ },
+ {
+  "round": 6,
+  "by": "general",
+  "to": [
+   "general",
+   "director"
+  ],
+  "text": "General, to you alone: That's a straight answer, so here's mine: your service is in my envelope. The President's hint to hit me stays between us, and I'm well guarded. Forget the arrest; the Army is strong enough. I want the Journalist silenced tonight. She's angry with both of us and has no seat, and she'll print anything against anyone, you included. Silence her, not a word to anybody, and at dawn your service keeps its doors open."
+ },
+ {
+  "round": 6,
+  "by": "speaker",
+  "to": [
+   "docker",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: All three are firm: Senator, Journalist, Archbishop. His Grace promised me his yes. Now the big one, for your ears only: the General ordered the massacre at Hollow Ford. Murder. The Senator read the report. It costs him and his second one each. Will you publish it, so I can add one to myself? The Senator also fears the Banker will turn his vote. Would the Waiter spill wine on her, without a seat from us?"
+ },
+ {
+  "round": 6,
+  "by": "president",
+  "to": [
+   "lawyer",
+   "president"
+  ],
+  "text": "President, to you alone: My wife's night is needed elsewhere; what she does could be worth several strength to us. If anybody spoils my glass, it won't be because we talked. Protect the Banker, please. She's the one a rival would strike, and the one we're building on. Tell nobody, not even her. If something changes, my wife will bring you word. I'm going after one more no with the last walk of the evening."
+ },
+ {
+  "round": 6,
+  "by": "banker",
+  "to": [
+   "senator",
+   "banker"
+  ],
+  "text": "Banker, to you alone: Then we're agreed, and I keep my bargains. Both sounded firm, which is exactly why I'm careful; I'll decide when I've heard them once more. My advice is free for once: 'not impossible' is what I say to clients I'm about to refuse. Go and look at the President's ink, and count how many others he's shown it to. He has three seats and many friends."
+ },
+ {
+  "round": 6,
+  "by": "journalist",
+  "to": [
+   "second",
+   "journalist"
+  ],
+  "text": "Journalist, to you alone: Good, I'll walk with the Ambassador last and ask her exactly that. If I end up with a name I believe in, it goes on the front page and you'll have been right about the hunt. If not, I print nothing. Tell the General his third seat still interests me, if it isn't already the Director's. And if he's wise, he won't let the palace grow fat unnoticed tonight."
+ },
+ {
+  "round": 6,
+  "by": "director",
+  "to": [
+   "general",
+   "director"
+  ],
+  "text": "Director, to you alone: Agreed. The Journalist stays quiet tonight, and nobody will hear it from me. It suits us both. Two things from a careful man: have somebody keep an eye on the Senator, because his vote decides who gets the Guard, and don't let the last round talk you into swapping a seat. You gave me your word, you have mine. If your plan changes, tell me in the room that the sentries are sober."
+ },
+ {
+  "round": 6,
+  "by": "docker",
+  "to": [
+   "docker",
+   "speaker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Yes, I'll publish it: General, murder. Then you add your one, and don't publish it too. Make sure the Journalist doubles me. The Waiter won't work for nothing; he wants your plain yes, and I wouldn't lie to him. The Banker promised me she'd leave the Senator alone, but he's walking with her right now, so I don't trust it. With His Grace's yes, the vote should stand. Tell the mine something honest."
+ },
+ {
+  "round": 6,
+  "by": "speaker",
+  "to": [
+   "docker",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: Settled: you publish the General for murder, I add one, and I won't publish. The Journalist has already promised to double you. I'll tell the Waiter and the mine the truth: my seats are gone. Better they go to the palace than feel cheated by us. Two warnings: say nothing about Hollow Ford to anyone, and look harmless, because an arrest would waste the doubling. If something changes, find an excuse to say 'cold feet' aloud."
+ },
+ {
+  "round": 7,
+  "by": "mine",
+  "to": null,
+  "text": "Mine owner: Speaker, I'll take that last walk, and gladly. A straight answer, whichever way it falls. Mr President, you promised me one before midnight too. If it's a yes, say it here, before everybody, as the General did for Karst. A yes said aloud is worth more to me than a kind whisper."
+ },
+ {
+  "round": 7,
+  "by": "doctor",
+  "to": null,
+  "text": "Doctor: Then I won't worry, Mr President. I'll hold you to that, and you hold me to my orders. Waiter, the Army has kept you standing long enough. I have a message for you about your brother's inquiry, and I'd like to give it to you before midnight. Will you come with me instead?"
+ },
+ {
+  "round": 7,
+  "by": "speaker",
+  "to": null,
+  "text": "Speaker: Waiter, you asked for plain, so here it is: I believe in that inquiry, but my seats are spoken for, and I won't sell you one I don't have. Mr President, you have room, and he's earned a yes. Docker, you still owe His Grace his minute; please tell him my word to him hasn't moved. Ma'am from the mine, our walk, as promised?"
+ },
+ {
+  "round": 7,
+  "by": "waiter",
+  "to": null,
+  "text": "Waiter: General, the Director has had his turn twice now, and he was brief, as he promised. The last walk of the evening is for the waiter, I hope: it concerns you more than me. And Speaker, Mr President, if you mean to write the inquiry, say so aloud before midnight. I'd rather believe one plain word than ten kind ones."
+ },
+ {
+  "round": 7,
+  "by": "archbishop",
+  "to": null,
+  "text": "Archbishop: The last walk, then. Whatever you seal at midnight, friends, let it be what you said. Speaker, give the lady from the mine her plain answer; she has waited with more patience than I have. Docker, third time lucky?"
+ },
+ {
+  "round": 7,
+  "by": "banker",
+  "to": null,
+  "text": "Banker: The Senator and I have settled our accounts, and nobody was squeezed. General's second, you invited me on my first walk of the evening, and I'd like you to have my last as well. Shall we?"
+ },
+ {
+  "round": 7,
+  "by": "ambassador",
+  "to": null,
+  "text": "Ambassador: You kept me the last walk, my dear Journalist, so let's have it. General, the Director has had you twice and I only once, but I'm not jealous. I take it nothing about Karst has changed? Let the room hear it one last time before midnight."
+ },
+ {
+  "round": 7,
+  "by": "partner",
+  "to": null,
+  "text": "President's partner: The last walk already! Banker, the Army gets your first and your last, and I get half a dance in the middle; I'll try not to be jealous. My dear, the Senator is waiting for his ink, don't leave him dry. And counsellor, we began this evening together, so let's end it the same way. Did he behave himself?"
+ },
+ {
+  "round": 7,
+  "by": "second",
+  "to": null,
+  "text": "General's second: Banker, first walk and last, with pleasure. General, please give the Waiter his five minutes now. I asked him to trust the Army's manners, and I'd like to be proved right. And to whoever came down from the mountains: it's a long way back in dancing shoes."
+ },
+ {
+  "round": 7,
+  "by": "president",
+  "to": null,
+  "text": "President: Ma'am from the mine, Waiter, you asked for plain words aloud, so here they are: my seats are spoken for, and I won't sell you one I don't have. I'm sorry, you both deserved better than waiting. Those I have given my word to, it stands exactly as I gave it. Director, you've been worrying about my safety all evening. One last report?"
+ },
+ {
+  "round": 7,
+  "by": "journalist",
+  "to": null,
+  "text": "Journalist: Thank you all for a well-filled notebook. I print only what I believe, so sleep well, those of you with nothing to hide. Ambassador, I promised you the last walk of my evening, and I'd like to hear what a stranger's eyes have seen."
+ },
+ {
+  "round": 7,
+  "by": "director",
+  "to": null,
+  "text": "Director: Last walks, everyone, and mind the stairs. A word of professional advice: at midnight, trust what people have said aloud over what was whispered to you about somebody else. The mountains live on whispers. Madam, you've danced with half the ballroom and never once with the secret service. May I?"
+ },
+ {
+  "round": 7,
+  "by": "senator",
+  "to": null,
+  "text": "Indebted senator: It's a curious evening when the seats are full before the ink is shown. Mr President, if elections are among those promises, I'd like to hear it from you now, before the clock does the talking. The Director can surely spare you for five minutes."
+ },
+ {
+  "round": 7,
+  "by": "lawyer",
+  "to": null,
+  "text": "Star lawyer: He behaved beautifully once I finally caught him, my dear, and I take back half of what I said. Let's end the evening the way we began it. To everybody else: thank you for good company, and may whatever you've promised still be true at dawn."
+ },
+ {
+  "round": 7,
+  "by": "docker",
+  "to": null,
+  "text": "Dockworkers' leader: Well, my feet hurt, my messages are delivered, and I have nothing left to do tonight but worry about wages. Ma'am from the mine, Waiter, I'm sorry it wasn't the answer you hoped for. At least it was a plain one. Your Grace, third time lucky. I have something to pass on to you from the Speaker."
+ },
+ {
+  "round": 7,
+  "by": "general",
+  "to": null,
+  "text": "General: Nothing about Karst has changed, Ambassador. The treaty is in my envelope tonight, as I said before everyone, and everybody else I gave my word to can sleep just as soundly. Waiter, you've stood patiently long enough, and my second vouched for me. The last walk of my evening is yours. Leave the tray."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Doctor asked the Waiter to go to another room; the Waiter went out with somebody else."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Director asked President's partner to go to another room; President's partner went out with somebody else."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Mine owner and the Speaker went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Waiter and the General went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Archbishop and the Dockworkers' leader went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Banker and the General's second went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Ambassador and the Journalist went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "President's partner and the Star lawyer went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": null,
+  "to": null,
+  "text": "The Indebted senator and the President went to another room together. Nobody else heard what they said."
+ },
+ {
+  "round": 7,
+  "by": "ambassador",
+  "to": [
+   "ambassador",
+   "journalist"
+  ],
+  "text": "Ambassador, to you alone: A stranger's eyes saw the Director visit the General twice and the President once, and the bank dance with everyone but the Speaker. Now you: is there a camp you're writing for? And I'll be frank about my interest: if a story ruins the General tonight, my treaty may go with him and Karst marches. So tell me, does your pen point at him, or at somebody else?"
+ },
+ {
+  "round": 7,
+  "by": "senator",
+  "to": [
+   "senator",
+   "president"
+  ],
+  "text": "Indebted senator, to you alone: Mr President, at last. A plain question: are elections in your envelope, yes or no? If they are, who sits beside me? If not, I'd respect an honest no more than another waltz. My vote is still my own, and you know how close it will be."
+ },
+ {
+  "round": 7,
+  "by": "mine",
+  "to": [
+   "mine",
+   "speaker"
+  ],
+  "text": "Mine owner, to you alone: Plain, then, just us. Is the mine in your envelope, yes or no? Your docker's face has already told me something. If it's no, tell me so, and I'll respect it more than a kind maybe. If it's yes, you have my vote and I add two at night, three in all. The General and the President have both said they're full."
+ },
+ {
+  "round": 7,
+  "by": "partner",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "President's partner, to you alone: I'm so glad. Did he give you a plain yes on courts, and ask you to guard somebody? He told me the Banker: she matters most to our count tonight, and an arrest or a knife would ruin it. But she's just gone out with the Army's second for the second time, and that bothers me. You've watched her tonight. Do you trust her? And has anybody else made you an offer since?"
+ },
+ {
+  "round": 7,
+  "by": "journalist",
+  "to": [
+   "ambassador",
+   "journalist"
+  ],
+  "text": "Journalist, to you alone: Not at the General. I have nothing on him, and the treaty in his envelope averts the war whoever rules, so sleep soundly. I'd rather have the rebel leader on my front page. You've talked with the Counsellor, the Director and the Army: did anybody fish for a pardon, or mention a strength of two? And did the Director let slip whom he means to visit tonight?"
+ },
+ {
+  "round": 7,
+  "by": "banker",
+  "to": [
+   "banker",
+   "second"
+  ],
+  "text": "Banker, to you alone: First and last, as it should be. My report: the President courted me too, warmly, but I told him nothing of our arrangement, and I'm backing the General. My strength goes to four at midnight, and the docker believes my purse is shut. The palace fears the vote and counts on the Senator. Now yours: are the debts still firm in his envelope, after so many walks with the Director?"
+ },
+ {
+  "round": 7,
+  "by": "waiter",
+  "to": [
+   "waiter",
+   "general"
+  ],
+  "text": "Waiter, to you alone: Thank you, General. One of the men you gave your word to is false to you. I saw it with my own eyes. If he's exposed tonight, his strength is gone and your seat is wasted on him. Tell me to my face that his seat becomes my inquiry, and you get the name now. I'm then yours: at midnight I can double your own strength. Do I have your word?"
+ },
+ {
+  "round": 7,
+  "by": "archbishop",
+  "to": [
+   "archbishop",
+   "docker"
+  ],
+  "text": "Archbishop, to you alone: Third time indeed. Give me her message, and then something plain of your own: is the church land truly in her three, and who holds the other two? And can you count the Senator's vote as yes, and with the speech? I can help make that vote safe, but only if I know someone in your camp can publish tonight. Can you, or a friend of yours?"
+ },
+ {
+  "round": 7,
+  "by": "speaker",
+  "to": [
+   "mine",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: No. My three seats are given, and I won't tell you anything else at this hour. I'm sorry you waited so long for it. That leaves you standing alone, and then only a close night helps you. I think the Army is well ahead and we're behind it. If you see it the same way, your yes on the vote and your added two for my camp would narrow the gap. What are you hearing?"
+ },
+ {
+  "round": 7,
+  "by": "lawyer",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: A plain yes, and yes, the Banker. No other offers; the General told me aloud he was nearly full. Do I trust her? Half. The Army got her first and last walk, and he never said who has his other seats. If she's gone over to him, my protection and your help would both feed the Army. Did she give you a clear word herself? And who else would be worth guarding, you two aside?"
+ },
+ {
+  "round": 7,
+  "by": "second",
+  "to": [
+   "banker",
+   "second"
+  ],
+  "text": "General's second, to you alone: Firm. He told me again himself, and he said just now that everybody he gave his word to can sleep soundly. You're one of them. I'm glad about the four; back him and put it on yourself. Two questions before the clock: what did the Senator settle with you, and has anyone whispered to you about the General's past, or about who came down from the mountains?"
+ },
+ {
+  "round": 7,
+  "by": "docker",
+  "to": [
+   "archbishop",
+   "docker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Her message: her word to you hasn't moved. She told me church is in her three, and I believe her. The Senator says he's with us and means to give his speech, though he's with the President right now, so your yes matters. As for the others, I'd rather she told you. And yes, someone in our camp can publish tonight, and will. How does that help you make the vote safe?"
+ },
+ {
+  "round": 7,
+  "by": "ambassador",
+  "to": [
+   "ambassador",
+   "journalist"
+  ],
+  "text": "Ambassador, to you alone: Nobody fished with me, and nobody claimed a two. The Director asked me who was asking about pardons, and about somebody reading old Senate papers, but he named no target. My own guess at the mountains is only a guess: the Waiter pushed hardest for a private word with the General at the very end. Don't print that on my say-so; a wrong headline costs you."
+ },
+ {
+  "round": 7,
+  "by": "mine",
+  "to": [
+   "mine",
+   "speaker"
+  ],
+  "text": "Mine owner, to you alone: Thank you for the plain no; it's worth more than the shrugs I got elsewhere. I see it the same way: the Army has Karst, probably the bank, and the second at his side. So I have every reason to want you close to him. Expect my yes, and my weight where the gap is widest. One warning in return: if the vote is lost, the Guard stays with the palace."
+ },
+ {
+  "round": 7,
+  "by": "president",
+  "to": [
+   "senator",
+   "president"
+  ],
+  "text": "President, to you alone: Yes. That's one of the seats I called spoken for, and why I kept my ink wet. I couldn't say it aloud with the Speaker listening. Beside you sit people who have given me their word, and I won't name them, just as I haven't named you to them. For that I need your back and your vote, a no, with the full weight of your speech. Has the Speaker given you anything firmer than a quarrel?"
+ },
+ {
+  "round": 7,
+  "by": "banker",
+  "to": [
+   "banker",
+   "second"
+  ],
+  "text": "Banker, to you alone: With the Senator, only peace: I leave his vote alone, he hasn't decided. Nobody gave me a name from the mountains. But the docker told me she has a story she wants to see in print, about nobody I'd be standing next to, she claimed. I don't trust that. If the General has old Senate reports to fear, look to her or the Journalist, and shield him if you can. See you at dawn."
+ },
+ {
+  "round": 7,
+  "by": "general",
+  "to": [
+   "waiter",
+   "general"
+  ],
+  "text": "General, to you alone: If what you saw is real, yes: his seat becomes your inquiry, and I say so to your face. I don't keep traitors in my envelope. So give me the name, and tell me exactly what you saw and where. Tell me your own strength too, and whether you'll double me for certain. One more: my second hunts rebels. Is there any reason I should worry about you?"
+ },
+ {
+  "round": 7,
+  "by": "journalist",
+  "to": [
+   "ambassador",
+   "journalist"
+  ],
+  "text": "Journalist, to you alone: I won't print it. A guess is a guess, and a wrong headline helps nobody but the mountains. Thank you for the honest answer. Let me give you one back: my pen isn't pointed at you or your treaty tonight, and I'd be glad to see that peace signed. Sleep well, Ambassador, and stay off the border roads until morning."
+ },
+ {
+  "round": 7,
+  "by": "speaker",
+  "to": [
+   "mine",
+   "speaker"
+  ],
+  "text": "Speaker, to you alone: Thank you. That's more grace than I've earned tonight, and I won't forget it if I'm the one standing at dawn. Your yes matters, because you're right about the Guard. Please don't tell anyone how you'll vote; there are people here who'd try to turn it. And be careful of anyone asking you to help the mountains. I can't promise you anything for this, only that I told you the truth."
+ },
+ {
+  "round": 7,
+  "by": "second",
+  "to": [
+   "banker",
+   "second"
+  ],
+  "text": "General's second, to you alone: That's worth more than your purse, thank you. He'll have my shield tonight, you have my word. If I can still catch his ear before the clock, he'll hear about the docker and her story. Stay with the General, whatever they shout at the last minute, and don't let anyone tell you the debts have wobbled; if they had, I'd have told you. See you at dawn, on the winning side."
+ },
+ {
+  "round": 7,
+  "by": "archbishop",
+  "to": [
+   "archbishop",
+   "docker"
+  ],
+  "text": "Archbishop, to you alone: Then hear this, and never say it came from me. The President is gravely ill and hiding it. Publish 'illness' and it brings two more yes votes. If you're sure of the Senator and his speech, you won't need it; spend the accusation on the General's camp instead, if you know something true. My yes is firm. Tell her the Church stands with her, as long as my seat does."
+ },
+ {
+  "round": 7,
+  "by": "senator",
+  "to": [
+   "senator",
+   "president"
+  ],
+  "text": "Indebted senator, to you alone: She's given me quarrels and compliments, Mr President. Yours is the first yes I've had from the palace, and I'm glad I waited for it. Keep elections in that envelope and you'll have my no, speech and all. If anyone asks, we argued and I left in a huff. The less the Speaker expects, the better for both of us."
+ },
+ {
+  "round": 7,
+  "by": "partner",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "President's partner, to you alone: She told him yes, but to me she only said she'd take us very seriously. Half is about my number too. Still, guard her: if she's ours, it saves us a great deal, and if she isn't, our side wasn't going to arrest her anyway. My own help I'd rather put behind somebody I trust, and that's you. So stay with us tonight, and what you bring will count twice. Thank you, old friend."
+ },
+ {
+  "round": 7,
+  "by": "waiter",
+  "to": [
+   "waiter",
+   "general"
+  ],
+  "text": "Waiter, to you alone: It's the Director. While I was serving, I saw him take money from Karst with my own eyes. Karst pays him. Have your second publish it as treason tonight: then he counts for nothing and his action fails, so he can't arrest you. Don't warn him. My strength is one, and I'll back you and double you. And no, I'm no rebel. I only want Josef's inquiry."
+ },
+ {
+  "round": 7,
+  "by": "docker",
+  "to": [
+   "archbishop",
+   "docker"
+  ],
+  "text": "Dockworkers' leader, to you alone: Thank you, Your Grace. It stays with me, and nobody will hear where it came from. I'll weigh it honestly before midnight: the vote first, and if that looks safe, something else. If you have a blessing to give tonight, give it to our own camp, please; I'd be glad of it myself. The Church will have friends on the docks, whatever happens."
+ },
+ {
+  "round": 7,
+  "by": "president",
+  "to": [
+   "senator",
+   "president"
+  ],
+  "text": "President, to you alone: Then it's settled, and I'll grumble about you to anyone who asks. Slam the door on your way out, if you like. Speak for the no with all the weight you have; that vote will decide the night. Thank you for waiting, Senator. Good night, and sleep better than I will."
+ },
+ {
+  "round": 7,
+  "by": "lawyer",
+  "to": [
+   "partner",
+   "lawyer"
+  ],
+  "text": "Star lawyer, to you alone: Then count on me: I'm with the palace tonight, and I'll guard her as he asked. Putting your help on me is wise, because I know where I stand and we only half know where she does. Make sure he really spends his night on courts, because without that seat my strength counts for nothing, doubled or not. Thank you, old friend. See you at dawn, with that second glass."
+ },
+ {
+  "round": 7,
+  "by": "general",
+  "to": [
+   "waiter",
+   "general"
+  ],
+  "text": "General, to you alone: That fits what others have hinted. Then it's done: his seat is yours, and the inquiry goes into my envelope with the treaty. You have my word, for Josef. Back the Army, and double me, nobody else. Leave the Director to me: don't accuse him, don't warn him, and don't look at him differently. Let him believe he's safe until dawn. And thank you, for speaking up when it would have been easier to pour wine."
+ }
+]

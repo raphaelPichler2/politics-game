@@ -1,0 +1,12 @@
+# Inbox after round 1 (President)
+
+- **President's partner to you:** Darling, I can add one extra promise (a 4th) for our camp at midnight, so plan as if you have four. I suggest you write church and courts for our friends, plus one more; tell me which three you lean to. To block removal we need two no votes: Archbishop plus Senator or Mine owner. Any secrets or threats? I can protect you.
+- **Dockworkers' leader to everybody:** Friends, happy Winter Ball! The docks raise a glass to all of you. The Speaker listens to people others ignore. If you want a promise, come and talk to me, I'll carry your case to her personally. And nobody wants Karst at breakfast, so let's talk peace tonight!
+- **Ambassador to you:** Mr President, old friend. Write treaty and my strength (3, plus 1 by my own action) can stand with you; it counts only if you wrote it. If no leader writes it, Karst attacks with 12. Will you give it a promise? Who stands with you so far?
+- **Banker to you:** Mr President, the Speaker cannot promise my debts, so I'm your natural ally. Write `debts` and I bring you my strength plus something worth more: influence over the removal vote, enough to keep your Guard at your side. Who else have you got, and which three (or four) promises are you writing? I'm asking the General the same question; the better answer wins.
+- **Star lawyer to you:** Your Excellency, Star lawyer here. I want independent courts, nothing else. Write `courts` and my strength is yours; a President who binds himself to law also wins waverers. Will you? And how do you see the removal vote? I hear things in the Senate and will share.
+- **Doctor to you:** Your Excellency, only the Doctor, no army, just bandages. A pardon for the rebels costs you nothing and could stop them storming the palace tonight. Would you consider it among your three? I would back you, and I hear others' patients would too.
+- **Mine owner to you:** Good evening. I want my mine kept. I vote on your removal: promise me `mine` and I vote No and back you, and I +2 myself for your side. Will you write it? Anything you need in return, or know about the others?
+- **Director to you:** Mr President, your secrets are safe with me. The General told me in confidence he is writing the treaty to look like the peacemaker. Spend your three on strength: Banker, lawyer, rebels. I stand with you. Tell me who asks you for what.
+
+Your tokens: T-62 ("The President is dying.").

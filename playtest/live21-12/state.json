@@ -1,0 +1,385 @@
+{
+ "cast": {
+  "president": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "partner": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "speaker": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "docker": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "general": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "second": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "ambassador": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "archbishop": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "banker": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "lawyer": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "doctor": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "senator": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "mine": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "journalist": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "director": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "waiter": {
+   "temper": "normal",
+   "model": "opus"
+  }
+ },
+ "pairs": [
+  {
+   "round": 0,
+   "pair": [
+    "speaker",
+    "docker"
+   ]
+  },
+  {
+   "round": 0,
+   "pair": [
+    "president",
+    "partner"
+   ]
+  },
+  {
+   "round": 0,
+   "pair": [
+    "general",
+    "second"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "docker",
+    "mine"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "ambassador",
+    "general"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "partner",
+    "lawyer"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "president",
+    "archbishop"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "speaker",
+    "senator"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "doctor",
+    "mine"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "lawyer",
+    "waiter"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "director",
+    "second"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "banker",
+    "general"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "journalist",
+    "ambassador"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "archbishop",
+    "speaker"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "lawyer",
+    "second"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "senator",
+    "president"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "director",
+    "ambassador"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "archbishop",
+    "general"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "docker",
+    "journalist"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "speaker",
+    "mine"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "doctor",
+    "waiter"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "partner",
+    "doctor"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "second",
+    "general"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "banker",
+    "senator"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "journalist",
+    "waiter"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "speaker",
+    "docker"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "archbishop",
+    "mine"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "general",
+    "lawyer"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "doctor",
+    "speaker"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "banker",
+    "archbishop"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "docker",
+    "senator"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "waiter",
+    "second"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "president",
+    "partner"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "president",
+    "doctor"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "mine",
+    "journalist"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "archbishop",
+    "partner"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "second",
+    "waiter"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "ambassador",
+    "general"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "senator",
+    "speaker"
+   ]
+  },
+  {
+   "round": 7,
+   "pair": [
+    "banker",
+    "ambassador"
+   ]
+  },
+  {
+   "round": 7,
+   "pair": [
+    "doctor",
+    "waiter"
+   ]
+  },
+  {
+   "round": 7,
+   "pair": [
+    "docker",
+    "speaker"
+   ]
+  },
+  {
+   "round": 7,
+   "pair": [
+    "director",
+    "second"
+   ]
+  },
+  {
+   "round": 7,
+   "pair": [
+    "senator",
+    "archbishop"
+   ]
+  },
+  {
+   "round": 7,
+   "pair": [
+    "lawyer",
+    "partner"
+   ]
+  }
+ ]
+}

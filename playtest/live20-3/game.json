@@ -1,0 +1,131 @@
+{
+ "env": {
+  "docker": {
+   "act": "plus1"
+  },
+  "second": {
+   "act": "protect",
+   "target": "general"
+  },
+  "ambassador": {
+   "back": "g",
+   "act": "plus1",
+   "target": "ambassador"
+  },
+  "speaker": {
+   "act": "plus1",
+   "promises": [
+    "elections",
+    "courts",
+    "church"
+   ]
+  },
+  "president": {
+   "act": "convince",
+   "target": "",
+   "promises": [
+    "elections",
+    "debts",
+    "church"
+   ]
+  },
+  "general": {
+   "act": "plus1",
+   "promises": [
+    "treaty",
+    "mine",
+    "debts"
+   ]
+  },
+  "partner": {
+   "act": "none"
+  },
+  "archbishop": {
+   "act": "none",
+   "back": "p",
+   "vote": "no"
+  },
+  "journalist": {
+   "back": "s",
+   "act": "slander",
+   "target": "general"
+  },
+  "senator": {
+   "back": "s",
+   "act": "speech",
+   "target": "",
+   "vote": "yes"
+  },
+  "mine": {
+   "back": "g",
+   "act": "plus2",
+   "vote": "no"
+  },
+  "banker": {
+   "back": "p",
+   "act": "blackmail",
+   "target": "senator",
+   "vote": "no"
+  },
+  "lawyer": {
+   "back": "s",
+   "act": "help",
+   "target": "partner"
+  },
+  "doctor": {
+   "back": "p",
+   "act": "knife",
+   "target": "general"
+  },
+  "waiter": {
+   "back": "s",
+   "act": "wine",
+   "target": "banker"
+  },
+  "director": {
+   "back": "g",
+   "act": "arrest",
+   "target": "speaker"
+  }
+ },
+ "apps": {
+  "president": [
+   "dying"
+  ],
+  "partner": [],
+  "speaker": [],
+  "docker": [],
+  "general": [
+   "massacre",
+   "payroll"
+  ],
+  "second": [],
+  "ambassador": [
+   "payroll"
+  ],
+  "archbishop": [
+   "dying"
+  ],
+  "banker": [
+   "debt"
+  ],
+  "lawyer": [],
+  "doctor": [
+   "identity"
+  ],
+  "senator": [
+   "debt"
+  ],
+  "mine": [],
+  "journalist": [
+   "payroll"
+  ],
+  "director": [
+   "payroll",
+   "fake"
+  ],
+  "waiter": [
+   "massacre"
+  ]
+ }
+}

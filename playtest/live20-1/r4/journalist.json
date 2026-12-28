@@ -1,0 +1,6 @@
+{"messages":[
+{"to":"speaker","text":"Here is the Army secret, two sources. Please publish T-35 tonight: it cripples the General, your rival and, I hear, the Director's friend. Also the Director is spreading 'proof' against you. If you publish, I'm free to strike at him. Confirm yes or no. And write the Ambassador's treaty!"},
+{"to":"docker","text":"Confirmed by a second source. Please publish T-35 tonight yourself, for certain; I'll then use my pen against the Director (and print it too only if I don't hear your yes). He's friendly with the General. Yes or no? And ask the Speaker to write the treaty."},
+{"to":"ambassador","text":"A great story about the Army comes out tonight. Last chance for your Director token: give it now and it gets printed. He seems close to the General. Don't back a camp he serves. Which way are you going, and what do you know of his aim?"},
+{"to":"waiter","text":"Your secret will come out tonight, I've arranged a backup too. Please do spill the Director's wine, that protects us both. Which camp will you back?"}
+],"shows":[{"to":"speaker","token":"T-35"}],"notes":"Envelope: publish T-35 unless both reliable confirm; maybe slander director."}

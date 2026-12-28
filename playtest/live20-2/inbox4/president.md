@@ -1,0 +1,12 @@
+# Inbox after round 3 (President)
+
+- **President's partner to you:** Good: treaty, debts, mine. Speaker offers elections and has two places left, so I lean to elections for my fourth to peel the Senator, unless the Archbishop's no and strength are worth more. Lawyer wants courts, will help or protect us. Archbishop wants church. Telling Banker now. No numbers from Director yet. Guard your token.
+- **General to everybody:** The Army speaks plainly. Two promises are fixed in my envelope: treaty and debts. So Karst stays home and the Bank is safe. The mine is NOT in it: I have refused the Mine owner. The last place is between church, courts and elections, and goes to whoever stands with me firmly. My camp already leads. Join while it still counts.
+- **Ambassador to you:** Honest number: 4 tonight. Everybody courts me and everybody says treaty, so what decides is who can win. Give me your count: partner, Guard, which senators vote no, who has pledged. And your other two promises? If your numbers beat the General's, I am yours. Beware the Director: he does not want your treaty written.
+- **Banker to you:** A deal you should take: write 'elections' and the Senator votes NO and backs you; with the Mine owner also NO you keep your Guard. I can bring him. But the General has already given me his firm word on debts; I need yours, plainly: written or not? And who else is in your envelope?
+- **Star lawyer to you:** Excellency, courts and treaty together would bring you two solid supporters. Will you write courts (your partner can add a fourth promise)? A clear yes and you have my 2 strength and a night action.
+- **Indebted senator to you:** Mr President, 'can be written' is not enough: the Speaker says it IS in his envelope. Tell me plainly it is in yours. My strength is 1, up to 2; my vote doubled decides your fate. Which of Guard, partner, General, others stand with you, with what numbers?
+- **Mine owner to you:** Deal: my No is yours. I am strength 3, and tonight I can protect someone, perhaps you. The Speaker has put 'elections' in his envelope for the senator and is hunting the Lawyer and Doctor with his other two places. Who else is with you? I need to know we can win.
+- **Waiter to you:** Mr President, the night is getting late and your glass is empty. My secret is still unsold. Without the mine in your envelope it could be yours. Is it in or out? What are your three, and how strong is your table?
+
+Your tokens: T-46 ("The President is dying.").

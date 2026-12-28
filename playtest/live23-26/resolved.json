@@ -1,0 +1,207 @@
+{
+ "ruler": "r",
+ "total": {
+  "p": 8,
+  "s": 6,
+  "g": 6,
+  "r": 12
+ },
+ "parts": {
+  "p": [
+   "President 1",
+   "President's partner 1",
+   "Archbishop 0",
+   "Star lawyer 2",
+   "Guard 2",
+   "the Star lawyer's plan is out 2"
+  ],
+  "s": [
+   "Speaker 2",
+   "Dockworkers' leader 3",
+   "Journalist 1"
+  ],
+  "g": [
+   "General -1",
+   "General's second 1",
+   "Banker 4",
+   "Director 0",
+   "Waiter 2"
+  ],
+  "r": [
+   "Doctor 8",
+   "Mine owner 1",
+   "weapons from the mine 3"
+  ]
+ },
+ "rank": [
+  "p",
+  "s",
+  "g"
+ ],
+ "promises": {
+  "p": [
+   "treaty",
+   "church",
+   "mine",
+   "courts"
+  ],
+  "s": [
+   "elections",
+   "church",
+   "mine"
+  ],
+  "g": [
+   "treaty",
+   "debts",
+   "courts"
+  ]
+ },
+ "votes": {
+  "yes": 2,
+  "no": 3
+ },
+ "removed": false,
+ "out": [
+  "massacre",
+  "payroll",
+  "throws"
+ ],
+ "wrong": [],
+ "publishers": [
+  "speaker",
+  "docker",
+  "second",
+  "senator"
+ ],
+ "arrested": [
+  "archbishop"
+ ],
+ "silenced": [
+  "journalist"
+ ],
+ "exposed": false,
+ "guilty": [
+  "g"
+ ],
+ "coup": true,
+ "karst": null,
+ "hero": false,
+ "win": {
+  "president": false,
+  "partner": false,
+  "speaker": false,
+  "docker": false,
+  "general": false,
+  "second": false,
+  "ambassador": false,
+  "archbishop": false,
+  "banker": false,
+  "lawyer": false,
+  "doctor": true,
+  "senator": false,
+  "mine": true,
+  "journalist": true,
+  "director": false,
+  "waiter": false
+ },
+ "detail": {
+  "president": {
+   "camp": "p",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "partner": {
+   "camp": "p",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "speaker": {
+   "camp": "s",
+   "counts": true,
+   "n": 2,
+   "why": "2"
+  },
+  "docker": {
+   "camp": "s",
+   "counts": true,
+   "n": 3,
+   "why": "2, +1 from the Star lawyer"
+  },
+  "general": {
+   "camp": "g",
+   "counts": true,
+   "n": -1,
+   "why": "3, only 1 because of the massacre, -2 slandered"
+  },
+  "second": {
+   "camp": "g",
+   "counts": true,
+   "n": 1,
+   "why": "2, only 1 because of the massacre"
+  },
+  "ambassador": {
+   "camp": "g",
+   "counts": false,
+   "n": 4,
+   "why": "3, +1 own action"
+  },
+  "archbishop": {
+   "camp": "p",
+   "counts": true,
+   "n": 0,
+   "why": "2, +1 own action, 0, arrested or knifed"
+  },
+  "banker": {
+   "camp": "g",
+   "counts": true,
+   "n": 4,
+   "why": "2, +2 own action"
+  },
+  "lawyer": {
+   "camp": "p",
+   "counts": true,
+   "n": 2,
+   "why": "2"
+  },
+  "doctor": {
+   "camp": "r",
+   "counts": true,
+   "n": 8,
+   "why": "2, 8 in the coup"
+  },
+  "senator": {
+   "camp": "p",
+   "counts": false,
+   "n": 1,
+   "why": "1"
+  },
+  "mine": {
+   "camp": "r",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "journalist": {
+   "camp": "s",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "director": {
+   "camp": "g",
+   "counts": true,
+   "n": 0,
+   "why": "2, 0, exposed"
+  },
+  "waiter": {
+   "camp": "g",
+   "counts": true,
+   "n": 2,
+   "why": "1, +1 own action"
+  }
+ },
+ "wined": null,
+ "taxed": false
+}
