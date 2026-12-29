@@ -1,0 +1,167 @@
+{
+ "env": {
+  "partner": {
+   "act": "double",
+   "target": "bodyguard"
+  },
+  "speaker": {
+   "act": "publish",
+   "target": "president",
+   "charge": "illness",
+   "promises": [
+    "elections",
+    "church",
+    "banquet",
+    "inquiry",
+    "press",
+    "casino"
+   ]
+  },
+  "second": {
+   "act": "silence",
+   "target": "speaker"
+  },
+  "docker": {
+   "act": "publish",
+   "target": "general",
+   "charge": "murder"
+  },
+  "ambassador": {
+   "back": "g",
+   "gift": "",
+   "act": "plus1",
+   "target": ""
+  },
+  "general": {
+   "act": "silence",
+   "target": "journalist",
+   "promises": [
+    "debts",
+    "service",
+    "treaty",
+    "gallery",
+    "prison",
+    "arms"
+   ]
+  },
+  "president": {
+   "act": "extra",
+   "target": "opera",
+   "promises": [
+    "pardon",
+    "pension",
+    "decree",
+    "courts",
+    "church",
+    "mine"
+   ]
+  },
+  "mine": {
+   "back": "p",
+   "gift": "",
+   "act": "plus2",
+   "target": "",
+   "vote": "no"
+  },
+  "director": {
+   "back": "g",
+   "gift": "",
+   "act": "arrest",
+   "target": "mine"
+  },
+  "senator": {
+   "back": "s",
+   "gift": "",
+   "act": "publish",
+   "target": "director",
+   "charge": "treason",
+   "vote": "yes"
+  },
+  "archbishop": {
+   "back": "s",
+   "act": "sermon",
+   "target": "docker",
+   "vote": "yes"
+  },
+  "journalist": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "target": "waiter",
+   "charge": ""
+  },
+  "doctor": {
+   "back": "p",
+   "gift": "",
+   "act": "knife",
+   "target": "second"
+  },
+  "banker": {
+   "back": "g",
+   "gift": "",
+   "act": "plus3",
+   "target": "",
+   "vote": ""
+  },
+  "lawyer": {
+   "back": "p",
+   "act": "help",
+   "target": "doctor"
+  },
+  "singer": {
+   "back": "p",
+   "gift": "",
+   "act": "song",
+   "target": ""
+  },
+  "photographer": {
+   "back": "g",
+   "gift": "",
+   "act": "photo",
+   "target": "general",
+   "charge": ""
+  },
+  "jailer": {
+   "back": "g",
+   "gift": "",
+   "act": "warden",
+   "target": ""
+  },
+  "trader": {
+   "back": "g",
+   "act": "deliver",
+   "target": "general"
+  },
+  "waiter": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "target": "archbishop"
+  },
+  "cook": {
+   "back": "s",
+   "gift": "",
+   "act": "feast",
+   "target": "waiter"
+  },
+  "bodyguard": {
+   "back": "p",
+   "gift": "",
+   "act": "plus2",
+   "target": ""
+  },
+  "bookie": {
+   "back": "s",
+   "gift": "",
+   "act": "plus1",
+   "bet": "",
+   "target": ""
+  },
+  "censor": {
+   "back": "p",
+   "gift": "",
+   "act": "plus2",
+   "target": ""
+  }
+ }
+}
