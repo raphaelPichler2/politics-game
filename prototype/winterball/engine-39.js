@@ -34,7 +34,7 @@ const ACTIONS = {
   banker: ["blackmail", "insure", "plus3"], lawyer: ["protect", "help"], doctor: ["uprising", "knife", "plus1"], senator: ["speech", "publish", "plus1"],
   mine: ["arm", "plus2"], journalist: ["double", "publish", "scoop"], director: ["arrest", "plus1"], waiter: ["wine", "double", "plus1"], trader: ["twoface", "deliver", "plus1"], singer: ["song", "plus1"],
   jailer: ["arrest", "warden", "release"], cook: ["feast", "spit", "plus1"], photographer: ["publish", "photo", "plus1"],
-  bookie: ["bet", "surebet", "plus1"], censor: ["silence", "close", "plus2"], bodyguard: ["protect", "escort", "plus2"],
+  bookie: ["bet", "surebet", "plus1"], censor: ["arrest", "silence", "close"], bodyguard: ["protect", "escort", "plus2"],
 };
 const PROTECTS = ["protect", "release", "photo", "escort"]; // all of them keep a guest safe from arrest and the knife
 const NEEDS_GUEST = ["protect", "help", "knife", "double", "arrest", "silence", "wine", "deliver", "release", "photo", "escort"];
