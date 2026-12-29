@@ -101,14 +101,23 @@ test("the Censor closes the press: Journalist and Photographer are silenced", ()
   assert.deepStrictEqual(r.publishers, []); assert.ok(r.silenced.includes("journalist") && r.silenced.includes("photographer"));
 });
 
-test("protection: release, photo and escort keep a guest safe from arrest; escort adds 1", () => {
-  for (const [who, act] of [["jailer", "release"], ["photographer", "photo"], ["bodyguard", "escort"]]) {
+test("protection: release, photo and the Bodyguard keep a guest safe from arrest", () => {
+  for (const [who, act] of [["jailer", "release"], ["photographer", "photo"], ["bodyguard", "protect"]]) {
     const g = quiet();
     g.env.general = { ...g.env.general, act: "arrest", target: "lawyer" };
     g.env[who] = { ...g.env[who], act, target: "lawyer" };
     const r = G.resolve(g);
     assert.ok(!r.arrested.includes("lawyer"), act);
-    if (act === "escort") assert.ok(r.detail.lawyer.why.includes("+1 with the Bodyguard"));
+  }
+});
+test("the Bodyguard guards a group of three", () => {
+  for (const group of [1, 2]) {
+    const g = quiet();
+    g.env.general = { ...g.env.general, act: "arrest", target: "doctor" };
+    g.env.censor = { ...g.env.censor, act: "arrest", target: G.GUARD[group][1] };
+    g.env.bodyguard = { ...g.env.bodyguard, act: "guard", group };
+    const r = G.resolve(g);
+    assert.ok(!r.arrested.includes("doctor") && !r.arrested.includes(G.GUARD[group][1]), "group " + group);
   }
 });
 

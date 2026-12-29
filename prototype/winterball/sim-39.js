@@ -15,10 +15,11 @@ function game({ clash = .15, stray = .1, coup = .4, help = .3, cover = .3 }, ext
     if (i === "partner") { if (R() < .85) e.act = "extra"; if (e.act === "extra") e.target = wrote.p[k]; }
     if (i === "president" && e.act === "extra") e.target = wrote.p[k];
     const friends = cast.filter(x => x !== i && (G.ROLES[x].team === c || c === "n" || c === "r"));
-    if (["protect", "help", "double", "sermon", "release", "photo", "escort"].includes(e.act)) e.target = pick(friends.concat(i === "partner" ? ["president"] : [])) || "speaker";
+    if (["protect", "help", "double", "sermon", "release", "photo"].includes(e.act)) e.target = pick(friends.concat(i === "partner" ? ["president"] : [])) || "speaker";
     else if (e.act === "wine") e.target = pick(G.WINEABLE.filter(x => cast.includes(x)));
     else if (G.NEEDS_GUEST.includes(e.act)) e.target = foe(c, i);
     if (e.act === "publish") { const t = Object.values(S).filter(s => side(s.about) !== c && s.about !== i), s = R() < .7 && t.length ? pick(t) : { about: pick(cast), charge: pick(G.CHARGES) }; e.target = s.about; e.charge = s.charge; }
+    if (e.act === "guard") e.group = pick([1, 2]);
     if (e.act === "bet") e.bet = 6 + Math.floor(R() * 10);
     if (G.ROLES[i].votes || i === "banker") e.vote = c === "p" ? "no" : c === "s" ? "yes" : pick(["yes", "no"]);
   }

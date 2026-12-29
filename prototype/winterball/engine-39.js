@@ -34,10 +34,11 @@ const ACTIONS = {
   banker: ["blackmail", "insure", "plus3"], lawyer: ["protect", "help"], doctor: ["uprising", "knife", "plus1"], senator: ["speech", "publish", "plus1"],
   mine: ["arm", "plus2"], journalist: ["double", "publish", "scoop"], director: ["arrest", "plus1"], waiter: ["wine", "double", "plus1"], trader: ["twoface", "deliver", "plus1"], singer: ["song", "plus1"],
   jailer: ["arrest", "warden", "release"], cook: ["feast", "spit", "plus1"], photographer: ["publish", "photo", "plus1"],
-  bookie: ["bet", "surebet", "plus1"], censor: ["arrest", "silence", "close"], bodyguard: ["protect", "escort", "plus2"],
+  bookie: ["bet", "surebet", "plus1"], censor: ["arrest", "silence", "close"], bodyguard: ["protect", "guard", "plus1"],
 };
-const PROTECTS = ["protect", "release", "photo", "escort"]; // all of them keep a guest safe from arrest and the knife
-const NEEDS_GUEST = ["protect", "help", "knife", "double", "arrest", "silence", "wine", "deliver", "release", "photo", "escort"];
+const GUARD = { 1: ["docker", "banker", "doctor"], 2: ["second", "director", "doctor"] }; // never all three in one team (user 2026-12-29): at most two of a group can share a team
+const PROTECTS = ["protect", "release", "photo"]; // all of them keep a guest safe from arrest and the knife
+const NEEDS_GUEST = ["protect", "help", "knife", "double", "arrest", "silence", "wine", "deliver", "release", "photo"];
 const ANY_GUEST = [...NEEDS_GUEST, "sermon"]; // the sermon may also be for the Archbishop himself
 const ADDS = ["plus1", "plus2", "plus3", "scoop", "warden"]; // what a guest adds to themselves; without a team it is a gift to a camp
 const WINEABLE = IDS.filter(i => i !== "waiter");
@@ -58,7 +59,7 @@ const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer
 const SPIT = ["ambassador", "lawyer", "mine", "trader"]; // the Cook spits in their food: each counts 1 less. They can join any camp
 const CLOSE = ["journalist", "photographer"]; // the Censor closes the press: both are silenced
 const NUM = { rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, arm: 1, helper: 1, illness: 2, close: 2, rise: 2, special: 2, scoop: 2, guard: 3, speech: 3, pre: 1, mineSelf: 1, deliver: 3,
-  feast: 2, spit: 1, warden: 1, bet: 2, surebet: 3, sure: 10, escort: 1, perThree: 1 }; // perThree: one more promise per leader for every three extra guests (user 2026-12-29: never more seats than guests who want one); sure: the sure bet is on this plus one for every extra guest
+  feast: 2, spit: 1, warden: 1, bet: 2, surebet: 3, sure: 10, perThree: 1 }; // perThree: one more promise per leader for every three extra guests (user 2026-12-29: never more seats than guests who want one); sure: the sure bet is on this plus one for every extra guest
 const promisesFor = game => 3 + (game?.num?.perThree ?? NUM.perThree) * Math.floor((game?.extra ?? ORDER.length) / 3);
 
 const alone = e => e.back === "n" || e.back === "r";
@@ -74,6 +75,7 @@ function problems(id, game) {
   if (act === "wine" && (!WINEABLE.includes(e.target) || !cast.includes(e.target))) bad(`wine needs another guest as target`);
   if (act === "publish" && (!cast.includes(e.target) || !CHARGES.includes(e.charge))) bad(`${act} needs a guest as target and a charge from: ${CHARGES.join(", ")}`);
   if (act === "blackmail" && !["yes", "no"].includes(e.vote)) bad("blackmail needs a vote, yes or no");
+  if (act === "guard" && ![1, 2].includes(e.group)) bad("guard needs a group, 1 or 2");
   if (act === "bet" && !Number.isInteger(e.bet)) bad("bet needs a whole number: what your team will have without your bet");
   if (ROLES[id].votes && !["yes", "no"].includes(e.vote)) bad("needs a vote, yes or no");
   const menu = c => MENUS[c].filter(x => cast.some(i => ROLES[i].wants === x || (i === "doctor" && x === "hospital")));
@@ -99,7 +101,7 @@ function resolve(game) {
   // 1 protection, 2 arrest and silence (and the knife), 3 publishing
   let safe, arrested, silenced, publishers;
   const night = () => {
-    safe = IDS.filter(i => PROTECTS.some(a => does(i, a))).map(i => env[i].target); arrested = []; silenced = [];
+    safe = IDS.filter(i => PROTECTS.some(a => does(i, a))).map(i => env[i].target).concat(does("bodyguard", "guard") ? GUARD[env.bodyguard.group] : []); arrested = []; silenced = [];
     for (const i of IDS) {
       if (does(i, "arrest") && !safe.includes(env[i].target)) arrested.push(env[i].target);
       if (does(i, "silence")) silenced.push(env[i].target);
@@ -176,7 +178,6 @@ function resolve(game) {
     if (does("singer", "song") && SONG.includes(id)) { n += 1; w.push("+1 for the Singer's song"); }
     if (does("cook", "feast") && id === "waiter") { n += N.feast; w.push(`+${N.feast} from the Cook's feast`); }
     if (does("cook", "spit") && SPIT.includes(id)) { n -= N.spit; w.push(`-${N.spit}, the Cook spat in the food`); }
-    if (does("bodyguard", "escort") && env.bodyguard.target === id) { n += N.escort; w.push(`+${N.escort} with the Bodyguard`); }
     if (id === "journalist" && does(id, "publish") && !silenced.includes(id) && scoopOn) { n += 1; w.push("+1 for her story"); }
     if (id === "trader" && (does("trader", "deliver") || also())) { n = 0; w.push(also() ? "0, playing a double game" : "0, gave his weapons away"); }
     if (sermonFor === id) { n += N.special; w.push(`+${N.special} from the Archbishop's sermon`); }
@@ -231,4 +232,4 @@ function resolve(game) {
   }
   return { cast: IDS, ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, uprising, karst, win, detail, wined, voided, circle, bet, jailed, fourth: fourth || null, taxed, left, close, gifts, betrayed, noShow, sermonFor };
 }
-module.exports = { SONG, SPIT, CLOSE, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, ACTIONS, PROTECTS, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, truth, problems, validate, resolve };
+module.exports = { SONG, SPIT, CLOSE, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, ACTIONS, PROTECTS, GUARD, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, truth, problems, validate, resolve };

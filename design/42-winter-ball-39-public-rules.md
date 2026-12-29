@@ -117,7 +117,7 @@ Each guest does **one** thing at night. Some abilities are common knowledge, bec
 - **Six guests can publish accusations, and nobody else:** the Speaker, the Dockworkers' leader, the General's second, the Indebted senator, the Journalist and the Photographer.
 - The Jailer can arrest people, and counts more for everybody arrested tonight.
 - The Censor can arrest a guest, silence a guest, or close the press: then the Journalist and the Photographer are both silenced.
-- The Bodyguard can protect a guest. The Cook cooks for the Waiter, his colleague, or spits in the food of four guests: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader.
+- The Bodyguard can protect one guest of her choice, or guard a whole group: group 1 is the Dockworkers' leader, the Banker and the Doctor; group 2 is the General's second, the Director and the Doctor. The Cook cooks for the Waiter, his colleague, or spits in the food of four guests: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader.
 - The Bookmaker can bet on his team's total.
 - The Archbishop can give his blessing.
 - The Weapons trader can deliver weapons to a guest.

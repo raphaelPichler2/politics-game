@@ -59,4 +59,4 @@ Record a decision here when it's actually made, with the date and a one-line rea
 | 2026-12-29 | **Ambassador exemption removed:** like everybody else she counts 2 less per leader who wrote `treaty` but whom she does not back (from version 38) | User |
 | 2026-12-29 | **Uprising distance stays counted without revenge**, otherwise rebels would pull leaders down with the −2 instead of rebelling openly | User |
 | 2026-12-29 | **More players (version 39):** each leader writes one more promise for every three extra guests; there must never be more seats than guests who want one. The sure bet grows with the number of players | User |
-| 2026-12-29 | **Censor gets `arrest`** (instead of +2): arrest, silence, close the press. **Bodyguard will protect three fixed guests who can never be in the same team** (which three: open) | User |
+| 2026-12-29 | **Censor gets `arrest`** (instead of +2): arrest, silence, close the press. **Bodyguard: protect one guest, or guard group 1 (Dockworkers' leader, Banker, Doctor) or group 2 (General's second, Director, Doctor), or +1**; at most two of a group can share a team. The Partner keeps her ×2 | User |
