@@ -3,7 +3,8 @@
 // - The Ambassador pays for not turning up like everybody else (already in 38 since 2026-12-29); the uprising needs at most 2 apart, 3 with weapons.
 // - Six extra guests join in a fixed order when more players come: 19 Jailer, 20 Cook, 21 Photographer, 22 Bookmaker, 23 Censor, 24 Bodyguard.
 //   game.extra (0 to 6, default 6) says how many are in the game. A secret about a guest who isn't in the game doesn't exist.
-// - Each leader writes 3 promises, one more for every two extra guests (19-20: 4, 21-22: 5, 23-24: 6).
+// - Each leader writes 3 promises, one more for every three extra guests (21-23: 4, 24: 5), so there are never more seats than guests who want one.
+// - The sure bet is on exactly 10, one more for every extra guest (24 players: 16).
 // - Whoever's secret comes out and who has `voids` loses the action. The night is worked out again until nothing changes (the chain is followed
 //   step by step, so a publisher who loses the action exposes nobody). Only if that goes round in a circle, everybody exposed in the circle stays exposed.
 // - New secrets: the Photographer spied for Karst (`spy`, the Jailer knows), the Censor takes bribes (`bribe`, the Bookmaker knows). Out: counts 0, action lost.
@@ -57,8 +58,8 @@ const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer
 const SPIT = ["ambassador", "lawyer", "mine", "trader"]; // the Cook spits in their food: each counts 1 less. They can join any camp
 const CLOSE = ["journalist", "photographer"]; // the Censor closes the press: both are silenced
 const NUM = { rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, arm: 1, helper: 1, illness: 2, close: 2, rise: 2, special: 2, scoop: 2, guard: 3, speech: 3, pre: 1, mineSelf: 1, deliver: 3,
-  feast: 2, spit: 1, warden: 1, bet: 2, surebet: 3, sure: 10, escort: 1, perTwo: 1 }; // perTwo: one more promise per leader for every two extra guests
-const promisesFor = game => 3 + (game?.num?.perTwo ?? NUM.perTwo) * Math.floor(((game?.extra ?? ORDER.length) + 1) / 2);
+  feast: 2, spit: 1, warden: 1, bet: 2, surebet: 3, sure: 10, escort: 1, perThree: 1 }; // perThree: one more promise per leader for every three extra guests (user 2026-12-29: never more seats than guests who want one); sure: the sure bet is on this plus one for every extra guest
+const promisesFor = game => 3 + (game?.num?.perThree ?? NUM.perThree) * Math.floor((game?.extra ?? ORDER.length) / 3);
 
 const alone = e => e.back === "n" || e.back === "r";
 // What is wrong with one character's envelope ([] = fine).
@@ -203,7 +204,7 @@ function resolve(game) {
   // the Bookmaker's bet looks at his team's total so far, without the bet itself; only in a team
   let bet = null;
   if (has("bookie") && counts("bookie") && (does("bookie", "bet") || does("bookie", "surebet")) && !arrested.includes("bookie")) {
-    const c = back("bookie"), want = does("bookie", "bet") ? env.bookie.bet : N.sure, n = does("bookie", "bet") ? N.bet : N.surebet;
+    const c = back("bookie"), want = does("bookie", "bet") ? env.bookie.bet : N.sure + IDS.length - 18, n = does("bookie", "bet") ? N.bet : N.surebet;
     bet = { camp: c, want, had: total[c], won: total[c] === want, n }; if (bet.won) add(c, "Bookmaker's bet", n);
   }
   const by = () => [...CAMPS].sort((a, b) => total[b] - total[a]);

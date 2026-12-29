@@ -47,8 +47,8 @@ With more than 18 players, these guests join, in this order (19 players: the Jai
 
 - Each guest backs one camp in their envelope. **A guest is in a team only if the leader of that camp really wrote their promise.**
 - One more promise can be written: `pardon`, a pardon for the rebels. Only the President and the Speaker can write it. It uses a seat like any other.
-- **A promise is a seat.** Each leader writes **3 promises**, one more for every two extra players: 4 with 19 or 20 players, 5 with 21 or 22, 6 with 23 or 24. The President or his partner can use the night to add one more to his; if both do, only one counts.
-  There are about as many seats as guests who want one, or fewer. If two leaders write the same promise, a seat stays empty and somebody else is left without one.
+- **A promise is a seat.** Each leader writes **3 promises**, one more for every three extra players: 4 with 21 to 23 players, 5 with 24. The President or his partner can use the night to add one more to his; if both do, only one counts.
+  There are always fewer seats than guests who want one: **at least two stay without a team.** If two leaders write the same promise, a seat stays empty and somebody else is left without one.
 - Until dawn nobody can check what was written.
 - **A broken promise takes revenge.** For every guest who backs a leader and whose promise isn't in that leader's envelope, the leader counts **2 less**.
   It happens by itself, whatever the leader told them before.

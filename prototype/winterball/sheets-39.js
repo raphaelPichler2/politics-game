@@ -32,7 +32,7 @@ const ACT = {
   feast: "the Waiter, your colleague in the kitchen, counts 2 more, wherever he stands", spit: "you spit in the food of the Ambassador, the Star lawyer, the Mine owner and the Weapons trader: each counts 1 less, wherever they stand",
   photo: "`target` can't be arrested or knifed tonight: your photo proves where they were",
   bet: "`bet` = a whole number. If your team's total at the end, without this bet, is exactly that number, your team counts 2 more. Only in a team",
-  surebet: "if your team's total at the end, without this bet, is exactly 10, your team counts 3 more. Only in a team",
+  surebet: "if your team's total at the end, without this bet, is exactly SURE, your team counts 3 more. Only in a team",
   close: "you close the press: the Journalist and the Photographer can't publish tonight; protection doesn't help",
   escort: "`target` can't be arrested or knifed tonight, and counts 1 more",
   wine: "the action of `target`, any other guest, fails, whatever it is",
@@ -58,7 +58,7 @@ const GOAL = {
   jailer: "You win if your team rules. You want `prison`, a new prison. You live from arrests: you can arrest a guest yourself, or count more for everybody arrested tonight, so you want the leaders to arrest a lot. You can also open a cell and keep a guest safe.",
   cook: "You win if your team rules. You want `banquet`. You cook for the whole ball. You can give the Waiter, your colleague, 2 more. **And you despise four guests**: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader. You can spit in their food: each counts 1 less, wherever they stand. So you would rather not be in a team with them, and a leader may want you against a rival who has them.",
   photographer: "You win if your team rules. You want `gallery`. You can publish accusations, or give a guest an alibi with your photos so they can't be arrested. You spied for Karst years ago; the Jailer knows, because he had you in his prison.",
-  bookie: "You win if your team rules. You want `casino`. You bet on your own team: guess its exact total at the end (+2 if right), or bet on exactly 10 (+3). So you need to know the strengths around you better than anybody. You know that the Censor takes bribes; you paid him yourself.",
+  bookie: "You win if your team rules. You want `casino`. You bet on your own team: guess its exact total at the end (+2 if right), or bet on exactly SURE (+3). So you need to know the strengths around you better than anybody. You know that the Censor takes bribes; you paid him yourself.",
   censor: "You win if your team rules. You want `decree`: your office stays. You can silence a guest, or close the press so that the Journalist and the Photographer both can't publish. You take bribes; the Bookmaker knows, because he paid you. If that comes out, you count 0 and your action fails.",
   bodyguard: "You win if your team rules. You want `pension`. You guard people for money: protect a guest from arrest and the knife, or escort them (protected and 1 more).",
   waiter: "Your brother died when the mine collapsed last winter. You blame the Mine owner. You win if your team rules. You want `inquiry`. You see and hear a lot, and one glass of wine at the right moment can stop an important guest.",
@@ -124,7 +124,7 @@ const castNote = () => { const x = G.ORDER.filter(i => !CAST.includes(i)); retur
 function sheet(id, cast = G.IDS) {
   CAST = cast; S = G.secretsOf(cast);
   const R = G.ROLES[id], own = Object.keys(S).filter(k => S[k].about === id && !S[k].fake), others = Object.keys(S).filter(k => S[k].knows.includes(id));
-  return `## Your goal
+  return (`## Your goal
 ${GOAL[id]}
 
 Your strength is **${R.str}**. ${id === "president" ? "The Guard adds 3 to your camp unless you are removed. " : ""}${R.team ? `It always counts for ${CAMP[R.team]}'s camp.` : "It counts only in a team, so only if the leader you back wrote your promise."}${R.team ? "" : `\n\n**Without a team** (your leader didn't write \`${R.wants}\`, or you chose the rebels with \`back\`: \`r\`) you win if the first and the third camp end at most ${G.NUM.close} apart (counted without the revenge; ${G.NUM.noShow} less for every leader who wrote your promise while you were not there), whoever rules, or if an uprising of the rebels succeeds. ${G.NUM.rebelGift ? `If you choose the rebels, you give ${G.NUM.rebelGift} to a camp you name, whatever you do at night; what you would add to yourself is wasted, everything else works all the same.` : G.ACTIONS[id].some(a => G.ADDS.includes(a)) ? "If you choose the rebels, what you would add to yourself goes to a camp you name; otherwise it is wasted." : "Your night action works all the same."} That is harder than winning with a team.`}
@@ -142,6 +142,6 @@ ${[HEARD[id], EXTRA[id]].filter(Boolean).join("\n")}
 
 ## Ids
 ${cast.map(x => `\`${x}\` = ${N(x)}`).join(", ")}.${castNote()} Promises: ${G.MENUS.p.filter(x => x === "hospital" || cast.some(i => G.ROLES[i].wants === x)).join(", ")}.
-`;
+`).replaceAll("exactly SURE", "exactly " + (G.NUM.sure + cast.length - 18));
 }
 module.exports = { sheet, SECRET, N, CAMP };

@@ -27,7 +27,7 @@ test("with no extra guests, version 39 gives the same result as version 38", () 
 });
 
 test("the number of promises grows with the extra guests", () => {
-  assert.deepStrictEqual([0, 1, 2, 3, 4, 5, 6].map(e => G.promisesFor({ extra: e })), [3, 4, 4, 5, 5, 6, 6]);
+  assert.deepStrictEqual([0, 1, 2, 3, 4, 5, 6].map(e => G.promisesFor({ extra: e })), [3, 3, 3, 4, 4, 4, 5]);
   assert.deepStrictEqual(G.castOf({ extra: 2 }).slice(-2), ["jailer", "cook"]);
 });
 
@@ -78,7 +78,7 @@ test("circle: everybody exposed in the circle stays exposed", () => {
 test("the Jailer counts 1 more for every guest arrested tonight", () => {
   const g = quiet();
   g.env.jailer = { ...g.env.jailer, act: "warden", back: "p", gift: "p" };
-  g.env.president.promises = [...g.env.president.promises.slice(0, 5), "prison"];
+  g.env.president.promises = [...g.env.president.promises.slice(0, G.promisesFor(g) - 1), "prison"];
   g.env.general = { ...g.env.general, act: "arrest", target: "lawyer" };
   g.env.director = { ...g.env.director, act: "arrest", target: "waiter" };
   const r = G.resolve(g);
@@ -115,7 +115,7 @@ test("protection: release, photo and escort keep a guest safe from arrest; escor
 test("the Bookmaker's bet: his team's total without the bet decides", () => {
   const g = quiet();
   g.env.bookie = { ...g.env.bookie, back: "s", act: "bet", bet: 0 };
-  g.env.speaker.promises = [...g.env.speaker.promises.slice(0, 5), "casino"];
+  g.env.speaker.promises = [...g.env.speaker.promises.slice(0, G.promisesFor(g) - 1), "casino"];
   const had = G.resolve({ ...g, env: { ...g.env, bookie: { ...g.env.bookie, act: "none" } } }).total.s;
   g.env.bookie.bet = had;
   let r = G.resolve(g); assert.ok(r.bet.won); assert.strictEqual(r.total.s, had + 2);
