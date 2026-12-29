@@ -42,7 +42,7 @@ Leaders and seconds always count for their own camp, and win if it rules.
 - **A broken promise takes revenge.** For every guest who backs a leader and whose promise isn't in that leader's envelope, the leader counts **2 less**.
   It happens by itself, whatever the leader told them before.
 - **A guest who doesn't turn up pays too.** If a leader wrote your promise and you back somebody else, you count **2 less**, for every such leader.
-  It happens by itself, whatever you told them before. The treaty is the exception, because everybody needs it against Karst.
+  It happens by itself, whatever you told them before.
 - **You win if your team rules.** Some guests have a second, secret way to win.
 - **The church keeps clean hands.** If a leader is proven guilty of a crime (murder, treason, theft or forgery), the Archbishop
   leaves that team and is without one. Karst doesn't mind who signs its treaty.
