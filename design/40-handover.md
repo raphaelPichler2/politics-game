@@ -32,3 +32,9 @@ caffeinate -i tools/loop.sh 6 8 closehard                        # new test game
 - Step by step; think along and propose, but make no decisions for them. Short answers in simple German, tables welcome.
 - Call characters by role, never by name.
 - Judge test games first by how the players felt and what they criticised, then by how many decisions would have changed the game, then by which roles win too often or too rarely. Perfect balance matters less, as long as everybody felt they could really have won.
+
+## State at the end of 2026-12-29 (branch feat/tokens-forger-personas)
+- Current draft: **version 38**, 18 characters (`engine-38.js`, `sheets-38.js`, `room-38.js`, rules `design/41-winter-ball-38-public-rules.md`, cast `tools/cast-18.json` with 2 Liars and 2 Analysts).
+- Last live game: `playtest/live38-1` (uprising succeeded at 3 apart without revenge). Changes made since, all decided by the user (see decisions.md): uprising at most 2 apart (3 with the Mine owner's weapons), still counted without revenge (example added to the rules); the Ambassador's no-show exemption removed.
+- Next step offered and not yet started: a new 18-agent live game on these changes.
+- Still open: should the public rules hint that a scandal can be invented / someone can back two camps (5 players asked; the user leans to "people lie anyway"); the Speaker's ~6-point drop in sim-38; small bugs (duplicate silenced accusation at dawn; the Doctor's sheet says the Waiter feeds the rebels, the Waiter's doesn't).
