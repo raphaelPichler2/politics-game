@@ -1,0 +1,163 @@
+{
+ "env": {
+  "partner": {
+   "act": "double",
+   "target": "jailer"
+  },
+  "president": {
+   "act": "extra",
+   "target": "courts",
+   "promises": [
+    "debts",
+    "mine",
+    "pardon",
+    "prison",
+    "casino"
+   ]
+  },
+  "general": {
+   "act": "silence",
+   "target": "speaker",
+   "promises": [
+    "arms",
+    "courts",
+    "service",
+    "pension",
+    "decree"
+   ]
+  },
+  "docker": {
+   "act": "publish",
+   "target": "director",
+   "charge": "treason"
+  },
+  "second": {
+   "act": "silence",
+   "target": "senator",
+   "charge": ""
+  },
+  "speaker": {
+   "act": "publish",
+   "target": "president",
+   "charge": "illness",
+   "promises": [
+    "elections",
+    "church",
+    "press",
+    "inquiry",
+    "treaty"
+   ]
+  },
+  "archbishop": {
+   "back": "s",
+   "act": "sermon",
+   "target": "archbishop",
+   "vote": "yes"
+  },
+  "ambassador": {
+   "back": "s",
+   "gift": "",
+   "act": "trade",
+   "target": "docker"
+  },
+  "banker": {
+   "back": "p",
+   "act": "blackmail",
+   "target": "senator",
+   "vote": "no"
+  },
+  "senator": {
+   "back": "s",
+   "gift": "",
+   "act": "publish",
+   "target": "general",
+   "charge": "murder",
+   "vote": "yes"
+  },
+  "mine": {
+   "back": "p",
+   "gift": "",
+   "act": "plus2",
+   "target": "",
+   "vote": "no"
+  },
+  "journalist": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "target": "archbishop",
+   "charge": ""
+  },
+  "director": {
+   "back": "g",
+   "act": "arrest",
+   "target": "banker"
+  },
+  "waiter": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "target": "docker"
+  },
+  "lawyer": {
+   "back": "g",
+   "act": "protect",
+   "target": "general"
+  },
+  "trader": {
+   "back": "g",
+   "gift": "",
+   "act": "deliver",
+   "also": "",
+   "target": "general"
+  },
+  "doctor": {
+   "back": "p",
+   "act": "knife",
+   "target": "second"
+  },
+  "bookie": {
+   "back": "p",
+   "gift": "",
+   "act": "plus1",
+   "bet": "",
+   "target": ""
+  },
+  "censor": {
+   "back": "g",
+   "act": "close"
+  },
+  "singer": {
+   "back": "r",
+   "gift": "p",
+   "act": "plus1",
+   "target": ""
+  },
+  "jailer": {
+   "back": "p",
+   "gift": "",
+   "act": "warden",
+   "target": ""
+  },
+  "cook": {
+   "back": "r",
+   "gift": "",
+   "act": "spit",
+   "target": ""
+  },
+  "photographer": {
+   "back": "r",
+   "gift": "p",
+   "act": "plus1",
+   "target": "",
+   "charge": ""
+  },
+  "bodyguard": {
+   "back": "g",
+   "gift": "",
+   "act": "protect",
+   "group": "",
+   "target": "general"
+  }
+ }
+}
