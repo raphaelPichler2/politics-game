@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Winterball</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="title">Der Winterball</h1><small id="sub">Willkommen</small></header>
+<main id="main"><p>Lädt …</p></main>
+<nav class="tabs" id="tabs" hidden></nav>
+<script src="app.js"></script>
+<script>
+{
+  let key = store.get("wb-key"), me = null, tab = store.get("wb-tab") || "me", draft = {}, rules = null, msg = "";
+  const $ = id => document.getElementById(id), main = $("main");
+  const phaseText = { lobby: "Warten auf den Start", day: "Der Tag: redet miteinander", night: "Mitternacht: dein Umschlag", closed: "Der Morgen" };
+
+  function joinView(err) {
+    $("tabs").hidden = true; $("sub").textContent = "Willkommen";
+    main.innerHTML = `<h2>Willkommen auf dem Ball</h2><p>Gib deinen Namen ein, so wie dich die anderen rufen.</p>
+      <form id="join"><label for="name">Dein Name</label><input id="name" autocomplete="given-name" maxlength="30" required><p></p><button>Teilnehmen</button></form>
+      ${err ? `<p class="err">${esc(err)}</p>` : ""}
+      <details class="card"><summary>Ich war schon angemeldet (anderes Handy)</summary>
+      <form id="rec"><label for="rname">Name</label><input id="rname" maxlength="30"><label for="rcode">Dein 4-stelliger Code</label><input id="rcode" maxlength="4" autocapitalize="characters"><p></p><button class="light">Zurück zu meiner Rolle</button></form></details>`;
+    $("join").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/join", { name: $("name").value }); key = r.key; store.set("wb-key", key); me = r; render(); } catch (x) { joinView(x.message); } };
+    $("rec").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/recover", { name: $("rname").value, code: $("rcode").value }); key = r.key; store.set("wb-key", key); me = r; render(); } catch (x) { joinView(x.message); } };
+  }
+
+  function tabs() {
+    const t = [["me", "Ich"], ["guests", "Gäste"], ["rules", "Regeln"], ...(me.phase === "night" ? [["env", "Umschlag"]] : []), ...(me.phase === "closed" ? [["dawn", "Morgen"]] : [])];
+    if (!t.some(x => x[0] === tab)) tab = me.phase === "night" ? "env" : me.phase === "closed" ? "dawn" : "me";
+    $("tabs").hidden = false;
+    $("tabs").innerHTML = t.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("");
+    $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; store.set("wb-tab", tab); render(); });
+  }
+
+  function envView() {
+    if (me.sealed) return `<div class="card"><p class="ok">Dein Umschlag ist versiegelt.</p><p class="muted">Du kannst ihn wieder öffnen, bis der Host die Umschläge schließt.</p><button class="light" id="unseal">Wieder öffnen</button></div>`;
+    const F = me.fields || [], v = { ...(me.envelope || {}), ...draft }, act = v.act || "none";
+    const show = f => (!f.whenAct || f.whenAct.includes(act)) && (!f.byAct || f.byAct[act]) && (!f.whenBack || f.whenBack.includes(v.back));
+    const ctl = f => {
+      const id = "f-" + f.key;
+      if (f.type === "number") return `<input id="${id}" data-k="${f.key}" type="number" inputmode="numeric" value="${esc(v[f.key] ?? "")}">`;
+      if (f.type === "multi") { const chosen = [].concat(v[f.key] || []); return `<div class="checks">${f.opts.map(([o, l]) => `<label><input type="checkbox" data-m="${f.key}" value="${esc(o)}" ${chosen.includes(String(o)) ? "checked" : ""}>${esc(l)}</label>`).join("")}</div><p class="muted">${chosen.length} von ${f.k} gewählt</p>`; }
+      const opts = f.byAct ? f.byAct[act] : f.opts;
+      return `<select id="${id}" data-k="${f.key}"><option value="">– wählen –</option>${opts.map(([o, l]) => `<option value="${esc(o)}" ${String(v[f.key]) === String(o) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+    };
+    return `<h2>Dein Umschlag</h2><p class="muted">Niemand sieht ihn vor dem Morgen. Die App prüft ihn, bevor er versiegelt wird.</p>
+      <form id="env">${F.filter(show).map(f => `<label for="f-${f.key}">${esc(f.label)}</label>${ctl(f)}`).join("")}<p></p><button class="ice">Versiegeln</button></form>${msg}`;
+  }
+  function bindEnv() {
+    main.querySelectorAll("[data-k]").forEach(el => el.onchange = () => { draft[el.dataset.k] = el.value; if (el.dataset.k === "act" || el.dataset.k === "back") { delete draft.target; render(); } });
+    main.querySelectorAll("[data-m]").forEach(el => el.onchange = () => { draft[el.dataset.m] = [...main.querySelectorAll(`[data-m="${el.dataset.m}"]:checked`)].map(x => x.value); render(); });
+    const f = $("env"); if (f) f.onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/envelope", { key, envelope: { ...(me.envelope || {}), ...draft } }); if (r.ok) { me = r; draft = {}; msg = ""; } else msg = `<div class="card err">Noch nicht gültig:<ul>${r.problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`; render(); } catch (x) { msg = `<p class="err">${esc(x.message)}</p>`; render(); } };
+    const u = $("unseal"); if (u) u.onclick = async () => { me = await call("/api/unseal", { key }); draft = { ...(me.envelope || {}) }; render(); };
+  }
+
+  async function render() {
+    if (!key) return joinView();
+    if (!me) return;
+    $("sub").textContent = phaseText[me.phase] || "";
+    if (me.status === "waiting") { $("tabs").hidden = true; main.innerHTML = `<h2>Hallo ${esc(me.name)}</h2><p>Das Spiel hat schon begonnen. Der Host entscheidet, ob du einen Platz bekommst. Bleib auf dieser Seite.</p>`; return; }
+    if (!me.role) { $("tabs").hidden = true; $("title").textContent = "Der Winterball"; main.innerHTML = `<h2>Hallo ${esc(me.name)}</h2><p>Du bist dabei. Deine Rolle kommt, sobald der Host das Spiel startet.</p><div class="card"><p>Dein Ersatz-Code, falls dein Handy ausfällt:</p><p class="big">${esc(me.code)}</p><p class="muted">Merk ihn dir oder mach ein Foto. Zeig ihn niemandem.</p></div>`; return; }
+    $("title").textContent = me.label; tabs();
+    if (tab === "me") main.innerHTML = `<div class="card"><p class="muted">Deine Rolle</p><p class="big">${esc(me.label)}</p><p class="muted">Zeig dein Handy niemandem. Was du anderen erzählst, entscheidest du; ob sie dir glauben, entscheiden sie.</p></div>${md(me.sheet)}<div class="card muted">Ersatz-Code für ein anderes Handy: <b>${esc(me.code)}</b></div>`;
+    if (tab === "guests") main.innerHTML = `<h2>Die Gäste</h2><div class="card">${me.guests.map(g => `<div class="trow"><span><b>${esc(g.label)}</b></span></div>`).join("")}</div><p class="muted">Was du über einzelne Gäste weißt, steht unter „Ich“.</p>`;
+    if (tab === "rules") { if (rules === null) { rules = ""; fetch("/rules.md").then(r => r.text()).then(t => { rules = t; render(); }); } main.innerHTML = md(rules) || "<p>Lädt …</p>"; }
+    if (tab === "env") { main.innerHTML = envView(); bindEnv(); }
+    if (tab === "dawn") main.innerHTML = (me.chapters || []).length ? me.chapters.map(c => `<div class="card"><h3>${esc(c.title)}</h3>${md(c.text)}</div>`).join("") + (me.won !== undefined ? `<div class="card"><p class="big">${me.won ? "Du gewinnst!" : "Du verlierst."}</p></div>` : "") : `<p>Der Host erzählt gleich, was in der Nacht geschah.</p>`;
+  }
+
+  async function poll() {
+    if (!key) return;
+    try { const r = await call("/api/me", { key }); const changed = JSON.stringify(r) !== JSON.stringify(me); me = r; const typing = tab === "env" && Object.keys(draft).length; if (changed && !typing) render(); }
+    catch (x) { if (x.status === 401) { key = null; store.set("wb-key", null); me = null; joinView("Dieses Handy ist nicht mehr angemeldet. Mit Name und Code kommst du zurück."); } }
+  }
+  if (!key) joinView(); else poll();
+  setInterval(poll, 4000);
+}
+</script>
+</body>
+</html>

@@ -185,4 +185,4 @@ if (require.main === module) (async () => {
   const o = await play({ dir, cast, ask, rounds: +n || 5, log: console.log });
   console.log(o.text, "\n", JSON.stringify({ ...usage, minutes: ((Date.now() - t0) / 60000).toFixed(1), late: o.late }));
 })();
-module.exports = { play, dawn, briefing };
+module.exports = { play, dawn, briefing, setCast };

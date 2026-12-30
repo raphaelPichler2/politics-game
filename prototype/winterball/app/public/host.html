@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winterball: Host</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Winterball: Host</h1><small id="sub"></small></header>
+<main id="main"><p>Lädt …</p></main>
+<script src="app.js"></script>
+<script>
+{
+  let pin = store.get("wb-pin"), H = null, err = "", openChapter = true;
+  const $ = id => document.getElementById(id), main = $("main");
+  const phaseText = { lobby: "Ankunft: Gäste melden sich an", day: "Der Tag läuft", night: "Mitternacht: Umschläge offen", closed: "Der Morgen" };
+  const act = async (path, body = {}) => { try { H = await call("/api/host/" + path, { pin, ...body }); err = ""; } catch (x) { err = x.message; } render(); };
+
+  function login(e) {
+    main.innerHTML = `<h2>Host-Code</h2><p>Der Code steht beim Start des Servers im Terminal.</p><form id="f"><input id="pin" inputmode="numeric"><p></p><button>Weiter</button></form>${e ? `<p class="err">${esc(e)}</p>` : ""}`;
+    $("f").onsubmit = ev => { ev.preventDefault(); pin = $("pin").value.trim(); store.set("wb-pin", pin); poll(); };
+  }
+
+  function guests() {
+    const L = H.guests.filter(g => g.status !== "removed"), lobby = H.phase === "lobby", waiting = L.filter(g => g.status === "waiting");
+    const roleSel = g => `<select data-pin="${g.gid}"><option value="">zufällig</option>${(H.castPreview || []).map(r => `<option value="${r.id}" ${g.pin === r.id ? "selected" : ""}>${esc(r.role)}</option>`).join("")}</select>`;
+    return `<div class="scroll"><table><thead><tr><th>Name</th><th>${lobby ? "Rolle" : "Rolle"}</th><th>Code</th><th></th></tr></thead><tbody>${L.map(g => `<tr>
+      <td><input data-name="${g.gid}" value="${esc(g.name)}"></td>
+      <td>${g.status === "waiting" ? "<i>wartet</i>" : lobby ? roleSel(g) : esc(g.roleName || "")}${!lobby && H.phase !== "lobby" && g.role && H.sealed[g.role] ? " ✓" : ""}</td>
+      <td>${esc(g.code)}</td>
+      <td class="row">${lobby || g.status === "waiting" ? `<button class="light" data-rm="${g.gid}">entfernen</button>` : `<button class="light" data-nc="${g.gid}">neues Gerät</button>${waiting.length ? `<select data-give="${g.gid}"><option value="">Platz geben an …</option>${waiting.map(w => `<option value="${w.gid}">${esc(w.name)}</option>`).join("")}</select>` : ""}`}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function render() {
+    if (!H) return;
+    $("sub").textContent = phaseText[H.phase];
+    const n = H.count, okCount = n >= H.min && n <= H.max, sealedN = Object.keys(H.sealed).length, castN = H.castPreview?.length || 0;
+    const head = {
+      lobby: `<div class="card"><p class="big">${n} Gäste</p><p>${okCount ? `Besetzung: alle Grundrollen${n > H.min ? ` und ${H.castPreview.slice(H.min).map(r => r.role).join(", ")}` : ""}.` : `Es braucht ${H.min} bis ${H.max} Gäste.`}</p>
+        <p class="muted">Gäste melden sich über die Startseite dieses Servers an. Feste Rollen sind freiwillig, der Rest wird beim Start zufällig verteilt.</p>
+        <button id="start" ${okCount ? "" : "disabled"}>Spiel starten</button></div>`,
+      day: `<div class="card"><p>Alle haben ihre Rolle. Wenn es Mitternacht ist:</p><button class="ice" id="open">Umschläge öffnen</button></div>`,
+      night: `<div class="card"><p class="big">${sealedN} von ${castN} versiegelt</p><p class="muted">Noch offen: ${H.castPreview.filter(r => !r.sealed).map(r => esc(r.name + " (" + r.role + ")")).join(", ") || "niemand"}. Wer bis zum Schließen nichts Gültiges versiegelt, macht nichts.</p><button id="close">Umschläge schließen und auswerten</button></div>`,
+      closed: `<div class="card"><p class="big">Kapitel ${H.reveal} von ${H.chapters.length}</p><p class="muted">Die Leinwand (/screen) und die Handys zeigen alles bis zu diesem Kapitel.</p><div class="row"><button class="light" id="back">Zurück</button><button class="gold" id="next" ${H.reveal >= H.chapters.length ? "disabled" : ""}>Nächstes Kapitel</button></div>
+        ${H.late.length ? `<p class="muted">Ohne gültigen Umschlag: ${H.late.map(esc).join(", ")}</p>` : ""}</div>
+        ${H.chapters.map((c, i) => `<details class="card" ${i === H.reveal ? "open" : ""}><summary><b>${esc(c.title)}</b>${i < H.reveal ? " · gezeigt" : i === H.reveal ? " · als Nächstes" : ""}</summary>${md(c.text)}</details>`).join("")}`,
+    }[H.phase];
+    main.innerHTML = `${err ? `<p class="err">${esc(err)}</p>` : ""}${head}<h3>Gäste</h3>${guests()}
+      <details class="card"><summary>Protokoll</summary>${H.log.slice().reverse().map(l => `<div class="muted">${esc(l)}</div>`).join("")}</details>
+      <details class="card"><summary>Sicherung und Neustart</summary><p class="muted">Diese Seite speichert laufend eine Kopie des Spiels in diesem Browser. Startet der Server neu und hat alles vergessen, hier wiederherstellen.</p>
+      <div class="row"><button class="light" id="restore">Kopie aus diesem Browser wiederherstellen</button></div><p></p><label for="sure">Neues Spiel (alles wird gelöscht): NEU eintippen</label><div class="row"><input id="sure" style="max-width:140px"><button class="light" id="reset">Neues Spiel</button></div></details>`;
+    const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
+    on("start", () => act("start")); on("open", () => act("open")); on("close", () => act("close"));
+    on("next", () => act("reveal", { step: 1 })); on("back", () => act("reveal", { step: -1 }));
+    on("reset", () => act("reset", { sure: $("sure").value }));
+    on("restore", () => { const s = store.get("wb-backup"); if (!s) { err = "Keine Kopie in diesem Browser."; return render(); } act("restore", { state: JSON.parse(s) }); });
+    main.querySelectorAll("[data-name]").forEach(el => el.onchange = () => act("rename", { gid: el.dataset.name, name: el.value }));
+    main.querySelectorAll("[data-pin]").forEach(el => el.onchange = () => act("pin", { gid: el.dataset.pin, role: el.value }));
+    main.querySelectorAll("[data-rm]").forEach(el => el.onclick = () => act("remove", { gid: el.dataset.rm }));
+    main.querySelectorAll("[data-nc]").forEach(el => el.onclick = () => act("newcode", { gid: el.dataset.nc }));
+    main.querySelectorAll("[data-give]").forEach(el => el.onchange = () => el.value && act("give", { from: el.dataset.give, to: el.value }));
+  }
+
+  async function poll() {
+    if (!pin) return login();
+    try {
+      const r = await call("/api/host", { pin }), busy = document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName);
+      const changed = JSON.stringify(r) !== JSON.stringify(H); H = r; if (changed && !busy) render();
+      if (r.guests.length) call("/api/host/backup", { pin }).then(s => store.set("wb-backup", JSON.stringify(s))).catch(() => { });
+    } catch (x) { if (x.status === 403) { pin = null; store.set("wb-pin", null); login(x.message); } else { err = x.message; render(); } }
+  }
+  poll(); setInterval(poll, 3000);
+}
+</script>
+</body>
+</html>

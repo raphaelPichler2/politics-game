@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winterball: Leinwand</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#1c0610;color:#f6f0ea;min-height:100vh}
+main{max-width:1100px;font-size:22px}
+.big{font-size:clamp(40px,7vw,80px)}
+h2{font-size:44px}
+code{background:#3a1322;color:#f6f0ea}
+li{margin:.4em 0}
+</style>
+</head>
+<body>
+<main id="main"><p>Lädt …</p></main>
+<script src="app.js"></script>
+<script>
+{
+  const main = document.getElementById("main"); let last = "";
+  async function poll() {
+    try {
+      const s = await (await fetch("/api/screen", { cache: "no-store" })).json(), k = JSON.stringify(s); if (k === last) return; last = k;
+      if (s.phase === "lobby") main.innerHTML = `<h2>Der Winterball</h2><p>Öffne auf deinem Handy:</p><p class="big">${esc(location.host)}</p><p>${s.count} Gäste angemeldet</p>`;
+      else if (s.phase === "day") main.innerHTML = `<h2>Der Winterball</h2><p class="big">Der Tag</p><p>Redet miteinander. Um Mitternacht versiegelt jeder seinen Umschlag.</p>`;
+      else if (s.phase === "night") main.innerHTML = `<h2>Mitternacht</h2><p class="big">${s.sealed} von ${s.of}</p><p>Umschläge versiegelt</p>`;
+      else { const c = s.chapters[s.chapters.length - 1]; main.innerHTML = c ? `<p>Kapitel ${s.chapters.length} von ${s.total}</p><h2>${esc(c.title)}</h2>${md(c.text)}` : `<h2>Der Morgen</h2><p class="big">Was geschah in der Nacht?</p>`; }
+    } catch { }
+  }
+  poll(); setInterval(poll, 2000);
+}
+</script>
+</body>
+</html>
