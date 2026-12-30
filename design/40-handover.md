@@ -38,3 +38,12 @@ caffeinate -i tools/loop.sh 6 8 closehard                        # new test game
 - Last live game: `playtest/live38-1` (uprising succeeded at 3 apart without revenge). Changes made since, all decided by the user (see decisions.md): uprising at most 2 apart (3 with the Mine owner's weapons), still counted without revenge (example added to the rules); the Ambassador's no-show exemption removed.
 - Next step offered and not yet started: a new 18-agent live game on these changes.
 - Still open: should the public rules hint that a scandal can be invented / someone can back two camps (5 players asked; the user leans to "people lie anyway"); the Speaker's ~6-point drop in sim-38; small bugs (duplicate silenced accusation at dawn; the Doctor's sheet says the Waiter feeds the rebels, the Waiter's doesn't).
+
+## State at the end of 2026-12-30
+- **Current version: 40** (`prototype/winterball/engine-40.js`, `sheets-40.js`, `room-40.js`, `sim-40.js`, `engine-40.test.js` 16/16, public rules `design/43-winter-ball-40-public-rules.md`). Version 39 files stay for reference.
+- Run: `node --test engine-40.test.js`, `node sim-40.js N 6`, live: `node room-40.js ../../playtest/<dir> tools/cast-24.json 5` (from prototype/winterball).
+- New in 40 (all in decisions.md): rebels bet on the winner (the Doctor names a camp, she and every rebel write a number, an exact hit makes all rebels win, the ruling team still wins too); Mine owner `arm` = own rebel number; Censor arrest / cross out a number / +1 (three silencers again: General, second, Archbishop); Bookmaker own-total bet / close-race bet / +1; Bodyguard protect one / guard group 1 or 2 / +1; the Partner keeps her doubling.
+- **Placeholder, not decided:** the Doctor's `heal` (protect). Proposed instead: injection (a guest +1 or -1), knife, turncoat (her own strength counts for a camp she names).
+- Live 40-1: the Speaker rules 16-10-8, the rebels hit 16 and win too, 13 of 24 win. Rebels are no dead end any more, but for most it was a lottery (4 never found the Doctor, four wrote 17), and a rebel win costs nobody anything, so nobody hunted them.
+- **Open for the user:** A) a rebel hit wins *instead* of the ruling camp; B) the ruling team's win counts half; C) every rebel also names a camp, only tips on the Doctor's camp count. The President's camp won 2 of 3 games at 24 and is strongest in the sim: lower the Guard from 3 to 2 (proposal; the user suggested -1 for President or Partner, both have 1).
+- Still open: the app (browser or app, a game-master device, secrets as cards or spoken).
