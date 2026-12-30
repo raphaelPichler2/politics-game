@@ -56,7 +56,7 @@ td.rec{color:var(--gold)}
 <section class="band">
 <div class="wrap">
 <h1>The Winter Ball app: plan</h1>
-<p class="lead">A plan for discussion, nothing built yet. Guests open a link in the browser (nothing to install) and type their name. The host starts the game, and every guest gets one role: <span class="hl">President Raffi</span>. During the day the phone is only for looking things up; at midnight it holds the envelope; at dawn a big screen tells what happened as a story. The game is counted by the same engine the agents test with (version 41).</p>
+<p class="lead">A plan for discussion. A first version is built and tested end to end (22 phones, host, envelopes, reveal); not online yet. Guests open a link in the browser (nothing to install) and type their name. The host starts the game, and every guest gets one role: <span class="hl">President Raffi</span>. During the day the phone is only for looking things up; at midnight it holds the envelope; at dawn a big screen tells what happened as a story. The game is counted by the same engine the agents test with (version 41).</p>
 <div class="phones">
  <div>
  <div class="phone"><div class="scr">
@@ -122,7 +122,7 @@ td.rec{color:var(--gold)}
  <div class="step"><div><b>Arrival</b><small>guests, any time</small></div><div>Scan the QR code, type your name, done. The host sees the list growing and can fix typos, merge doubles or remove someone who left.</div></div>
  <div class="step"><div><b>Start</b><small>host taps once</small></div><div>The host checks the number and taps Start. Every guest in the list gets a role, at random. Anyone who joins later waits until the host lets them in or not; they never get a role on their own.</div></div>
  <div class="step"><div><b>Introduction</b><small>host reads aloud, about 5 minutes</small></div><div>The host page shows a script: the world, the three camps, the envelope, the promises, the rebels in one sentence. Then the roles are called out: "Raffi is our President, Lena the Doctor ...". Everybody sees the same text afterwards under Rules.</div></div>
- <div class="step"><div><b>The day</b><small>talking, phones rarely</small></div><div>The phone is a reference: your sheet, the other guests, the rules. You see who you know something about. You show a secret to somebody face to face, on your own screen. There is no chat in the app.</div></div>
+ <div class="step"><div><b>The day</b><small>talking, phones rarely</small></div><div>The phone is a reference: your sheet, the other guests, the rules. You see who you know something about. Nobody shows their app to anybody: you tell people what you want, and they decide whether to believe it. There is no chat in the app.</div></div>
  <div class="step"><div><b>Midnight</b><small>everybody at once</small></div><div>The host opens the envelopes. The app shows only the fields of your role, checks them (enough promises, a camp for the Doctor, a number) and seals them. The host sees "21 of 22 sealed", but not what is inside, and closes when all are done.</div></div>
  <div class="step"><div><b>Dawn</b><small>big screen, host taps on</small></div><div>The night is told in 7 chapters, as the agents' game master does now: wine, protection, arrests, accusations, the vote, the count, the rebels and Karst, the winners. Every chapter has a short narrated text and the real numbers. At the end, everybody's phone shows their own result.</div></div>
 </div>
@@ -143,7 +143,7 @@ td.rec{color:var(--gold)}
  </ul></div>
  <div class="box"><h3>One person, one role</h3><ul>
   <li>When you join, the phone keeps a secret seat key. Opening the link again on the same phone brings you back to your role.</li>
-  <li>On another phone or in another browser you get <span class="hl">no new role</span>: you either type your 4-letter back-up code, or the host moves your seat.</li>
+  <li>On another phone or in another browser you get <span class="hl">no new role</span>, only a place in the waiting list: you either type your 4-letter back-up code, or the host moves your seat.</li>
   <li>Roles are only dealt to the list at Start. A second tab cannot take a second role, because nobody can join a running game alone.</li>
   <li>The same name twice: the host sees it and merges or removes it.</li>
  </ul></div>
@@ -181,16 +181,16 @@ td.rec{color:var(--gold)}
 
 <section class="band">
 <div class="wrap">
-<h2>Open questions</h2>
+<h2>Decided, and what is still open</h2>
 <div class="scroll"><table>
-<thead><tr><th>Question</th><th>Options</th><th>My recommendation</th></tr></thead>
+<thead><tr><th>Question</th><th>State</th></tr></thead>
 <tbody>
-<tr><td>Does the host play too?</td><td>A: the host plays a role. B: the host only leads.</td><td class="rec">Build for A: the host page shows only status (who joined, who sealed), never roles or envelopes.</td></tr>
-<tr><td>Language in the app</td><td>German or English</td><td class="rec">German at the party; I translate when the texts are stable.</td></tr>
-<tr><td>Where the server runs</td><td>Laptop in the Wi-Fi, or online</td><td class="rec">Online, with the laptop as back-up: party Wi-Fi often fails.</td></tr>
-<tr><td>Dealing the roles</td><td>Random, or random with pins</td><td class="rec">Random by default, pins optional, so you can still give the President to someone sure to come.</td></tr>
-<tr><td>Showing a secret</td><td>Show it on your own screen, or send it to someone in the app</td><td class="rec">Show it face to face (full-screen card), no sending: fits "no chat in the app".</td></tr>
-<tr><td>The story at dawn</td><td>Fixed text per event, or written by Claude on the night</td><td class="rec">Fixed text per event: works offline and is checked beforehand.</td></tr>
+<tr><td>Does the host play too?</td><td class="rec">Decided: no. The host leads and watches, so the host page may show everything.</td></tr>
+<tr><td>Language</td><td class="rec">Decided: German. The buttons, the envelope and the host page are German now; the role sheets and rules are still English until the texts are stable.</td></tr>
+<tr><td>Showing a secret</td><td class="rec">Decided: nobody shows their app to anybody. You can tell someone a secret; whether they believe it is up to them.</td></tr>
+<tr><td>Where the server runs</td><td>Left to me, free. Plan: a free web host that deploys from the GitHub repository (Render or similar). The free tier can sleep and forget, so the host page keeps a copy of the game and can put it back. Back-up: the same server on a MacBook in the party Wi-Fi. To check when we set it up.</td></tr>
+<tr><td>The reveal</td><td>Decided in part: the app shows every action and what it did, chapter by chapter; the host tells the most important parts aloud. How it becomes a story: later.</td></tr>
+<tr><td>Role names and gender</td><td>Open: "Raffi, die Ärztin" may not fit the player. Options: one form per role, both forms, or every guest picks the form when joining.</td></tr>
 </tbody></table></div>
 </div>
 </section>
