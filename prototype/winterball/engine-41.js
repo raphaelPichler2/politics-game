@@ -1,4 +1,4 @@
-// The Winter Ball, version 41 (18 to 24 characters). Draft, 2026-12-30. Based on engine-40.js. New in 41 (user, 2026-12-30): the Doctor in a team -> rebels pool their numbers and win instead of the camp she sits in if she named it, else with it; the Doctor without a team -> every rebel guesses alone, only who hits wins. num.soloRuler = 1 tests counting alone against the winner instead of her camp.
+// The Winter Ball, version 41 (18 to 24 characters). Draft, 2026-12-30. Based on engine-40.js. New in 41 (user, 2026-12-30): the Doctor in a team -> rebels pool their numbers and win instead of the camp she sits in if she named it, else with it; the Doctor without a team -> every rebel guesses alone, only who hits wins. Alone, a number counts against the winner's total (num.soloRuler, user 2026-12-30: B).
 // Version 40 notes:
 // New since 39 (user, 2026-12-29/30):
 // - Rebels guess instead of hoping for close camps: everybody without a team is a rebel. The Doctor (secretly their leader, wherever she sits)
@@ -66,7 +66,7 @@ const secretsOf = cast => Object.fromEntries(Object.entries(SECRETS).filter(([, 
 const truth = (e, S = SECRETS) => Object.keys(S).find(s => S[s].about === e.target && S[s].charge === e.charge);
 const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer's song: each counts 1 more if she sings
 const SPIT = ["ambassador", "lawyer", "mine", "trader"]; // the Cook spits in their food: each counts 1 less. They can join any camp
-const NUM = { soloRuler: 0, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, illness: 2, special: 2, scoop: 2, guard: 3, speech: 3, deliver: 3,
+const NUM = { soloRuler: 1, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, illness: 2, special: 2, scoop: 2, guard: 3, speech: 3, deliver: 3,
   feast: 2, spit: 1, warden: 1, bet: 2, race: 3, raceGap: 2, perThree: 1 }; // perThree: one more promise per leader for every three extra guests (user 2026-12-29: never more seats than guests who want one)
 const promisesFor = game => 3 + (game?.num?.perThree ?? NUM.perThree) * Math.floor((game?.extra ?? ORDER.length) / 3);
 

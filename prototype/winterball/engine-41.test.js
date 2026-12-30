@@ -96,7 +96,7 @@ test("the Cook spits: four guests count 1 less; the feast gives the Waiter 2", (
   g.env.cook.act = "feast"; assert.strictEqual(G.resolve(g).detail.waiter.n, 3);
 });
 
-test("rebels, Doctor without a team: every rebel guesses alone, only who hits wins (with the ruling team); the Censor can strike it", () => {
+test("rebels, Doctor without a team: every rebel guesses the winner's total alone, only who hits wins (with the ruling team); the Censor can strike it", () => {
   const g = quiet();
   g.env.singer = { ...g.env.singer, back: "r", number: 0 }; g.env.jailer = { ...g.env.jailer, back: "r", number: 0 };
   const t = G.resolve(g), ruler = t.ruler, total = t.total[ruler];
@@ -108,8 +108,8 @@ test("rebels, Doctor without a team: every rebel guesses alone, only who hits wi
   g.env.censor = { ...g.env.censor, act: "cross", cross: total }; r = G.resolve(g);
   assert.ok(!r.rebels.wins && !r.win.singer && !r.win.doctor);
   g.env.censor.act = "none"; g.env.doctor.camp = G.CAMPS.find(c => c !== ruler); r = G.resolve(g);
-  assert.ok(!r.rebels.wins, "wrong camp");
-  r = G.resolve({ ...g, num: { soloRuler: 1 } }); assert.ok(r.rebels.wins && r.win.singer, "variant: alone, the numbers count against the ruling camp");
+  assert.ok(r.rebels.wins && r.win.singer, "alone, the camp she names doesn't matter: numbers count against the winner");
+  r = G.resolve({ ...g, num: { soloRuler: 0 } }); assert.ok(!r.rebels.wins, "old variant A: wrong camp");
 });
 test("rebels, Doctor in a team: numbers are pooled; in the camp she named they win instead of it, elsewhere with it; exposure ends it", () => {
   const g = quiet();

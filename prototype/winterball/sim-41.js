@@ -1,6 +1,6 @@
 // Rough check of version 41 with half-random envelopes (no talking, no cleverness). node sim-39.js [games] [extra 0-6, default all of 0..6]
 const G = require("./engine-41.js"), R = Math.random, pick = a => a[Math.floor(R() * a.length)], mix = a => [...a].sort(() => R() - .5);
-function game({ clash = .15, stray = .1, coup = .4, help = .3, cover = .3, sight = .5, noise = 2.5, home = 1.5, cluster = 0, solo = 0 }, extra) {
+function game({ clash = .15, stray = .1, coup = .4, help = .3, cover = .3, sight = .5, noise = 2.5, home = 1.5, cluster = 0, solo = 1 }, extra) {
   const cast = G.castOf({ extra }), F = cast.filter(i => !G.ROLES[i].team), k = G.promisesFor({ extra }), wants = new Set(cast.map(i => G.ROLES[i].wants).filter(Boolean).concat("hospital"));
   const env = {}, wrote = { p: [], s: [], g: [] }, free = new Set(G.PROMISES.filter(x => wants.has(x))), want = { p: k + 1, s: k, g: k };
   for (let i = 0; i < k + 1; i++) for (const c of mix(["p", "s", "g"])) if (wrote[c].length < want[c]) { // leaders mostly write different things, sometimes the same
@@ -56,5 +56,5 @@ function run(o, label, extra, n) {
 }
 const n = +process.argv[2] || 20000, only = process.argv[3];
 if (require.main === module) for (const extra of only !== undefined ? [+only] : [0, 1, 2, 3, 4, 5, 6]) run({}, "usual", extra, n);
-if (require.main === module && only !== undefined) { run({ cluster: 1 }, "rebels write their best guess (no spread)", +only, n); run({ solo: 1 }, "alone: numbers count against the winner", +only, n); run({ solo: 1, cluster: 1 }, "alone vs winner, best guess", +only, n); run({ sight: .4, noise: 4, home: 2.5 }, "foggy", +only, n); run({ sight: .8, noise: 1.5 }, "sharp rebels", +only, n); run({ clash: .4, stray: .2 }, "messy", +only, n); }
+if (require.main === module && only !== undefined) { run({ cluster: 1 }, "rebels write their best guess (no spread)", +only, n); run({ solo: 0 }, "old A: alone against her camp", +only, n); run({ solo: 0, cluster: 1 }, "old A, best guess", +only, n); run({ sight: .4, noise: 4, home: 2.5 }, "foggy", +only, n); run({ sight: .8, noise: 1.5 }, "sharp rebels", +only, n); run({ clash: .4, stray: .2 }, "messy", +only, n); }
 module.exports = { game };
