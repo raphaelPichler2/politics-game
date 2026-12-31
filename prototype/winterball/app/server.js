@@ -87,7 +87,7 @@ function me(g) {
   const o = { phase: S.phase, name: g.name, status: g.status, code: g.code, lobby: seated().map(x => x.name), expected: S.expected || null };
   if (g.status !== "seated" || !g.role) return o;
   const id = g.role;
-  Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf), others: cast().filter(i => i !== id).map(i => K.view(id, i, cast(), labelOf)), closeAt: S.closeAt || null,
+  Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf, !!S.noon), others: cast().filter(i => i !== id).map(i => K.view(id, i, cast(), labelOf, !!S.noon)), noon: !!S.noon, closeAt: S.closeAt || null,
     guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), sealed: !!S.sealed[id], envelope: S.env[id] || null });
   if (S.phase === "day" || S.phase === "night") o.fields = fields(id);
   if (S.phase === "closed") { o.chapters = S.chapters.slice(0, S.reveal); if (S.reveal >= S.chapters.length) o.result = { won: S.result.win[id], ruler: S.result.ruler, total: S.result.total, rulerName: DE.CAMP[S.result.ruler] || S.result.ruler }; }
@@ -114,11 +114,11 @@ const api = {
   },
   "POST /api/me": (b, g) => me(g),
   "POST /api/envelope": (b, g) => {
-    if (S.phase !== "night") throw new Error("Die Umschläge sind gerade nicht offen."); const id = g.role, e = clean(id, b.envelope || {}), m = missing(id, e); if (m.length) return { ok: false, problems: m };
+    if (S.phase !== "night" && S.phase !== "day") throw new Error("Die Umschläge sind gerade nicht offen."); const id = g.role, e = clean(id, b.envelope || {}), m = missing(id, e); if (m.length) return { ok: false, problems: m };
     const p = G.problems(id, { env: { [id]: e }, extra: S.extra }); if (p.length) return { ok: false, problems: p.map(x => ({ key: null, msg: "Da stimmt etwas nicht: " + x.replace(/^\w+: /, "") })) };
     S.env[id] = e; S.sealed[id] = true; note(`${labelOf(id)} hat versiegelt`); return { ok: true, ...me(g) };
   },
-  "POST /api/unseal": (b, g) => { if (S.phase !== "night") throw new Error("Zu spät."); delete S.sealed[g.role]; return me(g); },
+  "POST /api/unseal": (b, g) => { if (S.phase !== "night" && S.phase !== "day") throw new Error("Zu spät."); delete S.sealed[g.role]; return me(g); },
   // host
   "POST /api/host": () => hostView(),
   "POST /api/host/rename": b => { const g = S.guests.find(x => x.gid === b.gid); g.name = String(b.name).trim().slice(0, 30) || g.name; return hostView(); },
@@ -132,9 +132,10 @@ const api = {
     Object.assign(to, { role: from.role, status: "seated" }); Object.assign(from, { role: null, status: "removed", key: rnd(16) }); note(`${to.name} übernimmt den Platz von ${from.name}`); return hostView();
   },
   "POST /api/host/settings": b => { if (b.closeAt !== undefined) S.closeAt = String(b.closeAt).slice(0, 10); if (b.expected !== undefined) S.expected = +b.expected || null; return hostView(); },
+  "POST /api/host/noon": () => { if (S.phase === "lobby") throw new Error("Erst das Spiel starten."); S.noon = true; note("Mittag: alle sehen jetzt Stärken und Fähigkeiten, die sie kennen"); return hostView(); },
   "POST /api/host/start": () => { start(); return hostView(); },
   "POST /api/host/open": () => { if (S.phase !== "day") throw new Error("Erst nach dem Start."); S.phase = "night"; note("Umschläge geöffnet"); return hostView(); },
-  "POST /api/host/close": () => { if (S.phase !== "night") throw new Error("Die Umschläge sind nicht offen."); close(); return hostView(); },
+  "POST /api/host/close": () => { if (S.phase !== "night" && S.phase !== "day") throw new Error("Die Umschläge sind nicht offen."); close(); return hostView(); },
   "POST /api/host/reveal": b => { if (S.phase !== "closed") throw new Error("Erst die Umschläge schließen."); S.reveal = Math.max(0, Math.min(S.chapters.length, S.reveal + (b.step || 1))); return hostView(); },
   "POST /api/host/backup": () => S,
   "POST /api/host/restore": b => { if (!b.state || !Array.isArray(b.state.guests)) throw new Error("Keine gültige Sicherung."); S = { ...b.state, hostPin: S.hostPin }; note("Sicherung wiederhergestellt"); return hostView(); },

@@ -14,8 +14,10 @@
 <script>
 {
   const $ = id => document.getElementById(id), main = $("main");
+  // #key=… signs this browser in (for screenshots and tests); #tab=… opens a tab. The hash never reaches the server.
+  { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("key")) { store.set("wb-key", h.get("key")); store.set("wb-codeSeen", "1"); } if (h.get("tab")) store.set("wb-tab", h.get("tab")); if (h.get("guest")) store.set("wb-guest", h.get("guest")); if (location.hash) history.replaceState(null, "", location.pathname); }
   let key = store.get("wb-key"), me = null, sig = "", rules = null, openRule = null, ruleQuery = "";
-  let tab = store.get("wb-tab") || "me", guest = null, step = null, problems = [], busy = false;
+  let tab = store.get("wb-tab") || "me", guest = store.get("wb-guest"), step = null, problems = [], busy = false;
   let draft = JSON.parse(store.get("wb-draft") || "{}");
   const saveDraft = () => store.set("wb-draft", JSON.stringify(draft));
   const note = id => store.get("wb-note-" + id) || "";
@@ -58,7 +60,7 @@
   function tabsView() {
     const t = [["me", "Ich"], ["guests", "Gäste"], ...(me.role ? [["env", "Umschlag"]] : []), ["rules", "Regeln"], ...(me.phase === "closed" ? [["dawn", "Morgen"]] : [])];
     if (!t.some(x => x[0] === tab)) tab = "me";
-    const badge = k => k === "env" && me.phase === "night" && !me.sealed ? `<span class="badge" aria-hidden="true"></span>` : k === "dawn" && (me.chapters || []).length ? `<span class="badge ok" aria-hidden="true"></span>` : "";
+    const badge = k => k === "env" && (me.phase === "day" || me.phase === "night") && !me.sealed ? `<span class="badge" aria-hidden="true"></span>` : k === "dawn" && (me.chapters || []).length ? `<span class="badge ok" aria-hidden="true"></span>` : "";
     $("tabs").hidden = false;
     $("tabs").innerHTML = t.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}" ${k === tab ? 'aria-current="page"' : ""} aria-label="${l}${k === "env" ? (me.sealed ? ", versiegelt" : ", noch nicht versiegelt") : ""}"><span class="ico">${icon(k)}${badge(k)}</span>${l}</button>`).join("")
       + `<button class="cover" id="hide">${icon("hide")}Verdecken</button>`;
@@ -89,7 +91,7 @@
       ${c.tips.length ? block("Was du gehört hast", `<ul class="plain">${c.tips.map(t => `<li>${linked(t)}</li>`).join("")}</ul>`, "mine") : ""}
       <section class="stack"><h2 style="font-size:26px">Was du über andere weißt</h2>
         ${c.about.length ? c.about.map(a => { const o = me.others.find(x => x.id === a.id);
-          return `<button class="row-link" data-g="${esc(a.id)}">${o && o.str !== null ? medal(o.str, o.strMine ? "mine" : "own", 52) : `<span style="width:52px;display:flex;justify-content:center;color:var(--gold)">${icon("eye", 30)}</span>`}<span class="t"><span class="n">${esc(a.label)}</span><span class="muted">${esc(a.what.join(", "))}</span></span><span class="muted">${icon("next", 22)}</span></button>`; }).join("") : `<p class="muted">Über niemanden mehr als alle anderen.</p>`}
+          return `<button class="row-link" data-g="${esc(a.id)}">${o && o.str !== null ? medal(o.str, o.strMine ? "mine" : "own", 52) : `<span style="width:52px;display:flex;justify-content:center;color:var(--gold)">${icon("eye", 30)}</span>`}<span class="t"><span class="n">${esc(a.label)}</span><span class="muted">${esc(a.what.join(", "))}</span></span><span class="muted">${icon("next", 22)}</span></button>`; }).join("") : `<p class="muted">${me.noon ? "Über niemanden mehr als alle anderen." : "Zu Mittag erfährst du, was du über die Stärke und die Fähigkeiten anderer weißt."}</p>`}
       </section>
       <p class="muted" style="font-size:16px">Ersatz-Code für ein anderes Handy: <b>${esc(me.code)}</b></p>`;
   }
@@ -143,8 +145,8 @@
   };
   function envView() {
     if (step !== null) return stepView();
-    const v = cur(), F = steps(), open = me.phase === "night";
-    const head = `<div class="screen-title"><h1>${me.sealed ? "Versiegelt" : "Dein Umschlag"}</h1><span class="muted">${open ? (me.closeAt ? `Offen bis ${esc(me.closeAt)}` : "Offen") : me.phase === "day" ? "Öffnet am Abend" : "Geschlossen"}</span></div>`;
+    const v = cur(), F = steps(), open = me.phase === "day" || me.phase === "night";
+    const head = `<div class="screen-title"><h1>${me.sealed ? "Versiegelt" : "Dein Umschlag"}</h1><span class="muted">${open ? (me.closeAt ? `Offen bis ${esc(me.closeAt)}` : "Offen") : "Geschlossen"}</span></div>`;
     const lines = F.map((f, i) => { const t = valueText(f, v), bad = problems.find(p => p.key === f.key);
       return `<button class="line" data-step="${i}" ${me.sealed ? "disabled" : ""}><span class="k">${esc(f.sum)}</span><span class="v ${bad ? "bad" : t ? "" : "empty"}">${bad ? esc(t ? t + " · prüfen" : "fehlt noch") : t ? esc(t) : "Noch leer"}</span></button>`; }).join("");
     const firstEmpty = F.findIndex(f => !filled(f, v)), general = problems.filter(p => !p.key);
@@ -153,9 +155,9 @@
         ${open ? `<button class="btn ghost" id="unseal">Wieder öffnen</button><p class="muted">Bis der Host die Umschläge schließt, kannst du ihn noch ändern.</p>` : `<p class="muted">Die Umschläge sind geschlossen.</p>`}`;
       if ($("unseal")) $("unseal").onclick = async () => { me = await call("/api/unseal", { key }); draft = { ...(me.envelope || {}) }; saveDraft(); render(true); };
     } else {
-      main.innerHTML = `${head}${me.phase === "day" ? `<p class="muted">Du kannst ihn jetzt schon ausfüllen. Versiegeln geht, sobald der Host die Umschläge öffnet.</p>` : ""}
+      main.innerHTML = `${head}<p class="muted">Du kannst ihn jederzeit versiegeln und wieder öffnen, bis der Host die Umschläge schließt. Es zählt, was dann versiegelt ist.</p>
         <div class="sum">${lines}</div>${general.map(p => `<p class="err">${esc(p.msg)}</p>`).join("")}
-        <div class="bar">${firstEmpty >= 0 ? `<button class="btn" id="fill">${problems.length ? "Ergänzen" : "Ausfüllen"}</button>` : `<button class="btn" id="seal" ${open ? "" : "disabled"}>${open ? "Versiegeln" : "Versiegeln ab Mitternacht"}</button>`}</div>`;
+        <div class="bar">${firstEmpty >= 0 ? `<button class="btn" id="fill">${problems.length ? "Ergänzen" : "Ausfüllen"}</button>` : `<button class="btn" id="seal" ${open ? "" : "disabled"}>Versiegeln</button>`}</div>`;
       if ($("fill")) $("fill").onclick = () => { step = firstEmpty; render(true); };
       if ($("seal")) $("seal").onclick = seal;
     }
@@ -238,11 +240,12 @@
     if (!key) return;
     try {
       const r = await call("/api/me", { key }); me = r;
-      const s = JSON.stringify([r.phase, r.status, r.role, r.sealed, (r.chapters || []).length, !!r.result, r.lobby?.length, r.closeAt, r.expected, r.fields?.length]);
+      const s = JSON.stringify([r.phase, r.status, r.role, r.sealed, (r.chapters || []).length, !!r.result, r.lobby?.length, r.closeAt, r.expected, r.fields?.length, r.noon]);
       const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "") || step !== null;
       if (s !== sig && !typing) { if (r.phase === "closed" && sig && !sig.includes('"closed"')) tab = "dawn"; sig = s; render(); }
     } catch (x) { if (x.status === 401) { key = null; store.set("wb-key", null); me = null; joinView("Dieses Handy ist nicht mehr angemeldet. Mit Name und Code kommst du zurück.", true); } }
   }
+  store.set("wb-guest", null);
   if (!key) joinView(); else poll();
   setInterval(poll, 4000);
 }

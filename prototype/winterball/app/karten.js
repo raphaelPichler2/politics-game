@@ -212,26 +212,26 @@ const secretsAbout = (x, S, viewer) => Object.keys(S).filter(k => (viewer === un
   .map(k => ({ id: k, text: SECRET[k][0], effect: SECRET[k][1], charge: DE.CHARGE[S[k].charge] || S[k].charge }));
 
 // Your own card: everything open.
-function own(id, cast, L) {
+function own(id, cast, L, noon = true) {
   const R = G.ROLES[id], S = G.secretsOf(cast);
-  const known = (SH.KNOWS[id] || []).filter(([x]) => cast.includes(x)).map(([x]) => x);
+  const known = noon ? (SH.KNOWS[id] || []).filter(([x]) => cast.includes(x)).map(([x]) => x) : [];
   const heard = HEARD[id] && cast.includes(HEARD[id][0]) ? HEARD[id] : null;
   const learn = Object.keys(S).filter(k => S[k].knows.includes(id)).map(k => S[k].about);
-  const about = [...new Set([...known, ...learn, ...(heard ? [heard[0]] : []), ...(id === "waiter" ? SH.WAITER_KNOWS.filter(x => cast.includes(x)) : [])])].filter(x => x !== id);
+  const about = [...new Set([...known, ...learn, ...(heard ? [heard[0]] : []), ...(id === "waiter" && noon ? SH.WAITER_KNOWS.filter(x => cast.includes(x)) : [])])].filter(x => x !== id);
   return {
     id, label: L(id), role: DE.ROLE[id], str: R.str, blurb: BLURB[id], camp: publicCamp(id),
     want: id === "doctor" ? { id: "pardon", name: WANT.pardon, by: byWho("pardon"), cover: WANT.hospital } : wantOf(id),
     acts: G.ACTIONS[id].map(a => act(id, a)), win: GOAL[id][0], more: [...GOAL[id][1], ...(R.team || id === "doctor" ? [] : REBEL)],
     secrets: secretsAbout(id, S), tips: [...(EXTRA[id] || [])].filter(Boolean),
-    about: about.map(x => ({ id: x, label: L(x), what: [known.includes(x) && "Stärke", (known.includes(x) || (id === "waiter" && SH.WAITER_KNOWS.includes(x))) && "Fähigkeiten", learn.includes(x) && "Geheimnis", heard?.[0] === x && "Siegbedingung"].filter(Boolean) })),
+    about: about.map(x => ({ id: x, label: L(x), what: [known.includes(x) && "Stärke", (known.includes(x) || (noon && id === "waiter" && SH.WAITER_KNOWS.includes(x))) && "Fähigkeiten", learn.includes(x) && "Geheimnis", heard?.[0] === x && "Siegbedingung"].filter(Boolean) })),
   };
 }
 
 // Another guest's card as `viewer` sees it. `mine: true` marks what only the viewer knows (gold frame).
-function view(viewer, x, cast, L) {
+function view(viewer, x, cast, L, noon = true) {
   const R = G.ROLES[x], S = G.secretsOf(cast);
-  const k = (SH.KNOWS[viewer] || []).find(([y]) => y === x && cast.includes(y));
-  const waiter = viewer === "waiter" && SH.WAITER_KNOWS.includes(x);
+  const k = noon && (SH.KNOWS[viewer] || []).find(([y]) => y === x && cast.includes(y));
+  const waiter = noon && viewer === "waiter" && SH.WAITER_KNOWS.includes(x);
   const hidden = a => SH.hidden(x, viewer)(a);
   const pub = (PUBLIC_ACTS[x] || []).map(a => ({ ...actOf(viewer, x, a), mine: false }));
   const acts = k || waiter ? G.ACTIONS[x].filter(a => !hidden(a)).map(a => ({ ...actOf(viewer, x, a), mine: !(PUBLIC_ACTS[x] || []).includes(a) })) : pub;
