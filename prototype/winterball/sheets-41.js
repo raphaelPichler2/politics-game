@@ -142,4 +142,4 @@ ${[HEARD[id], EXTRA[id]].filter(Boolean).join("\n")}
 ${cast.map(x => `\`${x}\` = ${N(x)}`).join(", ")}.${castNote()} Promises: ${G.MENUS.p.filter(x => x === "hospital" || cast.some(i => G.ROLES[i].wants === x)).join(", ")}.
 `);
 }
-module.exports = { sheet, SECRET, N, CAMP };
+module.exports = { sheet, SECRET, N, CAMP, KNOWS, WAITER_KNOWS, hidden };

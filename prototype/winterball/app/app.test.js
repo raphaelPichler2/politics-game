@@ -19,7 +19,7 @@ test("a whole evening through the app", async () => {
     assert.strictEqual(new Set(h.guests.filter(g => g.status === "seated").map(g => g.role)).size, 22, "22 different roles");
     // a second browser: a new join after the start gets no role; the old phone of Gast1 still works; the code moves the seat
     const late = await post("/api/join", { name: "Gast1" }); assert.strictEqual(late.http, 200); assert.strictEqual(late.role, undefined); assert.strictEqual(late.status, "waiting");
-    const me1 = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(me1.label, "Präsident Gast1"); assert.ok(me1.sheet.length > 500);
+    const me1 = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(me1.label, "Präsident Gast1"); assert.ok(me1.card.acts.length >= 2 && me1.others.length === 21); assert.ok(me1.others.every(o => o.blurb && o.win));
     const moved = await post("/api/recover", { name: "gast1", code: phones.Gast1.code }); assert.strictEqual(moved.role, "president");
     assert.strictEqual((await post("/api/me", { key: phones.Gast1.key })).http, 401, "the old phone is signed out"); phones.Gast1.key = moved.key;
     assert.strictEqual((await post("/api/recover", { name: "Gast2", code: "XXXX" })).http, 400);
@@ -40,7 +40,7 @@ test("a whole evening through the app", async () => {
     h = await host(); assert.strictEqual(Object.keys(h.sealed).length, sealed);
     const cl = await host("close"); if (cl.error) console.log("close:", cl.error); h = await host(); assert.strictEqual(h.phase, "closed"); assert.strictEqual(h.chapters.length, 7);
     for (let i = 0; i < 7; i++) await host("reveal", { step: 1 });
-    const end = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(end.chapters.length, 7); assert.strictEqual(typeof end.won, "boolean");
+    const end = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(end.chapters.length, 7); assert.strictEqual(typeof end.result.won, "boolean");
     const scr = await (await fetch(base + "/api/screen")).json(); assert.strictEqual(scr.chapters.length, 7);
     console.log(`unsealed guests ${h.guests.filter(g => g.status === "seated" && !h.sealed[g.role]).map(g => g.name)}; sealed ${sealed}, refused ${bad}, ruler ${h.result.ruler}, late ${h.late.join(", ") || "none"}`);
   } finally { server.close(); }

@@ -1,79 +1,247 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1B18">
 <title>Der Winterball</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1 id="title">Der Winterball</h1><small id="sub">Willkommen</small></header>
-<main id="main"><p>Lädt …</p></main>
-<nav class="tabs" id="tabs" hidden></nav>
+<main id="main"><p class="muted">Lädt …</p></main>
+<nav class="tabs" id="tabs" aria-label="Hauptmenü" hidden></nav>
+<div id="cover" hidden></div>
 <script src="app.js"></script>
 <script>
 {
-  let key = store.get("wb-key"), me = null, tab = store.get("wb-tab") || "me", draft = {}, rules = null, msg = "";
   const $ = id => document.getElementById(id), main = $("main");
-  const phaseText = { lobby: "Warten auf den Start", day: "Der Tag: redet miteinander", night: "Mitternacht: dein Umschlag", closed: "Der Morgen" };
+  let key = store.get("wb-key"), me = null, sig = "", rules = null, openRule = null, ruleQuery = "";
+  let tab = store.get("wb-tab") || "me", guest = null, step = null, problems = [], busy = false;
+  let draft = JSON.parse(store.get("wb-draft") || "{}");
+  const saveDraft = () => store.set("wb-draft", JSON.stringify(draft));
+  const note = id => store.get("wb-note-" + id) || "";
 
-  function joinView(err) {
-    $("tabs").hidden = true; $("sub").textContent = "Willkommen";
-    main.innerHTML = `<h2>Willkommen auf dem Ball</h2><p>Gib deinen Namen ein, so wie dich die anderen rufen.</p>
-      <form id="join"><label for="name">Dein Name</label><input id="name" autocomplete="given-name" maxlength="30" required><p></p><button>Teilnehmen</button></form>
-      ${err ? `<p class="err">${esc(err)}</p>` : ""}
-      <details class="card"><summary>Ich war schon angemeldet (anderes Handy)</summary>
-      <form id="rec"><label for="rname">Name</label><input id="rname" maxlength="30"><label for="rcode">Dein 4-stelliger Code</label><input id="rcode" maxlength="4" autocapitalize="characters"><p></p><button class="light">Zurück zu meiner Rolle</button></form></details>`;
-    $("join").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/join", { name: $("name").value }); key = r.key; store.set("wb-key", key); me = r; render(); } catch (x) { joinView(x.message); } };
-    $("rec").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/recover", { name: $("rname").value, code: $("rcode").value }); key = r.key; store.set("wb-key", key); me = r; render(); } catch (x) { joinView(x.message); } };
+  // glossary links inside card texts: the first rule word of a text points to its section
+  const TERMS = [["Rebellenzahl", "Rebellen"], ["Rebellen", "Rebellen"], ["Rebell", "Rebellen"], ["Stärke", "Stärke"], ["Anklage", "Anklagen"], ["Vorwurf", "Anklagen"], ["Versprechen", "Versprechen"], ["Team", "Versprechen"], ["Abstimmung", "Abstimmung"], ["Karst", "Karst"], ["Lager", "Die drei Lager"]];
+  const linked = t => { let done = false; return esc(t).replace(new RegExp(`(?<![\\wäöüß])(${TERMS.map(x => x[0]).join("|")})(?![\\wäöüß])`, "g"), w => { if (done) return w; done = true; return `<a href="#" data-rule="${esc(TERMS.find(x => x[0] === w)[1])}">${w}</a>`; }); };
+
+  // ---------- join ----------
+  function joinView(err, recover) {
+    $("tabs").hidden = true;
+    main.innerHTML = recover ? `
+      <button class="link" id="back" style="align-self:flex-start">‹ Zurück</button>
+      <h1>Zurück auf deinen Platz</h1>
+      <form id="rec" class="stack"><label class="f" for="rname">Dein Name</label><input class="input" id="rname" maxlength="30" autocomplete="given-name">
+      <label class="f" for="rcode">Code</label><input class="input" id="rcode" maxlength="4" autocapitalize="characters" autocomplete="off" style="letter-spacing:.3em;text-transform:uppercase">
+      ${err ? `<p class="err">${esc(err)}</p>` : ""}<p></p><button class="btn">Weiter</button></form>` : `
+      <div class="stack center" style="flex:1">${CANDLE}<h1 style="font-size:46px">Der Winterball</h1></div>
+      <form id="join" class="stack"><label class="f" for="name">Dein Name</label><input class="input" id="name" maxlength="30" autocomplete="given-name" placeholder="So, wie dich alle rufen">
+      ${err ? `<p class="err">${esc(err)}</p>` : ""}<button class="btn">Beitreten</button>
+      <button type="button" class="link" id="have">Ich habe schon einen Platz</button></form>`;
+    if (recover) {
+      $("back").onclick = () => joinView();
+      $("rec").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/recover", { name: $("rname").value, code: $("rcode").value }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", "1"); me = r; render(); } catch (x) { joinView(x.message, true); } };
+    } else {
+      $("have").onclick = () => joinView(null, true);
+      $("join").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/join", { name: $("name").value }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", null); draft = {}; saveDraft(); me = r; render(); } catch (x) { joinView(x.message); } };
+    }
+  }
+  function codeView() {
+    $("tabs").hidden = true;
+    main.innerHTML = `<div class="stack center" style="flex:1;gap:20px"><h1>Dein Code</h1>
+      <p class="serif" style="font-size:72px;letter-spacing:.12em;line-height:1">${esc(me.code)}</p>
+      <p class="muted" style="font-size:20px">Falls dein Handy ausfällt: Name + Code.<br>Mach ein Foto oder merk ihn dir. Zeig ihn niemandem.</p></div>
+      <button class="btn" id="ok">Zu meiner Karte</button>`;
+    $("ok").onclick = () => { store.set("wb-codeSeen", "1"); render(); };
   }
 
-  function tabs() {
-    const t = [["me", "Ich"], ["guests", "Gäste"], ["rules", "Regeln"], ...(me.phase === "night" ? [["env", "Umschlag"]] : []), ...(me.phase === "closed" ? [["dawn", "Morgen"]] : [])];
-    if (!t.some(x => x[0] === tab)) tab = me.phase === "night" ? "env" : me.phase === "closed" ? "dawn" : "me";
+  // ---------- tabs ----------
+  function tabsView() {
+    const t = [["me", "Ich"], ["guests", "Gäste"], ...(me.role ? [["env", "Umschlag"]] : []), ["rules", "Regeln"], ...(me.phase === "closed" ? [["dawn", "Morgen"]] : [])];
+    if (!t.some(x => x[0] === tab)) tab = "me";
+    const badge = k => k === "env" && me.phase === "night" && !me.sealed ? `<span class="badge" aria-hidden="true"></span>` : k === "dawn" && (me.chapters || []).length ? `<span class="badge ok" aria-hidden="true"></span>` : "";
     $("tabs").hidden = false;
-    $("tabs").innerHTML = t.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("");
-    $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; store.set("wb-tab", tab); render(); });
+    $("tabs").innerHTML = t.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}" ${k === tab ? 'aria-current="page"' : ""} aria-label="${l}${k === "env" ? (me.sealed ? ", versiegelt" : ", noch nicht versiegelt") : ""}"><span class="ico">${icon(k)}${badge(k)}</span>${l}</button>`).join("")
+      + `<button class="cover" id="hide">${icon("hide")}Verdecken</button>`;
+    $("tabs").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; store.set("wb-tab", tab); guest = null; step = null; render(true); });
+    $("hide").onclick = cover;
+  }
+  function cover() {
+    $("cover").innerHTML = `${CANDLE}<p class="serif" style="font-size:34px;color:var(--nebel)">Der Winterball</p><button class="btn ghost" id="unhide" style="max-width:360px">${icon("eye")}Aufdecken</button>`;
+    $("cover").hidden = false; $("unhide").onclick = () => { $("cover").hidden = true; };
   }
 
+  // ---------- my card ----------
+  const block = (title, body, cls = "") => `<section class="block ${cls}">${cls.includes("mine") ? `<span class="eye-tag" role="img" aria-label="Weißt nur du">${icon("eye")}</span>` : ""}<h2>${title}</h2>${body}</section>`;
+  const unknown = title => `<section class="block unknown"><h2>${title}</h2><div class="q"><b>?</b><i aria-hidden="true"></i></div></section>`;
+  const acts = (list, extra = "") => list.map(a => `<div class="ability ${a.mine ? "mine" : ""}"><h3>${esc(a.name)}</h3><p>${linked(a.text)}</p></div>`).join("") + extra;
+  function meView() {
+    const c = me.card;
+    const want = c.want ? (c.id === "doctor"
+      ? `<p class="lead">${esc(c.want.name)}</p><p class="foot">Alle anderen glauben, du willst: ${esc(c.want.cover)}. Versprechen können es: ${esc(c.want.by)}.</p>`
+      : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager.</p>`;
+    const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
+    main.innerHTML = `
+      <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p></section>
+      ${block(c.want ? "Du willst" : "Dein Lager", want)}
+      ${block("Fähigkeiten", acts(c.acts) + `<p class="muted" style="margin-top:10px">Eine davon heute Nacht, oder nichts.</p>`)}
+      ${block("Siegbedingung", `<p class="lead">${linked(c.win)}</p>${c.more.length ? `<details style="margin-top:8px"><summary class="link">Gut zu wissen</summary><ul class="plain" style="margin-top:8px">${c.more.map(t => `<li>${linked(t)}</li>`).join("")}</ul></details>` : ""}`)}
+      ${block("Geheimnis", sec)}
+      ${c.tips.length ? block("Was du gehört hast", `<ul class="plain">${c.tips.map(t => `<li>${linked(t)}</li>`).join("")}</ul>`, "mine") : ""}
+      <section class="stack"><h2 style="font-size:26px">Was du über andere weißt</h2>
+        ${c.about.length ? c.about.map(a => { const o = me.others.find(x => x.id === a.id);
+          return `<button class="row-link" data-g="${esc(a.id)}">${o && o.str !== null ? medal(o.str, o.strMine ? "mine" : "own", 52) : `<span style="width:52px;display:flex;justify-content:center;color:var(--gold)">${icon("eye", 30)}</span>`}<span class="t"><span class="n">${esc(a.label)}</span><span class="muted">${esc(a.what.join(", "))}</span></span><span class="muted">${icon("next", 22)}</span></button>`; }).join("") : `<p class="muted">Über niemanden mehr als alle anderen.</p>`}
+      </section>
+      <p class="muted" style="font-size:16px">Ersatz-Code für ein anderes Handy: <b>${esc(me.code)}</b></p>`;
+  }
+
+  // ---------- guests ----------
+  const split = l => { const i = l.indexOf(", "); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [l.split(" ").slice(1).join(" ") || l, l.split(" ")[0]]; };
+  function guestsView() {
+    if (!me.role) {
+      main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${me.lobby.length}${me.expected ? ` von ${me.expected}` : ""} dabei</span></div>
+        <div class="grid2">${me.lobby.map(n => `<div class="gcard ${n === me.name ? "me" : ""}"><span class="n">${esc(n)}</span></div>`).join("")}</div>
+        <p class="muted">Die Rollen kommen, sobald der Host das Spiel startet.</p>`; return;
+    }
+    if (guest) return guestView(me.others.find(o => o.id === guest));
+    const all = [{ id: me.role, label: me.card.label, self: true }, ...me.others].sort((a, b) => split(a.label)[0].localeCompare(split(b.label)[0], "de"));
+    main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.length}</span></div>
+      <div class="grid2">${all.map(o => { const [n, r] = split(o.label), known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
+        return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n">${esc(n)}</span><span class="r">${esc(r)}${o.self ? " (du)" : ""}</span></span>${known ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; }).join("")}</div>
+      <p class="muted" style="font-size:16px"><span style="color:var(--gold)">Goldener Rahmen:</span> Darüber weißt du etwas, das nicht alle wissen.</p>`;
+    main.querySelectorAll("[data-t2]").forEach(b => b.onclick = () => { tab = "me"; store.set("wb-tab", tab); render(true); });
+  }
+  function guestView(o) {
+    const want = o.want ? `<p class="lead">${esc(o.want.name)}</p><p class="foot">Versprechen können es: ${esc(o.want.by)}.</p>` : `<p class="lead">${esc(o.camp)}</p><p class="foot">Zählt immer für dieses Lager.</p>`;
+    const pub = o.acts.filter(a => !a.mine), first = split(o.label)[0];
+    const actsBlock = o.actsMine ? block("Fähigkeiten", acts(o.acts, o.actsAll ? "" : `<p class="muted" style="margin-top:10px">Vielleicht kann ${esc(first)} noch mehr.</p>`) + (o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""), "mine")
+      : pub.length ? block("Fähigkeiten", acts(pub) + `<div class="ability"><div class="q"><b>?</b><i aria-hidden="true"></i></div><p style="margin-top:6px">Das wissen alle. Vielleicht noch mehr.</p></div>`) : unknown("Fähigkeiten");
+    main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
+      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.label)}</h1><p>${esc(o.blurb)}</p>
+        ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
+      ${block(o.want ? "Will" : "Lager", want)}
+      ${actsBlock}
+      ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p><p class="foot">Manche Gäste haben noch einen geheimen Weg zu gewinnen.</p>`)}
+      ${o.heard ? block("Was du gehört hast", `<p class="lead">${linked(o.heard)}</p>`, "mine") : ""}
+      ${o.secrets.length ? o.secrets.map(s => block("Geheimnis", `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>`, "mine")).join("") : unknown("Geheimnis")}
+      <section class="stack"><label class="f" for="note">Notiz</label><textarea class="input" id="note" placeholder="Nur auf deinem Handy, z. B. „Sagt, er hat 4 Stärke.“">${esc(note(o.id))}</textarea></section>`;
+    $("back").onclick = () => { guest = null; render(true); };
+    $("note").oninput = e => store.set("wb-note-" + o.id, e.target.value || null);
+  }
+
+  // ---------- envelope ----------
+  const shown = (f, v) => (!f.whenAct || f.whenAct.includes(v.act)) && (!f.whenBack || f.whenBack.includes(v.back || "")) && (!f.byAct || !!f.byAct[v.act]);
+  const cur = () => ({ ...(me.envelope || {}), ...draft });
+  const steps = () => (me.fields || []).filter(f => shown(f, cur()));
+  const optsOf = (f, v) => f.byAct ? f.byAct[v.act] : f.opts;
+  const qOf = (f, v) => typeof f.q === "object" ? f.q[v.act] || "Ziel" : f.q;
+  const filled = (f, v) => f.type === "multi" ? (v[f.key] || []).length === f.k : v[f.key] !== undefined && v[f.key] !== "";
+  const valueText = (f, v) => {
+    if (!filled(f, v)) return f.type === "multi" && (v[f.key] || []).length ? `${v[f.key].length} von ${f.k}` : null;
+    if (f.type === "number") return String(v[f.key]);
+    if (f.type === "multi") return v[f.key].map(x => (f.opts.find(o => String(o[0]) === x) || [x, x])[1]).join(", ");
+    const o = (optsOf(f, v) || []).find(o => String(o[0]) === String(v[f.key])); return o ? o[1] : String(v[f.key]);
+  };
   function envView() {
-    if (me.sealed) return `<div class="card"><p class="ok">Dein Umschlag ist versiegelt.</p><p class="muted">Du kannst ihn wieder öffnen, bis der Host die Umschläge schließt.</p><button class="light" id="unseal">Wieder öffnen</button></div>`;
-    const F = me.fields || [], v = { ...(me.envelope || {}), ...draft }, act = v.act || "none";
-    const show = f => (!f.whenAct || f.whenAct.includes(act)) && (!f.byAct || f.byAct[act]) && (!f.whenBack || f.whenBack.includes(v.back));
-    const ctl = f => {
-      const id = "f-" + f.key;
-      if (f.type === "number") return `<input id="${id}" data-k="${f.key}" type="number" inputmode="numeric" value="${esc(v[f.key] ?? "")}">`;
-      if (f.type === "multi") { const chosen = [].concat(v[f.key] || []); return `<div class="checks">${f.opts.map(([o, l]) => `<label><input type="checkbox" data-m="${f.key}" value="${esc(o)}" ${chosen.includes(String(o)) ? "checked" : ""}>${esc(l)}</label>`).join("")}</div><p class="muted">${chosen.length} von ${f.k} gewählt</p>`; }
-      const opts = f.byAct ? f.byAct[act] : f.opts;
-      return `<select id="${id}" data-k="${f.key}"><option value="">– wählen –</option>${opts.map(([o, l]) => `<option value="${esc(o)}" ${String(v[f.key]) === String(o) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
-    };
-    return `<h2>Dein Umschlag</h2><p class="muted">Niemand sieht ihn vor dem Morgen. Die App prüft ihn, bevor er versiegelt wird.</p>
-      <form id="env">${F.filter(show).map(f => `<label for="f-${f.key}">${esc(f.label)}</label>${ctl(f)}`).join("")}<p></p><button class="ice">Versiegeln</button></form>${msg}`;
+    if (step !== null) return stepView();
+    const v = cur(), F = steps(), open = me.phase === "night";
+    const head = `<div class="screen-title"><h1>${me.sealed ? "Versiegelt" : "Dein Umschlag"}</h1><span class="muted">${open ? (me.closeAt ? `Offen bis ${esc(me.closeAt)}` : "Offen") : me.phase === "day" ? "Öffnet am Abend" : "Geschlossen"}</span></div>`;
+    const lines = F.map((f, i) => { const t = valueText(f, v), bad = problems.find(p => p.key === f.key);
+      return `<button class="line" data-step="${i}" ${me.sealed ? "disabled" : ""}><span class="k">${esc(f.sum)}</span><span class="v ${bad ? "bad" : t ? "" : "empty"}">${bad ? esc(t ? t + " · prüfen" : "fehlt noch") : t ? esc(t) : "Noch leer"}</span></button>`; }).join("");
+    const firstEmpty = F.findIndex(f => !filled(f, v)), general = problems.filter(p => !p.key);
+    if (me.sealed) {
+      main.innerHTML = `${head}<div class="stack center">${SEAL}</div><div class="sum">${lines}</div>
+        ${open ? `<button class="btn ghost" id="unseal">Wieder öffnen</button><p class="muted">Bis der Host die Umschläge schließt, kannst du ihn noch ändern.</p>` : `<p class="muted">Die Umschläge sind geschlossen.</p>`}`;
+      if ($("unseal")) $("unseal").onclick = async () => { me = await call("/api/unseal", { key }); draft = { ...(me.envelope || {}) }; saveDraft(); render(true); };
+    } else {
+      main.innerHTML = `${head}${me.phase === "day" ? `<p class="muted">Du kannst ihn jetzt schon ausfüllen. Versiegeln geht, sobald der Host die Umschläge öffnet.</p>` : ""}
+        <div class="sum">${lines}</div>${general.map(p => `<p class="err">${esc(p.msg)}</p>`).join("")}
+        <div class="bar">${firstEmpty >= 0 ? `<button class="btn" id="fill">${problems.length ? "Ergänzen" : "Ausfüllen"}</button>` : `<button class="btn" id="seal" ${open ? "" : "disabled"}>${open ? "Versiegeln" : "Versiegeln ab Mitternacht"}</button>`}</div>`;
+      if ($("fill")) $("fill").onclick = () => { step = firstEmpty; render(true); };
+      if ($("seal")) $("seal").onclick = seal;
+    }
+    main.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { step = +b.dataset.step; render(true); });
   }
-  function bindEnv() {
-    main.querySelectorAll("[data-k]").forEach(el => el.onchange = () => { draft[el.dataset.k] = el.value; if (el.dataset.k === "act" || el.dataset.k === "back") { delete draft.target; render(); } });
-    main.querySelectorAll("[data-m]").forEach(el => el.onchange = () => { draft[el.dataset.m] = [...main.querySelectorAll(`[data-m="${el.dataset.m}"]:checked`)].map(x => x.value); render(); });
-    const f = $("env"); if (f) f.onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/envelope", { key, envelope: { ...(me.envelope || {}), ...draft } }); if (r.ok) { me = r; draft = {}; msg = ""; } else msg = `<div class="card err">Noch nicht gültig:<ul>${r.problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`; render(); } catch (x) { msg = `<p class="err">${esc(x.message)}</p>`; render(); } };
-    const u = $("unseal"); if (u) u.onclick = async () => { me = await call("/api/unseal", { key }); draft = { ...(me.envelope || {}) }; render(); };
+  async function seal() {
+    if (busy) return; busy = true;
+    try { const r = await call("/api/envelope", { key, envelope: cur() }); if (r.ok) { me = r; problems = []; } else problems = r.problems; }
+    catch (x) { problems = [{ key: null, msg: x.message }]; }
+    busy = false; render(true);
+  }
+  function stepView() {
+    const F = steps(); if (step >= F.length) { step = null; return envView(); }
+    const f = F[step], v = cur(), opts = optsOf(f, v) || [], val = v[f.key];
+    const set = x => { draft[f.key] = x; if (f.key === "act") delete draft.target; for (const g of me.fields) if (!shown(g, cur())) delete draft[g.key]; problems = problems.filter(p => p.key !== f.key); saveDraft(); };
+    let body = "";
+    if (f.type === "number") body = `<div class="stepper"><button type="button" id="minus" aria-label="weniger">−</button><input id="num" type="number" inputmode="numeric" min="0" max="60" value="${val ?? ""}" placeholder="?" aria-label="${esc(qOf(f, v))}"><button type="button" id="plus" aria-label="mehr">+</button></div><p class="muted" style="display:flex;justify-content:space-between"><span>0</span><span>60</span></p>`;
+    else if (f.type === "multi") { const ch = [].concat(val || []); body = `<p class="muted">${ch.length} von ${f.k} Plätzen vergeben</p><div class="stack">${opts.map(([o, l, s]) => `<button type="button" class="choice box" data-o="${esc(o)}" aria-pressed="${ch.includes(String(o))}" ${!ch.includes(String(o)) && ch.length >= f.k ? "disabled style=\"opacity:.45\"" : ""}><span class="t">${esc(l)}${s ? `<small>${esc(s)}</small>` : ""}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`; }
+    else if (f.type === "guest" && !(opts[0] && opts[0].length > 2)) body = `<div class="grid2">${opts.map(([o, l]) => { const [n, r] = split(l);
+      return `<button type="button" class="gpick" data-o="${esc(o)}" aria-pressed="${String(val) === String(o)}"><span class="n">${esc(n)}</span>${esc(r)}</button>`; }).join("")}</div>`;
+    else body = `<div class="stack">${opts.map(([o, l, s]) => `<button type="button" class="choice" data-o="${esc(o)}" aria-pressed="${String(val) === String(o)}"><span class="t">${esc(l)}${s ? `<small>${esc(s)}</small>` : ""}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`;
+    main.innerHTML = `<div class="progress" aria-hidden="true">${F.map((_, i) => `<span class="${i <= step ? "on" : ""}"></span>`).join("")}</div>
+      <button class="link" id="back" style="align-self:flex-start">‹ ${step ? "Zurück" : "Übersicht"}</button>
+      <h1 style="font-size:34px">${esc(qOf(f, v))}</h1>${f.help ? `<p class="muted">${esc(f.help)}</p>` : ""}${body}
+      <div class="bar"><button class="btn" id="next" ${filled(f, cur()) ? "" : "disabled"}>${step === F.length - 1 ? "Fertig" : "Weiter"}</button></div>`;
+    $("back").onclick = () => { step = step ? step - 1 : null; render(true); };
+    $("next").onclick = () => { const G = steps(), i = G.findIndex(g => g.key === f.key); step = i + 1 < G.length ? i + 1 : null; render(true); };
+    main.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+      const o = b.dataset.o, raw = opts.find(x => String(x[0]) === o)[0];
+      if (f.type === "multi") { const ch = [].concat(cur()[f.key] || []); set(ch.includes(o) ? ch.filter(x => x !== o) : [...ch, o]); } else set(raw);
+      const y = window.scrollY; render(); window.scrollTo(0, y);
+    });
+    if (f.type === "number") {
+      const n = $("num"), upd = x => { const k = Math.max(0, Math.min(60, x)); n.value = k; set(k); $("next").disabled = false; };
+      $("minus").onclick = () => upd((+n.value || 0) - 1); $("plus").onclick = () => upd(n.value === "" ? 0 : +n.value + 1);
+      n.oninput = () => { if (n.value === "") { delete draft[f.key]; saveDraft(); $("next").disabled = true; } else upd(Math.round(+n.value)); };
+    }
   }
 
-  async function render() {
+  // ---------- rules ----------
+  function rulesView() {
+    if (rules === null) { rules = ""; fetch("/rules.md").then(r => r.text()).then(t => { rules = t; render(); }); }
+    const parts = rules.split(/\n(?=## )/), intro = parts[0].replace(/^# .*\n/, ""), secs = parts.slice(1).map(p => { const [h, ...b] = p.split("\n"); return [h.replace(/^## /, ""), b.join("\n")]; });
+    const q = ruleQuery.trim().toLowerCase(), hit = s => !q || (s[0] + s[1]).toLowerCase().includes(q);
+    const mark = h => q ? h.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"), "<mark>$1</mark>") : h;
+    main.innerHTML = `<h1>Regeln</h1><input class="input" id="rq" type="search" placeholder="Suchen, z. B. Garde" value="${esc(ruleQuery)}" style="height:52px;font-size:18px">
+      <div class="rules">${secs.filter(hit).map(([h, b]) => `<details id="r-${esc(h)}" ${openRule === h || q ? "open" : ""}><summary>${esc(h)}</summary><div class="body">${mark(md(b))}</div></details>`).join("") || `<p class="muted">Nichts gefunden.</p>`}</div>
+      <div class="muted" style="font-size:16px">${md(intro)}</div>`;
+    $("rq").oninput = e => { ruleQuery = e.target.value; const p = e.target.selectionStart; render(); const n = $("rq"); n.focus(); n.setSelectionRange(p, p); };
+    main.querySelectorAll("details").forEach(d => d.ontoggle = () => { if (d.open) openRule = d.id.slice(2); });
+  }
+
+  // ---------- morning ----------
+  function dawnView() {
+    const ch = me.chapters || [];
+    if (!ch.length) { main.innerHTML = `<div class="stack center" style="flex:1">${CANDLE}<h1>Der Morgen</h1><p class="muted">Der Host erzählt gleich, was in der Nacht geschah.</p></div>`; return; }
+    const r = me.result, NAME = { p: "Präsident", s: "Sprecherin", g: "General" }, OF = { p: "des Präsidenten", s: "der Sprecherin", g: "des Generals" };
+    main.innerHTML = (r ? `<section class="hero"><h1 style="font-size:46px">${r.won ? "Du gewinnst" : "Du verlierst"}</h1><p>${OF[r.ruler] ? `Es regiert das Lager ${OF[r.ruler]}.` : esc(r.rulerName || "")}</p></section>
+      <div class="totals">${"psg".split("").map(c => `<div class="total ${r.ruler === c ? "win" : ""}"><span>${NAME[c]}</span><b>${r.total?.[c] ?? "?"}</b></div>`).join("")}</div>` : "")
+      + ch.map((c, i) => `<section class="stack"><span class="chapter-k">Kapitel ${i + 1}</span><h2 style="font-size:30px">${esc(c.title.replace(/^\d+\.\s*/, ""))}</h2><div class="events">${md(c.text)}</div></section>`).reverse().join("");
+  }
+
+  // ---------- main ----------
+  function render(top) {
     if (!key) return joinView();
     if (!me) return;
-    $("sub").textContent = phaseText[me.phase] || "";
-    if (me.status === "waiting") { $("tabs").hidden = true; main.innerHTML = `<h2>Hallo ${esc(me.name)}</h2><p>Das Spiel hat schon begonnen. Der Host entscheidet, ob du einen Platz bekommst. Bleib auf dieser Seite.</p>`; return; }
-    if (!me.role) { $("tabs").hidden = true; $("title").textContent = "Der Winterball"; main.innerHTML = `<h2>Hallo ${esc(me.name)}</h2><p>Du bist dabei. Deine Rolle kommt, sobald der Host das Spiel startet.</p><div class="card"><p>Dein Ersatz-Code, falls dein Handy ausfällt:</p><p class="big">${esc(me.code)}</p><p class="muted">Merk ihn dir oder mach ein Foto. Zeig ihn niemandem.</p></div>`; return; }
-    $("title").textContent = me.label; tabs();
-    if (tab === "me") main.innerHTML = `<div class="card"><p class="muted">Deine Rolle</p><p class="big">${esc(me.label)}</p><p class="muted">Zeig dein Handy niemandem. Was du anderen erzählst, entscheidest du; ob sie dir glauben, entscheiden sie.</p></div>${md(me.sheet)}<div class="card muted">Ersatz-Code für ein anderes Handy: <b>${esc(me.code)}</b></div>`;
-    if (tab === "guests") main.innerHTML = `<h2>Die Gäste</h2><div class="card">${me.guests.map(g => `<div class="trow"><span><b>${esc(g.label)}</b></span></div>`).join("")}</div><p class="muted">Was du über einzelne Gäste weißt, steht unter „Ich“.</p>`;
-    if (tab === "rules") { if (rules === null) { rules = ""; fetch("/rules.md").then(r => r.text()).then(t => { rules = t; render(); }); } main.innerHTML = md(rules) || "<p>Lädt …</p>"; }
-    if (tab === "env") { main.innerHTML = envView(); bindEnv(); }
-    if (tab === "dawn") main.innerHTML = (me.chapters || []).length ? me.chapters.map(c => `<div class="card"><h3>${esc(c.title)}</h3>${md(c.text)}</div>`).join("") + (me.won !== undefined ? `<div class="card"><p class="big">${me.won ? "Du gewinnst!" : "Du verlierst."}</p></div>` : "") : `<p>Der Host erzählt gleich, was in der Nacht geschah.</p>`;
+    if (me.status === "waiting") { $("tabs").hidden = true; main.innerHTML = `<div class="stack center" style="flex:1">${CANDLE}<h1>Du stehst auf der Warteliste</h1><p class="muted">Das Spiel hat schon begonnen, ${esc(me.name)}. Der Host entscheidet, ob du einen Platz bekommst. Lass diese Seite offen.</p></div>`; return; }
+    if (!store.get("wb-codeSeen")) return codeView();
+    tabsView();
+    if (tab === "me") { if (me.card) meView(); else main.innerHTML = `<div class="stack center" style="flex:1">${CANDLE}<h1>Warte auf den Start</h1><p class="muted">Du bist dabei, ${esc(me.name)}. Deine Karte kommt, sobald der Host das Spiel startet.</p></div><p class="muted" style="font-size:16px">Ersatz-Code: <b>${esc(me.code)}</b></p>`; }
+    if (tab === "guests") guestsView();
+    if (tab === "env") envView();
+    if (tab === "rules") rulesView();
+    if (tab === "dawn") dawnView();
+    main.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { tab = "guests"; guest = b.dataset.g; store.set("wb-tab", tab); render(true); });
+    main.querySelectorAll("[data-rule]").forEach(a => a.onclick = e => { e.preventDefault(); tab = "rules"; openRule = a.dataset.rule; ruleQuery = ""; guest = null; render(true); const d = document.getElementById("r-" + openRule); if (d) d.scrollIntoView({ block: "start" }); });
+    if (top) window.scrollTo(0, 0);
   }
-
   async function poll() {
     if (!key) return;
-    try { const r = await call("/api/me", { key }); const changed = JSON.stringify(r) !== JSON.stringify(me); me = r; const typing = tab === "env" && Object.keys(draft).length; if (changed && !typing) render(); }
-    catch (x) { if (x.status === 401) { key = null; store.set("wb-key", null); me = null; joinView("Dieses Handy ist nicht mehr angemeldet. Mit Name und Code kommst du zurück."); } }
+    try {
+      const r = await call("/api/me", { key }); me = r;
+      const s = JSON.stringify([r.phase, r.status, r.role, r.sealed, (r.chapters || []).length, !!r.result, r.lobby?.length, r.closeAt, r.expected, r.fields?.length]);
+      const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "") || step !== null;
+      if (s !== sig && !typing) { if (r.phase === "closed" && sig && !sig.includes('"closed"')) tab = "dawn"; sig = s; render(); }
+    } catch (x) { if (x.status === 401) { key = null; store.set("wb-key", null); me = null; joinView("Dieses Handy ist nicht mehr angemeldet. Mit Name und Code kommst du zurück.", true); } }
   }
   if (!key) joinView(); else poll();
   setInterval(poll, 4000);
