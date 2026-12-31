@@ -85,7 +85,7 @@ function morgen(env0, r, names, extra) {
   // 5. the count
   chapter("Die Zählung", G0.CAMPS.map(c => `**${cap(LAGER[c])}: ${r.total[c]}** = ${[...IDS.filter(i => d[i].camp === c && d[i].counts).map(i => `${names[i] || DE.ROLE[i]} ${d[i].n}`), ...(c === (r.removed ? "s" : "p") ? ["Garde 3"] : []),
     ...Object.keys(r.gifts).filter(i => r.gifts[i].camp === c).map(i => `Geschenk von ${names[i] || DE.ROLE[i]} ${r.gifts[i].n}`), ...(act("banker", "insure") && c === (r.removed ? "p" : "s") ? ["Versicherung 3"] : [])].join(" · ")}`)
-    .concat(`Ohne Team, also Rebellen: ${r.left.map(N).join(", ") || "niemand"}.`));
+    .concat(`Bei den Rebellen: ${r.left.filter(i => !r.stray.includes(i)).map(N).join(", ") || "niemand"}.`, ...(r.stray.length ? [`Ohne Team und ohne Rebellenzahl, weil ihr Anführer sie nicht aufgeschrieben hat: ${r.stray.map(N).join(", ")}.`] : [])));
 
   // 6. the rebels and Karst
   const rb = r.rebels, tips = rb.tips.map(t => `${names[t.by] || DE.ROLE[t.by]} ${t.n}${t.struck ? " (gestrichen)" : ""}`).join(", ") || "keine";

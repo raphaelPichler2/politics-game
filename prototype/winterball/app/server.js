@@ -49,10 +49,10 @@ function fields(id) {
   if (id === "banker") F.push({ key: "vote", q: "Wie muss der Senator stimmen?", sum: "Senator stimmt", type: "choice", whenAct: ["blackmail"], opts: [["yes", "Ja, absetzen"], ["no", "Nein"]] });
   if (R.team && G.LEADER[R.team] === id) { const k = G.promisesFor({ extra: liveExtra() }); F.push({ key: "promises", q: `Vergib genau ${k} Plätze`, sum: "Versprechen", type: "multi", k, opts: menu(R.team).map(promiseOpt) }); }
   if (!R.team) F.push({ key: "number", q: id === "doctor" ? "Die Zahl der Rebellen: Wie stark ist am Ende dein Team genau (ohne Team: das Lager, das regiert)?" : "Deine Rebellenzahl", sum: "Zahl", type: "number",
-    help: id === "doctor" ? "Bist du in einem Team, tippen alle Rebellen auf dieses Team. Bist du in keinem Team, tippt jeder Rebell allein auf das Lager, das regiert." : "Zählt nur, wenn du am Ende ohne Team bist (oder den Rebellen ein Versteck gibst): die genaue Stärke des Lagers, auf das die Rebellen tippen." });
+    help: id === "doctor" ? "Bist du in einem Team, tippen alle Rebellen auf dieses Team. Bist du in keinem Team, tippt jeder Rebell allein auf das Lager, das regiert." : `Nur wenn du bei den Rebellen stehst${id === "mine" ? " oder den Rebellen ein Versteck gibst" : ""}: die genaue Stärke des Lagers, auf das die Rebellen tippen.`, ...(id === "doctor" ? {} : { whenBack: ["r"], ...(id === "mine" ? { orAct: ["arm"] } : {}) }) });
   return F;
 }
-const shown = (f, e) => (!f.whenAct || f.whenAct.includes(e.act)) && (!f.whenBack || f.whenBack.includes(e.back || "")) && (!f.byAct || !!f.byAct[e.act]);
+const shown = (f, e) => (!f.whenAct || f.whenAct.includes(e.act)) && ((!f.whenBack || f.whenBack.includes(e.back || "")) || !!f.orAct?.includes(e.act)) && (!f.byAct || !!f.byAct[e.act]);
 const optsOf = (f, e) => f.type === "guest" ? f.byAct[e.act] : f.opts;
 const okVal = (f, e, v) => f.type === "number" ? Number.isInteger(v) && v >= 0 && v <= 99 : f.type === "multi" ? Array.isArray(v) && v.every(x => optsOf(f, e).some(o => String(o[0]) === String(x))) && new Set(v).size === v.length : optsOf(f, e).some(o => String(o[0]) === String(v));
 const missing = (id, e) => fields(id).filter(f => shown(f, e)).map(f => { const v = e[f.key];

@@ -35,7 +35,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil sein Anführer ihn nicht aufgeschrieben hat, **ist ein Rebell**:
 - **Seine Stärke zählt für niemanden.** Seine Aktion passiert trotzdem.
 - **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Gibt dir deine eigene Aktion Stärke (zum Beispiel +1), geht diese an ein Lager, das du in deinem Umschlag nennst. Stehst du hinter einem Anführer, der dich nicht aufgeschrieben hat, ist sie verloren.
-- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Jeder Gast außer den Anführern schreibt auch eine Zahl** (sie zählt nur, wenn du am Ende Rebell bist).
+- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Wer hinter den Rebellen steht, schreibt auch eine Zahl.** Wer hinter einem Anführer steht, der ihn nicht aufschreibt, ist ohne Team und hat keine Zahl: Er gewinnt nur, wenn die Rebellen gemeinsam gewinnen.
 - **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf sein Team: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers.
 - **Hat der Kopf der Rebellen kein Team,** rät jeder Rebell allein auf den Sieger: Wer genau die Stärke des regierenden Lagers geschrieben hat, gewinnt mit, die anderen nicht.
 - Zwei Rebellen mit derselben Zahl verschenken eine davon: Sprecht euch ab. Am Anfang weiß niemand, wer die Rebellen anführt oder ob ein Team ihn aufgenommen hat.

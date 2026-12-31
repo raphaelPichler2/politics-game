@@ -63,7 +63,7 @@ Whoever of the guests who want a promise ends up in no team, by choice or becaus
 - **Their strength counts for nobody.** Their night action still happens.
 - **You can also choose the rebels (`back`: `r`) instead of a leader.** Then what you add to yourself goes to a camp you name in your envelope (`gift`). This includes the Journalist's +1 for an accusation.
   If a leader left you out, what you add to yourself is wasted.
-- **The rebels bet on the winner.** Their secret leader writes a number (she names no camp: her team is her choice, user 2026-12-31). **Every guest writes a number too** (it only counts if you end up a rebel).
+- **The rebels bet on the winner.** Their secret leader writes a number (she names no camp: her team is her choice, user 2026-12-31). **Who backs the rebels writes a number too** (user 2026-12-31). A guest who backs a leader who did not write them has no team and no number: they win only if the rebels win together.
 - **If the Doctor sits in a team,** the rebels guess together on her team: if it rules and any rebel number is exactly its total, all rebels win **instead of** that camp. **If the Doctor has no team,** every rebel guesses alone on the winner: whoever wrote exactly the ruling camp's total wins too, the others don't.
 - Together, two rebels with the same number waste one of them: agree on different numbers. Nobody knows at the start who leads the rebels, or whether a team took them in.
 

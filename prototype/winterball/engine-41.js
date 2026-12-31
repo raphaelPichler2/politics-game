@@ -243,7 +243,9 @@ function resolveWith(game, attacks) {
   }
   const left = IDS.filter(i => !ROLES[i].team && !counts(i));
   // the rebels: everybody without a team, the Doctor wherever she sits, the Mine owner if she armed them
-  const tippers = [...new Set([...left.filter(i => Number.isInteger(env[i].number)), "doctor", ...(does("mine", "arm") ? ["mine"] : [])])];
+  // user 2026-12-31: only who chose the rebels writes a number; a guest left out by the leader they backed has none (but still wins with a pooled rebel win)
+  const tips_ = i => game.anyTip || env[i].back === "r", stray = left.filter(i => i !== "doctor" && !tips_(i));
+  const tippers = [...new Set([...left.filter(i => tips_(i) && Number.isInteger(env[i].number)), "doctor", ...(does("mine", "arm") ? ["mine"] : [])])];
   const struck = does("censor", "cross") ? env.censor.cross : null;
   const tips = tippers.map(i => ({ by: i, n: env[i].number, struck: env[i].number === struck }));
   // v41: the Doctor in a team -> the rebels pool their numbers (and take the win if she sits in the camp she named);
@@ -270,6 +272,6 @@ function resolveWith(game, attacks) {
     } else if (rebels.wins) for (const id of hit) win[id] = true; // alone: only who hit
     if (also() && served(also(), "arms") && also() === ruler && !rebels.takes) win.trader = true; // the double game wins with either camp
   }
-  return { cast: IDS, ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, rebels, karst, win, detail, wined, voided, circle, bet, jailed, fourth: fourth || null, taxed, left, gifts, betrayed, noShow, sermonFor };
+  return { cast: IDS, ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, rebels, stray, karst, win, detail, wined, voided, circle, bet, jailed, fourth: fourth || null, taxed, left, gifts, betrayed, noShow, sermonFor };
 }
 module.exports = { LATE, SONG, SPIT, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, ACTIONS, PROTECTS, GUARD, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, truth, problems, validate, resolve };

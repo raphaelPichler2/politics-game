@@ -129,7 +129,7 @@ const GOAL = {
   bodyguard: [TEAM, ["Du bewachst Leute für Geld: einen Gast deiner Wahl oder eine ganze Dreiergruppe. Oder du zählst einfach 1 mehr."]],
 };
 const REBEL = ["Ohne Team bist du ein Rebell: Deine Stärke zählt für niemanden, deine Aktion passiert trotzdem.",
-  "Schreib darum immer eine Rebellenzahl. Sitzt der Kopf der Rebellen in einem Team, raten alle Rebellen gemeinsam auf sein Team. Sonst rät jeder allein auf den Sieger: Wer genau seine Stärke trifft, gewinnt mit."];
+  "Eine Rebellenzahl schreibst du nur, wenn du hinter den Rebellen stehst. Stehst du hinter einem Anführer, der dich nicht aufschreibt, hast du keine Zahl. Sitzt der Kopf der Rebellen in einem Team, raten alle Rebellen gemeinsam auf sein Team. Sonst rät jeder allein auf den Sieger: Wer genau seine Stärke trifft, gewinnt mit."];
 
 // [what is true, what happens if it comes out]
 const SECRET = {

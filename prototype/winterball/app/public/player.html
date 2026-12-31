@@ -135,7 +135,7 @@
   }
 
   // ---------- envelope ----------
-  const shown = (f, v) => (!f.whenAct || f.whenAct.includes(v.act)) && (!f.whenBack || f.whenBack.includes(v.back || "")) && (!f.byAct || !!f.byAct[v.act]);
+  const shown = (f, v) => (!f.whenAct || f.whenAct.includes(v.act)) && ((!f.whenBack || f.whenBack.includes(v.back || "")) || !!f.orAct?.includes(v.act)) && (!f.byAct || !!f.byAct[v.act]);
   const cur = () => draft; // the envelope on this phone; every change is saved on the server too
   const steps = () => (me.fields || []).filter(f => shown(f, cur()));
   const optsOf = (f, v) => f.byAct ? f.byAct[v.act] : f.opts;

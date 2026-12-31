@@ -26,7 +26,7 @@ Speaker's camp rules, **10** (President 8, General 9). Rebels: only the Doctor (
 | Rules: "Zweiter", Karst sentence in the Church paragraph, "Jeder Gast schreibt eine Zahl", revenge from never-promised guests unclear, Partner's extra unclear | fixed wording (no rule change) |
 
 ## Open design points (for the user)
-1. **Free revenge as a weapon** (raised by 8 of 16): any guest without a place can back a leader who never wrote them and cost that leader 2 at no cost. Already wished away in game 70 ("no revenge from a guest whom the leader openly refused").
+1. **Free revenge as a weapon** (raised by 8 of 16; user answer 2026-12-31: only who backs the rebels writes a number): any guest without a place can back a leader who never wrote them and cost that leader 2 at no cost. Already wished away in game 70 ("no revenge from a guest whom the leader openly refused").
 2. **Little intel inside a team**: noon knowledge is fixed by relations, not by team; several guests learned nothing about their own leader or teammates.
 3. **Bodyguard groups point at the Doctor** (she is in both groups, printed in the public rules even at 16).
 4. **Docker's tax text** tells everyone who knows the Docker that the Banker can give herself +3.
