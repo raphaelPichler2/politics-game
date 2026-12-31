@@ -23,7 +23,7 @@
 
   function guests() {
     const L = H.guests.filter(g => g.status !== "removed"), lobby = H.phase === "lobby", waiting = L.filter(g => g.status === "waiting");
-    const roleSel = g => `<select data-pin="${g.gid}"><option value="">zufällig</option>${(H.castPreview || []).map(r => `<option value="${r.id}" ${g.pin === r.id ? "selected" : ""}>${esc(r.role)}</option>`).join("")}</select>`;
+    const roleSel = g => `<select data-pin="${g.gid}">${H.roles.map(r => `<option value="${r.id}" ${g.role === r.id ? "selected" : ""}>${esc(r.r)}</option>`).join("")}</select>`;
     return `<div class="scroll"><table><thead><tr><th>Name</th><th>${lobby ? "Rolle" : "Rolle"}</th><th>Code</th><th></th></tr></thead><tbody>${L.map(g => `<tr>
       <td><input data-name="${g.gid}" value="${esc(g.name)}"></td>
       <td>${g.status === "waiting" ? "<i>wartet</i>" : lobby ? roleSel(g) : esc(g.roleName || "")}${!lobby && H.phase !== "lobby" && g.role && H.sealed[g.role] ? " ✓" : ""}</td>
@@ -37,7 +37,7 @@
     const n = H.count, okCount = n >= H.min && n <= H.max, sealedN = Object.keys(H.sealed).length, castN = H.castPreview?.length || 0;
     const head = {
       lobby: `<div class="card"><p class="big">${n} Gäste</p><p>${okCount ? `Besetzung: alle Grundrollen${n > H.min ? ` und ${H.castPreview.slice(H.min).map(r => r.role).join(", ")}` : ""}.` : `Es braucht ${H.min} bis ${H.max} Gäste.`}</p>
-        <p class="muted">Gäste melden sich über die Startseite dieses Servers an. Feste Rollen sind freiwillig, der Rest wird beim Start zufällig verteilt.</p>
+        <p class="muted">Gäste melden sich über die Startseite dieses Servers an. Jeder bekommt beim Beitreten eine Rolle: zuerst die 18 Grundrollen in zufälliger Reihenfolge, dann die weiteren der Reihe nach. Wählst du für einen Gast eine andere Rolle, tauscht er mit dem, der sie hat.</p>
         <button id="start" ${okCount ? "" : "disabled"}>Spiel starten</button></div>`,
       day: `<div class="card"><p>Alle haben ihre Rolle. Wenn es Mitternacht ist:</p><button class="ice" id="open">Umschläge öffnen</button></div>`,
       night: `<div class="card"><p class="big">${sealedN} von ${castN} versiegelt</p><p class="muted">Noch offen: ${H.castPreview.filter(r => !r.sealed).map(r => esc(r.name + " (" + r.role + ")")).join(", ") || "niemand"}. Wer bis zum Schließen nichts Gültiges versiegelt, macht nichts.</p><button id="close">Umschläge schließen und auswerten</button></div>`,

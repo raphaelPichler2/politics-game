@@ -14,9 +14,12 @@ const note = t => { S.log.push(`${new Date().toLocaleTimeString("de-AT")} ${t}`)
 const rnd = n => crypto.randomBytes(n).toString("hex"), code4 = () => Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[crypto.randomInt(32)]).join("");
 
 const seated = () => S.guests.filter(g => g.status === "seated");
-const castFor = extra => G.castOf({ extra }), cast = () => castFor(S.extra);
+const castFor = extra => G.castOf({ extra }), cast = () => castFor(S.extra ?? Math.max(0, Math.min(G.ORDER.length, seated().length - MIN)));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const deal = () => { if (!S.deal) S.deal = [...shuffle(Object.keys(G.BASE)), ...G.ORDER]; return S.deal; };
+const freeRole = () => deal().find(id => !S.guests.some(g => g.status === "seated" && g.role === id)) || null;
 const byRole = id => S.guests.find(g => g.role === id && g.status === "seated");
-const who = id => byRole(id)?.name || "?", labelOf = id => DE.label(id, who(id));
+const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label(id, who(id)) : `${DE.ROLE[id]} (noch nicht da)`;
 const campName = c => c === "p" || c === "s" || c === "g" ? `${DE.CAMP[c]} (${who(G.LEADER[c])})` : DE.CAMP[c];
 
 // The envelope form for one role: which fields, which choices, one question per step. The engine's problems() checks the result.
@@ -56,9 +59,10 @@ const clean = (id, e) => {
     if (f.type === "number" || f.key === "group") v = Number.isInteger(+v) ? +v : v; if (f.type === "multi") v = [].concat(v).map(String); o[f.key] = v; }
   return o;
 };
-const fallback = id => { const R = G.ROLES[id], k = G.promisesFor({ extra: S.extra }), C = cast();
-  return { act: "none", ...(R.team ? {} : { back: "p", number: 0 }), ...(id === "doctor" ? { camp: "p" } : {}), ...(R.votes ? { vote: "no" } : {}),
-    ...(G.LEADER[R.team] === id ? { promises: G.MENUS[R.team].filter(x => x === "hospital" || C.some(i => G.ROLES[i].wants === x)).slice(0, k) } : {}) }; };
+// No envelope (user 2026-12-31): nothing done, backs nobody; a leader without an envelope has no promises.
+const fallback = id => { const R = G.ROLES[id];
+  return { act: "none", ...(R.team ? {} : { back: "n" }), ...(id === "doctor" ? { camp: "p", number: -1 } : {}), ...(R.votes ? { vote: "no" } : {}),
+    ...(G.LEADER[R.team] === id ? { promises: [], missed: true } : {}) }; };
 
 function close() {
   const env = {}, late = [];
@@ -71,14 +75,11 @@ function close() {
   S.phase = "closed"; S.reveal = 0; note(`Umschläge geschlossen${late.length ? `, ohne gültigen Umschlag: ${late.join(", ")}` : ""}`);
 }
 
-function start(pins) {
+function start() {
   const list = seated(), n = list.length;
   if (n < MIN || n > MAX) throw new Error(`Es braucht ${MIN} bis ${MAX} Gäste, gerade sind es ${n}.`);
-  const extra = n - MIN, C = castFor(extra), pinned = list.filter(g => g.pin);
-  for (const g of pinned) if (!C.includes(g.pin)) throw new Error(`Die Rolle ${DE.ROLE[g.pin]} gibt es bei ${n} Gästen nicht (${g.name}).`);
-  if (new Set(pinned.map(g => g.pin)).size !== pinned.length) throw new Error("Eine Rolle ist zweimal fest vergeben.");
-  const free = C.filter(i => !pinned.some(g => g.pin === i)); for (let i = free.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [free[i], free[j]] = [free[j], free[i]]; }
-  for (const g of list) g.role = g.pin || free.pop();
+  const extra = n - MIN, C = castFor(extra), gap = C.filter(i => !list.some(g => g.role === i));
+  if (gap.length) throw new Error(`Noch ohne Gast: ${gap.map(i => DE.ROLE[i]).join(", ")}. Gib die Rolle einem Gast (Rolle tauschen).`);
   S.extra = extra; S.phase = "day"; note(`Spiel gestartet mit ${n} Gästen`);
 }
 
@@ -102,7 +103,9 @@ function hostView() {
 const api = {
   "POST /api/join": b => {
     const name = String(b.name || "").trim().slice(0, 30); if (!name) throw new Error("Bitte gib deinen Namen ein.");
+    if (S.phase === "lobby" && seated().length >= MAX) throw new Error("Alle Plätze sind vergeben. Frag den Host.");
     const g = { gid: rnd(4), name, key: rnd(16), code: code4(), role: null, status: S.phase === "lobby" ? "seated" : "waiting", pin: null };
+    if (g.status === "seated") g.role = freeRole();
     S.guests.push(g); note(`${name} ist ${g.status === "seated" ? "da" : "nach dem Start gekommen und wartet"}`); return { key: g.key, ...me(g) };
   },
   "POST /api/recover": b => {
@@ -119,8 +122,9 @@ const api = {
   // host
   "POST /api/host": () => hostView(),
   "POST /api/host/rename": b => { const g = S.guests.find(x => x.gid === b.gid); g.name = String(b.name).trim().slice(0, 30) || g.name; return hostView(); },
-  "POST /api/host/remove": b => { const g = S.guests.find(x => x.gid === b.gid); if (S.phase !== "lobby" && g.status === "seated") throw new Error("Nach dem Start: den Platz einem anderen Gast geben statt entfernen."); g.status = "removed"; g.key = rnd(16); note(`${g.name} entfernt`); return hostView(); },
-  "POST /api/host/pin": b => { if (S.phase !== "lobby") throw new Error("Nur vor dem Start."); const g = S.guests.find(x => x.gid === b.gid); g.pin = b.role || null; return hostView(); },
+  "POST /api/host/remove": b => { const g = S.guests.find(x => x.gid === b.gid); if (S.phase !== "lobby" && g.status === "seated") throw new Error("Nach dem Start: den Platz einem anderen Gast geben statt entfernen."); g.status = "removed"; g.role = null; g.key = rnd(16); note(`${g.name} entfernt`); return hostView(); },
+  "POST /api/host/pin": b => { if (S.phase !== "lobby") throw new Error("Nur vor dem Start."); const g = S.guests.find(x => x.gid === b.gid), o = S.guests.find(x => x.status === "seated" && x.role === b.role);
+    if (!b.role || !G.ROLES[b.role]) throw new Error("Welche Rolle?"); if (o) o.role = g.role; g.role = b.role; note(`${g.name} ist jetzt ${DE.ROLE[b.role]}${o ? `, ${o.name} ${DE.ROLE[o.role] || "ohne Rolle"}` : ""}`); return hostView(); },
   "POST /api/host/newcode": b => { const g = S.guests.find(x => x.gid === b.gid); g.key = rnd(16); g.code = code4(); note(`${g.name}: neuer Code, altes Gerät abgemeldet`); return hostView(); },
   "POST /api/host/give": b => { // a waiting guest takes over the seat (and role) of another
     const from = S.guests.find(x => x.gid === b.from), to = S.guests.find(x => x.gid === b.to);

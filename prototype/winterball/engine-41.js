@@ -93,7 +93,7 @@ function problems(id, game) {
   const menu = c => MENUS[c].filter(x => cast.some(i => ROLES[i].wants === x || (i === "doctor" && x === "hospital")));
   if (act === "extra" && (!menu("p").includes(e.target) || (env.president?.promises || []).includes(e.target))) bad("needs a promise the President didn't write");
   const c = ROLES[id].team, k = promisesFor(game);
-  if (LEADER[c] === id) { const x = e.promises || []; if (x.length !== k || new Set(x).size !== k || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
+  if (LEADER[c] === id && !(e.missed && !(e.promises || []).length)) { const x = e.promises || []; if (x.length !== k || new Set(x).size !== k || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
   if (!c && alone(e) && (fixed || ADDS.includes(act)) && !CAMPS.includes(e.gift)) bad(`${fixed ? "back r" : "without a team, " + act} needs a gift: the camp it goes to (p, s or g)`);
   if (!c && !([...CAMPS, "n", "r"].includes(e.back) || (e.back === "k" && id === "director"))) bad(`can't back ${e.back}`);
   if (act === "twoface" && (!CAMPS.includes(e.back) || !CAMPS.includes(e.also) || e.also === e.back)) bad("twoface needs back and also: two different camps (p, s or g)");
