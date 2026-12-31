@@ -109,7 +109,7 @@
     const LEAD = ["president", "partner", "speaker", "docker", "general", "second"], top = all.filter(o => LEAD.includes(o.id)).sort((x, y) => LEAD.indexOf(x.id) - LEAD.indexOf(y.id));
     const rest = all.filter(o => !LEAD.includes(o.id)).sort((x, y) => (!x.name - !y.name) || (x.name || x.role).localeCompare(y.name || y.role, "de"));
     const card = o => { const known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
-      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n" ${o.name ? "" : 'style="color:var(--nebel)"'}>${o.name ? esc(o.name) : "noch nicht da"}${o.self ? " (du)" : ""}</span><span class="r">${esc(o.role)}</span></span>${known ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
+      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n" ${o.name ? "" : 'style="color:var(--nebel)"'}>${o.name ? esc(o.name) : "noch nicht da"}${o.self ? " (du)" : ""}</span><span class="r">${esc(o.role)}</span></span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
     main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.filter(o => o.name).length} da</span></div>
       <p class="eyebrow">Die drei Lager: Anführer und rechte Hand</p><div class="grid2">${top.map(card).join("")}</div>
       <p class="eyebrow" style="margin-top:22px">Alle anderen</p><div class="grid2">${rest.map(card).join("")}</div>
@@ -122,11 +122,11 @@
     const actsBlock = o.actsMine ? block("Fähigkeiten", acts(o.acts, o.actsAll ? "" : `<p class="muted" style="margin-top:10px">Vielleicht kann ${esc(first)} noch mehr.</p>`) + (o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""), "mine")
       : pub.length ? block("Fähigkeiten", acts(pub) + `<div class="ability"><div class="q"><b>?</b><i aria-hidden="true"></i></div><p style="margin-top:6px">Das wissen alle. Vielleicht noch mehr.</p></div>`) : unknown("Fähigkeiten");
     main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
-      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.label)}</h1><p>${esc(o.blurb)}</p>
+      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || "noch nicht da")}</h1><p class="chapter-k">${esc(o.role)}</p><p>${esc(o.blurb)}</p>
         ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
       ${block(o.want ? "Will das Versprechen" : "Lager", want)}
       ${actsBlock}
-      ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p><p class="foot">Manche Gäste haben noch einen geheimen Weg zu gewinnen.</p>`)}
+      ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p>${o.lead ? "" : `<p class="foot">Manche Gäste haben noch einen geheimen Weg zu gewinnen.</p>`}`)}
       ${o.heard ? block("Was du gehört hast", `<p class="lead">${linked(o.heard)}</p>`, "mine") : ""}
       ${o.secrets.length ? o.secrets.map(s => block("Geheimnis", `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>`, "mine")).join("") : unknown("Geheimnis")}
       <section class="stack"><label class="f" for="note">Notiz</label><textarea class="input" id="note" placeholder="Nur auf deinem Handy, z. B. „Sagt, er hat 4 Stärke.“">${esc(note(o.id))}</textarea></section>`;
@@ -155,7 +155,7 @@
       return `<button class="line" data-step="${i}" ${open ? "" : "disabled"}><span class="k">${esc(f.sum)}</span><span class="v ${t ? "" : "empty"}">${t ? esc(t) : "Noch leer"}</span></button>`; }).join("");
     const firstEmpty = F.findIndex(f => !filled(f, v));
     main.innerHTML = `${head}
-      ${me.done ? `<div class="stack center">${SEAL}<p>Fertig. So zählt er, wenn der Host die Zeit beendet.</p></div>` : open ? `<p class="err">Noch nicht fertig.</p>` : ""}
+      ${me.done ? `<p class="pill ok" style="align-self:flex-start">✓ Fertig ausgefüllt</p><p class="muted">So zählt er, wenn der Host die Zeit beendet.</p>` : open ? `<p class="err">Noch nicht fertig: ${esc((me.missing || []).map(m => m.msg).join(" · ") || "bitte ausfüllen")}</p>` : ""}
       <div class="sum">${lines}</div>
       ${open ? `<p class="muted">Jede Auswahl wird sofort gespeichert. Du kannst alles ändern, bis der Host sagt, dass die Zeit um ist. Dann zählt, was hier steht.</p>
       <div class="bar"><button class="btn ${firstEmpty >= 0 ? "" : "ghost"}" id="fill">${firstEmpty >= 0 ? "Ausfüllen" : "Ändern"}</button></div>` : `<p class="muted">Die Zeit ist um. Das hier zählt.</p>`}`;

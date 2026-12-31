@@ -23,7 +23,7 @@ const BLURB = {
   banker: "Ihr gehört die Bank, die den letzten Krieg bezahlt hat. Halb Karst steht bei ihr in der Kreide, sagt man.",
   lawyer: "Er hat jeden verteidigt, der genug bezahlen konnte, und fast immer gewonnen.",
   doctor: "Sie behandelt die Reichen im Palast und die Armen in der Altstadt, oft in derselben Nacht.",
-  senator: "Er sitzt seit Jahren im Senat und stimmt über den Präsidenten ab. Sein Anzug ist teurer als sein Gehalt.",
+  senator: "Er sitzt seit Jahren im Senat und stimmt über den Präsidenten ab. Er kennt jeden Flur im Parlament.",
   mine: "Ihr gehört die Mine, die letzten Winter eingestürzt ist. Sie nennt es einen Unfall. Sie stimmt im Senat mit.",
   journalist: "Sie schreibt für die letzte Zeitung, die noch nicht verboten ist, und hat immer einen Block dabei.",
   director: "Er leitet den Geheimdienst und weiß über fast jeden etwas. Niemand weiß, was er über ihn weiß.",
@@ -54,12 +54,12 @@ const ACT = {
   trade: ["Handel", "Die Anführerin der Hafenarbeiter zählt 2 mehr, weil Karsts Schiffe den Hafen nutzen."],
   bless: ["Segnen", "Alle, die ein Geheimnis verbergen, zählen 1 mehr, egal wo sie stehen. Wer das ist, erfährst du erst am Morgen."],
   sermon: ["Predigt", "Gegen den Wucher: Ein Gast, auch du selbst, zählt 2 mehr. Wirkt nicht, wenn die Bankierin im selben Team ist wie er."],
-  blackmail: ["Erpressen", "Du bestimmst die Stimme des verschuldeten Senators. Scheitert, wenn seine Schulden herauskommen."],
+  blackmail: ["Erpressen", "Du bestimmst die Stimme des Senators. Scheitert, wenn seine Schulden herauskommen."],
   insure: ["Versichern", "Wer die Abstimmung über den Präsidenten verliert, bekommt 3: der Präsident, wenn er abgesetzt wird, sonst die Sprecherin."],
   help: ["Helfen", "Ein anderer Gast zählt 1 mehr."],
   heal: ["Behandeln", "Ein Gast kann heute Nacht weder verhaftet noch erstochen werden."],
   knife: ["Messer", "Ein Gast hat Stärke 0 und kann niemanden anklagen. Schutz hält beides auf."],
-  speech: ["Rede halten", "Deine Stimme zählt dreifach. Bist du erpresst, gehören alle drei der Bankierin."],
+  speech: ["Rede halten", "Deine Stimme zählt dreifach."],
   arm: ["Versteck in der Mine", "Du versteckst die Rebellen in deinen Stollen. Du schreibst eine eigene Rebellenzahl, auch wenn du in einem Team bist. Gewinnen die Rebellen, gewinnst du auch, egal was mit deinem Team passiert."],
   scoop: ["Schlagzeile", "Du zählst 2 mehr, wenn heute Nacht ein echtes Geheimnis herauskommt (egal von wem) und der Direktor nicht in deinem Team ist."],
   wine: ["Wein verschütten", "Die Aktion eines anderen Gastes scheitert, egal welche."],
@@ -88,7 +88,7 @@ const act = (id, a) => { const [name, text] = ACT_ROLE[id]?.[a] || ACT[a]; retur
 // The same line about somebody else ("Du zählst" becomes "Sie zählt").
 const third = (id, t) => { const f = she(id), E = f ? "sie" : "er", P = f ? "ihr" : "sein", cap = w => w[0].toUpperCase() + w.slice(1);
   return [[/\bDu zählst\b/g, cap(E) + " zählt"], [/\bdu zählst\b/g, E + " zählt"], [/\bzählst du\b/g, "zählt " + E], [/\bDu stehst\b/g, cap(E) + " steht"], [/\bbist du\b/g, "ist " + E],
-    [/\bgewinnst du\b/g, "gewinnt " + E], [/\bDu nennst\b/g, cap(E) + " nennt"], [/\bDu bestimmst\b/g, cap(E) + " bestimmt"], [/\bDu schreibst\b/g, cap(E) + " schreibt"],
+    [/\bgewinnst du\b/g, "gewinnt " + E], [/\bDu nennst\b/g, cap(E) + " nennt"], [/\bDu bestimmst\b/g, cap(E) + " bestimmt"], [/\bDu schreibst\b/g, cap(E) + " schreibt"], [/\bDu versteckst\b/g, cap(E) + " versteckt"],
     [/\bdu selbst\b/g, E + " selbst"], [/\berfährst du\b/g, "erfährt " + E], [/Sag es deinem Lager rechtzeitig\./g, cap(P) + " Lager muss es rechtzeitig wissen."], [/\bbekommst du\b/g, "bekommt " + E], [/\baußer dir\b/g, f ? "außer ihr" : "außer ihm"], [/wenn du in einem Team bist/g, "wenn " + E + " in einem Team ist"], [/\bDu bist\b/g, cap(E) + " ist"], [/\bBist du\b/g, "Ist " + E], [/\bzählst\b/g, "zählt"], [/\bgewinnst\b/g, "gewinnt"], [/\bdeines\b/g, P + "es"], [/\bdu\b/g, E],
     [/\bDeine\b/g, cap(P) + "e"], [/\bDein\b/g, cap(P)], [/\bdeinem\b/g, P + "em"], [/\bdeinen\b/g, P + "en"], [/\bdeiner\b/g, P + "er"], [/\bdeine\b/g, P + "e"], [/\bdein\b/g, P]]
     .reduce((x, [r, w]) => x.replace(r, w), t); };
@@ -133,9 +133,9 @@ const REBEL = ["Ohne Team bist du ein Rebell: Deine Stärke zählt für niemande
 
 // [what is true, what happens if it comes out]
 const SECRET = {
-  massacre: ["Der General hat das Massaker von Hollow Ford befohlen.", "General und Stellvertreter zählen nur je 1, und der Erzbischof wendet sich vom General ab."],
+  massacre: ["Der General hat das Massaker von Hohlfurt befohlen.", "General und Stellvertreter zählen nur je 1, und der Erzbischof wendet sich vom General ab."],
   dying: ["Der Präsident ist todkrank.", "Zwei Ja-Stimmen mehr für seine Absetzung."],
-  debt: ["Der verschuldete Senator schuldet der Bankierin alles.", "Seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen."],
+  debt: ["Der Senator schuldet der Bankierin alles.", "Seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen."],
   payroll: ["Karst bezahlt den Direktor des Geheimdienstes.", "Der Direktor hat Stärke 0, und seine Aktion scheitert."],
   identity: ["Die Ärztin ist der Kopf der Rebellen.", "Sie hat Stärke 0, und die Rebellen können heute Nacht nicht gewinnen."],
   spy: ["Der Fotograf hat vor Jahren für Karst spioniert. Der Kerkermeister hatte ihn deshalb im Gefängnis.", "Der Fotograf hat Stärke 0, und seine Aktion scheitert."],
@@ -175,7 +175,7 @@ const WHY = {
 const HEARD = {
   president: ["director", "Der Direktor wird nie die Sprecherin unterstützen: Sie würde seinen Dienst schließen."],
   speaker: ["journalist", "Die Journalistin kann nicht neben dem Direktor arbeiten. In einem Team ohne ihn ist sie mehr wert."],
-  second: ["general", "Ein Bericht über die Kämpfe bei Hollow Ford ging einmal an den Senat und verschwand dort. Der General spricht nicht gern darüber."],
+  second: ["general", "Ein Bericht über die Kämpfe bei Hohlfurt ging einmal an den Senat und verschwand dort. Der General spricht nicht gern darüber."],
   ambassador: ["director", "Der Direktor gewinnt, wenn Karst angreift und gewinnt. Du verlierst, wenn das passiert."],
   director: ["waiter", "Der Bruder des Kellners starb in der Mine. Er wird der Minenbesitzerin nie verzeihen."],
   doctor: ["mine", "Die Minenbesitzerin kann die Rebellen in ihrer Mine verstecken: Dann schreibt sie auch eine Rebellenzahl und gewinnt mit dir."],
@@ -188,8 +188,8 @@ const EXTRA = {
   general: ["Ein Bericht über das Massaker ging einmal an den Senat und verschwand dort. Mindestens ein Gast muss ihn gelesen haben. Du weißt nicht, wer.", "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet), vielleicht etwas mehr."],
   director: ["Vielleicht hat dich heute jemand gesehen, als du Karsts Geld genommen hast. Du weißt nicht, wer.", KARST],
   ambassador: [KARST],
-  journalist: ["Der Kellner hat heute etwas über den Direktor gesehen. Du weißt nicht, was. Auch der verschuldete Senator verbirgt etwas. Jemand anderes hier muss es wissen."],
-  senator: ["Bisher wissen nur du und die Bankierin von deinen Schulden.", "Du saßt im Armeeausschuss, als der Bericht über Hollow Ford verschwand: Du hast ihn gelesen. Der General würde viel für dein Schweigen zahlen, seine Gegner für dein Wissen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen."],
+  journalist: ["Der Kellner hat heute etwas über den Direktor gesehen. Du weißt nicht, was. Auch der Senator verbirgt etwas. Jemand anderes hier muss es wissen."],
+  senator: ["Bisher wissen nur du und die Bankierin von deinen Schulden.", "Du saßt im Armeeausschuss, als der Bericht über Hohlfurt verschwand: Du hast ihn gelesen. Der General würde viel für dein Schweigen zahlen, seine Gegner für dein Wissen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen."],
   waiter: ["Beim Servieren hast du gesehen, wie der Direktor Geld von Karst nahm. Du kannst es nicht selbst veröffentlichen, aber seine Gegner und die Journalistin gäben etwas dafür, und er vielleicht für dein Schweigen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen.", "Niemand beachtet einen Kellner: Darum weißt du von mehr Gästen als die meisten, was sie nachts tun können."],
   second: ["Du jagst die Rebellen seit Jahren. Du weißt nicht, wer sie anführt."],
   mine: ["Die Rebellen verstecken sich in deinen alten Stollen. Du weißt nicht, wer sie anführt."],
@@ -199,7 +199,7 @@ const EXTRA = {
 
 // Common knowledge (public rules, "What can happen at night").
 const PUBLIC_ACTS = {
-  director: ["arrest"], speaker: ["publish"], docker: ["publish"], second: ["publish"], senator: ["publish", "speech"], journalist: ["publish"], photographer: ["publish"],
+  director: ["arrest"], general: ["defend"], president: ["extra"], partner: ["extra"], speaker: ["publish"], docker: ["publish"], second: ["publish"], senator: ["publish", "speech"], journalist: ["publish"], photographer: ["publish"],
   jailer: ["arrest", "warden"], censor: ["arrest", "cross"], bodyguard: ["protect", "guard"], cook: ["feast", "spit"], bookie: ["bet", "race"], archbishop: ["bless"], trader: ["deliver"],
 };
 const CAMP_OF = { p: "des Präsidenten", s: "der Sprecherin", g: "des Generals" };
@@ -223,7 +223,7 @@ function own(id, cast, L, noon = true) {
     want: id === "doctor" ? { ...wantOf("doctor"), real: WANT.pardon } : wantOf(id), // user 2026-12-31: openly the Doctor wants the hospital
     acts: G.ACTIONS[id].map(a => act(id, a)), win: GOAL[id][0], more: [...GOAL[id][1], ...(R.team || id === "doctor" ? [] : REBEL)],
     secrets: secretsAbout(id, S), tips: [...(EXTRA[id] || [])].filter(Boolean),
-    about: about.map(x => ({ id: x, label: L(x), what: [known.includes(x) && "Stärke", (known.includes(x) || (noon && id === "waiter" && SH.WAITER_KNOWS.includes(x))) && "Fähigkeiten", learn.includes(x) && "Geheimnis", heard?.[0] === x && "Siegbedingung"].filter(Boolean) })),
+    about: about.map(x => ({ id: x, label: L(x), what: [known.includes(x) && "Stärke", (known.includes(x) || (noon && id === "waiter" && SH.WAITER_KNOWS.includes(x))) && "Fähigkeiten", learn.includes(x) && "Geheimnis", heard?.[0] === x && "ein Gerücht"].filter(Boolean) })),
   };
 }
 

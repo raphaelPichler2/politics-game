@@ -25,7 +25,7 @@ Leaders and seconds always count for their own camp, and win if it rules.
 | Archbishop | `church`: church land | all three |
 | Banker | `debts`: the war debts repaid | President, General |
 | Star lawyer | `courts`: independent courts | all three |
-| Indebted senator | `elections`: free elections | all three |
+| Senator | `elections`: free elections | all three |
 | Mine owner | `mine`: she keeps her mine | all three |
 | Journalist | `press`: a free press | all three |
 | Director of the secret service | `service`: his service stays | President, General |
@@ -72,7 +72,7 @@ Every guest has a strength. Only the General's is public. Ask, trade, guess, lie
 Ties go to p, then s, then g.
 
 ## The vote
-The Speaker (always yes), the Indebted senator, the Mine owner and the Archbishop vote on removing the President.
+The Speaker (always yes), the Senator, the Mine owner and the Archbishop vote on removing the President.
 **More yes than no removes him; a tie doesn't.** Then the Guard (3) counts for the Speaker instead of the President.
 He can still rule, and his promises stay. Actions and secrets can change the vote.
 
@@ -105,14 +105,14 @@ Some guests here hide something. Whoever is able to publish (see below) can accu
 ## What can happen at night
 Each guest does **one** thing at night. Some abilities are common knowledge, because everybody has seen them:
 - The Director can arrest people.
-- **Six guests can publish accusations, and nobody else:** the Speaker, the Dockworkers' leader, the General's second, the Indebted senator, the Journalist and the Photographer.
+- **Six guests can publish accusations, and nobody else:** the Speaker, the Dockworkers' leader, the General's second, the Senator, the Journalist and the Photographer.
 - The Jailer can arrest people, and counts more for everybody arrested tonight.
 - The Censor can arrest a guest, or cross out one number: a rebel number that is exactly this doesn't count.
 - The Bodyguard can protect one guest of her choice, or guard a whole group: group 1 is the Dockworkers' leader, the Banker and the Doctor; group 2 is the General's second, the Director and the Doctor. The Cook cooks for the Waiter, his colleague, or spits in the food of four guests: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader.
 - The Bookmaker can bet on his team's exact total, or on a close race (all three camps at most 2 apart).
 - The Archbishop can give his blessing.
 - The Weapons trader can deliver weapons to a guest.
-- The Indebted senator can give a speech that makes his vote count three times.
+- The Senator can give a speech that makes his vote count three times.
 
 These guests may be able to do more than that. For everything else nobody is told who can do it. These things exist, and perhaps a few more:
 add strength to yourself or to somebody else · protect a guest from arrest and the knife · arrest a guest (strength 0) · silence a guest (can't publish) ·

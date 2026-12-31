@@ -1,9 +1,9 @@
 // The morning in German, chapter by chapter, with the guests' names (same facts as dawn() in room-41.js, which stays the English master for agent games).
 const G0 = require("../engine-41.js"), DE = require("./de.js"), K = require("./karten.js");
 const SECRET = {
-  massacre: ["Der General hat das Massaker von Hollow Ford befohlen.", "General und Stellvertreter zählen nur je 1, und der Erzbischof wendet sich vom General ab"],
+  massacre: ["Der General hat das Massaker von Hohlfurt befohlen.", "General und Stellvertreter zählen nur je 1, und der Erzbischof wendet sich vom General ab"],
   dying: ["Der Präsident ist todkrank.", "zwei Ja-Stimmen mehr für seine Absetzung"],
-  debt: ["Der verschuldete Senator schuldet der Bankierin alles.", "seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen"],
+  debt: ["Der Senator schuldet der Bankierin alles.", "seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen"],
   payroll: ["Karst bezahlt den Direktor des Geheimdienstes.", "der Direktor hat Stärke 0, und seine Aktion scheitert"],
   identity: ["Die Ärztin ist der Kopf der Rebellen.", "sie hat Stärke 0, und die Rebellen können heute Nacht nicht gewinnen"],
   spy: ["Der Fotograf hat vor Jahren für Karst spioniert.", "der Fotograf hat Stärke 0, und seine Aktion scheitert"],
@@ -77,7 +77,7 @@ function morgen(env0, r, names, extra) {
   const want = i => i === "doctor" ? "hospital" : G0.ROLES[i].wants;
   chapter("Die Umschläge der Anführer", [...G0.CAMPS.map(c => `${N(G0.LEADER[c])} verspricht: ${r.promises[c].map(W).join(", ") || "nichts"}`),
     ...IDS.filter(i => d[i].camp === "r").map(i => `${N(i)} steht bei den Rebellen: kein Team.`),
-    ...IDS.filter(i => G0.ROLES[i].wants && G0.CAMPS.includes(d[i].camp) && !r.promises[d[i].camp].includes(G0.ROLES[i].wants)).map(i => `${N(i)} steht hinter ${N(G0.LEADER[d[i].camp])}, aber „${W(G0.ROLES[i].wants)}“ steht nicht im Umschlag: kein Team.${r.betrayed[d[i].camp].includes(i) ? ` ${N(G0.LEADER[d[i].camp])} zählt ${G0.NUM.revenge} weniger dafür.` : ""}`),
+    ...IDS.filter(i => G0.ROLES[i].wants && G0.CAMPS.includes(d[i].camp) && !r.promises[d[i].camp].includes(G0.ROLES[i].wants) && !(i === "doctor" && r.promises[d[i].camp].includes("hospital"))).map(i => `${N(i)} steht hinter ${N(G0.LEADER[d[i].camp])}, aber „${W(i === "doctor" ? "hospital" : G0.ROLES[i].wants)}“ steht nicht im Umschlag: kein Team.${r.betrayed[d[i].camp].includes(i) ? ` ${N(G0.LEADER[d[i].camp])} zählt ${G0.NUM.revenge} weniger dafür.` : ""}`),
     ...IDS.filter(i => d[i].camp === "n").map(i => `${N(i)} steht hinter niemandem.`),
     ...Object.entries(G0.NUM.noShow ? r.noShow : {}).flatMap(([i, cs]) => cs.map(c => `${N(G0.LEADER[c])} hat „${W(i === "doctor" && !r.promises[c].includes("pardon") ? "hospital" : want(i))}“ geschrieben, aber ${N(i)} steht nicht hinter ${DEM[c].startsWith("dem Lager") ? "diesem Lager" : c} und zählt ${G0.NUM.noShow} weniger${d[i].counts ? "" : " (ohne Wirkung, ohne Team)"}.`)),
     ...(d.director.camp === "k" ? [`${N("director")} steht hinter Karst.`] : [])]);

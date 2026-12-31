@@ -34,7 +34,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil sein Anführer ihn nicht aufgeschrieben hat, **ist ein Rebell**:
 - **Seine Stärke zählt für niemanden.** Seine Aktion passiert trotzdem.
-- **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Dann geht, was du dir selbst dazugibst, an ein Lager, das du in deinem Umschlag nennst. Hat dich ein Anführer nicht aufgeschrieben, ist das verloren.
+- **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Gibt dir deine eigene Aktion Stärke (zum Beispiel +1), geht diese an ein Lager, das du in deinem Umschlag nennst. Stehst du hinter einem Anführer, der dich nicht aufgeschrieben hat, ist sie verloren.
 - **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Jeder Gast schreibt auch eine Zahl** (sie zählt nur, wenn du am Ende Rebell bist).
 - **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf sein Team: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers.
 - **Hat der Kopf der Rebellen kein Team,** rät jeder Rebell allein auf den Sieger: Wer genau die Stärke des regierenden Lagers geschrieben hat, gewinnt mit, die anderen nicht.
@@ -44,10 +44,10 @@ Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil se
 Jeder Gast hat eine Stärke. Nur die des Generals ist öffentlich. Fragen, tauschen, raten, lügen. Aktionen geben oder nehmen ein wenig. Bei Gleichstand gewinnt der Präsident, dann die Sprecherin, dann der General.
 
 ## Abstimmung
-Die Sprecherin (immer Ja), der verschuldete Senator, die Minenbesitzerin und der Erzbischof stimmen über die Absetzung des Präsidenten ab. **Mehr Ja als Nein setzt ihn ab, Gleichstand nicht.** Dann zählt die Garde (3) für die Sprecherin statt für den Präsidenten. Er kann trotzdem regieren, und seine Versprechen bleiben. Aktionen und Geheimnisse können die Abstimmung ändern.
+Die Sprecherin (immer Ja), der Senator, die Minenbesitzerin und der Erzbischof stimmen über die Absetzung des Präsidenten ab. **Mehr Ja als Nein setzt ihn ab, Gleichstand nicht.** Dann zählt die Garde (3) für die Sprecherin statt für den Präsidenten. Er kann trotzdem regieren, und seine Versprechen bleiben. Aktionen und Geheimnisse können die Abstimmung ändern.
 
 ## Karst
-Nur das Lager, das regiert, kann seine Versprechen halten. Hat **das stärkste Lager den Friedensvertrag nicht geschrieben**, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind** (abgerundet: 8 bei 16 und 17 Gästen, 9 bei 18 und 19, … 12 bei 24). Erst dann zählt die Verteidigung des Generals. Ist Karst stärker als das stärkste Lager, fällt das Land.
+Nur das Lager, das regiert, kann seine Versprechen halten. Hat **das stärkste Lager den Friedensvertrag nicht geschrieben**, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind** (abgerundet: 8 bei 16 und 17 Gästen, 9 bei 18 und 19, … 12 bei 24). Erst dann zählt die Verteidigung des Generals: **Hat er „Verteidigen“ gewählt, zählt er 4 mehr.** Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
 
 ## Anklagen
 Manche Gäste verbergen etwas. Wer anklagen kann (siehe unten), kann nachts **einen Gast einer Sache** beschuldigen:
@@ -74,7 +74,10 @@ Manche Gäste verbergen etwas. Wer anklagen kann (siehe unten), kann nachts **ei
 ## Was nachts passieren kann
 Jeder Gast tut nachts **eine** Sache. Manche Fähigkeiten kennen alle, weil alle sie schon gesehen haben:
 - Der Direktor kann verhaften.
-- **Sechs Gäste können anklagen, sonst niemand:** die Sprecherin, die Anführerin der Hafenarbeiter, der Stellvertreter des Generals, der verschuldete Senator, die Journalistin und der Fotograf.
+- Der General kann verteidigen: Greift Karst an, zählt er 4 mehr.
+- Der Präsident und seine Partnerin können nachts ein Versprechen dazugeben.
+- **Nur diese Gäste können anklagen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Stellvertreter des Generals, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
+- *Die folgenden Gäste gibt es nur, wenn genug kommen: Waffenhändler ab 17, Sängerin ab 18, Kerkermeister ab 19, Koch ab 20, Fotograf ab 21, Buchmacher ab 22, Zensor ab 23, Leibwächterin bei 24 Gästen.*
 - Der Kerkermeister kann verhaften und zählt mehr für jeden, der heute Nacht verhaftet wird.
 - Der Zensor kann verhaften oder eine Zahl streichen: Eine Rebellenzahl, die genau so lautet, zählt nicht.
 - Die Leibwächterin kann einen Gast ihrer Wahl schützen oder eine ganze Gruppe bewachen: Gruppe 1 ist die Anführerin der Hafenarbeiter, die Bankierin und die Ärztin; Gruppe 2 ist der Stellvertreter des Generals, der Direktor und die Ärztin.
@@ -82,9 +85,9 @@ Jeder Gast tut nachts **eine** Sache. Manche Fähigkeiten kennen alle, weil alle
 - Der Buchmacher kann auf die genaue Stärke seines Teams wetten oder auf ein knappes Rennen (alle drei Lager höchstens 2 auseinander).
 - Der Erzbischof kann segnen.
 - Der Waffenhändler kann einem Gast Waffen liefern.
-- Der verschuldete Senator kann eine Rede halten, die seine Stimme dreifach zählen lässt.
+- Der Senator kann eine Rede halten, die seine Stimme dreifach zählen lässt.
 
-Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: sich selbst oder einem anderen Stärke geben · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nicht anklagen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · anklagen · segnen · erpressen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen schicken · singen · wetten · ins Essen spucken · eine Zahl streichen.
+Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: sich selbst oder einem anderen Stärke geben · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nicht anklagen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · anklagen · segnen · erpressen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · den Rebellen ein Versteck geben · singen · wetten · ins Essen spucken · eine Zahl streichen.
 
 - Verhaftung und Messer nehmen einem Gast die Stärke, nicht die Aktion: Er kann trotzdem abstimmen, schützen und so weiter; das Messer hindert ihn außerdem am Anklagen. Nur Wein hebt eine Aktion auf, und in manchen Fällen ein aufgedecktes Geheimnis.
 - **Verdoppeln:** Zuerst wird alles ausgerechnet, was die eigene Stärke eines Gastes erhöht oder senkt, dann wird verdoppelt. 0 bleibt 0. Zwei Verdopplungen desselben Gastes zählen einmal. Die Garde gehört keinem Gast und wird nie verdoppelt.
