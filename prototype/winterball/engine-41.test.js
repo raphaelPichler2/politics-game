@@ -171,14 +171,13 @@ test("random games are always valid, with 18 to 24 players", () => {
   for (let e = 0; e <= 6; e++) for (let t = 0; t < 300; t++) G.resolve(game41({}, e));
 });
 
-test("Karst attacks when the camp that would rule did not write the treaty, with half as much strength as there are guests", () => {
+test("Karst attacks only if no leader wrote the treaty, with half as many as there are guests plus 4", () => {
   const { game: g41 } = require("./sim-41.js");
   let seen = 0;
-  for (let t = 0; t < 2000 && seen < 20; t++) {
-    const g = g41({}, 0), r = G.resolve(g), quiet = G.resolve({ ...g, karstRule: "none" });
-    if (r.karst) { seen++; assert.ok(!r.promises[r.rank[0]].includes("treaty") || r.karst, "attack only without treaty in the leading camp"); assert.ok(r.karst.strength >= 9); }
-    else assert.ok(r.promises[r.rank[0]].includes("treaty"));
-    if (quiet.ruler !== "k" && r.promises[quiet.rank[0]]?.includes("treaty")) assert.strictEqual(r.ruler, quiet.ruler);
+  for (let t = 0; t < 4000; t++) for (const x of [-2, 0, 6]) {
+    const g = g41({}, x), r = G.resolve(g), none = !G.CAMPS.some(c => r.promises[c].includes("treaty"));
+    assert.strictEqual(!!r.karst, none);
+    if (r.karst) { seen++; const dir = g.env.director.back === "k" ? r.detail.director.n : 0; assert.strictEqual(r.karst.strength, Math.floor((18 + x) / 2) + 4 + dir); }
   }
-  assert.ok(seen > 5);
+  assert.ok(seen > 10, String(seen));
 });

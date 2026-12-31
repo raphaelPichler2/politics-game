@@ -105,11 +105,11 @@ function problems(id, game) {
 }
 function validate(game) { const p = castOf(game).flatMap(id => problems(id, game)); if (p.length) throw new Error(p.join("\n")); }
 
-// Karst (user 2026-12-31): only the camp that rules can keep its promises, so Karst attacks when the camp that would rule
-// did not write the treaty. First count without the General's defence; if that camp has no treaty, Karst attacks, the defence
-// counts, and Karst (half as strong as there are guests, rounded down, plus the Director if he backs Karst) fights the strongest camp.
+// Karst (user 2026-12-31, second decision): Karst attacks when NONE of the three leaders wrote the treaty (the ruling-camp variant
+// made the General's defence too easy). Karst grows with the guests: half as many as there are guests, rounded down, plus 4
+// (16: 12, 18: 13, 20: 14, 24: 16), plus the Director if he backs Karst. game.karstRule: "ruler" = the tried variant, "none" = fixed 12.
 function resolve(game) {
-  if (game.karstRule === "none") return resolveWith(game, null);
+  if (game.karstRule !== "ruler") return resolveWith(game, null);
   const quiet = resolveWith(game, false);
   return quiet.promises[quiet.rank[0]].includes("treaty") ? quiet : resolveWith(game, true);
 }
@@ -237,7 +237,7 @@ function resolveWith(game, attacks) {
   const rank = by(), top = total[rank[0]], distance = total[rank[0]] - total[rank[2]];
   let ruler = rank[0], karst = null;
   if (attack) {
-    const str = (game.karstRule === "none" ? N.karst : Math.floor(IDS.length / 2)) + (back("director") === "k" ? strength("director") : 0);
+    const str = (game.karstRule === "none" ? N.karst : game.karstRule === "ruler" ? Math.floor(IDS.length / 2) : Math.floor(IDS.length / 2) + 4) + (back("director") === "k" ? strength("director") : 0);
     karst = { strength: str, against: top, wins: str > top };
     if (karst.wins) ruler = "k";
   }

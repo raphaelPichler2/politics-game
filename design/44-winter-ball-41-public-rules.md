@@ -77,7 +77,7 @@ The Speaker (always yes), the Senator, the Mine owner and the Archbishop vote on
 He can still rule, and his promises stay. Actions and secrets can change the vote.
 
 ## Karst
-Only the camp that rules can keep its promises. If **the strongest camp did not write the treaty**, Karst attacks at dawn (user 2026-12-31). Karst has **half as much strength as there are guests**, rounded down (8 with 16 or 17, 9 with 18 or 19, … 12 with 24; proposal). The strongest camp is found first without the General's defence; then the defence counts. If Karst is stronger than the strongest camp, the country falls.
+If **none** of the three leaders writes the treaty, Karst attacks at dawn (user 2026-12-31: back to this rule; Karst attacking the ruling camp without a treaty made the General's defence too easy). Karst has **half as much strength as there are guests, rounded down, plus 4** (12 with 16 or 17, 13 with 18 or 19, … 16 with 24). If Karst is stronger than the strongest camp, the country falls.
 
 ## Accusations
 Some guests here hide something. Whoever is able to publish (see below) can accuse **one guest of one thing** at night:

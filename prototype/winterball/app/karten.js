@@ -182,10 +182,10 @@ const HEARD = {
   docker: ["mine", "Die Minenbesitzerin sagt unter vier Augen, dass sie mit einem Sieg der Rebellen leben könnte."],
   banker: ["trader", "Der Waffenhändler kann heimlich hinter zwei Lagern zugleich stehen (Doppelspiel): Dann ist er in beiden Teams, zählt für beide 0 und gewinnt, wenn eines regiert. Die Anführer wissen nicht, dass er das kann."],
 };
-const KARST = "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet).";
+const KARST = "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4.";
 const EXTRA = {
   president: ["Der Erzbischof weiß aus der Beichte, dass du todkrank bist, und die Ärztin, die dich behandelt, weiß es auch."],
-  general: ["Ein Bericht über das Massaker ging einmal an den Senat und verschwand dort. Mindestens ein Gast muss ihn gelesen haben. Du weißt nicht, wer.", "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet), vielleicht etwas mehr."],
+  general: ["Ein Bericht über das Massaker ging einmal an den Senat und verschwand dort. Mindestens ein Gast muss ihn gelesen haben. Du weißt nicht, wer.", "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4, vielleicht etwas mehr."],
   director: ["Vielleicht hat dich heute jemand gesehen, als du Karsts Geld genommen hast. Du weißt nicht, wer.", KARST],
   ambassador: [KARST],
   journalist: ["Der Kellner hat heute etwas über den Direktor gesehen. Du weißt nicht, was. Auch der Senator verbirgt etwas. Jemand anderes hier muss es wissen."],
@@ -212,9 +212,11 @@ const secretsAbout = (x, S, viewer) => Object.keys(S).filter(k => (viewer === un
   .map(k => ({ id: k, text: SECRET[k][0], effect: SECRET[k][1], charge: DE.CHARGE[S[k].charge] || S[k].charge }));
 
 // Your own card: everything open.
+// A leader and their right hand know each other's strength and abilities from the start, not only from noon (user 2026-12-31)
+const mate = (a, b) => !!G.ROLES[a].team && G.ROLES[a].team === G.ROLES[b].team;
 function own(id, cast, L, noon = true) {
   const R = G.ROLES[id], S = G.secretsOf(cast);
-  const known = noon ? (SH.KNOWS[id] || []).filter(([x]) => cast.includes(x)).map(([x]) => x) : [];
+  const known = (SH.KNOWS[id] || []).filter(([x]) => cast.includes(x) && (noon || mate(id, x))).map(([x]) => x);
   const heard = HEARD[id] && cast.includes(HEARD[id][0]) ? HEARD[id] : null;
   const learn = Object.keys(S).filter(k => S[k].knows.includes(id)).map(k => S[k].about);
   const about = [...new Set([...known, ...learn, ...(heard ? [heard[0]] : []), ...(id === "waiter" && noon ? SH.WAITER_KNOWS.filter(x => cast.includes(x)) : [])])].filter(x => x !== id);
@@ -230,7 +232,7 @@ function own(id, cast, L, noon = true) {
 // Another guest's card as `viewer` sees it. `mine: true` marks what only the viewer knows (gold frame).
 function view(viewer, x, cast, L, noon = true) {
   const R = G.ROLES[x], S = G.secretsOf(cast);
-  const k = noon && (SH.KNOWS[viewer] || []).find(([y]) => y === x && cast.includes(y));
+  const k = (noon || mate(viewer, x)) && (SH.KNOWS[viewer] || []).find(([y]) => y === x && cast.includes(y));
   const waiter = noon && viewer === "waiter" && SH.WAITER_KNOWS.includes(x);
   const hidden = a => SH.hidden(x, viewer)(a);
   const pub = (PUBLIC_ACTS[x] || []).map(a => ({ ...actOf(viewer, x, a), mine: false }));
