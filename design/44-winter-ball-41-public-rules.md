@@ -60,9 +60,9 @@ Leaders and seconds always count for their own camp, and win if it rules.
 
 ## Without a team: the rebels
 Whoever of the guests who want a promise ends up in no team, by choice or because their leader left them out, **is a rebel**:
-- **Their strength counts for nobody.** Their night action still happens.
-- **You can also choose the rebels (`back`: `r`) instead of a leader.** Then what you add to yourself goes to a camp you name in your envelope (`gift`). This includes the Journalist's +1 for an accusation.
-  If a leader left you out, what you add to yourself is wasted.
+- **Their strength counts for nobody.**
+- **You can also choose the rebels (`back`: `r`) instead of a leader.** Then you have **no night action** (user 2026-12-31): your number is your action, your strength is lost.
+- If a leader left you out, your action still happens, but what it adds to you is wasted.
 - **The rebels bet on the winner.** Their secret leader writes a number (she names no camp: her team is her choice, user 2026-12-31). **Who backs the rebels writes a number too** (user 2026-12-31). A guest who backs a leader who did not write them has no team and no number: they win only if the rebels win together.
 - **If the Doctor sits in a team,** the rebels guess together on her team: if it rules and any rebel number is exactly its total, all rebels win **instead of** that camp. **If the Doctor has no team,** every rebel guesses alone on the winner: whoever wrote exactly the ruling camp's total wins too, the others don't.
 - Together, two rebels with the same number waste one of them: agree on different numbers. Nobody knows at the start who leads the rebels, or whether a team took them in.
@@ -108,7 +108,7 @@ Each guest does **one** thing at night. Some abilities are common knowledge, bec
 - **Six guests can publish accusations, and nobody else:** the Speaker, the Dockworkers' leader, the General's second, the Senator, the Journalist and the Photographer.
 - The Jailer can arrest people, and counts more for everybody arrested tonight.
 - The Censor can arrest a guest, or cross out one number: a rebel number that is exactly this doesn't count.
-- The Bodyguard can protect one guest of her choice, or guard a whole group: group 1 is the Dockworkers' leader, the Banker and the Doctor; group 2 is the General's second, the Director and the Doctor. The Cook cooks for the Waiter, his colleague, or spits in the food of four guests: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader.
+- The Bodyguard can protect one guest of her choice, or guard a whole group: group 1 is the Dockworkers' leader, the Banker and the Mine owner; group 2 is the General's second, the Director and the Doctor. The Cook cooks for the Waiter, his colleague, or spits in the food of four guests: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader.
 - The Bookmaker can bet on his team's exact total, or on a close race (all three camps at most 2 apart).
 - The Archbishop can give his blessing.
 - The Weapons trader can deliver weapons to a guest.

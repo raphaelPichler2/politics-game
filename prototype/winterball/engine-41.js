@@ -47,7 +47,7 @@ const ACTIONS = {
   jailer: ["arrest", "warden", "release"], cook: ["feast", "spit", "plus1"], photographer: ["publish", "photo", "plus1"],
   bookie: ["bet", "race", "plus1"], censor: ["arrest", "cross", "plus1"], bodyguard: ["protect", "guard", "plus1"],
 };
-const GUARD = { 1: ["docker", "banker", "doctor"], 2: ["second", "director", "doctor"] }; // never all three in one team (user 2026-12-29): at most two of a group can share a team
+const GUARD = { 1: ["docker", "banker", "mine"], 2: ["second", "director", "doctor"] }; // never all three in one team (user 2026-12-29); the Doctor only in one group, else she stands out (user 2026-12-31)
 const PROTECTS = ["protect", "release", "photo", "heal"]; // all of them keep a guest safe from arrest and the knife
 const NEEDS_GUEST = ["protect", "help", "knife", "double", "arrest", "silence", "wine", "deliver", "release", "photo", "heal"];
 const ANY_GUEST = [...NEEDS_GUEST, "sermon"]; // the sermon may also be for the Archbishop himself
@@ -98,7 +98,9 @@ function problems(id, game) {
   if (act === "extra" && (!menu("p").includes(e.target) || (env.president?.promises || []).includes(e.target))) bad("needs a promise the President didn't write");
   const c = ROLES[id].team, k = promisesFor(game);
   if (LEADER[c] === id && !(e.missed && !(e.promises || []).length)) { const x = e.promises || []; if (x.length !== k || new Set(x).size !== k || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
-  if (!c && alone(e) && (fixed || ADDS.includes(act)) && !CAMPS.includes(e.gift)) bad(`${fixed ? "back r" : "without a team, " + act} needs a gift: the camp it goes to (p, s or g)`);
+  // user 2026-12-31: who backs the rebels has no night action (the number is the action) and their strength is lost
+  if (!c && e.back === "r" && id !== "doctor" && !game.rebelsAct && act !== "none") bad("a rebel has no night action: writing the number is the action");
+  if (!c && alone(e) && (e.back !== "r" || game.rebelsAct) && (fixed || ADDS.includes(act)) && !CAMPS.includes(e.gift)) bad(`${fixed ? "back r" : "without a team, " + act} needs a gift: the camp it goes to (p, s or g)`);
   if (!c && !([...CAMPS, "n", "r"].includes(e.back) || (e.back === "k" && id === "director"))) bad(`can't back ${e.back}`);
   if (act === "twoface" && (!CAMPS.includes(e.back) || !CAMPS.includes(e.also) || e.also === e.back)) bad("twoface needs back and also: two different camps (p, s or g)");
   return p;
@@ -118,7 +120,7 @@ function resolveWith(game, attacks) {
   const { env } = game, N = { ...NUM, ...game.num }, IDS = castOf(game), S = secretsOf(IDS), has = id => IDS.includes(id), tr = e => truth(e, S);
   const wined = env.waiter.act === "wine" ? env.waiter.target : null;
   let voided = [];
-  const does = (id, act) => has(id) && env[id].act === act && id !== wined && !voided.includes(id);
+  const does = (id, act) => has(id) && env[id].act === act && id !== wined && !voided.includes(id) && !(env[id].back === "r" && id !== "doctor" && !game.rebelsAct);
   const back = id => ROLES[id].team || env[id].back;
   const also = () => does("trader", "twoface") && CAMPS.includes(env.trader.also) && env.trader.also !== back("trader") ? env.trader.also : null; // the trader's second camp
   // 1 protection, 2 arrest and silence (and the knife), 3 publishing
@@ -173,7 +175,7 @@ function resolveWith(game, attacks) {
     if (id === "archbishop" && guilty.includes(c)) return false;
     return !w || served(c, w) || (id === "doctor" && !game.doctorNames && served(c, "hospital")); // user 2026-12-31: the hospital is the Doctor's public promise and lets her into a team
   };
-  const goesTo = id => counts(id) ? back(id) : alone(env[id]) ? env[id].gift : null; // left out: wasted
+  const goesTo = id => counts(id) ? back(id) : alone(env[id]) && (env[id].back !== "r" || game.rebelsAct) ? env[id].gift : null; // left out: wasted
   const apart = (id, other) => !(counts(other) && back(other) === goesTo(id));
   const scoopOn = out.some(s => !S[s].fake) && apart("journalist", "director"); // the Journalist's condition: a real secret came out, and the Director is not in her team
   const jailed = [...new Set(arrested)].filter(i => i !== "jailer").length;

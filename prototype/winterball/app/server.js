@@ -32,10 +32,10 @@ function fields(id) {
   const menu = c => G.MENUS[c].filter(x => x === "hospital" || C.some(i => G.ROLES[i].wants === x));
   const promiseOpt = x => [x, K.wantName(x), C.filter(i => (i === "doctor" ? "hospital" : G.ROLES[i].wants) === x).map(labelOf).join(", ") || (x === "pardon" ? "für die Rebellen" : "")];
   const camps = "psg".split("").map(c => [c, campName(c)]), F = [];
-  if (!R.team) F.push({ key: "back", q: "Wen unterstützt du?", sum: "Du unterstützt", type: "choice", opts: [...camps, ...(id === "director" ? [["k", "Karst"]] : []), ["r", "Rebellen", "kein Team: deine Stärke zählt für niemanden"]] });
-  F.push({ key: "act", q: "Was tust du heute Nacht?", sum: "Aktion", type: "choice", opts: [...G.ACTIONS[id].map(a => { const x = K.act(id, a); return [a, x.name, x.text]; }), ["none", "Nichts tun", ""]] });
+  if (!R.team) F.push({ key: "back", q: "Wen unterstützt du?", sum: "Du unterstützt", type: "choice", opts: [...camps, ...(id === "director" ? [["k", "Karst"]] : []), ["r", "Rebellen", "kein Team: keine Aktion, deine Stärke verfällt, du tippst nur eine Zahl"]] });
+  F.push({ key: "act", q: "Was tust du heute Nacht?", sum: "Aktion", type: "choice", ...(R.team || id === "doctor" ? {} : { unlessBack: ["r"] }), opts: [...G.ACTIONS[id].map(a => { const x = K.act(id, a); return [a, x.name, x.text]; }), ["none", "Nichts tun", ""]] });
   const adds = G.ACTIONS[id].filter(a => G.ADDS.includes(a) || (id === "journalist" && a === "publish"));
-  if (!R.team && adds.length) F.push({ key: "gift", q: "Du stehst bei den Rebellen: Welches Lager bekommt, was du dir dazugibst?", sum: "Geht an", help: "Deine eigene Stärke zählt für niemanden, aber was deine Aktion dir dazugibt, schenkst du einem Lager.", type: "choice", whenAct: adds, whenBack: ["r"], opts: camps });
+  if (false) F.push({ key: "gift", q: "Du stehst bei den Rebellen: Welches Lager bekommt, was du dir dazugibst?", sum: "Geht an", help: "Deine eigene Stärke zählt für niemanden, aber was deine Aktion dir dazugibt, schenkst du einem Lager.", type: "choice", whenAct: adds, whenBack: ["r"], opts: camps });
   const guestActs = G.ACTIONS[id].filter(a => G.ANY_GUEST.includes(a) || a === "publish");
   const byAct = {}; for (const a of guestActs) byAct[a] = a === "sermon" ? [[id, "Dich selbst"], ...others] : a === "wine" ? others.filter(([i]) => G.WINEABLE.includes(i)) : others;
   if (G.ACTIONS[id].includes("extra")) byAct.extra = menu("p").filter(x => id !== "president" || !(S.env.president?.promises || []).includes(x)).map(promiseOpt);
@@ -52,7 +52,7 @@ function fields(id) {
     help: id === "doctor" ? "Bist du in einem Team, tippen alle Rebellen auf dieses Team. Bist du in keinem Team, tippt jeder Rebell allein auf das Lager, das regiert." : `Nur wenn du bei den Rebellen stehst${id === "mine" ? " oder den Rebellen ein Versteck gibst" : ""}: die genaue Stärke des Lagers, auf das die Rebellen tippen.`, ...(id === "doctor" ? {} : { whenBack: ["r"], ...(id === "mine" ? { orAct: ["arm"] } : {}) }) });
   return F;
 }
-const shown = (f, e) => (!f.whenAct || f.whenAct.includes(e.act)) && ((!f.whenBack || f.whenBack.includes(e.back || "")) || !!f.orAct?.includes(e.act)) && (!f.byAct || !!f.byAct[e.act]);
+const shown = (f, e) => (!f.whenAct || f.whenAct.includes(e.act)) && ((!f.whenBack || f.whenBack.includes(e.back || "")) || !!f.orAct?.includes(e.act)) && !f.unlessBack?.includes(e.back || "") && (!f.byAct || !!f.byAct[e.act]);
 const optsOf = (f, e) => f.type === "guest" ? f.byAct[e.act] : f.opts;
 const okVal = (f, e, v) => f.type === "number" ? Number.isInteger(v) && v >= 0 && v <= 99 : f.type === "multi" ? Array.isArray(v) && v.every(x => optsOf(f, e).some(o => String(o[0]) === String(x))) && new Set(v).size === v.length : optsOf(f, e).some(o => String(o[0]) === String(v));
 const missing = (id, e) => fields(id).filter(f => shown(f, e)).map(f => { const v = e[f.key];

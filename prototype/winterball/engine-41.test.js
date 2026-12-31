@@ -17,7 +17,7 @@ function quiet(extra = 6) {
 test("the counting is the same as in version 39 when nobody uses a changed ability", () => {
   let n = 0;
   for (let t = 0; t < 2000; t++) {
-    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length, pressGift: 0 }; g.karstRule = "none"; g.doctorNames = true; // the old count and the old Karst, to compare with version 39
+    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length, pressGift: 0 }; g.karstRule = "none"; g.doctorNames = true; g.rebelsAct = true; // the old count and the old Karst, to compare with version 39
     if (["doctor", "censor", "bookie", "mine"].some(i => !["plus1", "plus2", "knife", "arrest", "bet"].includes(g.env[i].act))) continue;
     const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
     let a; try { a = O.resolve(old); } catch { continue; }
@@ -148,11 +148,11 @@ test("protection: release, photo and the Bodyguard keep a guest safe from arrest
 test("the Bodyguard guards a group of three", () => {
   for (const group of [1, 2]) {
     const g = quiet();
-    g.env.general = { ...g.env.general, act: "arrest", target: "doctor" };
+    g.env.general = { ...g.env.general, act: "arrest", target: G.GUARD[group][2] };
     g.env.censor = { ...g.env.censor, act: "arrest", target: G.GUARD[group][1] };
     g.env.bodyguard = { ...g.env.bodyguard, act: "guard", group };
     const r = G.resolve(g);
-    assert.ok(!r.arrested.includes("doctor") && !r.arrested.includes(G.GUARD[group][1]), "group " + group);
+    assert.ok(!r.arrested.includes(G.GUARD[group][2]) && !r.arrested.includes(G.GUARD[group][1]), "group " + group);
   }
 });
 

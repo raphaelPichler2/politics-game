@@ -128,7 +128,7 @@ const GOAL = {
   censor: [TEAM, ["Die Rebellen wetten auf die genaue Stärke eines Lagers. Sitzt ihr Kopf in deinem Team und nennt es, nimmt ein Treffer deinem Team den Sieg.", "Du willst also raten, was sie schreiben, und sie raten, was du streichst."]],
   bodyguard: [TEAM, ["Du bewachst Leute für Geld: einen Gast deiner Wahl oder eine ganze Dreiergruppe. Oder du zählst einfach 1 mehr."]],
 };
-const REBEL = ["Ohne Team bist du ein Rebell: Deine Stärke zählt für niemanden, deine Aktion passiert trotzdem.",
+const REBEL = ["Ohne Team bist du ein Rebell: Deine Stärke zählt für niemanden. Stellst du dich gleich hinter die Rebellen, hast du keine Nachtaktion: Deine Zahl ist deine Aktion.",
   "Eine Rebellenzahl schreibst du nur, wenn du hinter den Rebellen stehst. Stehst du hinter einem Anführer, der dich nicht aufschreibt, hast du keine Zahl. Sitzt der Kopf der Rebellen in einem Team, raten alle Rebellen gemeinsam auf sein Team. Sonst rät jeder allein auf den Sieger: Wer genau seine Stärke trifft, gewinnt mit."];
 
 // [what is true, what happens if it comes out]

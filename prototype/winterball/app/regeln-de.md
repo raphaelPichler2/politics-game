@@ -33,8 +33,9 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil sein Anführer ihn nicht aufgeschrieben hat, **ist ein Rebell**:
-- **Seine Stärke zählt für niemanden.** Seine Aktion passiert trotzdem.
-- **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Gibt dir deine eigene Aktion Stärke (zum Beispiel +1), geht diese an ein Lager, das du in deinem Umschlag nennst. Stehst du hinter einem Anführer, der dich nicht aufgeschrieben hat, ist sie verloren.
+- **Seine Stärke zählt für niemanden.**
+- **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Dann hast du **keine Nachtaktion**: Deine Zahl ist deine Aktion, deine Stärke verfällt.
+- Stehst du hinter einem Anführer, der dich nicht aufgeschrieben hat, passiert deine Aktion trotzdem, aber was sie dir dazugibt, ist verloren.
 - **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Wer hinter den Rebellen steht, schreibt auch eine Zahl.** Wer hinter einem Anführer steht, der ihn nicht aufschreibt, ist ohne Team und hat keine Zahl: Er gewinnt nur, wenn die Rebellen gemeinsam gewinnen.
 - **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf sein Team: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers.
 - **Hat der Kopf der Rebellen kein Team,** rät jeder Rebell allein auf den Sieger: Wer genau die Stärke des regierenden Lagers geschrieben hat, gewinnt mit, die anderen nicht.
@@ -80,7 +81,7 @@ Jeder Gast tut nachts **eine** Sache. Manche Fähigkeiten kennen alle, weil alle
 - *Die folgenden Gäste gibt es nur, wenn genug kommen: Waffenhändler ab 17, Sängerin ab 18, Kerkermeister ab 19, Koch ab 20, Fotograf ab 21, Buchmacher ab 22, Zensor ab 23, Leibwächterin bei 24 Gästen.*
 - Der Kerkermeister kann verhaften und zählt mehr für jeden, der heute Nacht verhaftet wird.
 - Der Zensor kann verhaften oder eine Zahl streichen: Eine Rebellenzahl, die genau so lautet, zählt nicht.
-- Die Leibwächterin kann einen Gast ihrer Wahl schützen oder eine ganze Gruppe bewachen: Gruppe 1 ist die Anführerin der Hafenarbeiter, die Bankierin und die Ärztin; Gruppe 2 ist der Stellvertreter des Generals, der Direktor und die Ärztin.
+- Die Leibwächterin kann einen Gast ihrer Wahl schützen oder eine ganze Gruppe bewachen: Gruppe 1 ist die Anführerin der Hafenarbeiter, die Bankierin und die Minenbesitzerin; Gruppe 2 ist der Stellvertreter des Generals, der Direktor und die Ärztin.
 - Der Koch kocht für den Kellner, seinen Kollegen, oder spuckt vier Gästen ins Essen: der Botschafterin, dem Staranwalt, der Minenbesitzerin und dem Waffenhändler.
 - Der Buchmacher kann auf die genaue Stärke seines Teams wetten oder auf ein knappes Rennen (alle drei Lager höchstens 2 auseinander).
 - Der Erzbischof kann segnen.
