@@ -97,7 +97,7 @@
   }
 
   // ---------- guests ----------
-  const split = l => { const i = l.indexOf(", "); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [l.split(" ").slice(1).join(" ") || l, l.split(" ")[0]]; };
+  const split = l => { const m = /^(.*) \((.*)\)$/.exec(l); return m ? [m[1], m[2]] : [l, ""]; };
   function guestsView() {
     if (!me.role) {
       main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${me.lobby.length}${me.expected ? ` von ${me.expected}` : ""} dabei</span></div>
@@ -119,7 +119,7 @@
   function guestView(o) {
     const want = o.want ? `<p class="lead">${esc(o.want.name)}</p><p class="foot">Versprechen können es: ${esc(o.want.by)}.</p>` : `<p class="lead">${esc(o.camp)}</p><p class="foot">Zählt immer für dieses Lager.</p>`;
     const pub = o.acts.filter(a => !a.mine), first = split(o.label)[0];
-    const actsBlock = o.actsMine ? block("Fähigkeiten", acts(o.acts, o.actsAll ? "" : `<p class="muted" style="margin-top:10px">Vielleicht kann ${esc(first)} noch mehr.</p>`) + (o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""), "mine")
+    const actsBlock = o.actsMine ? block("Fähigkeiten", acts(o.acts, o.actsAll ? "" : `<p class="muted" style="margin-top:10px">Vielleicht kann ${esc(first)} noch mehr.</p>`) + `<p class="muted" style="margin-top:6px">Gold umrandet: weißt nur du.</p>` + (o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""), "mine")
       : pub.length ? block("Fähigkeiten", acts(pub) + `<div class="ability"><div class="q"><b>?</b><i aria-hidden="true"></i></div><p style="margin-top:6px">Das wissen alle. Vielleicht noch mehr.</p></div>`) : unknown("Fähigkeiten");
     main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
       <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || "noch nicht da")}</h1><p class="chapter-k">${esc(o.role)}</p><p>${esc(o.blurb)}</p>

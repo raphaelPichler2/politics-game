@@ -23,5 +23,5 @@ const ACT = {
   cross: "eine Rebellenzahl streichen", guard: "eine Dreiergruppe bewachen",
 };
 const CHARGE = { murder: "Mord", illness: "Krankheit", debts: "Schulden", treason: "Verrat", affair: "Affäre", theft: "Diebstahl", forgery: "Fälschung", rebel: "Rebell", spy: "Spion", bribe: "Bestechung" };
-const label = (id, name) => FRONT[id] ? `${FRONT[id]} ${name}` : `${name}, ${ARTICLE[id] || "der"} ${ROLE[id]}`;
+const label = (id, name) => `${name} (${ROLE[id]})`; // one form for everybody (app playtest 2)
 module.exports = { ROLE, CAMP, ACT, CHARGE, label };

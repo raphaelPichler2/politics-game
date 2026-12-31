@@ -10,7 +10,7 @@ Alle reden den ganzen Tag. Jeder füllt in der App **einen Umschlag** aus und ka
 Niemand zeigt sein Handy her. Du kannst jemandem etwas erzählen, und er entscheidet, ob er es glaubt.
 
 ## Die drei Lager
-| Lager | Anführer | Zweiter | Bekannt dafür |
+| Lager | Anführer | Rechte Hand | Bekannt dafür |
 |---|---|---|---|
 | Präsident | Präsident | Partnerin des Präsidenten | kann jedem etwas versprechen, er oder seine Partnerin können nachts ein Versprechen dazugeben; hat die Garde (3) |
 | Sprecherin | Sprecherin | Anführerin der Hafenarbeiter | kann den Präsidenten per Abstimmung absetzen lassen |
@@ -26,16 +26,16 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 - **Ein Versprechen ist ein Platz.** Jeder Anführer schreibt so viele Versprechen, dass höchstens 2 Gäste, die eines wollen, ohne Team bleiben: **3 bei 16 und 17 Gästen, 4 bei 18 bis 20, 5 bei 21 bis 23, 6 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. Der Präsident oder seine Partnerin können nachts eines dazugeben; tun es beide, zählt nur eines.
 - Es gibt nie mehr Plätze als Gäste, die einen wollen: **Bis zu zwei bleiben ohne Team** (bei 18, 21 und 24 Gästen keiner, wenn alle Versprechen verschieden sind). Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer.
 - Bis zum Morgen kann niemand nachprüfen, was geschrieben wurde.
-- **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat.
+- **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Das zusätzliche Versprechen der Partnerin zählt wie eines des Präsidenten.
 - **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.
 - **Du gewinnst, wenn dein Team regiert.** Manche Gäste haben noch einen zweiten, geheimen Weg zu gewinnen.
-- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team. Karst ist egal, wer seinen Vertrag unterschreibt.
+- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
 
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil sein Anführer ihn nicht aufgeschrieben hat, **ist ein Rebell**:
 - **Seine Stärke zählt für niemanden.** Seine Aktion passiert trotzdem.
 - **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Gibt dir deine eigene Aktion Stärke (zum Beispiel +1), geht diese an ein Lager, das du in deinem Umschlag nennst. Stehst du hinter einem Anführer, der dich nicht aufgeschrieben hat, ist sie verloren.
-- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Jeder Gast schreibt auch eine Zahl** (sie zählt nur, wenn du am Ende Rebell bist).
+- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Jeder Gast außer den Anführern schreibt auch eine Zahl** (sie zählt nur, wenn du am Ende Rebell bist).
 - **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf sein Team: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers.
 - **Hat der Kopf der Rebellen kein Team,** rät jeder Rebell allein auf den Sieger: Wer genau die Stärke des regierenden Lagers geschrieben hat, gewinnt mit, die anderen nicht.
 - Zwei Rebellen mit derselben Zahl verschenken eine davon: Sprecht euch ab. Am Anfang weiß niemand, wer die Rebellen anführt oder ob ein Team ihn aufgenommen hat.

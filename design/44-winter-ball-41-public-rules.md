@@ -10,7 +10,7 @@ Mine owner calls it an accident. Everybody talks all day. At midnight each guest
 one envelope. At dawn the strongest camp rules, and the promises in its leader's envelope come true.
 
 ## The three camps
-| Camp | Leader | Second | Known for |
+| Camp | Leader | Right hand | Known for |
 |---|---|---|---|
 | p, the President | President | President's partner | can promise something to everybody, and he or his partner can add one thing more at night; has the Guard (3) |
 | s, the Speaker | Speaker | Dockworkers' leader | can have the President removed by vote |
@@ -50,7 +50,7 @@ Leaders and seconds always count for their own camp, and win if it rules.
 - **A promise is a seat.** Each leader writes as many promises as it takes so that at most 2 guests who want one stay without a team: **3 with 16 or 17 players, 4 with 18 to 20, 5 with 21 to 23, 6 with 24** (user 2026-12-31). The President or his partner can use the night to add one more to his; if both do, only one counts.
   There are never more seats than guests who want one: **up to two stay without a team** (none with 18, 21 or 24 players, if every promise is different). If two leaders write the same promise, a seat stays empty and somebody else is left without one.
 - Until dawn nobody can check what was written.
-- **A broken promise takes revenge.** For every guest who backs a leader and whose promise isn't in that leader's envelope, the leader counts **2 less**.
+- **A broken promise takes revenge.** For every guest who backs a leader and whose promise isn't in that leader's envelope, the leader counts **2 less**, even if he never promised that guest anything. The Partner's extra promise counts as one of the President's.
   It happens by itself, whatever the leader told them before.
 - **A guest who doesn't turn up pays too.** If a leader wrote your promise and you back somebody else, you count **2 less**, for every such leader.
   It happens by itself, whatever you told them before.
@@ -61,7 +61,7 @@ Leaders and seconds always count for their own camp, and win if it rules.
 ## Without a team: the rebels
 Whoever of the guests who want a promise ends up in no team, by choice or because their leader left them out, **is a rebel**:
 - **Their strength counts for nobody.** Their night action still happens.
-- **You can also choose the rebels (`back`: `r`) instead of a leader.** Then what you add to yourself goes to a camp you name in your envelope (`gift`).
+- **You can also choose the rebels (`back`: `r`) instead of a leader.** Then what you add to yourself goes to a camp you name in your envelope (`gift`). This includes the Journalist's +1 for an accusation.
   If a leader left you out, what you add to yourself is wasted.
 - **The rebels bet on the winner.** Their secret leader writes a number (she names no camp: her team is her choice, user 2026-12-31). **Every guest writes a number too** (it only counts if you end up a rebel).
 - **If the Doctor sits in a team,** the rebels guess together on her team: if it rules and any rebel number is exactly its total, all rebels win **instead of** that camp. **If the Doctor has no team,** every rebel guesses alone on the winner: whoever wrote exactly the ruling camp's total wins too, the others don't.

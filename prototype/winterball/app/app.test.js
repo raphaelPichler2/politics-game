@@ -49,7 +49,7 @@ test("a whole evening through the app", async () => {
     const g23 = await post("/api/join", { name: "Gast23" }), g24 = await post("/api/join", { name: "Gast24" }); assert.deepStrictEqual([g23.role, g24.role], ["censor", "bodyguard"]);
     h = await host(); assert.strictEqual(h.promises, 6); assert.ok(!h.sealed.president, "more promises: the President must add one");
     const late = await post("/api/join", { name: "Gast1" }); assert.strictEqual(late.role, undefined); assert.strictEqual(late.status, "waiting");
-    const me1 = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(me1.label, "Präsident Gast1"); assert.ok(me1.card.acts.length >= 2 && me1.others.length === 23); assert.ok(me1.others.every(o => o.blurb && o.win));
+    const me1 = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(me1.label, "Gast1 (Präsident)"); assert.ok(me1.card.acts.length >= 2 && me1.others.length === 23); assert.ok(me1.others.every(o => o.blurb && o.win));
     const moved = await post("/api/recover", { name: "gast1", code: phones.Gast1.code }); assert.strictEqual(moved.role, "president");
     assert.strictEqual((await post("/api/me", { key: phones.Gast1.key })).http, 401, "the old phone is signed out");
     assert.strictEqual((await post("/api/recover", { name: "Gast2", code: "XXXX" })).http, 400);

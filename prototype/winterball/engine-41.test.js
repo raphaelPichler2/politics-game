@@ -17,7 +17,7 @@ function quiet(extra = 6) {
 test("the counting is the same as in version 39 when nobody uses a changed ability", () => {
   let n = 0;
   for (let t = 0; t < 2000; t++) {
-    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length }; g.karstRule = "none"; g.doctorNames = true; // the old count and the old Karst, to compare with version 39
+    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length, pressGift: 0 }; g.karstRule = "none"; g.doctorNames = true; // the old count and the old Karst, to compare with version 39
     if (["doctor", "censor", "bookie", "mine"].some(i => !["plus1", "plus2", "knife", "arrest", "bet"].includes(g.env[i].act))) continue;
     const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
     let a; try { a = O.resolve(old); } catch { continue; }

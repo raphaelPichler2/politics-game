@@ -20,7 +20,7 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = crypto
 const deal = () => { if (!S.deal) S.deal = [...shuffle(Object.keys(G.BASE).filter(i => !G.LATE.includes(i))), ...G.LATE, ...G.ORDER]; return S.deal; }; // 16 core roles shuffled, then the trader, the Singer and the rest in order
 const freeRole = () => deal().find(id => !S.guests.some(g => g.status === "seated" && g.role === id)) || null;
 const byRole = id => S.guests.find(g => g.role === id && g.status === "seated");
-const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label(id, who(id)) : `${DE.ROLE[id]} (noch nicht da)`;
+const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label(id, who(id)) : `noch nicht da (${DE.ROLE[id]})`;
 const campName = c => c === "p" || c === "s" || c === "g" ? `${DE.CAMP[c]} (${who(G.LEADER[c])})` : DE.CAMP[c];
 
 // The envelope form for one role: which fields, which choices, one question per step. The engine's problems() checks the result.
@@ -34,8 +34,8 @@ function fields(id) {
   const camps = "psg".split("").map(c => [c, campName(c)]), F = [];
   if (!R.team) F.push({ key: "back", q: "Wen unterstützt du?", sum: "Du unterstützt", type: "choice", opts: [...camps, ...(id === "director" ? [["k", "Karst"]] : []), ["r", "Rebellen", "kein Team: deine Stärke zählt für niemanden"]] });
   F.push({ key: "act", q: "Was tust du heute Nacht?", sum: "Aktion", type: "choice", opts: [...G.ACTIONS[id].map(a => { const x = K.act(id, a); return [a, x.name, x.text]; }), ["none", "Nichts tun", ""]] });
-  const adds = G.ACTIONS[id].filter(a => G.ADDS.includes(a));
-  if (!R.team && adds.length) F.push({ key: "gift", q: "Ohne Team: Wer bekommt, was du dir dazugibst?", sum: "Geht an", help: "Nur wenn du hinter den Rebellen stehst.", type: "choice", whenAct: adds, whenBack: ["r"], opts: camps });
+  const adds = G.ACTIONS[id].filter(a => G.ADDS.includes(a) || (id === "journalist" && a === "publish"));
+  if (!R.team && adds.length) F.push({ key: "gift", q: "Du stehst bei den Rebellen: Welches Lager bekommt, was du dir dazugibst?", sum: "Geht an", help: "Deine eigene Stärke zählt für niemanden, aber was deine Aktion dir dazugibt, schenkst du einem Lager.", type: "choice", whenAct: adds, whenBack: ["r"], opts: camps });
   const guestActs = G.ACTIONS[id].filter(a => G.ANY_GUEST.includes(a) || a === "publish");
   const byAct = {}; for (const a of guestActs) byAct[a] = a === "sermon" ? [[id, "Dich selbst"], ...others] : a === "wine" ? others.filter(([i]) => G.WINEABLE.includes(i)) : others;
   if (G.ACTIONS[id].includes("extra")) byAct.extra = menu("p").filter(x => id !== "president" || !(S.env.president?.promises || []).includes(x)).map(promiseOpt);
@@ -63,6 +63,8 @@ const missing = (id, e) => fields(id).filter(f => shown(f, e)).map(f => { const 
 const clean = (id, e) => {
   const o = {}; for (const f of fields(id)) { let v = e[f.key]; if (v === undefined || v === "" || v === null || !shown(f, e)) continue;
     if (f.type === "number" || f.key === "group") v = Number.isInteger(+v) ? +v : v; if (f.type === "multi") v = [].concat(v).map(String); o[f.key] = v; }
+  for (const f of fields(id)) if (o[f.key] !== undefined && (!shown(f, o) || !okVal(f, o, o[f.key]))) delete o[f.key]; // invalid values are not kept (app playtest 2)
+  for (const f of fields(id)) if (o[f.key] !== undefined && !shown(f, o)) delete o[f.key];
   return o;
 };
 // No envelope (user 2026-12-31): nothing done, backs nobody; a leader without an envelope has no promises.

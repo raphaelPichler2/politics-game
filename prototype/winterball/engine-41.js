@@ -68,7 +68,7 @@ const secretsOf = cast => Object.fromEntries(Object.entries(SECRETS).filter(([, 
 const truth = (e, S = SECRETS) => Object.keys(S).find(s => S[s].about === e.target && S[s].charge === e.charge);
 const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer's song: each counts 1 more if she sings
 const SPIT = ["ambassador", "lawyer", "mine", "trader"]; // the Cook spits in their food: each counts 1 less. They can join any camp
-const NUM = { soloRuler: 1, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, illness: 2, special: 2, scoop: 2, guard: 3, speech: 3, deliver: 3,
+const NUM = { soloRuler: 1, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, illness: 2, special: 2, scoop: 2, pressGift: 1, guard: 3, speech: 3, deliver: 3,
   feast: 2, spit: 1, warden: 1, bet: 2, race: 3, raceGap: 2 };
 // Promises per leader (user 2026-12-31): as few as possible so that at most 2 guests who want a promise stay without a team;
 // if 3 would stay out, every leader gets one more seat. 16: 3, 17: 3, 18-20: 4, 21-23: 5, 24: 6.
@@ -177,7 +177,7 @@ function resolveWith(game, attacks) {
   const apart = (id, other) => !(counts(other) && back(other) === goesTo(id));
   const scoopOn = out.some(s => !S[s].fake) && apart("journalist", "director"); // the Journalist's condition: a real secret came out, and the Director is not in her team
   const jailed = [...new Set(arrested)].filter(i => i !== "jailer").length;
-  const adds = id => does(id, "plus1") ? 1 : does(id, "plus2") ? 2 : does(id, "plus3") ? 3 : does(id, "scoop") && scoopOn ? N.scoop : does(id, "warden") ? N.warden * jailed : 0;
+  const adds = id => does(id, "plus1") ? 1 : does(id, "plus2") ? 2 : does(id, "plus3") ? 3 : does(id, "scoop") && scoopOn ? N.scoop : id === "journalist" && does(id, "publish") && !silenced.includes(id) && scoopOn ? N.pressGift : does(id, "warden") ? N.warden * jailed : 0;
   // strength
   const attack = attacks ?? !CAMPS.some(c => promises[c].includes("treaty")); // null: the old rule (only if nobody wrote it)
   const blessed = does("archbishop", "bless") ? Object.values(S).filter(x => !x.fake).map(x => x.about) : [];
