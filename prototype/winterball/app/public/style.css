@@ -95,7 +95,8 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){.stamp{animation:none}}
 
 /* morning */
-.chapter-k{color:var(--nebel);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.chapter-k,.eyebrow{color:var(--nebel);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.eyebrow{margin:0 0 10px}
 .events{display:flex;flex-direction:column}
 .events p{padding:12px 0;border-bottom:1px solid var(--linie)}
 .totals{display:flex;flex-direction:column;gap:10px}

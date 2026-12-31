@@ -54,7 +54,7 @@ function morgen(env0, r, names, extra) {
   if (act("docker", "strike")) night.push(`${N("docker")} ruft den Generalstreik aus. Was sie sich selbst geben, zählt nicht für: ${IDS.filter(i => /strike/.test(d[i].why)).map(N).join(", ") || "niemanden"}.`);
   if (act("ambassador", "trade")) night.push(`${N("ambassador")} öffnet den Hafen für Karsts Handel: 2 mehr für ${N("docker")}.`);
   if (act("banker", "insure")) night.push(`${N("banker")} versichert den Verlierer der Abstimmung: 3 mehr für ${N(r.removed ? "president" : "speaker")}.`);
-  if (act("mine", "arm")) night.push(`${N("mine")} schickt den Rebellen Waffen: Ihre Zahl ${env.mine.number} zählt mit.`);
+  if (act("mine", "arm")) night.push(`${N("mine")} versteckt die Rebellen in der Mine: Ihre Zahl ${env.mine.number} zählt mit.`);
   if (act("lawyer", "help")) night.push(`${N("lawyer")} hilft ${N(env.lawyer.target)}: 1 mehr.`);
   chapter("Die Nacht", night);
 
@@ -91,9 +91,9 @@ function morgen(env0, r, names, extra) {
   const rb = r.rebels, tips = rb.tips.map(t => `${names[t.by] || DE.ROLE[t.by]} ${t.n}${t.struck ? " (gestrichen)" : ""}`).join(", ") || "keine";
   const rulerTotal = r.ruler === "k" ? "keine Stärke (Karst regiert)" : r.total[r.ruler];
   chapter("Die Rebellen und Karst", [rb.pooled
-    ? `Der Kopf der Rebellen saß bei ${DEM[rb.inTeam]} und nannte ${LAGER[rb.camp]}. Darum raten die Rebellen gemeinsam. Ihre Zahlen: ${tips}. ${cap(LAGER[rb.camp])} hat ${r.total[rb.camp]}${r.ruler !== rb.camp ? " und regiert nicht" : ""}: ${rb.wins ? `Treffer von ${rb.hit.map(N).join(", ")}, alle Rebellen gewinnen${rb.takes ? `, statt ${DEM[rb.camp]}` : ""}` : r.exposed ? "der Kopf der Rebellen ist aufgeflogen, die Rebellen verlieren" : rb.hit.length ? "ein Treffer, aber dieses Lager regiert nicht: Die Rebellen verlieren" : rb.tips.some(t => t.struck && t.n === r.total[rb.camp]) ? "der Treffer wurde vom Zensor gestrichen, die Rebellen verlieren" : "kein Treffer, die Rebellen verlieren"}.`
+    ? `Der Kopf der Rebellen saß bei ${DEM[rb.inTeam]}. Darum raten die Rebellen gemeinsam auf dieses Lager. Ihre Zahlen: ${tips}. ${cap(LAGER[rb.camp])} hat ${r.total[rb.camp]}${r.ruler !== rb.camp ? " und regiert nicht" : ""}: ${rb.wins ? `Treffer von ${rb.hit.map(N).join(", ")}, alle Rebellen gewinnen${rb.takes ? `, statt ${DEM[rb.camp]}` : ""}` : r.exposed ? "der Kopf der Rebellen ist aufgeflogen, die Rebellen verlieren" : rb.hit.length ? "ein Treffer, aber dieses Lager regiert nicht: Die Rebellen verlieren" : rb.tips.some(t => t.struck && t.n === r.total[rb.camp]) ? "der Treffer wurde vom Zensor gestrichen, die Rebellen verlieren" : "kein Treffer, die Rebellen verlieren"}.`
     : `Der Kopf der Rebellen hatte keinen Platz. Darum rät jeder Rebell allein auf den Sieger. Ihre Zahlen: ${tips}. Das regierende Lager hat ${rulerTotal}: ${r.exposed ? "der Kopf der Rebellen ist aufgeflogen, die Rebellen verlieren" : rb.hit.length ? `${rb.hit.map(N).join(", ")} ${rb.hit.length > 1 ? "treffen und gewinnen" : "trifft und gewinnt"} mit` : "niemand trifft"}.`,
-    r.karst ? `Niemand hat den Friedensvertrag versprochen: Karst greift mit ${r.karst.strength} gegen ${r.karst.against} an und ${r.karst.wins ? "nimmt das Land ein" : "wird zurückgeschlagen"}.` : "Karst bleibt zu Hause, weil jemand den Friedensvertrag versprochen hat."]);
+    r.karst ? `${cap(LAGER[r.rank[0]])} lag vorne, hat aber den Friedensvertrag nicht versprochen: Karst greift mit ${r.karst.strength} gegen ${r.karst.against} an und ${r.karst.wins ? "nimmt das Land ein" : "wird zurückgeschlagen"}.` : `Karst bleibt zu Hause, weil ${LAGER[r.ruler] || "das stärkste Lager"} den Friedensvertrag versprochen hat.`]);
 
   // 7. the winners
   const rebelWin = i => r.rebels.members.includes(i) && i !== "doctor" && r.win[i] && (r.rebels.pooled ? r.rebels.wins : r.rebels.hit.includes(i));

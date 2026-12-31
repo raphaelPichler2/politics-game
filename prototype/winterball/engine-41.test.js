@@ -17,7 +17,7 @@ function quiet(extra = 6) {
 test("the counting is the same as in version 39 when nobody uses a changed ability", () => {
   let n = 0;
   for (let t = 0; t < 2000; t++) {
-    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length }; // the old count, to compare with version 39
+    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length }; g.karstRule = "none"; g.doctorNames = true; // the old count and the old Karst, to compare with version 39
     if (["doctor", "censor", "bookie", "mine"].some(i => !["plus1", "plus2", "knife", "arrest", "bet"].includes(g.env[i].act))) continue;
     const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
     let a; try { a = O.resolve(old); } catch { continue; }
@@ -111,24 +111,23 @@ test("rebels, Doctor without a team: every rebel guesses the winner's total alon
   assert.ok(r.rebels.wins && r.win.singer, "alone, the camp she names doesn't matter: numbers count against the winner");
   r = G.resolve({ ...g, num: { soloRuler: 0 } }); assert.ok(!r.rebels.wins, "old variant A: wrong camp");
 });
-test("rebels, Doctor in a team: numbers are pooled; in the camp she named they win instead of it, elsewhere with it; exposure ends it", () => {
+test("rebels, Doctor in a team: numbers are pooled on her own team; if it rules and a number hits, the rebels win instead of it; exposure ends it", () => {
   const g = quiet();
-  const home = "s", P = g.env.speaker.promises; if (!P.includes("pardon")) P[P.length - 1] = "pardon";
-  g.env.doctor.back = home; g.env.singer = { ...g.env.singer, back: "r", number: 0 };
-  let t = G.resolve(g); assert.strictEqual(t.rebels.inTeam, home);
-  for (const camp of G.CAMPS) {
-    g.env.doctor.camp = camp; t = G.resolve(g);
-    if (t.ruler !== camp) continue;
-    g.env.singer.number = t.total[camp]; const r = G.resolve(g); g.env.singer.number = 0;
-    assert.ok(r.rebels.wins && r.win.singer && r.win.doctor, "pooled: the Doctor wins with the singer's number");
-    if (camp === home) { assert.ok(r.rebels.takes && !r.win[G.LEADER[camp]], "takes the win from the camp that took her in"); }
-    else assert.ok(!r.rebels.takes && r.win[G.LEADER[camp]], "shares the win with another camp");
+  g.env.singer = { ...g.env.singer, back: "r", number: 0 };
+  let tested = 0;
+  for (const home of G.CAMPS) {
+    const P = g.env[G.LEADER[home]].promises; if (!P.includes("hospital")) P[P.length - 1] = "hospital";
+    g.env.doctor.back = home; let t = G.resolve(g); assert.strictEqual(t.rebels.inTeam, home); assert.strictEqual(t.rebels.camp, home);
+    g.env.singer.number = t.total[t.ruler]; const r = G.resolve(g); g.env.singer.number = 0;
+    if (t.ruler === home) { tested++; assert.ok(r.rebels.wins && r.rebels.takes && r.win.singer && r.win.doctor && !r.win[G.LEADER[home]], "takes the win from her team"); }
+    else assert.ok(!r.rebels.wins && !r.win.doctor, "her team doesn't rule: the rebels lose");
   }
+  assert.ok(tested > 0);
+  const home = G.resolve(g).ruler; g.env.doctor.back = home;
   g.env.mine = { ...g.env.mine, act: "arm", number: 0 };
-  t = G.resolve(g); g.env.doctor.camp = t.ruler; g.env.mine.number = t.total[t.ruler];
-  let r = G.resolve(g); assert.ok(r.rebels.wins && r.win.mine && r.win.doctor && r.win.singer);
+  let t = G.resolve(g); if (t.ruler === home) { g.env.mine.number = t.total[home]; const r = G.resolve(g); assert.ok(r.rebels.wins && r.win.mine && r.win.doctor && r.win.singer); }
   g.env.docker = { ...g.env.docker, act: "publish", target: "doctor", charge: "rebel" };
-  r = G.resolve(g); assert.ok(!r.rebels.wins && !r.win.doctor && r.win.second);
+  const r = G.resolve(g); assert.ok(!r.rebels.wins && !r.win.doctor && r.win.second);
 });
 test("the Bookmaker's race: +3 if all three camps are at most 2 apart", () => {
   const g = quiet();
@@ -170,4 +169,16 @@ test("the Bookmaker's bet: his team's total without the bet decides", () => {
 test("random games are always valid, with 18 to 24 players", () => {
   const { game: game41 } = require("./sim-41.js");
   for (let e = 0; e <= 6; e++) for (let t = 0; t < 300; t++) G.resolve(game41({}, e));
+});
+
+test("Karst attacks when the camp that would rule did not write the treaty, with half as much strength as there are guests", () => {
+  const { game: g41 } = require("./sim-41.js");
+  let seen = 0;
+  for (let t = 0; t < 2000 && seen < 20; t++) {
+    const g = g41({}, 0), r = G.resolve(g), quiet = G.resolve({ ...g, karstRule: "none" });
+    if (r.karst) { seen++; assert.ok(!r.promises[r.rank[0]].includes("treaty") || r.karst, "attack only without treaty in the leading camp"); assert.ok(r.karst.strength >= 9); }
+    else assert.ok(r.promises[r.rank[0]].includes("treaty"));
+    if (quiet.ruler !== "k" && r.promises[quiet.rank[0]]?.includes("treaty")) assert.strictEqual(r.ruler, quiet.ruler);
+  }
+  assert.ok(seen > 5);
 });

@@ -28,7 +28,7 @@ const ASK = { arrest: "Wen verhaftest du?", protect: "Wen schützt du?", double:
   knife: "Wen triffst du mit dem Messer?", silence: "Wen bringst du zum Schweigen?", wine: "Wem schüttest du Wein über?", deliver: "Wem lieferst du Waffen?",
   release: "Wem öffnest du die Zelle?", photo: "Wem gibst du ein Alibi?", heal: "Wen behandelst du?", sermon: "Wen lobst du in der Predigt?", extra: "Welches Versprechen gibst du dazu?" };
 function fields(id) {
-  const R = G.ROLES[id], C = cast(), others = C.filter(i => i !== id && byRole(i)).map(i => [i, labelOf(i)]);
+  const R = G.ROLES[id], C = cast(), others = C.filter(i => i !== id).map(i => [i, labelOf(i)]); // everybody in the game, also roles nobody has taken yet
   const menu = c => G.MENUS[c].filter(x => x === "hospital" || C.some(i => G.ROLES[i].wants === x));
   const promiseOpt = x => [x, K.wantName(x), C.filter(i => (i === "doctor" ? "hospital" : G.ROLES[i].wants) === x).map(labelOf).join(", ") || (x === "pardon" ? "für die Rebellen" : "")];
   const camps = "psg".split("").map(c => [c, campName(c)]), F = [];
@@ -48,9 +48,8 @@ function fields(id) {
   if (R.votes) F.push({ key: "vote", q: "Soll der Präsident abgesetzt werden?", sum: "Deine Stimme", type: "choice", opts: [["yes", "Ja, absetzen"], ["no", "Nein"]] });
   if (id === "banker") F.push({ key: "vote", q: "Wie muss der Senator stimmen?", sum: "Senator stimmt", type: "choice", whenAct: ["blackmail"], opts: [["yes", "Ja, absetzen"], ["no", "Nein"]] });
   if (R.team && G.LEADER[R.team] === id) { const k = G.promisesFor({ extra: liveExtra() }); F.push({ key: "promises", q: `Vergib genau ${k} Plätze`, sum: "Versprechen", type: "multi", k, opts: menu(R.team).map(promiseOpt) }); }
-  if (id === "doctor") F.push({ key: "camp", q: "Auf welches Lager tippen die Rebellen?", sum: "Lager der Rebellen", type: "choice", opts: camps });
-  if (!R.team) F.push({ key: "number", q: id === "doctor" ? "Wie stark ist dieses Lager am Ende genau?" : "Deine Rebellenzahl", sum: "Zahl", type: "number",
-    help: id === "doctor" ? "Deine Zahl für die Wette der Rebellen." : "Zählt nur, wenn du am Ende ohne Team bist (oder die Rebellen bewaffnest): die genaue Stärke des Lagers, auf das ihr tippt." });
+  if (!R.team) F.push({ key: "number", q: id === "doctor" ? "Die Zahl der Rebellen: Wie stark ist dein Team am Ende genau?" : "Deine Rebellenzahl", sum: "Zahl", type: "number",
+    help: id === "doctor" ? "Bist du in einem Team, tippen alle Rebellen auf dieses Team. Bist du in keinem Team, tippt jeder Rebell allein auf das Lager, das regiert." : "Zählt nur, wenn du am Ende ohne Team bist (oder der Rebellen ein Versteck gibst): die genaue Stärke des Lagers, auf das die Rebellen tippen." });
   return F;
 }
 const shown = (f, e) => (!f.whenAct || f.whenAct.includes(e.act)) && (!f.whenBack || f.whenBack.includes(e.back || "")) && (!f.byAct || !!f.byAct[e.act]);
@@ -62,7 +61,7 @@ const clean = (id, e) => {
 };
 // No envelope (user 2026-12-31): nothing done, backs nobody; a leader without an envelope has no promises.
 const fallback = id => { const R = G.ROLES[id];
-  return { act: "none", ...(R.team ? {} : { back: "n" }), ...(id === "doctor" ? { camp: "p", number: -1 } : {}), ...(R.votes ? { vote: "no" } : {}),
+  return { act: "none", ...(R.team ? {} : { back: "n" }), ...(id === "doctor" ? { number: -1 } : {}), ...(R.votes ? { vote: "no" } : {}),
     ...(G.LEADER[R.team] === id ? { promises: [], missed: true } : {}) }; };
 
 const valid = (id, e, extra = liveExtra()) => !missing(id, e).length && !G.problems(id, { env: { ...S.env, [id]: e }, extra }).filter(p => !/didn't write/.test(p)).length;
@@ -85,7 +84,7 @@ function me(g) {
   const o = { phase: S.phase, name: g.name, status: g.status, code: g.code, lobby: seated().map(x => x.name), expected: S.expected || null };
   if (g.status !== "seated" || !g.role) return o;
   const id = g.role;
-  Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf, !!S.noon), others: cast().filter(i => i !== id).map(i => K.view(id, i, cast(), labelOf, !!S.noon)), noon: !!S.noon, closeAt: S.closeAt || null,
+  Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf, !!S.noon), others: cast().filter(i => i !== id).map(i => ({ ...K.view(id, i, cast(), labelOf, !!S.noon), name: byRole(i)?.name || null })), noon: !!S.noon, closeAt: S.closeAt || null,
     guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), envelope: S.env[id] || null, done: !!done()[id], missing: S.env[id] ? missing(id, S.env[id]) : [] });
   if (S.phase === "day" || S.phase === "night") o.fields = fields(id);
   o.promises = G.promisesFor({ extra: liveExtra() });

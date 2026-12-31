@@ -63,8 +63,8 @@ Whoever of the guests who want a promise ends up in no team, by choice or becaus
 - **Their strength counts for nobody.** Their night action still happens.
 - **You can also choose the rebels (`back`: `r`) instead of a leader.** Then what you add to yourself goes to a camp you name in your envelope (`gift`).
   If a leader left you out, what you add to yourself is wasted.
-- **The rebels bet on the winner.** Their secret leader names a camp and writes a number. **Every guest writes a number too** (it only counts if you end up a rebel).
-- **If the Doctor sits in a team,** the rebels guess together on the camp she names: if it rules and any rebel number is exactly its total, all rebels win, **instead of** that camp if she sits in it, otherwise with it. **If the Doctor has no team,** every rebel guesses alone on the winner: whoever wrote exactly the ruling camp's total wins too, the others don't.
+- **The rebels bet on the winner.** Their secret leader writes a number (she names no camp: her team is her choice, user 2026-12-31). **Every guest writes a number too** (it only counts if you end up a rebel).
+- **If the Doctor sits in a team,** the rebels guess together on her team: if it rules and any rebel number is exactly its total, all rebels win **instead of** that camp. **If the Doctor has no team,** every rebel guesses alone on the winner: whoever wrote exactly the ruling camp's total wins too, the others don't.
 - Together, two rebels with the same number waste one of them: agree on different numbers. Nobody knows at the start who leads the rebels, or whether a team took them in.
 
 ## Strength
@@ -77,7 +77,7 @@ The Speaker (always yes), the Indebted senator, the Mine owner and the Archbisho
 He can still rule, and his promises stay. Actions and secrets can change the vote.
 
 ## Karst
-If **none** of the three leaders writes the treaty, Karst attacks at dawn. If Karst is stronger than the strongest camp, the country falls.
+Only the camp that rules can keep its promises. If **the strongest camp did not write the treaty**, Karst attacks at dawn (user 2026-12-31). Karst has **half as much strength as there are guests**, rounded down (8 with 16 or 17, 9 with 18 or 19, … 12 with 24; proposal). The strongest camp is found first without the General's defence; then the defence counts. If Karst is stronger than the strongest camp, the country falls.
 
 ## Accusations
 Some guests here hide something. Whoever is able to publish (see below) can accuse **one guest of one thing** at night:

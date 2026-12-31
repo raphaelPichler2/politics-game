@@ -26,7 +26,7 @@ function game({ clash = .15, stray = .1, coup = .4, help = .3, cover = .3, sight
     if (!G.ROLES[i].team) e.number = 0; // filled in below, once the totals are roughly known
     if (G.ROLES[i].votes || i === "banker") e.vote = c === "p" ? "no" : c === "s" ? "yes" : pick(["yes", "no"]);
   }
-  if (env.trader.act === "twoface") { const c = env.trader.back; if (!"psg".includes(c)) env.trader.act = "plus1"; else { const o = "psg".split("").filter(x => x !== c), w = o.filter(x => wrote[x].includes("arms")); env.trader.also = pick(w.length && R() < .8 ? w : o); } }
+  if (env.trader?.act === "twoface") { const c = env.trader.back; if (!"psg".includes(c)) env.trader.act = "plus1"; else { const o = "psg".split("").filter(x => x !== c), w = o.filter(x => wrote[x].includes("arms")); env.trader.also = pick(w.length && R() < .8 ? w : o); } }
   env.president.promises = wrote.p.slice(0, k); env.speaker.promises = wrote.s; env.general.promises = wrote.g; env.doctor.camp = "p";
   // the rebels: the Doctor sees the true winner with chance sight, the rebels guess around its total and (mostly) spread their numbers
   const g = { env, extra, num: { soloRuler: solo } }, r = G.resolve(g), inTeam = r.rebels.inTeam, camp = R() < sight ? r.rank[0] : pick(["p", "s", "g"]);

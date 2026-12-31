@@ -2,7 +2,7 @@
 const ROLE = {
   president: "Präsident", partner: "Partnerin des Präsidenten", speaker: "Sprecherin", docker: "Anführerin der Hafenarbeiter",
   general: "General", second: "Stellvertreter des Generals", ambassador: "Botschafterin", archbishop: "Erzbischof", banker: "Bankierin",
-  lawyer: "Staranwalt", doctor: "Ärztin", senator: "Verschuldeter Senator", mine: "Minenbesitzerin", journalist: "Journalistin",
+  lawyer: "Staranwalt", doctor: "Ärztin", senator: "Senator", mine: "Minenbesitzerin", journalist: "Journalistin",
   director: "Direktor des Geheimdienstes", waiter: "Kellner", trader: "Waffenhändler", singer: "Sängerin", jailer: "Kerkermeister",
   cook: "Koch", photographer: "Fotograf", bookie: "Buchmacher", censor: "Zensor", bodyguard: "Leibwächterin",
 };
@@ -16,7 +16,7 @@ const ACT = {
   tax: "die Bankierin besteuern", strike: "Generalstreik", defend: "+4, falls Karst angreift", silence: "zum Schweigen bringen",
   trade: "+2 für die Anführerin der Hafenarbeiter", bless: "segnen", sermon: "Predigt: +2 für einen Gast", blackmail: "den Senator erpressen",
   insure: "den Verlierer der Abstimmung versichern", help: "+1 für einen anderen Gast", heal: "einen Gast behandeln (schützen)", knife: "Messer",
-  speech: "Rede: deine Stimme zählt dreifach", arm: "die Rebellen bewaffnen", scoop: "ein veröffentlichtes Geheimnis zählt für dich",
+  speech: "Rede: deine Stimme zählt dreifach", arm: "den Rebellen ein Versteck in der Mine geben", scoop: "ein veröffentlichtes Geheimnis zählt für dich",
   wine: "Wein verschütten", twoface: "Doppelspiel", deliver: "Waffen an einen Gast liefern", song: "für vier Gäste singen",
   warden: "+1 für jede Verhaftung", release: "eine Zelle öffnen (schützen)", feast: "für den Kellner kochen (+2)", spit: "in das Essen von vier Gästen spucken",
   photo: "einem Gast ein Alibi geben (schützen)", bet: "auf die genaue Stärke deines Teams wetten", race: "auf ein knappes Rennen wetten",

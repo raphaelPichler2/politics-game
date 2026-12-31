@@ -79,12 +79,12 @@
   function meView() {
     const c = me.card;
     const want = c.want ? (c.id === "doctor"
-      ? `<p class="lead">${esc(c.want.name)}</p><p class="foot">Alle anderen glauben, du willst: ${esc(c.want.cover)}. Versprechen können es: ${esc(c.want.by)}.</p>`
+      ? `<p class="lead">${esc(c.want.name)}</p><p class="foot">Damit kommst du in ein Team. Versprechen können es: ${esc(c.want.by)}. Die ${esc(c.want.real)} zählt für dich genauso, aber wer sie für dich verlangt, verrät, wer du bist.</p>`
       : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager.</p>`;
     const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
     main.innerHTML = `
       <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p></section>
-      ${block(c.want ? "Du willst" : "Dein Lager", want)}
+      ${block(c.want ? "Du willst das Versprechen" : "Dein Lager", want)}
       ${block("Fähigkeiten", acts(c.acts) + `<p class="muted" style="margin-top:10px">Eine davon heute Nacht, oder nichts.</p>`)}
       ${block("Siegbedingung", `<p class="lead">${linked(c.win)}</p>${c.more.length ? `<details style="margin-top:8px"><summary class="link">Gut zu wissen</summary><ul class="plain" style="margin-top:8px">${c.more.map(t => `<li>${linked(t)}</li>`).join("")}</ul></details>` : ""}`)}
       ${block("Geheimnis", sec)}
@@ -105,10 +105,14 @@
         <p class="muted">Die Rollen kommen, sobald der Host das Spiel startet.</p>`; return;
     }
     if (guest) return guestView(me.others.find(o => o.id === guest));
-    const all = [{ id: me.role, label: me.card.label, self: true }, ...me.others].sort((a, b) => split(a.label)[0].localeCompare(split(b.label)[0], "de"));
-    main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.length}</span></div>
-      <div class="grid2">${all.map(o => { const [n, r] = split(o.label), known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
-        return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n">${esc(n)}</span><span class="r">${esc(r)}${o.self ? " (du)" : ""}</span></span>${known ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; }).join("")}</div>
+    const all = [{ id: me.role, name: me.name, role: me.card.role, self: true }, ...me.others];
+    const LEAD = ["president", "partner", "speaker", "docker", "general", "second"], top = all.filter(o => LEAD.includes(o.id)).sort((x, y) => LEAD.indexOf(x.id) - LEAD.indexOf(y.id));
+    const rest = all.filter(o => !LEAD.includes(o.id)).sort((x, y) => (!x.name - !y.name) || (x.name || x.role).localeCompare(y.name || y.role, "de"));
+    const card = o => { const known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
+      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n" ${o.name ? "" : 'style="color:var(--nebel)"'}>${o.name ? esc(o.name) : "noch nicht da"}${o.self ? " (du)" : ""}</span><span class="r">${esc(o.role)}</span></span>${known ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
+    main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.filter(o => o.name).length} da</span></div>
+      <p class="eyebrow">Die drei Lager: Anführer und rechte Hand</p><div class="grid2">${top.map(card).join("")}</div>
+      <p class="eyebrow" style="margin-top:22px">Alle anderen</p><div class="grid2">${rest.map(card).join("")}</div>
       <p class="muted" style="font-size:16px"><span style="color:var(--gold)">Goldener Rahmen:</span> Darüber weißt du etwas, das nicht alle wissen.</p>`;
     main.querySelectorAll("[data-t2]").forEach(b => b.onclick = () => { tab = "me"; store.set("wb-tab", tab); render(true); });
   }
@@ -120,7 +124,7 @@
     main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
       <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.label)}</h1><p>${esc(o.blurb)}</p>
         ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
-      ${block(o.want ? "Will" : "Lager", want)}
+      ${block(o.want ? "Will das Versprechen" : "Lager", want)}
       ${actsBlock}
       ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p><p class="foot">Manche Gäste haben noch einen geheimen Weg zu gewinnen.</p>`)}
       ${o.heard ? block("Was du gehört hast", `<p class="lead">${linked(o.heard)}</p>`, "mine") : ""}

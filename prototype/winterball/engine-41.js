@@ -89,7 +89,7 @@ function problems(id, game) {
   if (act === "blackmail" && !["yes", "no"].includes(e.vote)) bad("blackmail needs a vote, yes or no");
   if (act === "guard" && ![1, 2].includes(e.group)) bad("guard needs a group, 1 or 2");
   if (e.number !== undefined && e.number !== null && !Number.isInteger(e.number)) bad("number must be a whole number");
-  if (id === "doctor" && (!CAMPS.includes(e.camp) || !Number.isInteger(e.number))) bad("the Doctor needs camp (p, s or g) and number: the camp the rebels bet on and its exact total");
+  if (id === "doctor" && !Number.isInteger(e.number)) bad("the Doctor needs a number: the rebels' guess of the exact total");
   if (act === "arm" && !Number.isInteger(e.number)) bad("arm needs a number: your guess for the total of the camp the rebels bet on");
   if (act === "cross" && !Number.isInteger(e.cross)) bad("cross needs a whole number to cross out");
   if (act === "bet" && !Number.isInteger(e.bet)) bad("bet needs a whole number: what your team will have without your bet");
@@ -105,7 +105,15 @@ function problems(id, game) {
 }
 function validate(game) { const p = castOf(game).flatMap(id => problems(id, game)); if (p.length) throw new Error(p.join("\n")); }
 
+// Karst (user 2026-12-31): only the camp that rules can keep its promises, so Karst attacks when the camp that would rule
+// did not write the treaty. First count without the General's defence; if that camp has no treaty, Karst attacks, the defence
+// counts, and Karst (half as strong as there are guests, rounded down, plus the Director if he backs Karst) fights the strongest camp.
 function resolve(game) {
+  if (game.karstRule === "none") return resolveWith(game, null);
+  const quiet = resolveWith(game, false);
+  return quiet.promises[quiet.rank[0]].includes("treaty") ? quiet : resolveWith(game, true);
+}
+function resolveWith(game, attacks) {
   validate(game);
   const { env } = game, N = { ...NUM, ...game.num }, IDS = castOf(game), S = secretsOf(IDS), has = id => IDS.includes(id), tr = e => truth(e, S);
   const wined = env.waiter.act === "wine" ? env.waiter.target : null;
@@ -163,7 +171,7 @@ function resolve(game) {
     const c = back(id), w = ROLES[id].wants;
     if (!CAMPS.includes(c)) return false;
     if (id === "archbishop" && guilty.includes(c)) return false;
-    return !w || served(c, w);
+    return !w || served(c, w) || (id === "doctor" && !game.doctorNames && served(c, "hospital")); // user 2026-12-31: the hospital is the Doctor's public promise and lets her into a team
   };
   const goesTo = id => counts(id) ? back(id) : alone(env[id]) ? env[id].gift : null; // left out: wasted
   const apart = (id, other) => !(counts(other) && back(other) === goesTo(id));
@@ -171,7 +179,7 @@ function resolve(game) {
   const jailed = [...new Set(arrested)].filter(i => i !== "jailer").length;
   const adds = id => does(id, "plus1") ? 1 : does(id, "plus2") ? 2 : does(id, "plus3") ? 3 : does(id, "scoop") && scoopOn ? N.scoop : does(id, "warden") ? N.warden * jailed : 0;
   // strength
-  const attack = !CAMPS.some(c => promises[c].includes("treaty"));
+  const attack = attacks ?? !CAMPS.some(c => promises[c].includes("treaty")); // null: the old rule (only if nobody wrote it)
   const blessed = does("archbishop", "bless") ? Object.values(S).filter(x => !x.fake).map(x => x.about) : [];
   const taxed = does("docker", "tax") && does("banker", "plus3");
   const heard = env.archbishop.target, sermonFor = does("archbishop", "sermon") && !(heard === "archbishop" && does("docker", "strike")) && !(counts("banker") && counts(heard) && back("banker") === back(heard)) ? heard : null;
@@ -229,18 +237,20 @@ function resolve(game) {
   const rank = by(), top = total[rank[0]], distance = total[rank[0]] - total[rank[2]];
   let ruler = rank[0], karst = null;
   if (attack) {
-    const str = N.karst + (back("director") === "k" ? strength("director") : 0);
+    const str = (game.karstRule === "none" ? N.karst : Math.floor(IDS.length / 2)) + (back("director") === "k" ? strength("director") : 0);
     karst = { strength: str, against: top, wins: str > top };
     if (karst.wins) ruler = "k";
   }
   const left = IDS.filter(i => !ROLES[i].team && !counts(i));
   // the rebels: everybody without a team, the Doctor wherever she sits, the Mine owner if she armed them
   const tippers = [...new Set([...left.filter(i => Number.isInteger(env[i].number)), "doctor", ...(does("mine", "arm") ? ["mine"] : [])])];
-  const struck = does("censor", "cross") ? env.censor.cross : null, camp = env.doctor.camp;
+  const struck = does("censor", "cross") ? env.censor.cross : null;
   const tips = tippers.map(i => ({ by: i, n: env[i].number, struck: env[i].number === struck }));
   // v41: the Doctor in a team -> the rebels pool their numbers (and take the win if she sits in the camp she named);
   // the Doctor without a team -> every rebel guesses alone and only those who hit win
   const docIn = counts("doctor") && CAMPS.includes(back("doctor")) ? back("doctor") : null;
+  // user 2026-12-31: the Doctor doesn't name a camp; joining a team is her choice. In a team, the rebels bet on that camp and win instead of it
+  const camp = game.doctorNames ? env.doctor.camp : docIn;
   const against = !docIn && N.soloRuler && CAMPS.includes(ruler) ? ruler : camp;
   const hit = tips.filter(t => !t.struck && CAMPS.includes(against) && t.n === total[against]).map(t => t.by);
   const rebels = { camp, tips, struck, hit, members: [...new Set([...left, "doctor", ...(does("mine", "arm") ? ["mine"] : [])])], wins: false, inTeam: docIn, pooled: !!docIn, takes: false, against };

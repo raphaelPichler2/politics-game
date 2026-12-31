@@ -29,14 +29,14 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat.
 - **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.
 - **Du gewinnst, wenn dein Team regiert.** Manche Gäste haben noch einen zweiten, geheimen Weg zu gewinnen.
-- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team. Karst ist egal, wer seinen Vertrag unterschreibt.
+- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team. Karst ist egal, wer seinen Vertrag unterschreibt, solange es das Lager ist, das regiert.
 
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil sein Anführer ihn nicht aufgeschrieben hat, **ist ein Rebell**:
 - **Seine Stärke zählt für niemanden.** Seine Aktion passiert trotzdem.
 - **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Dann geht, was du dir selbst dazugibst, an ein Lager, das du in deinem Umschlag nennst. Hat dich ein Anführer nicht aufgeschrieben, ist das verloren.
-- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf nennt ein Lager und schreibt eine Zahl. **Jeder Gast schreibt auch eine Zahl** (sie zählt nur, wenn du am Ende Rebell bist).
-- **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf das Lager, das er nennt: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers, wenn er darin sitzt, sonst mit ihm.
+- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Jeder Gast schreibt auch eine Zahl** (sie zählt nur, wenn du am Ende Rebell bist).
+- **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf sein Team: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers.
 - **Hat der Kopf der Rebellen kein Team,** rät jeder Rebell allein auf den Sieger: Wer genau die Stärke des regierenden Lagers geschrieben hat, gewinnt mit, die anderen nicht.
 - Zwei Rebellen mit derselben Zahl verschenken eine davon: Sprecht euch ab. Am Anfang weiß niemand, wer die Rebellen anführt oder ob ein Team ihn aufgenommen hat.
 
@@ -47,7 +47,7 @@ Jeder Gast hat eine Stärke. Nur die des Generals ist öffentlich. Fragen, tausc
 Die Sprecherin (immer Ja), der verschuldete Senator, die Minenbesitzerin und der Erzbischof stimmen über die Absetzung des Präsidenten ab. **Mehr Ja als Nein setzt ihn ab, Gleichstand nicht.** Dann zählt die Garde (3) für die Sprecherin statt für den Präsidenten. Er kann trotzdem regieren, und seine Versprechen bleiben. Aktionen und Geheimnisse können die Abstimmung ändern.
 
 ## Karst
-Schreibt **keiner** der drei Anführer den Friedensvertrag, greift Karst im Morgengrauen an. Ist Karst stärker als das stärkste Lager, fällt das Land.
+Nur das Lager, das regiert, kann seine Versprechen halten. Hat **das stärkste Lager den Friedensvertrag nicht geschrieben**, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind** (abgerundet: 8 bei 16 und 17 Gästen, 9 bei 18 und 19, … 12 bei 24). Erst dann zählt die Verteidigung des Generals. Ist Karst stärker als das stärkste Lager, fällt das Land.
 
 ## Anklagen
 Manche Gäste verbergen etwas. Wer anklagen kann (siehe unten), kann nachts **einen Gast einer Sache** beschuldigen:
