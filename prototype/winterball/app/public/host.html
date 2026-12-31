@@ -2,67 +2,103 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Winterball: Host</title>
+<title>Spielleitung · Der Winterball</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.hostgrid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}
+@media (max-width:860px){.hostgrid{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px}
+.count{font:400 64px/1 var(--titel)}
+td input.input,td select.input{height:40px;font-size:16px;min-width:120px}
+td .btn.small{white-space:nowrap;min-height:40px;font-size:15px}
+tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
+.chap{border-bottom:1px solid var(--linie);padding:14px 0}
+.chap summary{font:400 22px var(--titel);display:flex;justify-content:space-between;gap:10px}
+.chap .events{margin-top:8px}
+.tag{font:700 14px var(--text);color:var(--nebel)}
+.tag.next{color:var(--gold)}
+.copy{display:flex;gap:8px;align-items:center}
+.copy code{flex:1;background:var(--nacht);padding:10px 12px;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 </head>
 <body>
-<header><h1>Winterball: Host</h1><small id="sub"></small></header>
-<main id="main"><p>Lädt …</p></main>
+<main id="main" class="wide"><p class="muted">Lädt …</p></main>
 <script src="app.js"></script>
 <script>
 {
-  let pin = store.get("wb-pin"), H = null, err = "", openChapter = true;
   const $ = id => document.getElementById(id), main = $("main");
-  const phaseText = { lobby: "Ankunft: Gäste melden sich an", day: "Der Tag läuft", night: "Mitternacht: Umschläge offen", closed: "Der Morgen" };
+  { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("pin")) { store.set("wb-pin", h.get("pin")); history.replaceState(null, "", location.pathname); } }
+  let pin = store.get("wb-pin"), H = null, err = "";
   const act = async (path, body = {}) => { try { H = await call("/api/host/" + path, { pin, ...body }); err = ""; } catch (x) { err = x.message; } render(); };
+  const LAGER = { p: "Das Lager des Präsidenten", s: "Das Lager der Sprecherin", g: "Das Lager des Generals", k: "Karst" };
 
   function login(e) {
-    main.innerHTML = `<h2>Host-Code</h2><p>Der Code steht beim Start des Servers im Terminal.</p><form id="f"><input id="pin" inputmode="numeric"><p></p><button>Weiter</button></form>${e ? `<p class="err">${esc(e)}</p>` : ""}`;
+    main.innerHTML = `<div class="stack" style="max-width:420px;margin:10vh auto 0"><h1>Spielleitung</h1><p class="muted">Der Host-Code steht im Terminal, wenn der Server startet.</p>
+      <form id="f" class="stack"><label class="f" for="pin">Host-Code</label><input class="input" id="pin" inputmode="numeric" autocomplete="off">${e ? `<p class="err">${esc(e)}</p>` : ""}<button class="btn">Weiter</button></form></div>`;
     $("f").onsubmit = ev => { ev.preventDefault(); pin = $("pin").value.trim(); store.set("wb-pin", pin); poll(); };
   }
 
-  function guests() {
-    const L = H.guests.filter(g => g.status !== "removed"), lobby = H.phase === "lobby", waiting = L.filter(g => g.status === "waiting");
-    const roleSel = g => `<select data-pin="${g.gid}">${H.roles.map(r => `<option value="${r.id}" ${g.role === r.id ? "selected" : ""}>${esc(r.r)}</option>`).join("")}</select>`;
-    return `<div class="scroll"><table><thead><tr><th>Name</th><th>${lobby ? "Rolle" : "Rolle"}</th><th>Code</th><th></th></tr></thead><tbody>${L.map(g => `<tr>
-      <td><input data-name="${g.gid}" value="${esc(g.name)}"></td>
-      <td>${g.status === "waiting" ? "<i>wartet</i>" : lobby ? roleSel(g) : esc(g.roleName || "")}${!lobby && H.phase !== "lobby" && g.role && H.sealed[g.role] ? " ✓" : ""}</td>
-      <td>${esc(g.code)}</td>
-      <td class="row">${lobby || g.status === "waiting" ? `<button class="light" data-rm="${g.gid}">entfernen</button>` : `<button class="light" data-nc="${g.gid}">neues Gerät</button>${waiting.length ? `<select data-give="${g.gid}"><option value="">Platz geben an …</option>${waiting.map(w => `<option value="${w.gid}">${esc(w.name)}</option>`).join("")}</select>` : ""}`}</td></tr>`).join("")}</tbody></table></div>`;
+  function phaseStrip() {
+    const at = H.phase === "closed" ? (H.reveal ? 3 : 2) : H.noon ? 1 : 0;
+    return `<div class="phases">${["Vormittag", "Nachmittag", "Geschlossen", "Morgen"].map((p, i) => `<span class="${i === at ? "on" : ""}">${p}</span>`).join("")}</div>`;
   }
-
+  function side() {
+    const seated = H.guests.filter(g => g.status === "seated"), waiting = H.guests.filter(g => g.status === "waiting"), sealedN = Object.keys(H.sealed).length;
+    const enough = H.count >= H.min && H.count <= H.max, link = location.origin + "/";
+    let main1;
+    if (H.phase !== "closed") main1 = `<section class="card"><p class="count">${sealedN}<span class="muted" style="font-size:28px"> von ${seated.length} versiegelt</span></p>
+        <p class="muted">${H.count} Gäste · ${H.promises} Versprechen pro Anführer${H.count < H.min ? ` · zum Auswerten braucht es ${H.min}` : ""}</p>
+        ${H.noon ? `<p><span class="pill ok">Mittag vorbei</span> Alle sehen Stärken und Fähigkeiten, die sie kennen.</p>` : `<button class="btn" id="noon">Mittag: Stärken und Fähigkeiten zeigen</button>`}
+        <button class="btn ${H.noon ? "" : "ghost"}" id="close" ${enough ? "" : "disabled"}>Umschläge schließen und auswerten</button>
+        <p class="muted" style="font-size:15px">Danach kann niemand mehr versiegeln oder beitreten. Wer nichts versiegelt hat, tut nichts und unterstützt niemanden.</p></section>`;
+    else main1 = `<section class="card" style="border:2px solid var(--gold);background:transparent"><span class="tag next">Nur du siehst das schon</span>
+        <h2 style="font-size:30px">${LAGER[H.result.ruler] || H.result.ruler} regiert</h2>
+        <div class="totals">${"psg".split("").map(c => `<div class="total ${H.result.ruler === c ? "win" : ""}"><span>${({ p: "Präsident", s: "Sprecherin", g: "General" })[c]}</span><b>${H.result.total[c]}</b></div>`).join("")}</div>
+        <p><b>Gewinnen:</b> ${esc(H.guests.filter(g => g.status === "seated" && H.result.win[g.role]).map(g => g.name).join(", ") || "niemand")}</p>
+        ${H.late.length ? `<p class="muted">Ohne gültigen Umschlag: ${H.late.map(esc).join(", ")}</p>` : ""}</section>
+      <section class="card"><p class="count">${H.reveal}<span class="muted" style="font-size:28px"> von ${H.chapters.length} gezeigt</span></p>
+        <button class="btn" id="next" ${H.reveal >= H.chapters.length ? "disabled" : ""}>${H.reveal ? (H.reveal === H.chapters.length - 1 ? "Letztes Kapitel: die Sieger" : "Nächstes Kapitel zeigen") : "Reveal: erstes Kapitel zeigen"}</button>
+        <button class="btn ghost small" id="back" ${H.reveal ? "" : "disabled"}>Ein Kapitel zurück</button>
+        <p class="muted" style="font-size:15px">Leinwand und Handys zeigen alles bis zum gezeigten Kapitel. Nach dem letzten sieht jeder, ob er gewinnt.</p></section>`;
+    return `${phaseStrip()}${err ? `<p class="err">${esc(err)}</p>` : ""}${main1}
+      <section class="card"><h2>Link für die Gäste</h2><div class="copy"><code>${esc(link)}</code><button class="btn small ghost" id="copy">Kopieren</button></div>
+        <p class="muted" style="font-size:15px">Leinwand: <a href="/screen" target="_blank">${esc(location.origin)}/screen</a></p></section>
+      ${waiting.length ? `<section class="card"><h2>Warteliste</h2>${waiting.map(w => `<div class="row" style="justify-content:space-between"><span>${esc(w.name)}</span><select class="input s" data-give-to="${w.gid}" style="width:auto"><option value="">Platz geben von …</option>${seated.map(g => `<option value="${g.gid}">${esc(g.name)} (${esc(g.roleName)})</option>`).join("")}</select></div>`).join("")}
+        <p class="muted" style="font-size:15px">Der Wartende übernimmt Rolle und Umschlag, das Handy des anderen wird abgemeldet.</p></section>` : ""}
+      <section class="card"><h2>Sicherung</h2><p class="muted" style="font-size:15px">Diese Seite speichert laufend eine Kopie des Spiels in diesem Browser. Hat der Server nach einem Neustart alles vergessen, hier zurückholen.</p>
+        <button class="btn small ghost" id="restore">Kopie aus diesem Browser wiederherstellen</button>
+        <details><summary class="link">Neues Spiel</summary><div class="row" style="margin-top:8px"><input class="input s" id="sure" placeholder="NEU eintippen" style="max-width:160px"><button class="btn small ghost" id="reset">Alles löschen</button></div></details></section>`;
+  }
+  function table() {
+    const L = H.guests.filter(g => g.status === "seated"), closed = H.phase === "closed";
+    return `<section class="stack"><div class="screen-title"><h1>Gäste</h1><span class="muted">${L.length} von höchstens ${H.max}</span></div>
+      <div class="scroll"><table class="t"><thead><tr><th>Gast</th><th>Rolle</th><th>Umschlag</th><th>Code</th><th></th></tr></thead><tbody>
+      ${L.map(g => `<tr class="${H.sealed[g.role] ? "sealed" : ""}"><td><input class="input" data-name="${g.gid}" value="${esc(g.name)}" aria-label="Name"></td>
+        <td>${closed ? esc(g.roleName) : `<select class="input" data-role="${g.gid}" aria-label="Rolle">${H.roles.map(r => `<option value="${r.id}" ${g.role === r.id ? "selected" : ""}>${esc(r.r)}</option>`).join("")}</select>`}</td>
+        <td>${H.sealed[g.role] ? `<span class="pill ok">versiegelt</span>` : `<span class="pill">offen</span>`}</td><td><code>${esc(g.code)}</code></td>
+        <td class="row" style="flex-wrap:nowrap">${closed ? "" : `<button class="btn small ghost" data-nc="${g.gid}" title="Neuer Code, altes Handy wird abgemeldet">Neues Gerät</button><button class="btn small ghost" data-rm="${g.gid}">Entfernen</button>`}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="muted" style="font-size:15px">Jeder bekommt beim Beitreten eine Rolle: zuerst die ${H.min} Grundrollen in zufälliger Reihenfolge, dann die weiteren der Reihe nach. Wählst du eine andere Rolle, tauschen die beiden Gäste. Wer doppelt beigetreten ist: entfernen, die Rolle geht an den nächsten, der beitritt.</p>
+      ${(() => { const free = H.castPreview.filter(r => !r.name); return free.length ? `<p class="muted" style="font-size:15px">Noch ohne Gast: ${free.map(r => esc(r.role)).join(", ")}</p>` : ""; })()}
+      </section>
+      ${closed ? `<section class="stack"><h1>Die Nacht, Kapitel für Kapitel</h1>${H.chapters.map((c, i) => `<details class="chap" ${i === H.reveal ? "open" : ""}><summary><span>${i + 1}. ${esc(c.title)}</span><span class="tag ${i === H.reveal ? "next" : ""}">${i < H.reveal ? "gezeigt" : i === H.reveal ? "als Nächstes" : ""}</span></summary><div class="events">${md(c.text)}</div></details>`).join("")}</section>` : ""}
+      <details class="card"><summary class="link">Protokoll</summary>${H.log.slice().reverse().map(l => `<div class="muted" style="font-size:15px">${esc(l)}</div>`).join("")}</details>`;
+  }
   function render() {
     if (!H) return;
-    $("sub").textContent = phaseText[H.phase];
-    const n = H.count, okCount = n >= H.min && n <= H.max, sealedN = Object.keys(H.sealed).length, castN = H.castPreview?.length || 0;
-    const head = {
-      lobby: `<div class="card"><p class="big">${n} Gäste</p><p>${okCount ? `Besetzung: alle Grundrollen${n > H.min ? ` und ${H.castPreview.slice(H.min).map(r => r.role).join(", ")}` : ""}.` : `Es braucht ${H.min} bis ${H.max} Gäste.`}</p>
-        <p class="muted">Gäste melden sich über die Startseite dieses Servers an. Jeder bekommt beim Beitreten eine Rolle: zuerst die 18 Grundrollen in zufälliger Reihenfolge, dann die weiteren der Reihe nach. Wählst du für einen Gast eine andere Rolle, tauscht er mit dem, der sie hat.</p>
-        <button id="start" ${okCount ? "" : "disabled"}>Spiel starten</button></div>`,
-      day: `<div class="card"><p class="big">${sealedN} von ${castN} versiegelt</p><p class="muted">Umschläge können den ganzen Tag versiegelt und wieder geöffnet werden. Noch offen: ${H.castPreview.filter(r => !r.sealed).map(r => esc(r.name + " (" + r.role + ")")).join(", ") || "niemand"}.</p>
-        <div class="row">${H.noon ? `<span class="pill ok">Mittag ist vorbei: alle sehen, was sie über andere wissen</span>` : `<button class="btn small" id="noon">Mittag: Stärken und Fähigkeiten zeigen</button>`}<button class="btn small ghost" id="close">Umschläge schließen und auswerten</button></div></div>`,
-      night: `<div class="card"><p class="big">${sealedN} von ${castN} versiegelt</p><p class="muted">Noch offen: ${H.castPreview.filter(r => !r.sealed).map(r => esc(r.name + " (" + r.role + ")")).join(", ") || "niemand"}. Wer bis zum Schließen nichts Gültiges versiegelt, macht nichts.</p><button id="close">Umschläge schließen und auswerten</button></div>`,
-      closed: `<div class="card"><p class="muted">Nur du siehst das schon:</p><p class="big">${({ p: "Das Lager des Präsidenten", s: "Das Lager der Sprecherin", g: "Das Lager des Generals", k: "Karst" })[H.result.ruler] || H.result.ruler} regiert</p><p>Präsident ${H.result.total.p} · Sprecherin ${H.result.total.s} · General ${H.result.total.g}</p><p>Gewinnen: ${esc(H.guests.filter(g => g.role && H.result.win[g.role]).map(g => g.label).join(", ") || "niemand")}</p></div>
-        <div class="card"><p class="big">Kapitel ${H.reveal} von ${H.chapters.length} gezeigt</p><p class="muted">Die Leinwand (/screen) und die Handys zeigen alles bis zu diesem Kapitel, am Ende jedem, ob er gewinnt.</p><div class="row"><button class="light" id="back">Zurück</button><button class="gold" id="next" ${H.reveal >= H.chapters.length ? "disabled" : ""}>${H.reveal ? "Nächstes Kapitel zeigen" : "Reveal: erstes Kapitel zeigen"}</button></div>
-        ${H.late.length ? `<p class="muted">Ohne gültigen Umschlag: ${H.late.map(esc).join(", ")}</p>` : ""}</div>
-        ${H.chapters.map((c, i) => `<details class="card" ${i === H.reveal ? "open" : ""}><summary><b>${esc(c.title)}</b>${i < H.reveal ? " · gezeigt" : i === H.reveal ? " · als Nächstes" : ""}</summary>${md(c.text)}</details>`).join("")}`,
-    }[H.phase];
-    main.innerHTML = `${err ? `<p class="err">${esc(err)}</p>` : ""}${head}<h3>Gäste</h3>${guests()}
-      <details class="card"><summary>Protokoll</summary>${H.log.slice().reverse().map(l => `<div class="muted">${esc(l)}</div>`).join("")}</details>
-      <details class="card"><summary>Sicherung und Neustart</summary><p class="muted">Diese Seite speichert laufend eine Kopie des Spiels in diesem Browser. Startet der Server neu und hat alles vergessen, hier wiederherstellen.</p>
-      <div class="row"><button class="light" id="restore">Kopie aus diesem Browser wiederherstellen</button></div><p></p><label for="sure">Neues Spiel (alles wird gelöscht): NEU eintippen</label><div class="row"><input id="sure" style="max-width:140px"><button class="light" id="reset">Neues Spiel</button></div></details>`;
+    main.innerHTML = `<div class="screen-title"><h1>Spielleitung</h1><span class="muted">Der Winterball</span></div><div class="hostgrid"><aside class="side">${side()}</aside><div class="stack" style="gap:28px">${table()}</div></div>`;
     const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
-    on("start", () => act("start")); on("noon", () => act("noon")); on("open", () => act("open")); on("close", () => act("close"));
+    on("noon", () => act("noon")); on("close", () => act("close"));
     on("next", () => act("reveal", { step: 1 })); on("back", () => act("reveal", { step: -1 }));
+    on("copy", () => navigator.clipboard?.writeText(location.origin + "/"));
     on("reset", () => act("reset", { sure: $("sure").value }));
     on("restore", () => { const s = store.get("wb-backup"); if (!s) { err = "Keine Kopie in diesem Browser."; return render(); } act("restore", { state: JSON.parse(s) }); });
     main.querySelectorAll("[data-name]").forEach(el => el.onchange = () => act("rename", { gid: el.dataset.name, name: el.value }));
-    main.querySelectorAll("[data-pin]").forEach(el => el.onchange = () => act("pin", { gid: el.dataset.pin, role: el.value }));
+    main.querySelectorAll("[data-role]").forEach(el => el.onchange = () => act("pin", { gid: el.dataset.role, role: el.value }));
     main.querySelectorAll("[data-rm]").forEach(el => el.onclick = () => act("remove", { gid: el.dataset.rm }));
     main.querySelectorAll("[data-nc]").forEach(el => el.onclick = () => act("newcode", { gid: el.dataset.nc }));
-    main.querySelectorAll("[data-give]").forEach(el => el.onchange = () => el.value && act("give", { from: el.dataset.give, to: el.value }));
+    main.querySelectorAll("[data-give-to]").forEach(el => el.onchange = () => el.value && act("give", { from: el.value, to: el.dataset.giveTo }));
   }
-
   async function poll() {
     if (!pin) return login();
     try {
