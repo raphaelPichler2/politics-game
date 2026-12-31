@@ -34,7 +34,7 @@ Leaders and seconds always count for their own camp, and win if it rules.
 | Weapons trader | `arms`: arms contracts | all three |
 | Singer | `opera`: the opera reopens | all three |
 
-With more than 18 players, these guests join, in this order (19 players: the Jailer, 20: also the Cook, and so on):
+16 players are the core (the table above without the Weapons trader and the Singer). The Weapons trader joins at 17, the Singer at 18 (user 2026-12-31). With more than 18 players, these guests join, in this order (19 players: the Jailer, 20: also the Cook, and so on):
 
 | Guest | Wants | Who can promise it |
 |---|---|---|
@@ -47,7 +47,7 @@ With more than 18 players, these guests join, in this order (19 players: the Jai
 
 - Each guest backs one camp in their envelope. **A guest is in a team only if the leader of that camp really wrote their promise.**
 - One more promise can be written: `pardon`, a pardon for the rebels. Only the President and the Speaker can write it. It uses a seat like any other.
-- **A promise is a seat.** Each leader writes **3 promises**, one more for every three extra players: 4 with 21 to 23 players, 5 with 24. The President or his partner can use the night to add one more to his; if both do, only one counts.
+- **A promise is a seat.** Each leader writes **3 promises with 16 to 20 players, 4 with 21 to 23, 5 with 24**. The President or his partner can use the night to add one more to his; if both do, only one counts.
   There are always fewer seats than guests who want one: **at least two stay without a team.** If two leaders write the same promise, a seat stays empty and somebody else is left without one.
 - Until dawn nobody can check what was written.
 - **A broken promise takes revenge.** For every guest who backs a leader and whose promise isn't in that leader's envelope, the leader counts **2 less**.

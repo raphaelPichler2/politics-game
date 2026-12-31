@@ -5,8 +5,8 @@ const http = require("http"), fs = require("fs"), path = require("path"), crypto
 const G = require("../engine-41.js"), { sheet } = require("../sheets-41.js"), DE = require("./de.js"), K = require("./karten.js"), { morgen } = require("./morgen-de.js");
 
 const DATA = process.env.DATA_DIR || path.join(__dirname, "data"), FILE = path.join(DATA, "state.json"), PUB = path.join(__dirname, "public");
-const MIN = 18, MAX = 18 + G.ORDER.length;
-const fresh = () => ({ hostPin: process.env.HOST_PIN || String(crypto.randomInt(100000, 1000000)), phase: "day", guests: [], env: {}, sealed: {}, extra: null, reveal: 0, chapters: [], result: null, late: [], log: [] });
+const BASE_N = 18, MIN = BASE_N - G.LATE.length, MAX = BASE_N + G.ORDER.length; // 16 to 24 guests (user 2026-12-31)
+const fresh = () => ({ hostPin: process.env.HOST_PIN || String(crypto.randomInt(100000, 1000000)), phase: "day", guests: [], env: {}, extra: null, reveal: 0, chapters: [], result: null, late: [], log: [] });
 let S = fresh();
 try { S = { ...S, ...JSON.parse(fs.readFileSync(FILE, "utf8")) }; } catch { }
 const save = () => { fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(FILE + ".tmp", JSON.stringify(S)); fs.renameSync(FILE + ".tmp", FILE); };
@@ -14,10 +14,10 @@ const note = t => { S.log.push(`${new Date().toLocaleTimeString("de-AT")} ${t}`)
 const rnd = n => crypto.randomBytes(n).toString("hex"), code4 = () => Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[crypto.randomInt(32)]).join("");
 
 const seated = () => S.guests.filter(g => g.status === "seated");
-const liveExtra = () => S.extra ?? Math.max(0, Math.min(G.ORDER.length, seated().length - MIN));
+const liveExtra = () => S.extra ?? Math.max(-G.LATE.length, Math.min(G.ORDER.length, seated().length - BASE_N));
 const castFor = extra => G.castOf({ extra }), cast = () => castFor(liveExtra());
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const deal = () => { if (!S.deal) S.deal = [...shuffle(Object.keys(G.BASE)), ...G.ORDER]; return S.deal; };
+const deal = () => { if (!S.deal) S.deal = [...shuffle(Object.keys(G.BASE).filter(i => !G.LATE.includes(i))), ...G.LATE, ...G.ORDER]; return S.deal; }; // 16 core roles shuffled, then the trader, the Singer and the rest in order
 const freeRole = () => deal().find(id => !S.guests.some(g => g.status === "seated" && g.role === id)) || null;
 const byRole = id => S.guests.find(g => g.role === id && g.status === "seated");
 const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label(id, who(id)) : `${DE.ROLE[id]} (noch nicht da)`;
@@ -65,12 +65,15 @@ const fallback = id => { const R = G.ROLES[id];
   return { act: "none", ...(R.team ? {} : { back: "n" }), ...(id === "doctor" ? { camp: "p", number: -1 } : {}), ...(R.votes ? { vote: "no" } : {}),
     ...(G.LEADER[R.team] === id ? { promises: [], missed: true } : {}) }; };
 
+const valid = (id, e, extra = liveExtra()) => !missing(id, e).length && !G.problems(id, { env: { ...S.env, [id]: e }, extra }).filter(p => !/didn't write/.test(p)).length;
+const done = () => Object.fromEntries(cast().filter(i => byRole(i) && S.env[i] && valid(i, S.env[i])).map(i => [i, true]));
 function close() {
   const n = seated().length; if (n < MIN || n > MAX) throw new Error(`Zum Auswerten braucht es ${MIN} bis ${MAX} Gäste, gerade sind es ${n}.`);
   const gap = cast().filter(i => !byRole(i)); if (gap.length) throw new Error(`Noch ohne Gast: ${gap.map(i => DE.ROLE[i]).join(", ")}. Gib die Rolle einem Gast.`);
-  S.extra = n - MIN;
+  S.extra = n - BASE_N;
   const env = {}, late = [];
-  for (const id of cast()) if (S.sealed[id] && !G.problems(id, { env: { ...S.env, [id]: S.env[id] }, extra: S.extra }).filter(p => !/didn't write/.test(p)).length) env[id] = S.env[id]; else { env[id] = fallback(id); late.push(id); }
+  for (const id of cast()) { const e = S.env[id] || {}, plain = { ...e, act: "none" }; // an incomplete action is dropped; what else is there still counts
+    if (valid(id, e, S.extra)) env[id] = e; else if (valid(id, clean(id, plain), S.extra)) { env[id] = clean(id, plain); late.push(id); } else { env[id] = fallback(id); late.push(id); } }
   if (env.partner?.act === "extra" && (env.president.promises || []).includes(env.partner.target)) { env.partner = { ...env.partner, act: "none" }; late.push("partner"); }
   const r = G.resolve({ env, extra: S.extra }), names = Object.fromEntries(cast().map(i => [i, who(i)]));
   S.result = { ruler: r.ruler, total: r.total, win: r.win }; S.late = late.map(i => `${who(i)} (${DE.ROLE[i]})`); S.final = env;
@@ -83,7 +86,7 @@ function me(g) {
   if (g.status !== "seated" || !g.role) return o;
   const id = g.role;
   Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf, !!S.noon), others: cast().filter(i => i !== id).map(i => K.view(id, i, cast(), labelOf, !!S.noon)), noon: !!S.noon, closeAt: S.closeAt || null,
-    guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), sealed: !!S.sealed[id], envelope: S.env[id] || null });
+    guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), envelope: S.env[id] || null, done: !!done()[id], missing: S.env[id] ? missing(id, S.env[id]) : [] });
   if (S.phase === "day" || S.phase === "night") o.fields = fields(id);
   o.promises = G.promisesFor({ extra: liveExtra() });
   if (S.phase === "closed") { o.chapters = S.chapters.slice(0, S.reveal); if (S.reveal >= S.chapters.length) o.result = { won: S.result.win[id], ruler: S.result.ruler, total: S.result.total, rulerName: DE.CAMP[S.result.ruler] || S.result.ruler }; }
@@ -91,7 +94,7 @@ function me(g) {
 }
 function hostView() {
   const n = seated().length, C = cast();
-  return { ...S, hostPin: undefined, count: n, min: MIN, max: MAX, castPreview: C.map(i => ({ id: i, role: DE.ROLE[i], name: byRole(i) ? who(i) : null, sealed: !!S.sealed[i] })), promises: G.promisesFor({ extra: liveExtra() }),
+  return { ...S, hostPin: undefined, count: n, min: MIN, max: MAX, sealed: done(), castPreview: C.map(i => ({ id: i, role: DE.ROLE[i], name: byRole(i) ? who(i) : null })), promises: G.promisesFor({ extra: liveExtra() }),
     guests: S.guests.map(g => ({ ...g, key: undefined, roleName: g.role ? DE.ROLE[g.role] : null, label: g.role ? labelOf(g.role) : null, pinName: g.pin ? DE.ROLE[g.pin] : null })),
     roles: Object.entries(DE.ROLE).map(([id, r]) => ({ id, r })) };
 }
@@ -103,7 +106,7 @@ const api = {
     const g = { gid: rnd(4), name, key: rnd(16), code: code4(), role: null, status: open ? "seated" : "waiting", pin: null };
     if (g.status === "seated") g.role = freeRole();
     S.guests.push(g);
-    if (G.promisesFor({ extra: liveExtra() }) !== k0) for (const c of G.CAMPS) if (S.sealed[G.LEADER[c]]) { delete S.sealed[G.LEADER[c]]; note(`Ein Versprechen mehr pro Anführer: Umschlag von ${labelOf(G.LEADER[c])} wieder offen`); } note(`${name} ist ${g.status === "seated" ? `da (${DE.ROLE[g.role]})` : "gekommen und wartet"}`); return { key: g.key, ...me(g) };
+    if (G.promisesFor({ extra: liveExtra() }) !== k0) note(`Jetzt ${G.promisesFor({ extra: liveExtra() })} Versprechen pro Anführer`); note(`${name} ist ${g.status === "seated" ? `da (${DE.ROLE[g.role]})` : "gekommen und wartet"}`); return { key: g.key, ...me(g) };
   },
   "POST /api/recover": b => {
     const g = S.guests.find(x => x.status !== "removed" && x.name.toLowerCase() === String(b.name || "").trim().toLowerCase() && x.code === String(b.code || "").trim().toUpperCase());
@@ -111,11 +114,9 @@ const api = {
   },
   "POST /api/me": (b, g) => me(g),
   "POST /api/envelope": (b, g) => {
-    if (S.phase !== "night" && S.phase !== "day") throw new Error("Die Umschläge sind gerade nicht offen."); const id = g.role, e = clean(id, b.envelope || {}), m = missing(id, e); if (m.length) return { ok: false, problems: m };
-    const p = G.problems(id, { env: { [id]: e }, extra: liveExtra() }); if (p.length) return { ok: false, problems: p.map(x => ({ key: null, msg: "Da stimmt etwas nicht: " + x.replace(/^\w+: /, "") })) };
-    S.env[id] = e; S.sealed[id] = true; note(`${labelOf(id)} hat versiegelt`); return { ok: true, ...me(g) };
+    if (S.phase !== "day") throw new Error("Die Zeit ist um, der Umschlag ist zu."); const id = g.role; if (!id) throw new Error("Du hast noch keine Rolle.");
+    S.env[id] = clean(id, b.envelope || {}); return me(g);
   },
-  "POST /api/unseal": (b, g) => { if (S.phase !== "night" && S.phase !== "day") throw new Error("Zu spät."); delete S.sealed[g.role]; return me(g); },
   // host
   "POST /api/host": () => hostView(),
   "POST /api/host/rename": b => { const g = S.guests.find(x => x.gid === b.gid); g.name = String(b.name).trim().slice(0, 30) || g.name; return hostView(); },
@@ -141,7 +142,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x"), send = (code, obj, type = "application/json; charset=utf-8") => { res.writeHead(code, { "content-type": type, "cache-control": "no-store" }); res.end(typeof obj === "string" ? obj : JSON.stringify(obj)); };
   if (req.method === "GET" && url.pathname === "/rules.md") return send(200, fs.readFileSync(path.join(__dirname, "regeln-de.md"), "utf8"), "text/plain; charset=utf-8");
-  if (req.method === "GET" && url.pathname === "/api/screen") return send(200, { phase: S.phase, count: seated().length, sealed: Object.keys(S.sealed).length, of: cast().filter(i => byRole(i)).length, chapters: S.phase === "closed" ? S.chapters.slice(0, S.reveal) : [], total: S.chapters.length, noon: !!S.noon, result: S.phase === "closed" && S.reveal >= S.chapters.length ? { ruler: S.result.ruler, total: S.result.total } : null });
+  if (req.method === "GET" && url.pathname === "/api/screen") return send(200, { phase: S.phase, count: seated().length, sealed: Object.keys(done()).length, of: cast().filter(i => byRole(i)).length, chapters: S.phase === "closed" ? S.chapters.slice(0, S.reveal) : [], total: S.chapters.length, noon: !!S.noon, result: S.phase === "closed" && S.reveal >= S.chapters.length ? { ruler: S.result.ruler, total: S.result.total } : null });
   if (req.method === "GET") {
     const f = { "/": "player.html", "/host": "host.html", "/screen": "screen.html" }[url.pathname] || url.pathname.slice(1);
     const p = path.join(PUB, f.startsWith("fonts/") ? "fonts" : "", path.basename(f)); if (!fs.existsSync(p)) return send(404, "not found", "text/plain");

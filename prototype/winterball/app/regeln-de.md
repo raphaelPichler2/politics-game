@@ -5,7 +5,7 @@ Alle kennen diese Regeln. Deine Karte sagt dir dazu deine Stärke, deine Fähigk
 ## Lage
 Ein kleines Land in der Nacht des Winterballs. Der alte Präsident hält noch den Palast. Die Sprecherin des Senats will ihn absetzen lassen. Der General hat die Armee. Jenseits der Grenze wartet Karst, ein stärkerer Nachbar, und in den Bergen warten die Rebellen: **Ihr Kopf ist unter falschem Namen hier im Saal** und könnte jeder der Gäste sein, die um ein Versprechen werben. Letzten Winter ist die Mine eingestürzt, viele Bergleute starben. Die Minenbesitzerin nennt es einen Unfall.
 
-Alle reden den ganzen Tag. Um Mitternacht versiegelt jeder Gast **einen Umschlag**. Am Morgen regiert das stärkste Lager, und die Versprechen im Umschlag seines Anführers werden wahr.
+Alle reden den ganzen Tag. Jeder füllt in der App **einen Umschlag** aus und kann ihn bis zum Ende ändern. Sagt der Host, dass die Zeit um ist, zählt, was drin steht. Am Morgen regiert das stärkste Lager, und die Versprechen im Umschlag seines Anführers werden wahr.
 
 Niemand zeigt sein Handy her. Du kannst jemandem etwas erzählen, und er entscheidet, ob er es glaubt.
 
@@ -23,7 +23,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 
 - Jeder Gast stellt sich in seinem Umschlag hinter ein Lager. **In einem Team ist man nur, wenn der Anführer dieses Lagers das Versprechen wirklich geschrieben hat.**
 - Ein Versprechen gibt es zusätzlich: **Begnadigung der Rebellen.** Nur der Präsident und die Sprecherin können es schreiben. Es kostet einen Platz wie jedes andere.
-- **Ein Versprechen ist ein Platz.** Jeder Anführer schreibt **3 Versprechen**, eines mehr für je drei zusätzliche Gäste: 4 bei 21 bis 23 Gästen, 5 bei 24. Der Präsident oder seine Partnerin können nachts eines dazugeben; tun es beide, zählt nur eines.
+- **Ein Versprechen ist ein Platz.** Jeder Anführer schreibt **3 Versprechen bei 16 bis 20 Gästen, 4 bei 21 bis 23, 5 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. Der Präsident oder seine Partnerin können nachts eines dazugeben; tun es beide, zählt nur eines.
 - Es gibt immer weniger Plätze als Gäste, die einen wollen: **Mindestens zwei bleiben ohne Team.** Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer.
 - Bis zum Morgen kann niemand nachprüfen, was geschrieben wurde.
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat.

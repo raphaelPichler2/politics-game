@@ -34,7 +34,9 @@ const EXTRA = { // in the order they join
   censor: { name: "Censor", str: 2, wants: "decree" }, bodyguard: { name: "Bodyguard", str: 2, wants: "pension" },
 };
 const ROLES = { ...BASE, ...EXTRA }, ALL = Object.keys(ROLES), ORDER = Object.keys(EXTRA);
-const castOf = game => [...Object.keys(BASE), ...ORDER.slice(0, game?.extra ?? ORDER.length)];
+// 16 to 24 players (user 2026-12-31): 16 core roles; the Weapons trader (17) and the Singer (18) come first, then ORDER. extra = players - 18, so -2 to 6.
+const LATE = ["trader", "singer"];
+const castOf = game => { const x = game?.extra ?? ORDER.length; return [...Object.keys(BASE).filter(i => !LATE.includes(i) || LATE.indexOf(i) < 2 + Math.min(0, x)), ...ORDER.slice(0, Math.max(0, x))]; };
 const IDS = ALL, CAMPS = ["p", "s", "g"]; // also the tie order
 const LEADER = { p: "president", s: "speaker", g: "general" };
 const ACTIONS = {
@@ -62,13 +64,13 @@ const SECRETS = { // what is true tonight, and who else knows it from the start.
   affair: { about: "partner", charge: "affair", knows: ["singer"], fake: true }, // invented by the Singer: the partner knows it isn't true
   spy: { about: "photographer", charge: "spy", knows: ["jailer"], voids: true, zero: true }, bribe: { about: "censor", charge: "bribe", knows: ["bookie"], voids: true, zero: true },
 };
-const secretsOf = cast => Object.fromEntries(Object.entries(SECRETS).filter(([, s]) => cast.includes(s.about)).map(([k, s]) => [k, { ...s, knows: s.knows.filter(i => cast.includes(i)) }]));
+const secretsOf = cast => Object.fromEntries(Object.entries(SECRETS).filter(([, s]) => cast.includes(s.about) && (!s.fake || s.knows.every(i => cast.includes(i)))).map(([k, s]) => [k, { ...s, knows: s.knows.filter(i => cast.includes(i)) }]));
 const truth = (e, S = SECRETS) => Object.keys(S).find(s => S[s].about === e.target && S[s].charge === e.charge);
 const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer's song: each counts 1 more if she sings
 const SPIT = ["ambassador", "lawyer", "mine", "trader"]; // the Cook spits in their food: each counts 1 less. They can join any camp
 const NUM = { soloRuler: 1, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, illness: 2, special: 2, scoop: 2, guard: 3, speech: 3, deliver: 3,
   feast: 2, spit: 1, warden: 1, bet: 2, race: 3, raceGap: 2, perThree: 1 }; // perThree: one more promise per leader for every three extra guests (user 2026-12-29: never more seats than guests who want one)
-const promisesFor = game => 3 + (game?.num?.perThree ?? NUM.perThree) * Math.floor((game?.extra ?? ORDER.length) / 3);
+const promisesFor = game => 3 + (game?.num?.perThree ?? NUM.perThree) * Math.floor(Math.max(0, game?.extra ?? ORDER.length) / 3); // 16 and 17 players: still 3
 
 const alone = e => e.back === "n" || e.back === "r";
 // What is wrong with one character's envelope ([] = fine).
@@ -258,4 +260,4 @@ function resolve(game) {
   }
   return { cast: IDS, ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, rebels, karst, win, detail, wined, voided, circle, bet, jailed, fourth: fourth || null, taxed, left, gifts, betrayed, noShow, sermonFor };
 }
-module.exports = { SONG, SPIT, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, ACTIONS, PROTECTS, GUARD, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, truth, problems, validate, resolve };
+module.exports = { LATE, SONG, SPIT, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, ACTIONS, PROTECTS, GUARD, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, truth, problems, validate, resolve };
