@@ -12,7 +12,7 @@
 // - The Ambassador pays for not turning up like everybody else (already in 38 since 2026-12-29); the uprising needs at most 2 apart, 3 with weapons.
 // - Six extra guests join in a fixed order when more players come: 19 Jailer, 20 Cook, 21 Photographer, 22 Bookmaker, 23 Censor, 24 Bodyguard.
 //   game.extra (0 to 6, default 6) says how many are in the game. A secret about a guest who isn't in the game doesn't exist.
-// - Each leader writes 3 promises, one more for every three extra guests (21-23: 4, 24: 5), so there are never more seats than guests who want one.
+// - Each leader writes as few promises as possible so that at most 2 guests who want one stay out (16-17: 3, 18-20: 4, 21-23: 5, 24: 6).
 // - The sure bet is on exactly 10, one more for every extra guest (24 players: 16).
 // - Whoever's secret comes out and who has `voids` loses the action. The night is worked out again until nothing changes (the chain is followed
 //   step by step, so a publisher who loses the action exposes nobody). Only if that goes round in a circle, everybody exposed in the circle stays exposed.
@@ -69,8 +69,10 @@ const truth = (e, S = SECRETS) => Object.keys(S).find(s => S[s].about === e.targ
 const SONG = ["waiter", "mine", "lawyer", "archbishop"]; // they love the Singer's song: each counts 1 more if she sings
 const SPIT = ["ambassador", "lawyer", "mine", "trader"]; // the Cook spits in their food: each counts 1 less. They can join any camp
 const NUM = { soloRuler: 1, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defend: 4, wrong: 1, wrongSecond: 2, bless: 1, tax: 3, insure: 3, trade: 2, illness: 2, special: 2, scoop: 2, guard: 3, speech: 3, deliver: 3,
-  feast: 2, spit: 1, warden: 1, bet: 2, race: 3, raceGap: 2, perThree: 1 }; // perThree: one more promise per leader for every three extra guests (user 2026-12-29: never more seats than guests who want one)
-const promisesFor = game => 3 + (game?.num?.perThree ?? NUM.perThree) * Math.floor(Math.max(0, game?.extra ?? ORDER.length) / 3); // 16 and 17 players: still 3
+  feast: 2, spit: 1, warden: 1, bet: 2, race: 3, raceGap: 2 };
+// Promises per leader (user 2026-12-31): as few as possible so that at most 2 guests who want a promise stay without a team;
+// if 3 would stay out, every leader gets one more seat. 16: 3, 17: 3, 18-20: 4, 21-23: 5, 24: 6.
+const promisesFor = game => { if (game?.num?.promises) return game.num.promises; const w = castOf(game).filter(i => ROLES[i].wants && !ROLES[i].team).length; return Math.max(1, Math.ceil((w - 2) / CAMPS.length)); };
 
 const alone = e => e.back === "n" || e.back === "r";
 // What is wrong with one character's envelope ([] = fine).

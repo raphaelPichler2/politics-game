@@ -39,15 +39,15 @@ test("a whole evening through the app", async () => {
     for (const n of names) { const r = await post("/api/join", { name: n }); assert.ok(r.key && r.code); phones[n] = r; }
     assert.deepStrictEqual(names.slice(16).map(n => phones[n].role), ["trader", "singer", "jailer", "cook", "photographer", "bookie"]);
     assert.ok(names.slice(0, 16).every(n => !["trader", "singer"].includes(phones[n].role) && G.BASE[phones[n].role]));
-    let h = await host(); assert.strictEqual(h.count, 22); assert.strictEqual(h.promises, 4); assert.ok(!JSON.stringify(h).includes(phones.Gast1.key), "the host never sees seat keys");
+    let h = await host(); assert.strictEqual(h.count, 22); assert.strictEqual(h.promises, 5); assert.ok(!JSON.stringify(h).includes(phones.Gast1.key), "the host never sees seat keys");
     await post("/api/join", { name: "Gast22" }); h = await host(); assert.strictEqual(h.count, 23, "a double shows up"); h = await host("remove", { gid: h.guests.at(-1).gid });
     h = await host("pin", { gid: h.guests[0].gid, role: "president" }); assert.strictEqual(h.guests[0].role, "president");
     // the envelope is saved as it is filled in; "done" only when complete
     const half = await post("/api/envelope", { key: phones.Gast1.key, envelope: { act: "arrest" } }); assert.strictEqual(half.done, false);
-    const full = await post("/api/envelope", { key: phones.Gast1.key, envelope: { act: "none", promises: ["treaty", "church", "courts", "press"] } }); assert.strictEqual(full.done, true);
+    const full = await post("/api/envelope", { key: phones.Gast1.key, envelope: { act: "none", promises: ["treaty", "church", "courts", "press", "mine"] } }); assert.strictEqual(full.done, true);
     // up to 24; the 24th guest brings a 5th promise, so the President's envelope is not done any more; the 25th waits
     const g23 = await post("/api/join", { name: "Gast23" }), g24 = await post("/api/join", { name: "Gast24" }); assert.deepStrictEqual([g23.role, g24.role], ["censor", "bodyguard"]);
-    h = await host(); assert.strictEqual(h.promises, 5); assert.ok(!h.sealed.president, "more promises: the President must add one");
+    h = await host(); assert.strictEqual(h.promises, 6); assert.ok(!h.sealed.president, "more promises: the President must add one");
     const late = await post("/api/join", { name: "Gast1" }); assert.strictEqual(late.role, undefined); assert.strictEqual(late.status, "waiting");
     const me1 = await post("/api/me", { key: phones.Gast1.key }); assert.strictEqual(me1.label, "Präsident Gast1"); assert.ok(me1.card.acts.length >= 2 && me1.others.length === 23); assert.ok(me1.others.every(o => o.blurb && o.win));
     const moved = await post("/api/recover", { name: "gast1", code: phones.Gast1.code }); assert.strictEqual(moved.role, "president");

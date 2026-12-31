@@ -23,8 +23,8 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 
 - Jeder Gast stellt sich in seinem Umschlag hinter ein Lager. **In einem Team ist man nur, wenn der Anführer dieses Lagers das Versprechen wirklich geschrieben hat.**
 - Ein Versprechen gibt es zusätzlich: **Begnadigung der Rebellen.** Nur der Präsident und die Sprecherin können es schreiben. Es kostet einen Platz wie jedes andere.
-- **Ein Versprechen ist ein Platz.** Jeder Anführer schreibt **3 Versprechen bei 16 bis 20 Gästen, 4 bei 21 bis 23, 5 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. Der Präsident oder seine Partnerin können nachts eines dazugeben; tun es beide, zählt nur eines.
-- Es gibt immer weniger Plätze als Gäste, die einen wollen: **Mindestens zwei bleiben ohne Team.** Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer.
+- **Ein Versprechen ist ein Platz.** Jeder Anführer schreibt so viele Versprechen, dass höchstens 2 Gäste, die eines wollen, ohne Team bleiben: **3 bei 16 und 17 Gästen, 4 bei 18 bis 20, 5 bei 21 bis 23, 6 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. Der Präsident oder seine Partnerin können nachts eines dazugeben; tun es beide, zählt nur eines.
+- Es gibt nie mehr Plätze als Gäste, die einen wollen: **Bis zu zwei bleiben ohne Team** (bei 18, 21 und 24 Gästen keiner, wenn alle Versprechen verschieden sind). Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer.
 - Bis zum Morgen kann niemand nachprüfen, was geschrieben wurde.
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat.
 - **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.

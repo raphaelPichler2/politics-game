@@ -47,8 +47,8 @@ Leaders and seconds always count for their own camp, and win if it rules.
 
 - Each guest backs one camp in their envelope. **A guest is in a team only if the leader of that camp really wrote their promise.**
 - One more promise can be written: `pardon`, a pardon for the rebels. Only the President and the Speaker can write it. It uses a seat like any other.
-- **A promise is a seat.** Each leader writes **3 promises with 16 to 20 players, 4 with 21 to 23, 5 with 24**. The President or his partner can use the night to add one more to his; if both do, only one counts.
-  There are always fewer seats than guests who want one: **at least two stay without a team.** If two leaders write the same promise, a seat stays empty and somebody else is left without one.
+- **A promise is a seat.** Each leader writes as many promises as it takes so that at most 2 guests who want one stay without a team: **3 with 16 or 17 players, 4 with 18 to 20, 5 with 21 to 23, 6 with 24** (user 2026-12-31). The President or his partner can use the night to add one more to his; if both do, only one counts.
+  There are never more seats than guests who want one: **up to two stay without a team** (none with 18, 21 or 24 players, if every promise is different). If two leaders write the same promise, a seat stays empty and somebody else is left without one.
 - Until dawn nobody can check what was written.
 - **A broken promise takes revenge.** For every guest who backs a leader and whose promise isn't in that leader's envelope, the leader counts **2 less**.
   It happens by itself, whatever the leader told them before.

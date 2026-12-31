@@ -17,7 +17,7 @@ function quiet(extra = 6) {
 test("the counting is the same as in version 39 when nobody uses a changed ability", () => {
   let n = 0;
   for (let t = 0; t < 2000; t++) {
-    const g = game({}, 6);
+    const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length }; // the old count, to compare with version 39
     if (["doctor", "censor", "bookie", "mine"].some(i => !["plus1", "plus2", "knife", "arrest", "bet"].includes(g.env[i].act))) continue;
     const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
     let a; try { a = O.resolve(old); } catch { continue; }
@@ -27,8 +27,8 @@ test("the counting is the same as in version 39 when nobody uses a changed abili
   assert.ok(n > 30, String(n));
 });
 
-test("the number of promises grows with the extra guests", () => {
-  assert.deepStrictEqual([0, 1, 2, 3, 4, 5, 6].map(e => G.promisesFor({ extra: e })), [3, 3, 3, 4, 4, 4, 5]);
+test("promises per leader: at most 2 guests who want one stay without a team (16 to 24 players)", () => {
+  assert.deepStrictEqual([-2, -1, 0, 1, 2, 3, 4, 5, 6].map(e => G.promisesFor({ extra: e })), [3, 3, 4, 4, 4, 5, 5, 5, 6]);
   assert.deepStrictEqual(G.castOf({ extra: 2 }).slice(-2), ["jailer", "cook"]);
 });
 
@@ -168,5 +168,6 @@ test("the Bookmaker's bet: his team's total without the bet decides", () => {
 });
 
 test("random games are always valid, with 18 to 24 players", () => {
-  for (let e = 0; e <= 6; e++) for (let t = 0; t < 300; t++) G.resolve(game({}, e));
+  const { game: game41 } = require("./sim-41.js");
+  for (let e = 0; e <= 6; e++) for (let t = 0; t < 300; t++) G.resolve(game41({}, e));
 });
