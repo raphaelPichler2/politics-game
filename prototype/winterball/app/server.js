@@ -20,8 +20,8 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = crypto
 const deal = () => { if (!S.deal) S.deal = [...shuffle(Object.keys(G.BASE).filter(i => !G.LATE.includes(i))), ...G.LATE, ...G.ORDER]; return S.deal; }; // 16 core roles shuffled, then the trader, the Singer and the rest in order
 const freeRole = () => deal().find(id => !S.guests.some(g => g.status === "seated" && g.role === id)) || null;
 const byRole = id => S.guests.find(g => g.role === id && g.status === "seated");
-const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label(id, who(id)) : `noch nicht da (${DE.ROLE[id]})`;
-const campName = c => c === "p" || c === "s" || c === "g" ? `${DE.CAMP[c]} (${who(G.LEADER[c])})` : DE.CAMP[c];
+const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label(id, who(id)) : DE.ROLE[id]; // nobody there yet: just the role, so the texts stay readable
+const campName = c => c === "p" || c === "s" || c === "g" ? `${DE.CAMP[c]}${byRole(G.LEADER[c]) ? ` (${who(G.LEADER[c])})` : ""}` : DE.CAMP[c];
 
 // The envelope form for one role: which fields, which choices, one question per step. The engine's problems() checks the result.
 const ASK = { arrest: "Wen verhaftest du?", protect: "Wen schützt du?", double: "Wessen Stärke verdoppelst du?", publish: "Über wen veröffentlichst du etwas?", help: "Wem hilfst du?",
@@ -40,7 +40,7 @@ function fields(id) {
   const byAct = {}; for (const a of guestActs) byAct[a] = a === "sermon" ? [[id, "Dich selbst"], ...others] : a === "wine" ? others.filter(([i]) => G.WINEABLE.includes(i)) : others;
   if (G.ACTIONS[id].includes("extra")) byAct.extra = menu("p").filter(x => id !== "president" || !(S.env.president?.promises || []).includes(x)).map(promiseOpt);
   if (Object.keys(byAct).length) F.push({ key: "target", q: Object.fromEntries(Object.keys(byAct).map(a => [a, ASK[a]])), sum: "Ziel", type: "guest", byAct });
-  if (G.ACTIONS[id].includes("publish")) F.push({ key: "charge", q: "Welcher Vorwurf?", sum: "Vorwurf", type: "choice", whenAct: ["publish"], opts: G.CHARGES.map(c => [c, DE.CHARGE[c] || c]) });
+  if (G.ACTIONS[id].includes("publish")) F.push({ key: "charge", q: "Welcher Vorwurf?", sum: "Vorwurf", type: "choice", whenAct: ["publish"], opts: G.CHARGES.map(c => [c, DE.CHARGE[c] || c, DE.CHARGE_TEXT[c] || ""]).sort((a, b) => a[1].localeCompare(b[1], "de")) });
   if (G.ACTIONS[id].includes("guard")) F.push({ key: "group", q: "Welche Gruppe bewachst du?", sum: "Gruppe", type: "choice", whenAct: ["guard"], opts: [1, 2].map(n => [n, `Gruppe ${n}`, G.GUARD[n].map(labelOf).join(", ")]) });
   if (G.ACTIONS[id].includes("twoface")) F.push({ key: "also", q: "Hinter welchem zweiten Lager stehst du?", sum: "Zweites Lager", type: "choice", whenAct: ["twoface"], opts: camps });
   if (G.ACTIONS[id].includes("bet")) F.push({ key: "bet", q: "Wie stark ist dein Team am Ende, ohne deine Wette?", sum: "Wette", type: "number", whenAct: ["bet"] });

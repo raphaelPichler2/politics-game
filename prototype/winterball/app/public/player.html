@@ -110,7 +110,7 @@
     const LEAD = ["president", "partner", "speaker", "docker", "general", "second"], top = all.filter(o => LEAD.includes(o.id)).sort((x, y) => LEAD.indexOf(x.id) - LEAD.indexOf(y.id));
     const rest = all.filter(o => !LEAD.includes(o.id)).sort((x, y) => (!x.name - !y.name) || (x.name || x.role).localeCompare(y.name || y.role, "de"));
     const card = o => { const known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
-      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n" ${o.name ? "" : 'style="color:var(--nebel)"'}>${o.name ? esc(o.name) : "noch nicht da"}${o.self ? " (du)" : ""}</span><span class="r">${esc(o.role)}</span></span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
+      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n ${o.name ? "" : "free"}">${esc(o.name || o.role)}${o.self ? " (du)" : ""}</span><span class="r">${o.name ? esc(o.role) : "noch nicht da"}</span></span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
     main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.filter(o => o.name).length} da</span></div>
       <p class="eyebrow">Die drei Lager: Anführer und rechte Hand</p><div class="grid2">${top.map(card).join("")}</div>
       <p class="eyebrow" style="margin-top:22px">Alle anderen</p><div class="grid2">${rest.map(card).join("")}</div>
@@ -119,11 +119,10 @@
   }
   function guestView(o) {
     const want = o.want ? `<p class="lead">${esc(o.want.name)}</p><p class="foot">Versprechen können es: ${esc(o.want.by)}.</p>` : `<p class="lead">${esc(o.camp)}</p><p class="foot">Zählt immer für dieses Lager.</p>`;
-    const pub = o.acts.filter(a => !a.mine), first = split(o.label)[0];
-    const actsBlock = o.actsMine ? block("Fähigkeiten", acts(o.acts, o.actsAll ? "" : `<p class="muted" style="margin-top:10px">Vielleicht kann ${esc(first)} noch mehr.</p>`) + `<p class="muted" style="margin-top:6px">Gold umrandet: weißt nur du.</p>` + (o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""), "mine")
-      : pub.length ? block("Fähigkeiten", acts(pub) + `<div class="ability"><div class="q"><b>?</b><i aria-hidden="true"></i></div><p style="margin-top:6px">Das wissen alle. Vielleicht noch mehr.</p></div>`) : unknown("Fähigkeiten");
+    const unk = `<div class="ability" role="img" aria-label="Unbekannte Fähigkeit"><div class="q"><b>?</b><i aria-hidden="true"></i></div></div>`.repeat(o.actsUnknown); // one per ability you don't know
+    const actsBlock = block("Fähigkeiten", acts(o.acts, unk) + (o.actsMine ? `<p class="muted" style="margin-top:6px">Gold umrandet: weißt nur du.</p>${o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""}` : ""), o.actsMine ? "mine" : o.acts.length ? "" : "unknown");
     main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
-      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || "noch nicht da")}</h1><p class="chapter-k">${esc(o.role)}</p><p>${esc(o.blurb)}</p>
+      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || o.role)}</h1><p class="chapter-k">${o.name ? esc(o.role) : "noch nicht da"}</p><p>${esc(o.blurb)}</p>
         ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
       ${block(o.want ? "Will das Versprechen" : "Lager", want)}
       ${actsBlock}

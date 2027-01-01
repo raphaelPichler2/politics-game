@@ -28,7 +28,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Das zusätzliche Versprechen der Partnerin zählt wie eines des Präsidenten.
 - **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.
 - **Du gewinnst, wenn dein Team regiert.** Manche Gäste haben noch einen zweiten, geheimen Weg zu gewinnen.
-- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
+- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Bestechung, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
 
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, **ist ein Rebell. Seine Stärke zählt für niemanden.** Dahin gibt es zwei Wege:
@@ -50,20 +50,21 @@ Die Sprecherin (immer Ja), der Senator, die Minenbesitzerin und der Erzbischof s
 Schreibt **keiner** der drei Anführer den Friedensvertrag, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4**: 12 bei 16 und 17 Gästen, 13 bei 18 und 19, … 16 bei 24. Der General kann verteidigen: **Hat er „Verteidigen“ gewählt, zählt er 4 mehr.** Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
 
 ## Veröffentlichen
-Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nachts **über einen Gast einen Vorwurf veröffentlichen**. Jedes Geheimnis passt zu **genau einem** Vorwurf:
+Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nachts **über einen Gast einen Vorwurf veröffentlichen**. Jedes Geheimnis passt zu **genau einem** Vorwurf, aber zwei Gäste können denselben verbergen:
 
 | Vorwurf | Bedeutet |
 |---|---|
-| Mord | hat Menschen töten lassen (das Minenunglück war ein Unfall, kein Mord) |
-| Krankheit | ist schwer krank und verbirgt es |
-| Schulden | schuldet einem anderen Gast so viel, dass der ihn in der Hand hat |
-| Verrat | wird **heute** heimlich von Karst bezahlt |
-| Spion | hat **vor Jahren** für Karst spioniert |
-| Bestechung | nimmt Geld von Leuten **hier im Land**, damit er wegschaut |
 | Affäre | hat eine heimliche Affäre |
+| Analphabet | kann nicht lesen und verbirgt es |
+| Bestechung | lässt sich heimlich bezahlen, egal von wem |
 | Diebstahl | hat Geld oder Besitz gestohlen |
-| Fälschung | hat Dokumente gefälscht |
-| Rebell | führt heimlich die Rebellen |
+| Fälschung | hat Dokumente oder Beweise gefälscht |
+| Glatze | trägt heimlich eine Perücke |
+| Krankheit | ist schwer krank und verbirgt es |
+| Mord | hat Menschen töten lassen (das Minenunglück war ein Unfall, kein Mord) |
+| Rebellenführer | führt heimlich **alle** Rebellen an (wer nur hinter den Rebellen steht, ist nicht gemeint) |
+| Satanist | betet heimlich den Teufel an |
+| Schulden | schuldet einem anderen Gast so viel, dass der ihn in der Hand hat |
 
 - Erst am Morgen erfahren alle, ob es stimmte. **Ein wahrer Vorwurf hat eine Wirkung, die vom Geheimnis abhängt. Ein falscher kostet den, der ihn veröffentlicht, 1 Stärke.**
 - Nicht jeder Vorwurf passt heute Nacht auf jemanden.

@@ -102,12 +102,12 @@ const GOAL = {
   speaker: ["Du gewinnst, wenn dein Lager regiert.", ["Wird der Präsident abgesetzt, zählt seine Garde (3) für dich. Dafür brauchst du Stimmen.", "Du stimmst immer mit Ja."]],
   docker: ["Du gewinnst, wenn die Sprecherin regiert.", ["Deine Arbeiter wollen bessere Löhne, und nur sie hört zu.", "Die Bankierin bekommt von eurem Lager nichts und arbeitet dagegen. Sie weiß, dass du sie besteuern kannst."]],
   general: ["Du gewinnst, wenn dein Lager regiert.", ["Deine Soldaten können auch verhaften oder jemanden zum Schweigen bringen."]],
-  second: ["Du gewinnst, wenn der General regiert. Oder allein: wenn heute Nacht der Kopf der Rebellen auffliegt.", ["Veröffentlicht irgendwer, du oder jemand anderes, über den richtigen Gast den Vorwurf „Rebell“, gewinnst du, auch wenn der General verliert.", "Aber ist ein Vorwurf von dir falsch, zählst du 2 weniger, nicht 1.", "Dein General hätte lieber deinen Schutz, oder dass du zum Schweigen bringst, wer ihm schaden kann."]],
+  second: ["Du gewinnst, wenn der General regiert. Oder allein: wenn heute Nacht der Kopf der Rebellen auffliegt.", ["Veröffentlicht irgendwer, du oder jemand anderes, über den richtigen Gast den Vorwurf „Rebellenführer“, gewinnst du, auch wenn der General verliert.", "Aber ist ein Vorwurf von dir falsch, zählst du 2 weniger, nicht 1.", "Dein General hätte lieber deinen Schutz, oder dass du zum Schweigen bringst, wer ihm schaden kann."]],
   ambassador: [TEAM, ["Greift Karst an und gewinnt, verlierst du: Das zu verhindern war deine Aufgabe."]],
-  archbishop: [TEAM, ["Die Leute beichten bei dir. Dein Segen hilft allen, die etwas verbergen, wer auch immer sie sind.", "Du kannst selbst nichts veröffentlichen, aber du weißt, was der Präsident dir gebeichtet hat, und andere wüssten das gern.", "Du stimmst über die Absetzung des Präsidenten ab.", "Wird deinem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl, Fälschung), verlässt du sein Team."]],
+  archbishop: [TEAM, ["Die Leute beichten bei dir. Dein Segen hilft allen, die etwas verbergen, wer auch immer sie sind.", "Du kannst selbst nichts veröffentlichen, aber du weißt, was der Präsident dir gebeichtet hat, und andere wüssten das gern.", "Du stimmst über die Absetzung des Präsidenten ab.", "Wird deinem Anführer ein Verbrechen nachgewiesen (Mord, Bestechung, Diebstahl, Fälschung), verlässt du sein Team."]],
   banker: [TEAM, ["Die Sprecherin kann dir dein Versprechen nicht geben. Du willst nicht, dass sie gewinnt, und nicht, dass die Garde des Präsidenten zu ihr wechselt.", "Die Anführerin der Hafenarbeiter kann dich besteuern: Sammelst du Kräfte, während sie es tut, bekommt sie, was du dir gibst. Tust du etwas anderes, ist ihre Nacht verschenkt. Ihr ratet beide."]],
   lawyer: [TEAM, ["Du bist stark durch andere: Du kannst einen Freund schützen oder stärker machen, und das ist jedem Anführer etwas wert."]],
-  doctor: ["Du gewinnst nur, wenn die Rebellen gewinnen. Du verlierst, wenn jemand über dich den Vorwurf „Rebell“ veröffentlicht.", [
+  doctor: ["Du gewinnst nur, wenn die Rebellen gewinnen. Du verlierst, wenn jemand über dich den Vorwurf „Rebellenführer“ veröffentlicht.", [
     "Du bist heimlich der Kopf der Rebellen. Alle anderen sehen eine Ärztin, die ein Krankenhaus für die Armen will. Das ist deine Tarnung.",
     "In ein Team kommst du mit „Krankenhaus“ oder mit „Begnadigung der Rebellen“. Wer die Begnadigung für dich verlangt, verrät aber, wer du bist.",
     "Du stellst dich wie alle hinter ein Lager. In deinen Umschlag schreibst du zusätzlich eine Zahl: die genaue Stärke des Lagers, das am Ende regiert. Wer sich hinter die Rebellen stellt, schreibt auch eine Zahl.",
@@ -138,7 +138,7 @@ const SECRET = {
   debt: ["Der Senator schuldet der Bankierin alles.", "Seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen."],
   payroll: ["Karst bezahlt den Direktor des Geheimdienstes.", "Der Direktor hat Stärke 0, und seine Aktion scheitert."],
   identity: ["Die Ärztin ist der Kopf der Rebellen.", "Sie hat Stärke 0, und die Rebellen können heute Nacht nicht gewinnen."],
-  spy: ["Der Fotograf hat vor Jahren für Karst spioniert. Der Kerkermeister hatte ihn deshalb im Gefängnis.", "Der Fotograf hat Stärke 0, und seine Aktion scheitert."],
+  fakephoto: ["Der Fotograf hat ein Beweisfoto gefälscht. Ein Unschuldiger saß deshalb beim Kerkermeister im Gefängnis.", "Der Fotograf hat Stärke 0, und seine Aktion scheitert."],
   bribe: ["Der Zensor nimmt Bestechungsgeld. Der Buchmacher hat ihn selbst bezahlt.", "Der Zensor hat Stärke 0, und seine Aktion scheitert."],
   affair: ["Erfunden: Alle sollen glauben, die Partnerin des Präsidenten habe eine Affäre mit der Sängerin. Es stimmt nicht.", "Wer es veröffentlicht, zählt 0, und die Sängerin zählt, was er gezählt hätte. Es gilt als wahr, kostet sonst nichts, und der Partnerin passiert nichts."],
 };
@@ -162,7 +162,7 @@ const WHY = {
   director: { president: "du schützt ihn seit Jahren", journalist: "du lässt sie beobachten", general: "ihr teilt Geheimdienstberichte" },
   trader: { general: "dein bester Kunde", second: "er holt die Gewehre ab", president: "er kauft für die Garde" },
   singer: { partner: "du singst im Palast", journalist: "sie schreibt über dich", waiter: "ihr trefft euch hinter der Bühne" },
-  jailer: { director: "er bringt dir seine Gefangenen", general: "seine Soldaten bewachen deine Tore", photographer: "er war dein Gefangener" },
+  jailer: { director: "er bringt dir seine Gefangenen", general: "seine Soldaten bewachen deine Tore", photographer: "wegen seines Fotos saß ein Unschuldiger bei dir" },
   cook: { waiter: "dein Kollege in der Küche", archbishop: "du kochst für seine Feste", singer: "sie isst nach jeder Vorstellung spät" },
   photographer: { journalist: "sie druckt deine Fotos", singer: "du fotografierst ihre Auftritte", docker: "du hast ihre Streiks fotografiert" },
   bookie: { censor: "du bezahlst ihn", banker: "sie verwahrt dein Geld", general: "er wettet bei dir", trader: "du kennst seine Geschäfte" },
@@ -190,10 +190,10 @@ const EXTRA = {
   ambassador: [KARST],
   journalist: ["Der Kellner hat heute etwas über den Direktor gesehen. Du weißt nicht, was. Auch der Senator verbirgt etwas. Jemand anderes hier muss es wissen."],
   senator: ["Bisher wissen nur du und die Bankierin von deinen Schulden.", "Du saßt im Armeeausschuss, als der Bericht über Hohlfurt verschwand: Du hast ihn gelesen. Der General würde viel für dein Schweigen zahlen, seine Gegner für dein Wissen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen."],
-  waiter: ["Beim Servieren hast du gesehen, wie der Direktor Geld von Karst nahm: Er verrät das Land an Karst (Vorwurf „Verrat“). Du kannst es nicht selbst veröffentlichen, aber seine Gegner und die Journalistin gäben etwas dafür, und er vielleicht für dein Schweigen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen.", "Ab Mittag: Niemand beachtet einen Kellner. Darum weißt du von mehr Gästen als die meisten, was sie nachts tun können."],
+  waiter: ["Beim Servieren hast du gesehen, wie der Direktor Geld von Karst nahm (Vorwurf „Bestechung“). Du kannst es nicht selbst veröffentlichen, aber seine Gegner und die Journalistin gäben etwas dafür, und er vielleicht für dein Schweigen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen.", "Ab Mittag: Niemand beachtet einen Kellner. Darum weißt du von mehr Gästen als die meisten, was sie nachts tun können."],
   second: ["Du jagst die Rebellen seit Jahren. Du weißt nicht, wer sie anführt."],
   mine: ["Die Rebellen verstecken sich in deinen alten Stollen. Du weißt nicht, wer sie anführt."],
-  jailer: ["Du hattest den Fotografen vor Jahren als Spion für Karst in deinem Gefängnis. Außer euch beiden weiß das niemand hier."],
+  jailer: ["Ein Unschuldiger saß in deinem Gefängnis, weil der Fotograf ein Beweisfoto gefälscht hat (Vorwurf „Fälschung“). Außer euch beiden weiß das niemand hier."],
   doctor: ["Der Präsident ist dein Patient: Daher weißt du, dass er todkrank ist. Du kannst es nicht selbst veröffentlichen, aber seine Gegner würden dafür zahlen, und er vielleicht für dein Schweigen.", "Der Kellner kann einem Gast Wein überschütten. Das würde eine Veröffentlichung aufhalten."],
 };
 
@@ -249,7 +249,7 @@ function view(viewer, x, cast, L, noon = true) {
     id: x, label: L(x), role: DE.ROLE[x], blurb: BLURB[x], camp: publicCamp(x), want: wantOf(x),
     str: knowsStr || x === "general" ? R.str : null, strMine: knowsStr && x !== "general",
     why: all ? WHY[viewer]?.[x] || null : k ? (NOON[viewer] || []).find(([y]) => y === x)[2] : null,
-    acts, actsMine: acts.some(a => a.mine), actsAll: all && !G.ACTIONS[x].some(hidden),
+    acts, actsMine: acts.some(a => a.mine), actsUnknown: G.ACTIONS[x].length - acts.length, // user 2027-01-01: show how many are unknown
     win: publicWin(x), heard, secrets: secretsAbout(x, S, viewer),
   };
 }

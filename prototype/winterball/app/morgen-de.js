@@ -6,7 +6,7 @@ const SECRET = {
   debt: ["Der Senator schuldet der Bankierin alles.", "seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen"],
   payroll: ["Karst bezahlt den Direktor des Geheimdienstes.", "der Direktor hat Stärke 0, und seine Aktion scheitert"],
   identity: ["Die Ärztin ist der Kopf der Rebellen.", "sie hat Stärke 0, und die Rebellen können heute Nacht nicht gewinnen"],
-  spy: ["Der Fotograf hat vor Jahren für Karst spioniert.", "der Fotograf hat Stärke 0, und seine Aktion scheitert"],
+  fakephoto: ["Der Fotograf hat ein Beweisfoto gefälscht, und ein Unschuldiger kam dafür ins Gefängnis.", "der Fotograf hat Stärke 0, und seine Aktion scheitert"],
   bribe: ["Der Zensor nimmt Bestechungsgeld.", "der Zensor hat Stärke 0, und seine Aktion scheitert"],
   affair: ["", "wer es veröffentlicht hat, zählt 0, und die Sängerin zählt, was er gezählt hätte; der Partnerin passiert nichts"],
 };

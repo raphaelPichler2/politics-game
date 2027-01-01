@@ -9,7 +9,7 @@ const SECRET = { // [what is true, what happens if somebody publishes it]
   debt: ["The Indebted senator owes the Banker everything.", "his vote doesn't count, his action fails, and nobody can blackmail him any more"],
   payroll: ["Karst pays the Director of the secret service.", "the Director's strength is 0 and his action fails"],
   identity: ["The Doctor is the leader of the rebels.", "the rebel leader's strength is 0, and the rebels can't win tonight"],
-  spy: ["The Photographer spied for Karst years ago, and the Jailer had her in his prison for it.", "the Photographer's strength is 0 and her action fails"],
+  fakephoto: ["The Photographer forged a photo used in court, and an innocent man sat in the Jailer's prison for it.", "the Photographer's strength is 0 and her action fails"],
   bribe: ["The Censor takes bribes: he lets through whatever is paid for.", "the Censor's strength is 0 and his action fails"],
   affair: ["The Singer made it up: everybody is to believe that the President's partner has an affair with her. It isn't true.", "whoever published it counts 0, and the Singer counts what they would have counted. It counts as true, so it costs nothing else, and nothing happens to the President's partner"],
 };
@@ -57,7 +57,7 @@ const GOAL = {
   director: "You win if your team rules. You want `service`. The Speaker would close it, so you can't join her. **Your secret way to win:** Karst pays you, and if Karst attacks and wins, you win too. You may back Karst (`k`): then your strength counts for the attack. If there is no attack, you are without a team. Nothing stops you from spreading false rumours.",
   jailer: "You win if your team rules. You want `prison`, a new prison. You live from arrests: you can arrest a guest yourself, or count more for everybody arrested tonight, so you want the leaders to arrest a lot. You can also open a cell and keep a guest safe.",
   cook: "You win if your team rules. You want `banquet`. You cook for the whole ball. You can give the Waiter, your colleague, 2 more. **And you despise four guests**: the Ambassador, the Star lawyer, the Mine owner and the Weapons trader. You can spit in their food: each counts 1 less, wherever they stand. So you would rather not be in a team with them, and a leader may want you against a rival who has them.",
-  photographer: "You win if your team rules. You want `gallery`. You can publish accusations, or give a guest an alibi with your photos so they can't be arrested. You spied for Karst years ago; the Jailer knows, because he had you in his prison.",
+  photographer: "You win if your team rules. You want `gallery`. You can publish accusations, or give a guest an alibi with your photos so they can't be arrested. You once forged a photo used in court; the Jailer knows, because an innocent man sat in his prison for it.",
   bookie: "You win if your team rules. You want `casino`. You bet: on your own team's exact total at the end (+2 if right), or on a close race, all three camps at most 2 apart (+3). So you need to know the strengths around you better than anybody. You know that the Censor takes bribes; you paid him yourself.",
   censor: "You win if your team rules. You want `decree`: your office stays. You can arrest a guest, or cross out one number of the rebels: they bet on the exact total of a camp, and a rebel number you cross out doesn't count. If their leader sits in your team and names it, a hit takes your team's win. So you want to guess what they will write, and they want to guess what you will cross out. You take bribes; the Bookmaker knows, because he paid you. If that comes out, you count 0 and your action fails.",
   bodyguard: "You win if your team rules. You want `pension`. You guard people for money: protect one guest of your choice from arrest and the knife, or guard a whole group of three: group 1 is the Dockworkers' leader, the Banker and the Doctor; group 2 is the General's second, the Director and the Doctor. Or just count 1 more.",
@@ -82,7 +82,7 @@ const KNOWS = {
   director: [["president", "you guard his secrets"], ["journalist", "you have her watched"], ["general", "you share intelligence"]], waiter: [],
   trader: [["general", "your best customer"], ["second", "he collects the guns"], ["president", "he buys for the Guard"]],
   singer: [["partner", "you sing at the palace"], ["journalist", "she writes about you"], ["waiter", "you meet backstage"]],
-  jailer: [["director", "he brings you his prisoners"], ["general", "his soldiers guard your gates"], ["photographer", "she was your prisoner"]],
+  jailer: [["director", "he brings you his prisoners"], ["general", "his soldiers guard your gates"], ["photographer", "an innocent man sat in your prison because of her photo"]],
   cook: [["waiter", "your colleague in the kitchen"], ["archbishop", "you cook for his feasts"], ["singer", "she eats late after every show"]],
   photographer: [["journalist", "she prints your photos"], ["singer", "you photograph her shows"], ["docker", "you photographed her strikes"]],
   bookie: [["censor", "you pay him"], ["banker", "she holds your money"], ["general", "he bets with you"], ["trader", "you know his deals"]],
@@ -114,7 +114,7 @@ EXTRA.banker = "The Weapons trader can secretly back two camps at once (the doub
 EXTRA.second = "You have hunted the rebels for years. You don't know who leads them.";
 EXTRA.mine = "The rebels hide in your old tunnels. You don't know who leads them.";
 EXTRA.general += " If Karst attacks, it has strength 12, perhaps a little more.";
-EXTRA.jailer = "You had the Photographer in your prison years ago, as a spy for Karst. Nobody here knows that but you and her.";
+EXTRA.jailer = "An innocent man sat in your prison because the Photographer forged a photo (charge `forgery`). Nobody here knows that but you and her.";
 EXTRA.doctor = "The President is your patient: that is how you know. You can't publish it yourself, but his rivals would pay for it, and so might he for your silence. The Waiter can spill wine over a guest. That would stop an accusation.";
 const line = k => `- **\`${S[k].charge}\`, ${N(S[k].about)}:** ${SECRET[k][0]} If published: ${SECRET[k][1]}.`;
 

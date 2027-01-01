@@ -58,6 +58,8 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .gcard.mine{border:2px solid var(--gold);background:transparent;padding:12px 9px 12px 11px}
 .gcard.me{border:1px solid var(--kante);background:transparent}
 .gcard .n{font-family:var(--titel);font-size:20px;line-height:1.2}
+.gcard .n.free{font:700 17px/1.25 var(--text);color:var(--nebel)} /* nobody there yet: the role, small enough to fit beside the icons */
+.gcard .n{overflow-wrap:anywhere}
 .gcard .r{color:var(--nebel);font-size:16px;line-height:1.3}
 .gcard .ic{display:flex;align-items:center;gap:4px;color:var(--gold);flex-shrink:0}
 

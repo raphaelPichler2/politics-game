@@ -16,7 +16,7 @@
 // - The sure bet is on exactly 10, one more for every extra guest (24 players: 16).
 // - Whoever's secret comes out and who has `voids` loses the action. The night is worked out again until nothing changes (the chain is followed
 //   step by step, so a publisher who loses the action exposes nobody). Only if that goes round in a circle, everybody exposed in the circle stays exposed.
-// - New secrets: the Photographer spied for Karst (`spy`, the Jailer knows), the Censor takes bribes (`bribe`, the Bookmaker knows). Out: counts 0, action lost.
+// - New secrets: the Photographer forged a photo (`fakephoto`, the Jailer knows), the Censor takes bribes (`bribe`, the Bookmaker knows). Out: counts 0, action lost.
 const BASE = {
   president: { name: "President", str: 1, team: "p" }, partner: { name: "President's partner", str: 1, team: "p" },
   speaker: { name: "Speaker", str: 1, team: "s" }, docker: { name: "Dockworkers' leader", str: 1, team: "s" },
@@ -55,14 +55,14 @@ const ADDS = ["plus1", "plus2", "plus3", "scoop", "warden"]; // what a guest add
 const WINEABLE = IDS.filter(i => i !== "waiter");
 const PROMISES = ["treaty", "church", "debts", "courts", "elections", "mine", "press", "service", "inquiry", "hospital", "pardon", "arms", "opera", "prison", "banquet", "gallery", "casino", "decree", "pension"];
 const MENUS = { p: PROMISES, s: PROMISES.filter(x => !["debts", "service"].includes(x)), g: PROMISES.filter(x => x !== "pardon") };
-const CHARGES = ["murder", "illness", "debts", "treason", "affair", "theft", "forgery", "rebel", "spy", "bribe"];
-const CRIMES = ["murder", "treason", "theft", "forgery"]; // if a leader is guilty, the archbishop leaves that camp
+const CHARGES = ["murder", "illness", "debts", "bribe", "rebel", "affair", "forgery", "theft", "satanist", "bald", "illiterate"];
+const CRIMES = ["murder", "bribe", "theft", "forgery"]; // if a leader is guilty, the archbishop leaves that camp
 const SECRETS = { // what is true tonight, and who else knows it from the start. voids: the guest loses the action; zero: the guest counts 0
   massacre: { about: "general", charge: "murder", knows: ["senator"] }, dying: { about: "president", charge: "illness", knows: ["archbishop", "doctor"] },
   debt: { about: "senator", charge: "debts", knows: ["banker"], voids: true },
-  payroll: { about: "director", charge: "treason", knows: ["waiter"], voids: true, zero: true }, identity: { about: "doctor", charge: "rebel", knows: [] },
+  payroll: { about: "director", charge: "bribe", knows: ["waiter"], voids: true, zero: true }, identity: { about: "doctor", charge: "rebel", knows: [] },
   affair: { about: "partner", charge: "affair", knows: ["singer"], fake: true }, // invented by the Singer: the partner knows it isn't true
-  spy: { about: "photographer", charge: "spy", knows: ["jailer"], voids: true, zero: true }, bribe: { about: "censor", charge: "bribe", knows: ["bookie"], voids: true, zero: true },
+  fakephoto: { about: "photographer", charge: "forgery", knows: ["jailer"], voids: true, zero: true }, bribe: { about: "censor", charge: "bribe", knows: ["bookie"], voids: true, zero: true },
 };
 const secretsOf = cast => Object.fromEntries(Object.entries(SECRETS).filter(([, s]) => cast.includes(s.about) && (!s.fake || s.knows.every(i => cast.includes(i)))).map(([k, s]) => [k, { ...s, knows: s.knows.filter(i => cast.includes(i)) }]));
 const truth = (e, S = SECRETS) => Object.keys(S).find(s => S[s].about === e.target && S[s].charge === e.charge);

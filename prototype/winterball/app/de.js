@@ -22,6 +22,12 @@ const ACT = {
   photo: "einem Gast ein Alibi geben (schützen)", bet: "auf die genaue Stärke deines Teams wetten", race: "auf ein knappes Rennen wetten",
   cross: "eine Rebellenzahl streichen", guard: "eine Dreiergruppe bewachen",
 };
-const CHARGE = { murder: "Mord", illness: "Krankheit", debts: "Schulden", treason: "Verrat", affair: "Affäre", theft: "Diebstahl", forgery: "Fälschung", rebel: "Rebell", spy: "Spion", bribe: "Bestechung" };
+const CHARGE = { murder: "Mord", illness: "Krankheit", debts: "Schulden", bribe: "Bestechung", rebel: "Rebellenführer", affair: "Affäre", forgery: "Fälschung", theft: "Diebstahl", satanist: "Satanist", bald: "Glatze", illiterate: "Analphabet" };
+// shown under each charge in the envelope; the same words as in regeln-de.md (a test checks it)
+const CHARGE_TEXT = {
+  murder: "hat Menschen töten lassen (das Minenunglück war ein Unfall, kein Mord)", illness: "ist schwer krank und verbirgt es", debts: "schuldet einem anderen Gast so viel, dass der ihn in der Hand hat",
+  bribe: "lässt sich heimlich bezahlen, egal von wem", rebel: "führt heimlich alle Rebellen an (wer nur hinter den Rebellen steht, ist nicht gemeint)", affair: "hat eine heimliche Affäre",
+  forgery: "hat Dokumente oder Beweise gefälscht", theft: "hat Geld oder Besitz gestohlen", satanist: "betet heimlich den Teufel an", bald: "trägt heimlich eine Perücke", illiterate: "kann nicht lesen und verbirgt es",
+};
 const label = (id, name) => `${name} (${ROLE[id]})`; // one form for everybody (app playtest 2)
-module.exports = { ROLE, CAMP, ACT, CHARGE, label };
+module.exports = { ROLE, CAMP, ACT, CHARGE, CHARGE_TEXT, label };

@@ -22,6 +22,7 @@ test("the counting is the same as in version 39 when nobody uses a changed abili
     if (g.env.bodyguard.act === "guard") continue; // the groups changed (user 2026-12-31)
     const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
     let a; try { a = O.resolve(old); } catch { continue; }
+    for (const e of Object.values(g.env)) if (e.act === "publish") e.charge = O.truth(e) ? Object.values(G.SECRETS).find(s => s.about === e.target).charge : "satanist"; // the list of charges is new (2027-01-01): a true one stays true, a wrong one wrong
     const b = G.resolve(g); n++;
     assert.deepStrictEqual(b.total, a.total);
   }
@@ -34,8 +35,8 @@ test("promises per leader: at most 2 guests who want one stay without a team (16
 });
 
 test("a secret about a guest who isn't in the game doesn't exist", () => {
-  assert.ok(!G.secretsOf(G.castOf({ extra: 2 })).spy);
-  assert.ok(G.secretsOf(G.castOf({ extra: 3 })).spy);
+  assert.ok(!G.secretsOf(G.castOf({ extra: 2 })).fakephoto);
+  assert.ok(G.secretsOf(G.castOf({ extra: 3 })).fakephoto);
   assert.deepStrictEqual(G.secretsOf(G.castOf({ extra: 4 })).bribe, undefined);
 });
 
@@ -44,19 +45,19 @@ test("a secret about a guest who isn't in the game doesn't exist", () => {
 const lend = fn => () => { const old = G.ACTIONS.censor; G.ACTIONS.censor = [...old, "silence"]; try { fn(); } finally { G.ACTIONS.censor = old; } };
 test("chain: my friend silences whoever publishes my secret, but my friend's own secret comes out, so mine comes out too", lend(() => {
   const g = quiet();
-  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "spy" }; // publishes the Photographer
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "forgery" }; // publishes the Photographer
   g.env.censor = { ...g.env.censor, act: "silence", target: "speaker" }; // her friend silences the publisher
   g.env.docker = { ...g.env.docker, act: "publish", target: "censor", charge: "bribe" }; // but the Censor is exposed
   const r = G.resolve(g);
   assert.deepStrictEqual(r.voided, ["censor", "photographer"]);
-  assert.ok(r.out.includes("spy") && r.out.includes("bribe")); assert.ok(!r.circle);
+  assert.ok(r.out.includes("fakephoto") && r.out.includes("bribe")); assert.ok(!r.circle);
   assert.strictEqual(r.detail.photographer.n, 0);
 }));
 
 test("chain: a publisher who loses the action exposes nobody", () => {
   const g = quiet();
   g.env.photographer = { ...g.env.photographer, act: "publish", target: "censor", charge: "bribe" };
-  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "spy" };
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "forgery" };
   const r = G.resolve(g);
   assert.deepStrictEqual(r.voided, ["photographer"]); assert.ok(!r.out.includes("bribe")); assert.ok(!r.circle);
 });
@@ -72,11 +73,11 @@ test("silencing whoever knows your secret works", lend(() => {
 test("circle: everybody exposed in the circle stays exposed", lend(() => {
   const g = quiet();
   g.env.censor = { ...g.env.censor, act: "silence", target: "speaker" };
-  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "spy" };
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "forgery" };
   g.env.photographer = { ...g.env.photographer, act: "publish", target: "censor", charge: "bribe" };
   const r = G.resolve(g);
   assert.ok(r.circle); assert.deepStrictEqual(r.voided, ["censor", "photographer"]);
-  assert.ok(r.out.includes("spy") && r.out.includes("bribe"));
+  assert.ok(r.out.includes("fakephoto") && r.out.includes("bribe"));
   assert.strictEqual(r.detail.censor.n, 0); assert.strictEqual(r.detail.photographer.n, 0);
 }));
 

@@ -55,7 +55,7 @@ Leaders and seconds always count for their own camp, and win if it rules.
 - **A guest who doesn't turn up pays too.** If a leader wrote your promise and you back somebody else, you count **2 less**, for every such leader.
   It happens by itself, whatever you told them before.
 - **You win if your team rules.** Some guests have a second, secret way to win.
-- **The church keeps clean hands.** If a leader is proven guilty of a crime (murder, treason, theft or forgery), the Archbishop
+- **The church keeps clean hands.** If a leader is proven guilty of a crime (murder, bribery, theft or forgery), the Archbishop
   leaves that team and is without one. Karst doesn't mind who signs its treaty.
 
 ## Without a team: the rebels
@@ -87,13 +87,14 @@ Some guests here hide something. Whoever is able to publish (see below) can publ
 | `murder` | had people killed (the mine collapse was an accident, not a murder) |
 | `illness` | is gravely ill and hides it |
 | `debts` | owes another guest so much that they have him in their hands |
-| `treason` | is paid by Karst, **today** |
+| `bribe` | secretly takes money, no matter from whom |
 | `affair` | has a secret love affair |
 | `theft` | stole money or property |
-| `forgery` | forged documents |
-| `rebel` | secretly leads the rebels |
-| `spy` | spied for Karst **years ago** |
-| `bribe` | takes money from people **in this country** to look the other way |
+| `forgery` | forged documents or evidence |
+| `rebel` | secretly leads **all** the rebels (not: a guest who merely backs them) |
+| `satanist` | secretly worships the devil |
+| `bald` | secretly wears a wig |
+| `illiterate` | can't read and hides it |
 
 - Only at dawn does everybody learn whether it was true. **A true accusation has an effect that depends on the secret. A wrong one costs the
   accuser 1 strength.** The mine collapse was an accident, not a murder.
