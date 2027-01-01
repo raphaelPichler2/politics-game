@@ -217,35 +217,39 @@ const mate = (a, b) => !!G.ROLES[a].team && G.ROLES[a].team === G.ROLES[b].team;
 // a line about a role that is not in tonight's cast is left out (app playtest 2: Singer and Censor at 16 guests)
 const ONLY = { "Sängerin": "singer", "Zensor": "censor", "Waffenhändler": "trader", "Kerkermeister": "jailer", "Koch": "cook", "Fotograf": "photographer", "Buchmacher": "bookie", "Leibwächterin": "bodyguard" };
 const here = cast => t => !Object.entries(ONLY).some(([w, r]) => t.includes(w) && !cast.includes(r));
+const { NOON } = require("./mittag");
+// what `viewer` knows about `x` now: everything (leader and right hand), or the noon pieces
+const facts = (viewer, x, cast, noon) => !cast.includes(x) ? [] : mate(viewer, x) ? ["all"] : noon ? (NOON[viewer] || []).filter(([y]) => y === x).map(([, f]) => f) : [];
 function own(id, cast, L, noon = true) {
   const R = G.ROLES[id], S = G.secretsOf(cast);
-  const known = (SH.KNOWS[id] || []).filter(([x]) => cast.includes(x) && (noon || mate(id, x))).map(([x]) => x);
+  const known = cast.filter(x => x !== id && facts(id, x, cast, noon).length);
   const heard = HEARD[id] && cast.includes(HEARD[id][0]) ? HEARD[id] : null;
   const learn = Object.keys(S).filter(k => S[k].knows.includes(id)).map(k => S[k].about);
-  const about = [...new Set([...known, ...learn, ...(heard ? [heard[0]] : []), ...(id === "waiter" && noon ? SH.WAITER_KNOWS.filter(x => cast.includes(x)) : [])])].filter(x => x !== id);
+  const about = [...new Set([...known, ...learn, ...(heard ? [heard[0]] : [])])].filter(x => x !== id);
   return {
     id, label: L(id), role: DE.ROLE[id], str: R.str, blurb: BLURB[id], camp: publicCamp(id),
     want: id === "doctor" ? { ...wantOf("doctor"), real: WANT.pardon } : wantOf(id), // user 2026-12-31: openly the Doctor wants the hospital
     acts: G.ACTIONS[id].map(a => act(id, a)), win: GOAL[id][0], more: [...GOAL[id][1], ...(R.team || id === "doctor" ? [] : REBEL)].filter(here(cast)),
     secrets: secretsAbout(id, S), tips: [...(EXTRA[id] || [])].filter(Boolean).filter(here(cast)),
-    about: about.map(x => ({ id: x, label: L(x), what: [known.includes(x) && "Stärke", (known.includes(x) || (noon && id === "waiter" && SH.WAITER_KNOWS.includes(x))) && "Fähigkeiten", learn.includes(x) && "Geheimnis", heard?.[0] === x && "ein Gerücht"].filter(Boolean) })),
+    about: about.map(x => ({ id: x, label: L(x), what: [...(f => f.includes("all") ? ["Stärke", "Fähigkeiten"] : f.map(a => a === "str" ? "Stärke" : act(x, a).name))(facts(id, x, cast, noon)), learn.includes(x) && "Geheimnis", heard?.[0] === x && "ein Gerücht"].filter(Boolean) })),
   };
 }
 
 // Another guest's card as `viewer` sees it. `mine: true` marks what only the viewer knows (gold frame).
 function view(viewer, x, cast, L, noon = true) {
   const R = G.ROLES[x], S = G.secretsOf(cast);
-  const k = (noon || mate(viewer, x)) && (SH.KNOWS[viewer] || []).find(([y]) => y === x && cast.includes(y));
-  const waiter = noon && viewer === "waiter" && SH.WAITER_KNOWS.includes(x);
+  const f = facts(viewer, x, cast, noon), all = f.includes("all"), k = f.length > 0;
   const hidden = a => SH.hidden(x, viewer)(a);
   const pub = (PUBLIC_ACTS[x] || []).map(a => ({ ...actOf(viewer, x, a), mine: false }));
-  const acts = k || waiter ? G.ACTIONS[x].filter(a => !hidden(a)).map(a => ({ ...actOf(viewer, x, a), mine: !(PUBLIC_ACTS[x] || []).includes(a) })) : pub;
+  const acts = all ? G.ACTIONS[x].filter(a => !hidden(a)).map(a => ({ ...actOf(viewer, x, a), mine: !(PUBLIC_ACTS[x] || []).includes(a) }))
+    : [...pub, ...f.filter(a => a !== "str" && !(PUBLIC_ACTS[x] || []).includes(a)).map(a => ({ ...actOf(viewer, x, a), mine: true }))];
+  const knowsStr = all || f.includes("str");
   const heard = HEARD[viewer]?.[0] === x ? HEARD[viewer][1] : null;
   return {
     id: x, label: L(x), role: DE.ROLE[x], blurb: BLURB[x], camp: publicCamp(x), want: wantOf(x),
-    str: k ? R.str : x === "general" ? R.str : null, strMine: !!k && x !== "general",
-    why: k ? WHY[viewer]?.[x] || null : waiter ? "niemand beachtet einen Kellner" : null,
-    acts, actsMine: !!(k || waiter), actsAll: !!(k || waiter) && !G.ACTIONS[x].some(hidden),
+    str: knowsStr || x === "general" ? R.str : null, strMine: knowsStr && x !== "general",
+    why: all ? WHY[viewer]?.[x] || null : k ? (NOON[viewer] || []).find(([y]) => y === x)[2] : null,
+    acts, actsMine: acts.some(a => a.mine), actsAll: all && !G.ACTIONS[x].some(hidden),
     win: publicWin(x), heard, secrets: secretsAbout(x, S, viewer),
   };
 }
