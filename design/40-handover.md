@@ -52,3 +52,5 @@ caffeinate -i tools/loop.sh 6 8 closehard                        # new test game
 - Rules changes since version 41 (all in `design/decisions.md`, 2026-12-31 and 2027-01-01): only who backs the rebels writes a number and has no night action (strength lost); a guest left out by their leader has no number but wins with a pooled rebel win; Bodyguard group 1 = Docker, Banker, Mine owner; noon knowledge as small pieces (`app/mittag.js`).
 - App playtest 2: `playtest/app-2/SUMMARY.md`.
 - Internet hosting (free): `render.yaml` + `prototype/winterball/app/HOSTING.md`. Joining needs `?einladung=<INVITE>`; wrong codes are rate-limited; the app keeps itself awake on Render.
+- Text review (2027-01-01, in decisions.md): the German app says "veröffentlichen" (not "anklagen"); every secret fits exactly one charge; +1/+2/+3 are all "Kräfte sammeln" (the tax hides the amount); "Hinterbänkler überzeugen"; rebels section regrouped (by choice / left out).
+- Run: from `prototype/winterball`: `node --test engine-41.test.js`, `node --test app/app.test.js`, app locally `node app/server.js 8090` (host page `/host`, code in the terminal). Node 18+ is enough, no npm install.
