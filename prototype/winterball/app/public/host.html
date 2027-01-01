@@ -28,7 +28,7 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
 {
   const $ = id => document.getElementById(id), main = $("main");
   { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("pin")) { store.set("wb-pin", h.get("pin")); history.replaceState(null, "", location.pathname); } }
-  let pin = store.get("wb-pin"), H = null, err = "";
+  let pin = store.get("wb-pin"), H = null, err = "", lost = false; // lost: the server runs another game than the copy in this browser
   const act = async (path, body = {}) => { try { H = await call("/api/host/" + path, { pin, ...body }); err = ""; } catch (x) { err = x.message; } render(); };
   const LAGER = { p: "Das Lager des Präsidenten", s: "Das Lager der Sprecherin", g: "Das Lager des Generals", k: "Karst" };
 
@@ -42,9 +42,10 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
     const at = H.phase === "closed" ? (H.reveal ? 3 : 2) : H.noon ? 1 : 0;
     return `<div class="phases">${["Vormittag", "Nachmittag", "Geschlossen", "Morgen"].map((p, i) => `<span class="${i === at ? "on" : ""}">${p}</span>`).join("")}</div>`;
   }
+  const guestLink = () => location.origin + "/" + (H.invite ? "?einladung=" + encodeURIComponent(H.invite) : "");
   function side() {
     const seated = H.guests.filter(g => g.status === "seated"), waiting = H.guests.filter(g => g.status === "waiting"), sealedN = Object.keys(H.sealed).length;
-    const enough = H.count >= H.min && H.count <= H.max, link = location.origin + "/";
+    const enough = H.count >= H.min && H.count <= H.max, link = guestLink();
     let main1;
     if (H.phase !== "closed") main1 = `<section class="card"><p class="count">${sealedN}<span class="muted" style="font-size:28px"> von ${seated.length} fertig ausgefüllt</span></p>
         <p class="muted">${H.count} Gäste · ${H.promises} Versprechen pro Anführer${H.count < H.min ? ` · zum Auswerten braucht es ${H.min}` : ""}</p>
@@ -60,7 +61,8 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
         <button class="btn" id="next" ${H.reveal >= H.chapters.length ? "disabled" : ""}>${H.reveal ? (H.reveal === H.chapters.length - 1 ? "Letztes Kapitel: die Sieger" : "Nächstes Kapitel zeigen") : "Reveal: erstes Kapitel zeigen"}</button>
         <button class="btn ghost small" id="back" ${H.reveal ? "" : "disabled"}>Ein Kapitel zurück</button>
         <p class="muted" style="font-size:15px">Die Handys zeigen alles bis zum gezeigten Kapitel. Nach dem letzten sieht jeder, ob er gewinnt.</p></section>`;
-    return `${phaseStrip()}${err ? `<p class="err">${esc(err)}</p>` : ""}${main1}
+    const warn = lost ? `<section class="card" style="border:2px solid var(--gold)"><h2>Der Server hat das Spiel vergessen</h2><p>In diesem Browser liegt noch eine Kopie. Hol sie zurück, dann geht es auf allen Handys von selbst weiter.</p><button class="btn" id="restore1">Spiel zurückholen</button><button class="btn small ghost" id="drop">Kopie verwerfen, mit dem neuen Spiel weitermachen</button></section>` : "";
+    return `${phaseStrip()}${warn}${err ? `<p class="err">${esc(err)}</p>` : ""}${main1}
       <section class="card"><h2>Link für die Gäste</h2><div class="copy"><code>${esc(link)}</code><button class="btn small ghost" id="copy">Kopieren</button></div></section>
       ${waiting.length ? `<section class="card"><h2>Warteliste</h2>${waiting.map(w => `<div class="row" style="justify-content:space-between"><span>${esc(w.name)}</span><select class="input s" data-give-to="${w.gid}" style="width:auto"><option value="">Platz geben von …</option>${seated.map(g => `<option value="${g.gid}">${esc(g.name)} (${esc(g.roleName)})</option>`).join("")}</select></div>`).join("")}
         <p class="muted" style="font-size:15px">Der Wartende übernimmt Rolle und Umschlag, das Handy des anderen wird abgemeldet.</p></section>` : ""}
@@ -83,15 +85,18 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
       ${closed ? `<section class="stack"><h1>Die Nacht, Kapitel für Kapitel</h1>${H.chapters.map((c, i) => `<details class="chap" ${i === H.reveal ? "open" : ""}><summary><span>${i + 1}. ${esc(c.title)}</span><span class="tag ${i === H.reveal ? "next" : ""}">${i < H.reveal ? "gezeigt" : i === H.reveal ? "als Nächstes" : ""}</span></summary><div class="events">${md(c.text)}</div></details>`).join("")}</section>` : ""}
       <details class="card"><summary class="link">Protokoll</summary>${H.log.slice().reverse().map(l => `<div class="muted" style="font-size:15px">${esc(l)}</div>`).join("")}</details>`;
   }
+  const dropCopy = () => { store.set("wb-backup", null); lost = false; render(); };
+  const restore = async () => { const s = store.get("wb-backup"); if (!s) { err = "Keine Kopie in diesem Browser."; return render(); } await act("restore", { state: JSON.parse(s) }); if (!err) { lost = false; render(); } };
   function render() {
     if (!H) return;
     main.innerHTML = `<div class="screen-title"><h1>Spielleitung</h1><span class="muted">Der Winterball</span></div><div class="hostgrid"><aside class="side">${side()}</aside><div class="stack" style="gap:28px">${table()}</div></div>`;
     const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
     on("noon", () => act("noon")); on("close", () => act("close"));
     on("next", () => act("reveal", { step: 1 })); on("back", () => act("reveal", { step: -1 }));
-    on("copy", () => navigator.clipboard?.writeText(location.origin + "/"));
-    on("reset", () => act("reset", { sure: $("sure").value }));
-    on("restore", () => { const s = store.get("wb-backup"); if (!s) { err = "Keine Kopie in diesem Browser."; return render(); } act("restore", { state: JSON.parse(s) }); });
+    on("copy", () => navigator.clipboard?.writeText(guestLink()));
+    on("reset", async () => { await act("reset", { sure: $("sure").value }); if (!err) dropCopy(); });
+    on("drop", dropCopy); on("restore1", restore);
+    on("restore", restore);
     main.querySelectorAll("[data-name]").forEach(el => el.onchange = () => act("rename", { gid: el.dataset.name, name: el.value }));
     main.querySelectorAll("[data-role]").forEach(el => el.onchange = () => act("pin", { gid: el.dataset.role, role: el.value }));
     main.querySelectorAll("[data-rm]").forEach(el => el.onclick = () => act("remove", { gid: el.dataset.rm }));
@@ -101,9 +106,11 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
   async function poll() {
     if (!pin) return login();
     try {
-      const r = await call("/api/host", { pin }), busy = document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName);
-      const changed = JSON.stringify(r) !== JSON.stringify(H); H = r; if (changed && !busy) render();
-      if (r.guests.length) call("/api/host/backup", { pin }).then(s => store.set("wb-backup", JSON.stringify(s))).catch(() => { });
+      const r = await call("/api/host", { pin }), busy = document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName),
+        copy = JSON.parse(store.get("wb-backup") || "null"), was = lost;
+      lost = !!copy?.gameId && copy.gameId !== r.gameId; // never overwrite the copy of a lost game
+      const changed = lost !== was || JSON.stringify(r) !== JSON.stringify(H); H = r; if (lost !== was || (changed && !busy)) render();
+      if (r.guests.length && !lost) call("/api/host/backup", { pin }).then(s => { if (s.gameId === r.gameId) store.set("wb-backup", JSON.stringify(s)); }).catch(() => { });
     } catch (x) { if (x.status === 403) { pin = null; store.set("wb-pin", null); login(x.message); } else { err = x.message; render(); } }
   }
   poll(); setInterval(poll, 3000);

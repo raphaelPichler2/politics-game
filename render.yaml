@@ -4,6 +4,7 @@ services:
     name: winterball
     runtime: node
     plan: free
+    autoDeployTrigger: 'off' # a deploy restarts the app and would lose the running game
     rootDir: prototype/winterball
     buildCommand: "true"
     startCommand: node app/server.js

@@ -6,7 +6,7 @@ const G = require("../engine-41.js"), { sheet } = require("../sheets-41.js"), DE
 
 const DATA = process.env.DATA_DIR || path.join(__dirname, "data"), FILE = path.join(DATA, "state.json"), PUB = path.join(__dirname, "public");
 const BASE_N = 18, MIN = BASE_N - G.LATE.length, MAX = BASE_N + G.ORDER.length; // 16 to 24 guests (user 2026-12-31)
-const fresh = () => ({ hostPin: process.env.HOST_PIN || String(crypto.randomInt(100000, 1000000)), phase: "day", guests: [], env: {}, extra: null, reveal: 0, chapters: [], result: null, late: [], log: [] });
+const fresh = () => ({ gameId: crypto.randomBytes(6).toString("hex"), hostPin: process.env.HOST_PIN || String(crypto.randomInt(100000, 1000000)), phase: "day", guests: [], env: {}, extra: null, reveal: 0, chapters: [], result: null, late: [], log: [] });
 let S = fresh();
 try { S = { ...S, ...JSON.parse(fs.readFileSync(FILE, "utf8")) }; } catch { }
 const save = () => { fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(FILE + ".tmp", JSON.stringify(S)); fs.renameSync(FILE + ".tmp", FILE); };
@@ -101,7 +101,7 @@ function me(g) {
 }
 function hostView() {
   const n = seated().length, C = cast();
-  return { ...S, hostPin: undefined, count: n, min: MIN, max: MAX, sealed: done(), castPreview: C.map(i => ({ id: i, role: DE.ROLE[i], name: byRole(i) ? who(i) : null })), promises: G.promisesFor({ extra: liveExtra() }),
+  return { ...S, hostPin: undefined, invite: process.env.INVITE || "", count: n, min: MIN, max: MAX, sealed: done(), castPreview: C.map(i => ({ id: i, role: DE.ROLE[i], name: byRole(i) ? who(i) : null })), promises: G.promisesFor({ extra: liveExtra() }),
     guests: S.guests.map(g => ({ ...g, key: undefined, roleName: g.role ? DE.ROLE[g.role] : null, label: g.role ? labelOf(g.role) : null, pinName: g.pin ? DE.ROLE[g.pin] : null })),
     roles: Object.entries(DE.ROLE).map(([id, r]) => ({ id, r })) };
 }
@@ -152,12 +152,12 @@ const fails = new Map(), ipOf = req => String(req.headers["x-forwarded-for"] || 
 const blocked = ip => { const f = (fails.get(ip) || []).filter(t => Date.now() - t < 600000); fails.set(ip, f); return f.length >= 10; };
 const fail = ip => fails.set(ip, [...(fails.get(ip) || []), Date.now()]);
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, "http://x"), send = (code, obj, type = "application/json; charset=utf-8") => { res.writeHead(code, { "content-type": type, "cache-control": "no-store" }); res.end(typeof obj === "string" ? obj : JSON.stringify(obj)); };
+  const url = { pathname: req.url.split("?")[0] }, send = (code, obj, type = "application/json; charset=utf-8") => { res.writeHead(code, { "content-type": type, "cache-control": "no-store" }); res.end(typeof obj === "string" ? obj : JSON.stringify(obj)); };
   if (req.method === "GET" && url.pathname === "/rules.md") return send(200, fs.readFileSync(path.join(__dirname, "regeln-de.md"), "utf8"), "text/plain; charset=utf-8");
   if (req.method === "GET" && url.pathname === "/api/screen") return send(200, { phase: S.phase, count: seated().length, sealed: Object.keys(done()).length, of: cast().filter(i => byRole(i)).length, chapters: S.phase === "closed" ? S.chapters.slice(0, S.reveal) : [], total: S.chapters.length, noon: !!S.noon, result: S.phase === "closed" && S.reveal >= S.chapters.length ? { ruler: S.result.ruler, total: S.result.total } : null });
   if (req.method === "GET") {
     const f = { "/": "player.html", "/host": "host.html", "/screen": "screen.html" }[url.pathname] || url.pathname.slice(1);
-    const p = path.join(PUB, f.startsWith("fonts/") ? "fonts" : "", path.basename(f)); if (!fs.existsSync(p)) return send(404, "not found", "text/plain");
+    const p = path.join(PUB, f.startsWith("fonts/") ? "fonts" : "", path.basename(f)); if (!fs.statSync(p, { throwIfNoEntry: false })?.isFile()) return send(404, "not found", "text/plain");
     res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "text/plain", "cache-control": f.startsWith("fonts/") ? "max-age=86400" : "no-store" }); return res.end(fs.readFileSync(p));
   }
   let body = ""; req.on("data", d => { body += d; if (body.length > 1e6) req.destroy(); });
