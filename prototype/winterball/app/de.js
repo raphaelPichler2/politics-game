@@ -11,8 +11,8 @@ const FRONT = { president: "Präsident", general: "General", doctor: "Ärztin", 
 const ARTICLE = { partner: "die", speaker: "die", docker: "die", ambassador: "die", banker: "die", doctor: "die", mine: "die", journalist: "die", singer: "die", bodyguard: "die" };
 const CAMP = { p: "Präsident", s: "Sprecherin", g: "General", r: "Rebellen (kein Team)", n: "niemand", k: "Karst" };
 const ACT = {
-  none: "nichts", convince: "einen Senator mehr überzeugen", arrest: "verhaften", extra: "ein zusätzliches Versprechen", protect: "schützen",
-  double: "Stärke eines Gastes verdoppeln", publish: "eine Anklage veröffentlichen", plus1: "+1 für dich", plus2: "+2 für dich", plus3: "+3 für dich",
+  none: "nichts", convince: "einen Hinterbänkler überzeugen (ein Nein mehr)", arrest: "verhaften", extra: "ein zusätzliches Versprechen", protect: "schützen",
+  double: "Stärke eines Gastes verdoppeln", publish: "einen Vorwurf veröffentlichen", plus1: "Kräfte sammeln (+1)", plus2: "Kräfte sammeln (+2)", plus3: "Kräfte sammeln (+3)",
   tax: "die Bankierin besteuern", strike: "Generalstreik", defend: "+4, falls Karst angreift", silence: "zum Schweigen bringen",
   trade: "+2 für die Anführerin der Hafenarbeiter", bless: "segnen", sermon: "Predigt: +2 für einen Gast", blackmail: "den Senator erpressen",
   insure: "den Verlierer der Abstimmung versichern", help: "+1 für einen anderen Gast", heal: "einen Gast behandeln (schützen)", knife: "Messer",

@@ -23,8 +23,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 
 - Jeder Gast stellt sich in seinem Umschlag hinter ein Lager. **In einem Team ist man nur, wenn der Anführer dieses Lagers das Versprechen wirklich geschrieben hat.**
 - Ein Versprechen gibt es zusätzlich: **Begnadigung der Rebellen.** Nur der Präsident und die Sprecherin können es schreiben. Es kostet einen Platz wie jedes andere.
-- **Ein Versprechen ist ein Platz.** Jeder Anführer schreibt so viele Versprechen, dass höchstens 2 Gäste, die eines wollen, ohne Team bleiben: **3 bei 16 und 17 Gästen, 4 bei 18 bis 20, 5 bei 21 bis 23, 6 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. Der Präsident oder seine Partnerin können nachts eines dazugeben; tun es beide, zählt nur eines.
-- Es gibt nie mehr Plätze als Gäste, die einen wollen: **Bis zu zwei bleiben ohne Team** (bei 18, 21 und 24 Gästen keiner, wenn alle Versprechen verschieden sind). Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer.
+- **Ein Versprechen ist ein Platz.** Jeder Anführer vergibt genau **3 Plätze bei 16 und 17 Gästen, 4 bei 18 bis 20, 5 bei 21 bis 23, 6 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. So bleiben **höchstens 2 Gäste**, die ein Versprechen wollen, ohne Team (bei 18, 21 und 24 Gästen keiner, wenn alle Versprechen verschieden sind). Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer. Der Präsident oder seine Partnerin können nachts einen Platz dazugeben; tun es beide, zählt nur einer.
 - Bis zum Morgen kann niemand nachprüfen, was geschrieben wurde.
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Das zusätzliche Versprechen der Partnerin zählt wie eines des Präsidenten.
 - **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.
@@ -32,13 +31,13 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 - **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Verrat, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
 
 ## Rebellen
-Wer ein Versprechen will und am Ende in keinem Team ist, freiwillig oder weil sein Anführer ihn nicht aufgeschrieben hat, **ist ein Rebell**:
-- **Seine Stärke zählt für niemanden.**
-- **Du kannst dich auch gleich hinter die Rebellen stellen** statt hinter einen Anführer. Dann hast du **keine Nachtaktion**: Deine Zahl ist deine Aktion, deine Stärke verfällt.
-- Stehst du hinter einem Anführer, der dich nicht aufgeschrieben hat, passiert deine Aktion trotzdem, aber was sie dir dazugibt, ist verloren.
-- **Die Rebellen wetten auf den Sieger.** Ihr geheimer Kopf schreibt eine Zahl. **Wer hinter den Rebellen steht, schreibt auch eine Zahl.** Wer hinter einem Anführer steht, der ihn nicht aufschreibt, ist ohne Team und hat keine Zahl: Er gewinnt nur, wenn die Rebellen gemeinsam gewinnen.
-- **Sitzt der Kopf der Rebellen in einem Team,** raten die Rebellen gemeinsam auf sein Team: Regiert es und ist irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, **statt** dieses Lagers.
-- **Hat der Kopf der Rebellen kein Team,** rät jeder Rebell allein auf den Sieger: Wer genau die Stärke des regierenden Lagers geschrieben hat, gewinnt mit, die anderen nicht.
+Wer ein Versprechen will und am Ende in keinem Team ist, **ist ein Rebell. Seine Stärke zählt für niemanden.** Dahin gibt es zwei Wege:
+- **Freiwillig:** Du stellst dich in deinem Umschlag hinter die Rebellen. Dann hast du **keine Nachtaktion**. Stattdessen schreibst du eine **Rebellenzahl**.
+- **Vergessen:** Du stehst hinter einem Anführer, der dein Versprechen nicht geschrieben hat. Deine Aktion passiert trotzdem, aber was sie dir selbst dazugibt, ist verloren. Du hast **keine Zahl** und gewinnst nur, wenn die Rebellen gemeinsam gewinnen.
+
+**Die Rebellenzahl:** Tippe die genaue Stärke des Lagers, das am Ende regiert. Auch der geheime Kopf der Rebellen schreibt eine Zahl.
+- **Sitzt der Kopf der Rebellen in einem Team** und dieses Team regiert: Trifft irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, auch die vergessenen, **statt** dieses Lagers. Regiert ein anderes Lager, verlieren die Rebellen.
+- **Hat der Kopf der Rebellen kein Team,** tippt jeder für sich: Wer genau die Stärke des regierenden Lagers trifft, gewinnt mit, die anderen nicht.
 - Zwei Rebellen mit derselben Zahl verschenken eine davon: Sprecht euch ab. Am Anfang weiß niemand, wer die Rebellen anführt oder ob ein Team ihn aufgenommen hat.
 
 ## Stärke
@@ -50,34 +49,34 @@ Die Sprecherin (immer Ja), der Senator, die Minenbesitzerin und der Erzbischof s
 ## Karst
 Schreibt **keiner** der drei Anführer den Friedensvertrag, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4**: 12 bei 16 und 17 Gästen, 13 bei 18 und 19, … 16 bei 24. Der General kann verteidigen: **Hat er „Verteidigen“ gewählt, zählt er 4 mehr.** Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
 
-## Anklagen
-Manche Gäste verbergen etwas. Wer anklagen kann (siehe unten), kann nachts **einen Gast einer Sache** beschuldigen:
+## Veröffentlichen
+Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nachts **über einen Gast einen Vorwurf veröffentlichen**. Jedes Geheimnis passt zu **genau einem** Vorwurf:
 
 | Vorwurf | Bedeutet |
 |---|---|
-| Mord | hat Menschen töten lassen |
+| Mord | hat Menschen töten lassen (das Minenunglück war ein Unfall, kein Mord) |
 | Krankheit | ist schwer krank und verbirgt es |
-| Schulden | ist finanziell in der Hand eines anderen |
-| Verrat | arbeitet heimlich gegen die eigene Seite |
+| Schulden | schuldet einem anderen Gast so viel, dass der ihn in der Hand hat |
+| Verrat | wird **heute** heimlich von Karst bezahlt |
+| Spion | hat **vor Jahren** für Karst spioniert |
+| Bestechung | nimmt Geld von Leuten **hier im Land**, damit er wegschaut |
 | Affäre | hat eine heimliche Affäre |
 | Diebstahl | hat Geld oder Besitz gestohlen |
 | Fälschung | hat Dokumente gefälscht |
 | Rebell | führt heimlich die Rebellen |
-| Spion | hat heimlich für Karst spioniert |
-| Bestechung | nimmt Bestechungsgeld |
 
-- Erst am Morgen erfahren alle, ob es stimmte. **Eine wahre Anklage hat eine Wirkung, die vom Geheimnis abhängt. Eine falsche kostet den Ankläger 1 Stärke.** Das Minenunglück war ein Unfall, kein Mord.
-- Nicht jeder Vorwurf passt heute Nacht auf jemanden, und einer kann auf mehrere passen.
+- Erst am Morgen erfahren alle, ob es stimmte. **Ein wahrer Vorwurf hat eine Wirkung, die vom Geheimnis abhängt. Ein falscher kostet den, der ihn veröffentlicht, 1 Stärke.**
+- Nicht jeder Vorwurf passt heute Nacht auf jemanden.
 - Wie du ein Geheimnis erfahren hast, ist egal: gehört, erzählt bekommen oder erraten. Vor dem Morgen kann niemand ein Geheimnis beweisen.
-- Zwei Gäste mit derselben wahren Anklage haben keine zusätzliche Wirkung.
-- **Manche Gäste verlieren ihre Aktion, wenn ihr Geheimnis herauskommt.** Dann wird die Nacht ohne sie neu ausgerechnet: Hatten sie jemanden zum Schweigen gebracht, kann der doch anklagen. Wer anklagt und dabei selbst seine Aktion verliert, deckt niemanden auf.
+- Veröffentlichen zwei Gäste denselben wahren Vorwurf, gibt es keine zusätzliche Wirkung.
+- **Manche Gäste verlieren ihre Aktion, wenn ihr Geheimnis herauskommt.** Dann wird die Nacht ohne sie neu ausgerechnet: Hatten sie jemanden zum Schweigen gebracht, kann der doch veröffentlichen. Wer veröffentlicht und dabei selbst seine Aktion verliert, deckt niemanden auf.
 
 ## Was nachts passieren kann
-Jeder Gast tut nachts **eine** Sache. Manche Fähigkeiten kennen alle, weil alle sie schon gesehen haben:
+Jeder Gast tut nachts **eine** Sache. Viele können **Kräfte sammeln**: Sie zählen dann 1, 2 oder 3 mehr, je nach Gast. Manche Fähigkeiten kennen alle, weil alle sie schon gesehen haben:
 - Der Direktor kann verhaften.
 - Der General kann verteidigen: Greift Karst an, zählt er 4 mehr.
 - Der Präsident und seine Partnerin können nachts ein Versprechen dazugeben.
-- **Nur diese Gäste können anklagen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Stellvertreter des Generals, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
+- **Nur diese Gäste können veröffentlichen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Stellvertreter des Generals, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
 - *Die folgenden Gäste gibt es nur, wenn genug kommen: Waffenhändler ab 17, Sängerin ab 18, Kerkermeister ab 19, Koch ab 20, Fotograf ab 21, Buchmacher ab 22, Zensor ab 23, Leibwächterin bei 24 Gästen.*
 - Der Kerkermeister kann verhaften und zählt mehr für jeden, der heute Nacht verhaftet wird.
 - Der Zensor kann verhaften oder eine Zahl streichen: Eine Rebellenzahl, die genau so lautet, zählt nicht.
@@ -88,12 +87,12 @@ Jeder Gast tut nachts **eine** Sache. Manche Fähigkeiten kennen alle, weil alle
 - Der Waffenhändler kann einem Gast Waffen liefern.
 - Der Senator kann eine Rede halten, die seine Stimme dreifach zählen lässt.
 
-Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: sich selbst oder einem anderen Stärke geben · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nicht anklagen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · anklagen · segnen · erpressen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · den Rebellen ein Versteck geben · singen · wetten · ins Essen spucken · eine Zahl streichen.
+Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: Kräfte sammeln (sich selbst 1, 2 oder 3 Stärke geben) · einem anderen Stärke geben · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nichts veröffentlichen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · veröffentlichen · segnen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · singen · wetten · ins Essen spucken · eine Zahl streichen.
 
-- Verhaftung und Messer nehmen einem Gast die Stärke, nicht die Aktion: Er kann trotzdem abstimmen, schützen und so weiter; das Messer hindert ihn außerdem am Anklagen. Nur Wein hebt eine Aktion auf, und in manchen Fällen ein aufgedecktes Geheimnis.
+- Verhaftung und Messer nehmen einem Gast die Stärke, nicht die Aktion: Er kann trotzdem abstimmen, schützen und so weiter; das Messer hindert ihn außerdem am Veröffentlichen. Nur Wein hebt eine Aktion auf, und in manchen Fällen ein aufgedecktes Geheimnis.
 - **Verdoppeln:** Zuerst wird alles ausgerechnet, was die eigene Stärke eines Gastes erhöht oder senkt, dann wird verdoppelt. 0 bleibt 0. Zwei Verdopplungen desselben Gastes zählen einmal. Die Garde gehört keinem Gast und wird nie verdoppelt.
 
-Reihenfolge: Wein, Schutz, Verhaftung, Schweigen und Messer, Anklagen (und wer dadurch seine Aktion verliert), Abstimmung, Zählen, Karst, die Wette der Rebellen, Morgengrauen.
+Reihenfolge: Wein, Schutz, Verhaftung, Schweigen und Messer, Veröffentlichen (und wer dadurch seine Aktion verliert), Abstimmung, Zählen, Karst, die Wette der Rebellen, Morgengrauen.
 
 ## Gerüchte
 - Nicht alles, was heute Nacht geflüstert wird, ist wahr.

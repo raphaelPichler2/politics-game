@@ -79,31 +79,31 @@ He can still rule, and his promises stay. Actions and secrets can change the vot
 ## Karst
 If **none** of the three leaders writes the treaty, Karst attacks at dawn (user 2026-12-31: back to this rule; Karst attacking the ruling camp without a treaty made the General's defence too easy). Karst has **half as much strength as there are guests, rounded down, plus 4** (12 with 16 or 17, 13 with 18 or 19, … 16 with 24). If Karst is stronger than the strongest camp, the country falls.
 
-## Accusations
-Some guests here hide something. Whoever is able to publish (see below) can accuse **one guest of one thing** at night:
+## Publishing
+Some guests here hide something. Whoever is able to publish (see below) can publish **one charge about one guest** at night. Every secret fits **exactly one** charge (user 2027-01-01: the list must be unambiguous; the German app says "veröffentlichen", not "anklagen"):
 
 | Charge | Means |
 |---|---|
-| `murder` | had people killed |
+| `murder` | had people killed (the mine collapse was an accident, not a murder) |
 | `illness` | is gravely ill and hides it |
-| `debts` | is financially in somebody else's hands |
-| `treason` | secretly works against their own side |
+| `debts` | owes another guest so much that they have him in their hands |
+| `treason` | is paid by Karst, **today** |
 | `affair` | has a secret love affair |
 | `theft` | stole money or property |
 | `forgery` | forged documents |
 | `rebel` | secretly leads the rebels |
-| `spy` | secretly spied for Karst |
-| `bribe` | takes bribes |
+| `spy` | spied for Karst **years ago** |
+| `bribe` | takes money from people **in this country** to look the other way |
 
 - Only at dawn does everybody learn whether it was true. **A true accusation has an effect that depends on the secret. A wrong one costs the
   accuser 1 strength.** The mine collapse was an accident, not a murder.
-- Not every charge fits somebody tonight, and one may fit more than one guest.
+- Not every charge fits somebody tonight.
 - It doesn't matter how you learned a secret: hear it, be told, or work it out. Nobody can prove a secret before dawn.
 - Two guests making the same true accusation have no extra effect.
 - **Some guests lose their action if their secret comes out.** Then the night is worked out again without it: if they had silenced somebody, that guest can publish after all. Whoever publishes and loses their own action exposes nobody.
 
 ## What can happen at night
-Each guest does **one** thing at night. Some abilities are common knowledge, because everybody has seen them:
+Each guest does **one** thing at night. Many can **gather strength** (user 2027-01-01: one shared name for +1, +2 and +3, so the Dockworkers' tax can say "if the Banker gathers strength" without telling how much): they count 1, 2 or 3 more, depending on the guest. Some abilities are common knowledge, because everybody has seen them:
 - The Director can arrest people.
 - **Six guests can publish accusations, and nobody else:** the Speaker, the Dockworkers' leader, the General's second, the Senator, the Journalist and the Photographer.
 - The Jailer can arrest people, and counts more for everybody arrested tonight.
@@ -115,9 +115,9 @@ Each guest does **one** thing at night. Some abilities are common knowledge, bec
 - The Senator can give a speech that makes his vote count three times.
 
 These guests may be able to do more than that. For everything else nobody is told who can do it. These things exist, and perhaps a few more:
-add strength to yourself or to somebody else · protect a guest from arrest and the knife · arrest a guest (strength 0) · silence a guest (can't publish) ·
+gather strength (give yourself 1, 2 or 3) · add strength to somebody else · protect a guest from arrest and the knife · arrest a guest (strength 0) · silence a guest (can't publish) ·
 the knife (arrest and silence) · spill wine (a guest's action fails) · double a guest's strength · publish an accusation ·
-bless · blackmail · sway the vote · add a promise · send weapons · sing · bet · spit in the food · cross out a number.
+bless · sway the vote · add a promise · send weapons · sing · bet · spit in the food · cross out a number.
 
 - Arrest and the knife take a guest's strength, not their action: they can still vote, protect and so on; the knife also stops them from publishing. Only wine cancels an action, and in some cases an exposed secret does.
 

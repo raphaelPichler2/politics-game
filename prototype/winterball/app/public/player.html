@@ -24,7 +24,7 @@
   const note = id => store.get("wb-note-" + id) || "";
 
   // glossary links inside card texts: the first rule word of a text points to its section
-  const TERMS = [["Rebellenzahl", "Rebellen"], ["Rebellen", "Rebellen"], ["Rebell", "Rebellen"], ["Stärke", "Stärke"], ["Anklage", "Anklagen"], ["Vorwurf", "Anklagen"], ["Versprechen", "Versprechen"], ["Team", "Versprechen"], ["Abstimmung", "Abstimmung"], ["Karst", "Karst"], ["Lager", "Die drei Lager"]];
+  const TERMS = [["Rebellenzahl", "Rebellen"], ["Rebellen", "Rebellen"], ["Rebell", "Rebellen"], ["Stärke", "Stärke"], ["Veröffentlichen", "Veröffentlichen"], ["Vorwurf", "Veröffentlichen"], ["Kräfte sammeln", "Was nachts passieren kann"], ["Versprechen", "Versprechen"], ["Team", "Versprechen"], ["Abstimmung", "Abstimmung"], ["Karst", "Karst"], ["Lager", "Die drei Lager"]];
   const linked = t => { let done = false; return esc(t).replace(new RegExp(`(?<![\\wäöüß])(${TERMS.map(x => x[0]).join("|")})(?![\\wäöüß])`, "g"), w => { if (done) return w; done = true; return `<a href="#" data-rule="${esc(TERMS.find(x => x[0] === w)[1])}">${w}</a>`; }); };
 
   // ---------- join ----------

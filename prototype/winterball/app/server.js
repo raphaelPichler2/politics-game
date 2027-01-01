@@ -24,7 +24,7 @@ const who = id => byRole(id)?.name || "?", labelOf = id => byRole(id) ? DE.label
 const campName = c => c === "p" || c === "s" || c === "g" ? `${DE.CAMP[c]} (${who(G.LEADER[c])})` : DE.CAMP[c];
 
 // The envelope form for one role: which fields, which choices, one question per step. The engine's problems() checks the result.
-const ASK = { arrest: "Wen verhaftest du?", protect: "Wen schützt du?", double: "Wessen Stärke verdoppelst du?", publish: "Wen klagst du an?", help: "Wem hilfst du?",
+const ASK = { arrest: "Wen verhaftest du?", protect: "Wen schützt du?", double: "Wessen Stärke verdoppelst du?", publish: "Über wen veröffentlichst du etwas?", help: "Wem hilfst du?",
   knife: "Wen triffst du mit dem Messer?", silence: "Wen bringst du zum Schweigen?", wine: "Wem schüttest du Wein über?", deliver: "Wem lieferst du Waffen?",
   release: "Wem öffnest du die Zelle?", photo: "Wem gibst du ein Alibi?", heal: "Wen behandelst du?", sermon: "Wen lobst du in der Predigt?", extra: "Welches Versprechen gibst du dazu?" };
 function fields(id) {
