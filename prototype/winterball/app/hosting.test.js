@@ -40,3 +40,15 @@ test("after a restart the game has another id; the restored copy brings back the
     assert.strictEqual((await post("/api/me", { key: g.key })).name, "Gast1");
   } finally { await stop(p); }
 });
+
+test("a late save for the old role doesn't land in the new role's envelope", async () => {
+  const p = await start();
+  try {
+    const g = await post("/api/join", { name: "Gast1", invite: "schnee 42" }), h = await post("/api/host", { pin: "123456" }), gid = h.guests[0].gid;
+    await post("/api/host/pin", { pin: "123456", gid, role: "waiter" });
+    const ok = await post("/api/envelope", { key: g.key, role: "waiter", envelope: { back: "p" } }); assert.strictEqual(ok.envelope.back, "p");
+    await post("/api/host/pin", { pin: "123456", gid, role: "senator" });
+    const late = await post("/api/envelope", { key: g.key, role: "waiter", envelope: { back: "p" } });
+    assert.strictEqual(late.role, "senator"); assert.strictEqual(late.envelope, null);
+  } finally { await stop(p); }
+});

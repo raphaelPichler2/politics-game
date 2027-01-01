@@ -164,7 +164,7 @@
     main.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { step = +b.dataset.step; render(true); });
   }
   let saving = null;
-  function save() { clearTimeout(saving); saving = setTimeout(async () => { try { const r = await call("/api/envelope", { key, envelope: cur() }); me = r; } catch (x) { } }, 300); }
+  function save() { clearTimeout(saving); saving = setTimeout(async () => { try { const r = await call("/api/envelope", { key, role: store.get("wb-role") || "", envelope: cur() }); me = r; } catch (x) { } }, 300); }
   function stepView() {
     const F = steps(); if (step >= F.length) { step = null; return envView(); }
     const f = F[step], v = cur(), opts = optsOf(f, v) || [], val = v[f.key];
@@ -236,10 +236,12 @@
   async function poll() {
     if (!key) return;
     try {
-      const r = await call("/api/me", { key }), back = out; out = false; me = r; if (!synced) { synced = true; if (r.envelope) { draft = { ...r.envelope }; saveDraft(); } }
+      const r = await call("/api/me", { key }), back = out; out = false; me = r; const swapped = (r.role || "") !== (store.get("wb-role") || ""); // the host gave this guest another role: the old role's envelope doesn't fit
+      if (swapped) { store.set("wb-role", r.role || ""); step = null; }
+      if (!synced || swapped) { synced = true; if (r.envelope || swapped) { draft = { ...r.envelope }; saveDraft(); } }
       const s = JSON.stringify([r.phase, r.status, r.role, r.done, (r.chapters || []).length, !!r.result, r.lobby?.length, r.closeAt, r.expected, r.fields?.length, r.noon]);
       const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "") || step !== null;
-      if (back || (s !== sig && !typing)) { if (r.phase === "closed" && sig && !sig.includes('"closed"')) tab = "dawn"; sig = s; render(); }
+      if (back || swapped || (s !== sig && !typing)) { if (r.phase === "closed" && sig && !sig.includes('"closed"')) tab = "dawn"; sig = s; render(); }
     } catch (x) { if (x.status === 401 && !out) { out = true; me = null; joinView("Dieses Handy ist gerade nicht angemeldet. Warte kurz: Ist der Server neu gestartet, geht es von selbst weiter. Sonst kommst du mit Name und Code zurück.", true); } }
   }
   store.set("wb-guest", null);

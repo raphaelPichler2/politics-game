@@ -104,14 +104,14 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
     main.querySelectorAll("[data-give-to]").forEach(el => el.onchange = () => el.value && act("give", { from: el.value, to: el.dataset.giveTo }));
   }
   async function poll() {
-    if (!pin) return login();
+    if (!pin) { if (!$("f")) login(); return; } // not again while somebody types the code
     try {
       const r = await call("/api/host", { pin }), busy = document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName),
         copy = JSON.parse(store.get("wb-backup") || "null"), was = lost;
       lost = !!copy?.gameId && copy.gameId !== r.gameId; // never overwrite the copy of a lost game
-      const changed = lost !== was || JSON.stringify(r) !== JSON.stringify(H); H = r; if (lost !== was || (changed && !busy)) render();
+      const changed = lost !== was || JSON.stringify(r) !== JSON.stringify(H); H = r; if (lost !== was || $("f") || (changed && !busy)) render(); // $("f"): still the code form, its focused field must not block the page
       if (r.guests.length && !lost) call("/api/host/backup", { pin }).then(s => { if (s.gameId === r.gameId) store.set("wb-backup", JSON.stringify(s)); }).catch(() => { });
-    } catch (x) { if (x.status === 403) { pin = null; store.set("wb-pin", null); login(x.message); } else { err = x.message; render(); } }
+    } catch (x) { if (x.status === 403 || (x.status === 429 && !H)) { pin = null; store.set("wb-pin", null); login(x.message); } else { err = x.message; render(); } }
   }
   poll(); setInterval(poll, 3000);
 }

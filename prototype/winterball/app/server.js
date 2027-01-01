@@ -123,6 +123,7 @@ const api = {
   "POST /api/me": (b, g) => me(g),
   "POST /api/envelope": (b, g) => {
     if (S.phase !== "day") throw new Error("Die Zeit ist um, der Umschlag ist zu."); const id = g.role; if (!id) throw new Error("Du hast noch keine Rolle.");
+    if (b.role && b.role !== id) return me(g); // a late save from before the host swapped the roles
     S.env[id] = clean(id, b.envelope || {}); return me(g);
   },
   // host
