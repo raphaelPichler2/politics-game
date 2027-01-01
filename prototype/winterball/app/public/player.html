@@ -15,6 +15,7 @@
 {
   const $ = id => document.getElementById(id), main = $("main");
   // #key=… signs this browser in (for screenshots and tests); #tab=… opens a tab. The hash never reaches the server.
+  { const q = new URLSearchParams(location.search), i = q.get("einladung") || new URLSearchParams(location.hash.slice(1)).get("einladung"); if (i) store.set("wb-invite", i); }
   { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("key")) { store.set("wb-key", h.get("key")); store.set("wb-codeSeen", "1"); } if (h.get("tab")) store.set("wb-tab", h.get("tab")); if (h.get("guest")) store.set("wb-guest", h.get("guest")); if (location.hash) history.replaceState(null, "", location.pathname); }
   let key = store.get("wb-key"), me = null, sig = "", rules = null, openRule = null, ruleQuery = "";
   let tab = store.get("wb-tab") || "me", guest = store.get("wb-guest"), step = null, busy = false;
@@ -44,7 +45,7 @@
       $("rec").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/recover", { name: $("rname").value, code: $("rcode").value }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", "1"); me = r; render(); } catch (x) { joinView(x.message, true); } };
     } else {
       $("have").onclick = () => joinView(null, true);
-      $("join").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/join", { name: $("name").value }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", null); draft = {}; saveDraft(); me = r; render(); } catch (x) { joinView(x.message); } };
+      $("join").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/join", { name: $("name").value, invite: store.get("wb-invite") || "" }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", null); draft = {}; saveDraft(); me = r; render(); } catch (x) { joinView(x.message); } };
     }
   }
   function codeView() {

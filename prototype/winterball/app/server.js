@@ -108,6 +108,7 @@ function hostView() {
 
 const api = {
   "POST /api/join": b => {
+    if (process.env.INVITE && String(b.invite || "") !== process.env.INVITE) throw new Error("Dafür brauchst du den Einladungslink vom Host.");
     const name = String(b.name || "").trim().slice(0, 30); if (!name) throw new Error("Bitte gib deinen Namen ein.");
     const k0 = G.promisesFor({ extra: liveExtra() }), open = S.phase === "day" && seated().length < MAX;
     const g = { gid: rnd(4), name, key: rnd(16), code: code4(), role: null, status: open ? "seated" : "waiting", pin: null };
@@ -117,7 +118,7 @@ const api = {
   },
   "POST /api/recover": b => {
     const g = S.guests.find(x => x.status !== "removed" && x.name.toLowerCase() === String(b.name || "").trim().toLowerCase() && x.code === String(b.code || "").trim().toUpperCase());
-    if (!g) throw new Error("Name oder Code stimmt nicht. Frag den Host."); g.key = rnd(16); note(`${g.name} hat sich auf einem neuen Gerät angemeldet`); return { key: g.key, ...me(g) };
+    if (!g) throw Object.assign(new Error("Name oder Code stimmt nicht. Frag den Host."), { failed: true }); g.key = rnd(16); note(`${g.name} hat sich auf einem neuen Gerät angemeldet`); return { key: g.key, ...me(g) };
   },
   "POST /api/me": (b, g) => me(g),
   "POST /api/envelope": (b, g) => {
@@ -146,6 +147,10 @@ const api = {
 };
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+// on the internet: at most 10 wrong host codes or recover attempts per address in 10 minutes
+const fails = new Map(), ipOf = req => String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+const blocked = ip => { const f = (fails.get(ip) || []).filter(t => Date.now() - t < 600000); fails.set(ip, f); return f.length >= 10; };
+const fail = ip => fails.set(ip, [...(fails.get(ip) || []), Date.now()]);
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x"), send = (code, obj, type = "application/json; charset=utf-8") => { res.writeHead(code, { "content-type": type, "cache-control": "no-store" }); res.end(typeof obj === "string" ? obj : JSON.stringify(obj)); };
   if (req.method === "GET" && url.pathname === "/rules.md") return send(200, fs.readFileSync(path.join(__dirname, "regeln-de.md"), "utf8"), "text/plain; charset=utf-8");
@@ -161,10 +166,12 @@ const server = http.createServer((req, res) => {
     let b; try { b = JSON.parse(body || "{}"); } catch { return send(400, { error: "kein JSON" }); }
     try {
       let g = null;
-      if (url.pathname.startsWith("/api/host")) { if (String(b.pin) !== S.hostPin) return send(403, { error: "Falscher Host-Code." }); }
+      const ip = ipOf(req), guarded = url.pathname.startsWith("/api/host") || url.pathname === "/api/recover";
+      if (guarded && blocked(ip)) return send(429, { error: "Zu viele Fehlversuche. Warte 10 Minuten." });
+      if (url.pathname.startsWith("/api/host")) { if (String(b.pin) !== S.hostPin) { fail(ip); return send(403, { error: "Falscher Host-Code." }); } }
       else if (!["/api/join", "/api/recover"].includes(url.pathname)) { g = S.guests.find(x => x.key === b.key && x.status !== "removed"); if (!g) return send(401, { error: "Dieses Gerät ist nicht (mehr) angemeldet." }); }
       const out = h(b, g); if (!/\/api\/(me|host)$/.test(url.pathname)) save(); send(200, out);
-    } catch (e) { send(400, { error: e.message }); }
+    } catch (e) { if (e.failed) fail(ipOf(req)); send(400, { error: e.message }); }
   });
 });
 if (require.main === module) {

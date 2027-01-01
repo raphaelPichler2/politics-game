@@ -1,0 +1,15 @@
+# Render blueprint for the Winter Ball app (free plan). See prototype/winterball/app/HOSTING.md.
+services:
+  - type: web
+    name: winterball
+    runtime: node
+    plan: free
+    rootDir: prototype/winterball
+    buildCommand: "true"
+    startCommand: node app/server.js
+    healthCheckPath: /
+    envVars:
+      - key: HOST_PIN
+        sync: false
+      - key: INVITE
+        sync: false
