@@ -176,6 +176,9 @@ const server = http.createServer((req, res) => {
 });
 if (require.main === module) {
   const port = +process.argv[2] || +process.env.PORT || 8080; save();
-  server.listen(port, () => console.log(`Winter Ball: http://localhost:${port}  (Host: /host, Host-Code ${S.hostPin}, Leinwand: /screen)`));
+  server.listen(port, () => console.log(`Winter Ball: http://localhost:${port}  (Host: /host, Host-Code ${S.hostPin})`));
+  // a free Render service sleeps after 15 minutes without visitors (and loses the game): it calls itself through its public address every 10 minutes
+  const self = process.env.KEEP_AWAKE_URL || process.env.RENDER_EXTERNAL_URL;
+  if (self) setInterval(() => fetch(self + "/api/screen").catch(() => { }), 600000).unref();
 }
 module.exports = { server, api, state: () => S, reset: () => { S = fresh(); } };

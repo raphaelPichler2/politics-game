@@ -16,9 +16,10 @@ Goal: guests can open the app from home the day before and at the party, with on
 
 ## Keep it awake
 A free Render service sleeps after 15 minutes without visitors, and its disk is emptied on every restart,
-which would lose the game. So keep it awake from the day before until the end of the party:
-- Create a free monitor at uptimerobot.com (HTTP, every 5 minutes) on `https://<name>.onrender.com/`.
-- Don't deploy new code during the event (a deploy restarts the app).
+which would lose the game. The app calls itself through its public address every 10 minutes
+(`RENDER_EXTERNAL_URL`, set by Render), so it stays awake. As a second safety net you can add a free
+monitor at uptimerobot.com (HTTP, every 5 minutes) on `https://<name>.onrender.com/`.
+Don't deploy new code during the event (a deploy restarts the app).
 
 ## If the app restarts anyway
 The host page stores a copy of the game in the host's browser every few seconds. After a restart, open
