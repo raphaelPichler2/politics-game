@@ -47,3 +47,8 @@ caffeinate -i tools/loop.sh 6 8 closehard                        # new test game
 - Live 40-1: the Speaker rules 16-10-8, the rebels hit 16 and win too, 13 of 24 win. Rebels are no dead end any more, but for most it was a lottery (4 never found the Doctor, four wrote 17), and a rebel win costs nobody anything, so nobody hunted them.
 - **Open for the user:** A) a rebel hit wins *instead* of the ruling camp; B) the ruling team's win counts half; C) every rebel also names a camp, only tips on the Doctor's camp count. The President's camp won 2 of 3 games at 24 and is strongest in the sim: lower the Guard from 3 to 2 (proposal; the user suggested -1 for President or Partner, both have 1).
 - Still open: the app (browser or app, a game-master device, secrets as cards or spoken).
+
+## Update 2027-01-01: app ready for the party
+- Rules changes since version 41 (all in `design/decisions.md`, 2026-12-31 and 2027-01-01): only who backs the rebels writes a number and has no night action (strength lost); a guest left out by their leader has no number but wins with a pooled rebel win; Bodyguard group 1 = Docker, Banker, Mine owner; noon knowledge as small pieces (`app/mittag.js`).
+- App playtest 2: `playtest/app-2/SUMMARY.md`.
+- Internet hosting (free): `render.yaml` + `prototype/winterball/app/HOSTING.md`. Joining needs `?einladung=<INVITE>`; wrong codes are rate-limited; the app keeps itself awake on Render.
