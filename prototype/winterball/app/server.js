@@ -1,8 +1,8 @@
 // The Winter Ball app server (draft, 2026-12-30). No packages needed: node app/server.js [port]
-// Guests open /, the host opens /host. One game per server. The game is counted with engine-41.js, the same code the agents play.
+// Guests open /, the host opens /host. One game per server. The game is counted with engine-42.js, the same code the agents play.
 // State lives in memory and in app/data/state.json after every change; the host page keeps a copy too and can put it back.
 const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto");
-const G = require("../engine-41.js"), { sheet } = require("../sheets-41.js"), DE = require("./de.js"), K = require("./karten.js"), { morgen } = require("./morgen-de.js");
+const G = require("../engine-42.js"), DE = require("./de.js"), K = require("./karten.js"), { morgen } = require("./morgen-de.js");
 
 const DATA = process.env.DATA_DIR || path.join(__dirname, "data"), FILE = path.join(DATA, "state.json"), PUB = path.join(__dirname, "public");
 const BASE_N = 18, MIN = BASE_N - G.LATE.length, MAX = BASE_N + G.ORDER.length; // 16 to 24 guests (user 2026-12-31)
@@ -26,7 +26,8 @@ const campName = c => c === "p" || c === "s" || c === "g" ? `${DE.CAMP[c]}${byRo
 // The envelope form for one role: which fields, which choices, one question per step. The engine's problems() checks the result.
 const ASK = { arrest: "Wen verhaftest du?", protect: "Wen schützt du?", double: "Wessen Stärke verdoppelst du?", publish: "Über wen veröffentlichst du etwas?", help: "Wem hilfst du?",
   knife: "Wen triffst du mit dem Messer?", silence: "Wen bringst du zum Schweigen?", wine: "Wem schüttest du Wein über?", deliver: "Wem lieferst du Waffen?",
-  release: "Wem öffnest du die Zelle?", photo: "Wem gibst du ein Alibi?", heal: "Wen behandelst du?", sermon: "Wen lobst du in der Predigt?", extra: "Welches Versprechen gibst du dazu?" };
+  release: "Wem öffnest du die Zelle?", photo: "Wem gibst du ein Alibi?", heal: "Wen behandelst du?", sermon: "Wen lobst du in der Predigt?", extra: "Welches Versprechen gibst du dazu?",
+  verdict: "Über wen sprichst du das Urteil?", pact: "Mit wem schließt du das Abkommen?", tap: "Wen hörst du ab?" };
 function fields(id) {
   const R = G.ROLES[id], C = cast(), others = C.filter(i => i !== id).map(i => [i, labelOf(i)]); // everybody in the game, also roles nobody has taken yet
   const menu = c => G.MENUS[c].filter(x => x === "hospital" || C.some(i => G.ROLES[i].wants === x));
@@ -42,7 +43,7 @@ function fields(id) {
   if (Object.keys(byAct).length) F.push({ key: "target", q: Object.fromEntries(Object.keys(byAct).map(a => [a, ASK[a]])), sum: "Ziel", type: "guest", byAct });
   if (G.ACTIONS[id].includes("publish")) F.push({ key: "charge", q: "Welcher Vorwurf?", sum: "Vorwurf", type: "choice", whenAct: ["publish"], opts: G.CHARGES.map(c => [c, DE.CHARGE[c] || c, DE.CHARGE_TEXT[c] || ""]).sort((a, b) => a[1].localeCompare(b[1], "de")) });
   if (G.ACTIONS[id].includes("guard")) F.push({ key: "group", q: "Welche Gruppe bewachst du?", sum: "Gruppe", type: "choice", whenAct: ["guard"], opts: [1, 2].map(n => [n, `Gruppe ${n}`, G.GUARD[n].map(labelOf).join(", ")]) });
-  if (G.ACTIONS[id].includes("twoface")) F.push({ key: "also", q: "Hinter welchem zweiten Lager stehst du?", sum: "Zweites Lager", type: "choice", whenAct: ["twoface"], opts: camps });
+  if (G.ACTIONS[id].includes("twoface")) F.push({ key: "also", q: "Hinter welchem zweiten Lager stehst du?", sum: "Zweites Lager", type: "choice", whenAct: ["twoface"], opts: camps.filter(c => c[0] !== S.env[id]?.back) });
   if (G.ACTIONS[id].includes("bet")) F.push({ key: "bet", q: "Wie stark ist dein Team am Ende, ohne deine Wette?", sum: "Wette", type: "number", whenAct: ["bet"] });
   if (G.ACTIONS[id].includes("cross")) F.push({ key: "cross", q: "Welche Rebellenzahl streichst du?", sum: "Gestrichen", type: "number", whenAct: ["cross"] });
   if (R.votes) F.push({ key: "vote", q: "Soll der Präsident abgesetzt werden?", sum: "Deine Stimme", type: "choice", opts: [["yes", "Ja, absetzen"], ["no", "Nein"]] });

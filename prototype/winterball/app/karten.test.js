@@ -1,5 +1,5 @@
 // What a guest sees on the other guests' cards. node --test app/karten.test.js
-const test = require("node:test"), assert = require("node:assert"), G = require("../engine-41.js"), K = require("./karten.js"), { api, state, reset } = require("./server.js");
+const test = require("node:test"), assert = require("node:assert"), G = require("../engine-42.js"), K = require("./karten.js"), { api, state, reset } = require("./server.js");
 
 test("every card says how many abilities of the other guest the viewer doesn't know", () => {
   for (const noon of [false, true]) for (const extra of [-2, 6]) { const cast = G.castOf({ extra });

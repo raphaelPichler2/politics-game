@@ -54,3 +54,8 @@ caffeinate -i tools/loop.sh 6 8 closehard                        # new test game
 - Internet hosting (free): `render.yaml` + `prototype/winterball/app/HOSTING.md`. Joining needs `?einladung=<INVITE>`; wrong codes are rate-limited; the app keeps itself awake on Render.
 - Text review (2027-01-01, in decisions.md): the German app says "veröffentlichen" (not "anklagen"); every secret fits exactly one charge; +1/+2/+3 are all "Kräfte sammeln" (the tax hides the amount); "Hinterbänkler überzeugen"; rebels section regrouped (by choice / left out).
 - Run: from `prototype/winterball`: `node --test engine-41.test.js`, `node --test app/app.test.js`, app locally `node app/server.js 8090` (host page `/host`, code in the terminal). Node 18+ is enough, no npm install.
+
+## Update 2027-01-02: version 42 in the app
+- The app runs `engine-42.js`. The German cards (`app/karten.js`) and rules (`app/regeln-de.md`) are the master now; the English sheets, room and public rules are still version 41, so agent games would play the old rules.
+- Tests, from `prototype/winterball`: `node --test engine-42.test.js app/neu.test.js app/karten.test.js app/hosting.test.js app/app.test.js`. `app/neu.test.js` plays 60 whole evenings with random choices.
+- Live: https://winterball.onrender.com (Manual Deploy on Render, never once guests have joined).

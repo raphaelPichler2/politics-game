@@ -1,9 +1,10 @@
 // The morning in German, chapter by chapter, with the guests' names (same facts as dawn() in room-41.js, which stays the English master for agent games).
-const G0 = require("../engine-41.js"), DE = require("./de.js"), K = require("./karten.js");
+const G0 = require("../engine-42.js"), DE = require("./de.js"), K = require("./karten.js");
 const SECRET = {
-  massacre: ["Der General hat das Massaker von Hohlfurt befohlen.", "General und Stellvertreter zählen nur je 1, und der Erzbischof wendet sich vom General ab"],
+  massacre: ["Der General hat das Massaker von Hohlfurt befohlen.", "General und Oberst zählen nur je 1, und der Erzbischof wendet sich vom General ab"],
   dying: ["Der Präsident ist todkrank.", "zwei Ja-Stimmen mehr für seine Absetzung"],
   debt: ["Der Senator schuldet der Bankierin alles.", "seine Stimme zählt nicht, seine Aktion scheitert, und niemand kann ihn mehr erpressen"],
+  embezzled: ["Die Bankierin hat Geld aus der Kriegskasse gestohlen.", "die Bankierin hat Stärke 0, und ihre Aktion scheitert"],
   payroll: ["Karst bezahlt den Direktor des Geheimdienstes.", "der Direktor hat Stärke 0, und seine Aktion scheitert"],
   identity: ["Die Ärztin ist der Kopf der Rebellen.", "sie hat Stärke 0, und die Rebellen können heute Nacht nicht gewinnen"],
   fakephoto: ["Der Fotograf hat ein Beweisfoto gefälscht, und ein Unschuldiger kam dafür ins Gefängnis.", "der Fotograf hat Stärke 0, und seine Aktion scheitert"],
@@ -18,7 +19,7 @@ const cap = x => x[0].toUpperCase() + x.slice(1);
 // names: { roleId: "Jana" }; extra: how many extra roles play
 function morgen(env0, r, names, extra) {
   const IDS = G0.castOf({ extra }), S = G0.secretsOf(IDS);
-  const env = new Proxy(env0, { get: (t, k) => t[k] || { act: "none" } });
+  const env = new Proxy(env0, { get: (t, k) => ({ act: "none", ...t[k] }) }); // who backs the rebels has no action in the envelope
   const N = i => names[i] ? `${names[i]} (${DE.ROLE[i]})` : DE.ROLE[i];
   const has = i => IDS.includes(i);
   const act = (i, a) => has(i) && env[i].act === a && i !== r.wined && !r.voided.includes(i), wine = i => i === r.wined, d = r.detail;
@@ -55,11 +56,16 @@ function morgen(env0, r, names, extra) {
   if (act("ambassador", "trade")) night.push(`${N("ambassador")} öffnet den Hafen für Karsts Handel: 2 mehr für ${N("docker")}.`);
   if (act("banker", "insure")) night.push(`${N("banker")} versichert den Verlierer der Abstimmung: 3 mehr für ${N(r.removed ? "president" : "speaker")}.`);
   if (act("mine", "arm")) night.push(`${N("mine")} versteckt die Rebellen in der Mine: Ihre Zahl ${env.mine.number} zählt mit.`);
-  if (act("lawyer", "help")) night.push(`${N("lawyer")} hilft ${N(env.lawyer.target)}: 1 mehr.`);
+  for (const i of ["lawyer", "doctor", "waiter"]) if (act(i, "help")) night.push(`${N(i)} ${{ lawyer: "hilft", doctor: "gibt ein Stärkungsmittel an", waiter: "bringt eine Extraportion für" }[i]} ${N(env[i].target)}: 1 mehr.`);
+  if (act("lawyer", "verdict")) night.push(`${N("lawyer")} spricht ihr Urteil über ${N(env.lawyer.target)}: ${r.judged ? "Ein echtes Geheimnis kam heraus, 2 mehr" : "Kein echtes Geheimnis kam heraus, keine Wirkung"}.`);
+  if (act("ambassador", "pact")) night.push(`${N("ambassador")} schließt ein Geheimabkommen mit ${N(env.ambassador.target)}: ${r.pact ? "Beide zählen 2 mehr" : "keine Wirkung, sie sind nicht in zwei verschiedenen Teams"}.`);
+  if (act("director", "tap")) night.push(`${N("director")} hört ${N(env.director.target)} ab: ${r.tapped ? "Jemand hat diesem Gast geholfen, 2 mehr für den Direktor" : "Niemand hat diesem Gast geholfen, keine Wirkung"}.`);
+  if (act("mine", "shift")) night.push(`${N("mine")} ordnet eine Sonderschicht an: ${r.shifted.length ? `1 mehr für ${r.shifted.map(N).join(", ")}` : "keine Wirkung, niemand in ihrem Team hat genau Stärke 2"}.`);
+  if (act("singer", "scandal")) night.push(`${N("singer")} verbreitet einen Skandal${r.fakeBy.length ? `, und ${r.fakeBy.map(N).join(", ")} fällt darauf herein` : ", aber niemand veröffentlicht ihn"}.`);
   chapter("Die Nacht", night);
 
   // 2. the newspaper
-  const paper = r.publishers.map(i => { const k = G0.truth(env[i], S), t = env[i].target, ch = DE.CHARGE[env[i].charge] || env[i].charge;
+  const paper = r.publishers.map(i => { const k = r.wrong.includes(i) ? undefined : G0.truth(env[i], S), t = env[i].target, ch = DE.CHARGE[env[i].charge] || env[i].charge;
     return `${N(i)} veröffentlicht über ${t === i ? "sich selbst" : N(t)}: ${ch}. ${k && S[k].fake ? `Ein Skandal, aber die Sängerin hat ihn erfunden. Darum: ${SECRET[k][1]}.` : k ? `**Wahr!** ${SECRET[k][0]} Darum: ${SECRET[k][1]}.` : `Falsch. ${names[i] || DE.ROLE[i]} zählt ${i === "second" ? 2 : 1} weniger.`}`; });
   for (const i of new Set(r.silenced)) if (act(i, "publish") && !wine(i)) paper.push(`${N(i)} wollte über ${N(env[i].target)} veröffentlichen (${DE.CHARGE[env[i].charge] || env[i].charge}), war aber zum Schweigen gebracht: keine Wirkung.`);
   if (r.guilty.length && r.guilty.includes(d.archbishop.camp)) paper.push(`${N("archbishop")} wendet sich von ${DEM[d.archbishop.camp]} ab und ist ohne Team.`);
@@ -70,7 +76,7 @@ function morgen(env0, r, names, extra) {
   chapter("Der Senat: Wird der Präsident abgesetzt?", [`${N("speaker")}: Ja`,
     `${N("senator")}: ${r.out.includes("debt") ? "zählt nicht, die Schulden sind bekannt" : JN(sv) + (act("senator", "speech") ? ", dreifach wegen seiner Rede" : "") + (forced ? ` (erpresst von der Bankierin; er wollte ${JN(env.senator.vote)})` : "")}`,
     `${N("mine")}: ${JN(env.mine.vote)}`, `${N("archbishop")}: ${JN(env.archbishop.vote)}`,
-    ...(r.out.includes("dying") ? ["Zwei Ja mehr, weil der Präsident todkrank ist"] : []), ...(act("president", "convince") ? ["Ein Nein mehr, von einem Hinterbänkler, den der Präsident überzeugt hat"] : []),
+    ...(r.out.includes("dying") ? ["Zwei Ja mehr, weil der Präsident todkrank ist"] : []), ...(act("speaker", "motion") ? ["Ein Ja mehr, durch den Eilantrag der Sprecherin"] : []), ...(act("president", "convince") ? ["Ein Nein mehr, von einem Hinterbänkler, den der Präsident überzeugt hat"] : []),
     `**${r.votes.yes} Ja, ${r.votes.no} Nein: Der Präsident ${r.removed ? "ist abgesetzt. Die Garde (3) zählt für die Sprecherin" : "bleibt, und mit ihm die Garde (3)"}.**`]);
 
   // 4. the leaders' envelopes

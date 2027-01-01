@@ -16,7 +16,7 @@
   const $ = id => document.getElementById(id), main = $("main");
   // #key=… signs this browser in (for screenshots and tests); #tab=… opens a tab. The hash never reaches the server.
   { const q = new URLSearchParams(location.search), i = q.get("einladung") || new URLSearchParams(location.hash.slice(1)).get("einladung"); if (i) store.set("wb-invite", i); }
-  { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("key")) { store.set("wb-key", h.get("key")); store.set("wb-codeSeen", "1"); } if (h.get("tab")) store.set("wb-tab", h.get("tab")); if (h.get("guest")) store.set("wb-guest", h.get("guest")); if (location.hash) history.replaceState(null, "", location.pathname); }
+  { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("key")) { store.set("wb-key", h.get("key")); store.set("wb-codeSeen", "1"); store.set("wb-introSeen", "1"); } if (h.get("tab")) store.set("wb-tab", h.get("tab")); if (h.get("guest")) store.set("wb-guest", h.get("guest")); if (location.hash) history.replaceState(null, "", location.pathname); }
   let key = store.get("wb-key"), me = null, sig = "", rules = null, openRule = null, ruleQuery = "";
   let tab = store.get("wb-tab") || "me", guest = store.get("wb-guest"), step = null, busy = false, out = false;
   let draft = JSON.parse(store.get("wb-draft") || "{}"), synced = false;
@@ -53,8 +53,17 @@
     main.innerHTML = `<div class="stack center" style="flex:1;gap:20px"><h1>Dein Code</h1>
       <p class="serif" style="font-size:72px;letter-spacing:.12em;line-height:1">${esc(me.code)}</p>
       <p class="muted" style="font-size:20px">Falls dein Handy ausfällt: Name + Code.<br>Mach ein Foto oder merk ihn dir. Zeig ihn niemandem.</p></div>
-      <button class="btn" id="ok">Zu meiner Karte</button>`;
+      <button class="btn" id="ok">Weiter</button>`;
     $("ok").onclick = () => { store.set("wb-codeSeen", "1"); render(); };
+  }
+
+  // the night, told once after joining; later under "Regeln"
+  function introView() {
+    $("tabs").hidden = true;
+    if (rules === null) { rules = ""; fetch("/rules.md").then(r => r.text()).then(t => { rules = t; render(); }); }
+    const text = /## Die Geschichte\n([\s\S]*?)\n## /.exec(rules)?.[1] || "";
+    main.innerHTML = `<div class="stack">${CANDLE}<h1>Die Nacht des Winterballs</h1><div class="story">${md(text)}</div></div><button class="btn" id="go">Zu meiner Karte</button><p class="muted" style="font-size:16px">Du findest die Geschichte später unter „Regeln“ wieder.</p>`;
+    $("go").onclick = () => { store.set("wb-introSeen", "1"); render(true); };
   }
 
   // ---------- tabs ----------
@@ -76,15 +85,17 @@
   // ---------- my card ----------
   const block = (title, body, cls = "") => `<section class="block ${cls}">${cls.includes("mine") ? `<span class="eye-tag" role="img" aria-label="Weißt nur du">${icon("eye")}</span>` : ""}<h2>${title}</h2>${body}</section>`;
   const unknown = title => `<section class="block unknown"><h2>${title}</h2><div class="q"><b>?</b><i aria-hidden="true"></i></div></section>`;
+  const lore = (title, text) => text ? `<details class="lore"><summary>${title}</summary><p>${esc(text)}</p></details>` : ""; // story, never a rule: folded away
   const acts = (list, extra = "") => list.map(a => `<div class="ability ${a.mine ? "mine" : ""}"><h3>${esc(a.name)}</h3><p>${linked(a.text)}</p></div>`).join("") + extra;
   function meView() {
     const c = me.card;
     const want = c.want ? (c.id === "doctor"
       ? `<p class="lead">${esc(c.want.name)}</p><p class="foot">Damit kommst du in ein Team. Versprechen können es: ${esc(c.want.by)}. Die ${esc(c.want.real)} zählt für dich genauso, aber wer sie für dich verlangt, verrät, wer du bist.</p>`
       : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager.</p>`;
-    const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
+    const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
     main.innerHTML = `
       <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p></section>
+      ${lore("Deine Geschichte", c.story)}
       ${block(c.want ? "Du willst das Versprechen" : "Dein Lager", want)}
       ${block("Fähigkeiten", acts(c.acts) + `<p class="muted" style="margin-top:10px">Eine davon heute Nacht, oder nichts.</p>`)}
       ${block("Siegbedingung", `<p class="lead">${linked(c.win)}</p>${c.more.length ? `<details style="margin-top:8px"><summary class="link">Gut zu wissen</summary><ul class="plain" style="margin-top:8px">${c.more.map(t => `<li>${linked(t)}</li>`).join("")}</ul></details>` : ""}`)}
@@ -126,9 +137,9 @@
         ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
       ${block(o.want ? "Will das Versprechen" : "Lager", want)}
       ${actsBlock}
-      ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p>${o.lead ? "" : `<p class="foot">Manche Gäste haben noch einen geheimen Weg zu gewinnen.</p>`}`)}
+      ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p>${o.lead ? "" : `<p class="foot">Bei manchen Gästen steckt noch mehr dahinter.</p>`}`)}
       ${o.heard ? block("Was du gehört hast", `<p class="lead">${linked(o.heard)}</p>`, "mine") : ""}
-      ${o.secrets.length ? o.secrets.map(s => block("Geheimnis", `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>`, "mine")).join("") : unknown("Geheimnis")}
+      ${o.secrets.length ? o.secrets.map(s => block("Geheimnis", `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`, "mine")).join("") : unknown("Geheimnis")}
       <section class="stack"><label class="f" for="note">Notiz</label><textarea class="input" id="note" placeholder="Nur auf deinem Handy, z. B. „Sagt, er hat 4 Stärke.“">${esc(note(o.id))}</textarea></section>`;
     $("back").onclick = () => { guest = null; render(true); };
     $("note").oninput = e => store.set("wb-note-" + o.id, e.target.value || null);
@@ -221,6 +232,7 @@
     if (!me) return;
     if (me.status === "waiting") { $("tabs").hidden = true; main.innerHTML = `<div class="stack center" style="flex:1">${CANDLE}<h1>Du stehst auf der Warteliste</h1><p class="muted">Das Spiel hat schon begonnen, ${esc(me.name)}. Der Host entscheidet, ob du einen Platz bekommst. Lass diese Seite offen.</p></div>`; return; }
     if (!store.get("wb-codeSeen")) return codeView();
+    if (!store.get("wb-introSeen")) return introView();
     tabsView();
     if (tab === "me") { if (me.card) meView(); else main.innerHTML = `<div class="stack center" style="flex:1">${CANDLE}<h1>Warte auf den Start</h1><p class="muted">Du bist dabei, ${esc(me.name)}. Deine Karte kommt, sobald der Host das Spiel startet.</p></div><p class="muted" style="font-size:16px">Ersatz-Code: <b>${esc(me.code)}</b></p>`; }
     if (tab === "guests") guestsView();

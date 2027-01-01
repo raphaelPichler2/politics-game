@@ -1,13 +1,14 @@
 // End-to-end over HTTP: guests join (each gets a role at once), fill in their envelopes (saved as they go, nobody seals), the host ends the day and reveals. node --test app/app.test.js
 const test = require("node:test"), assert = require("node:assert"), os = require("os"), path = require("path"), fs = require("fs");
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "wb-")); process.env.HOST_PIN = "123456";
-const { server, reset } = require("./server.js"), SIM = require("../sim-41.js"), G = require("../engine-41.js");
+const { server, reset } = require("./server.js"), SIM = require("../sim-41.js"), G = require("../engine-42.js");
 let base; const post = async (p, b) => { const r = await fetch(base + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }); return { ...(await r.json()), http: r.status }; };
 const host = (p, b = {}) => post("/api/host" + (p ? "/" + p : ""), { pin: "123456", ...b });
 
 // a sensible envelope for this cast, from a random simulated game
 function envelopeFor(role, sim, cast, k) {
   const e = { ...sim[role] }, menu = c => G.MENUS[c].filter(p => p === "hospital" || cast.some(i => G.ROLES[i].wants === p));
+  if (!G.ACTIONS[role].includes(e.act)) e.act = "none"; // the simulation still plays version 41
   if (e.target && G.ROLES[e.target] && !cast.includes(e.target)) e.act = "none";
   if (e.act === "extra" && !menu("p").includes(e.target)) e.act = "none";
   if (Array.isArray(e.promises)) { const m = menu(G.ROLES[role].team); e.promises = [...new Set([...e.promises.filter(p => m.includes(p)), ...m])].slice(0, k); }

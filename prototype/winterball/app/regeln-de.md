@@ -2,8 +2,21 @@
 
 Alle kennen diese Regeln. Deine Karte sagt dir dazu deine Stärke, deine Fähigkeiten, deine Geheimnisse und was du über andere weißt.
 
-## Lage
-Ein kleines Land in der Nacht des Winterballs. Der alte Präsident hält noch den Palast. Die Sprecherin des Senats will ihn absetzen lassen. Der General hat die Armee. Jenseits der Grenze wartet Karst, ein stärkerer Nachbar, und in den Bergen warten die Rebellen: **Ihr Kopf ist unter falschem Namen hier im Saal** und könnte jeder der Gäste sein, die um ein Versprechen werben. Letzten Winter ist die Mine eingestürzt, viele Bergleute starben. Die Minenbesitzerin nennt es einen Unfall.
+## Die Geschichte
+**Valden** liegt zwischen den Bergen und dem Meer. Jenseits der Grenze liegt **Karst**: größer, reicher und der Feind, solange sich irgendwer erinnern kann.
+
+Vor sieben Jahren wurde aus dem Streit ein offener Krieg. Der Senat gab dem Präsidenten alle Macht, **bis Frieden herrscht**. Seitdem wurde jede Wahl verschoben, erst aus Not, dann aus Gewohnheit.
+
+Jetzt ist der Frieden zum Greifen nah. Für den **Winterball** ruhen die Waffen, und die Botschafterin von Karst ist mit dem fertigen Vertrag angereist. Aber mit dem Frieden endet auch die Vollmacht des Präsidenten. **Wer regiert Valden danach?**
+
+- Der **Präsident** sagt: Ich habe euch durch den Krieg gebracht, ich bringe euch auch durch den Frieden.
+- Die **Sprecherin** sagt: Der Krieg ist vorbei, die Macht gehört zurück an den Senat.
+- Der **General** sagt: Karst hat noch jede Abmachung gebrochen. Einen Vertrag hält man nur ein, wenn man sich vor dem anderen fürchtet.
+
+Keiner der drei ist allein stark genug. Sie brauchen die Gäste: das Geld der Bank, die Stimmen im Senat, den Segen der Kirche, die Ohren des Kellners. **Sie brauchen dich.** Bei Sonnenaufgang endet die Waffenruhe. Bis dahin muss feststehen, hinter wem das Land steht.
+
+## Ablauf
+In den Bergen warten die Rebellen. **Ihr Kopf ist unter falschem Namen hier im Saal** und könnte jeder der Gäste sein, die um ein Versprechen werben. Letzten Winter ist die Mine eingestürzt, viele Bergleute starben. Die Minenbesitzerin nennt es einen Unfall.
 
 Alle reden den ganzen Tag. Jeder füllt in der App **einen Umschlag** aus und kann ihn bis zum Ende ändern. Sagt der Host, dass die Zeit um ist, zählt, was drin steht. Am Morgen regiert das stärkste Lager, und die Versprechen im Umschlag seines Anführers werden wahr.
 
@@ -14,7 +27,7 @@ Niemand zeigt sein Handy her. Du kannst jemandem etwas erzählen, und er entsche
 |---|---|---|---|
 | Präsident | Präsident | Partnerin des Präsidenten | kann jedem etwas versprechen, er oder seine Partnerin können nachts ein Versprechen dazugeben; hat die Garde (3) |
 | Sprecherin | Sprecherin | Anführerin der Hafenarbeiter | kann den Präsidenten per Abstimmung absetzen lassen |
-| General | General (Stärke 3) | Stellvertreter des Generals | befiehlt die Armee; kein einzelner Gast ist stärker |
+| General | General (Stärke 3) | Oberst | befiehlt die Armee; kein einzelner Gast ist stärker |
 
 Anführer und rechte Hand zählen immer für ihr eigenes Lager und gewinnen, wenn es regiert.
 
@@ -27,7 +40,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 - Bis zum Morgen kann niemand nachprüfen, was geschrieben wurde.
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Das zusätzliche Versprechen der Partnerin zählt wie eines des Präsidenten.
 - **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.
-- **Du gewinnst, wenn dein Team regiert.** Manche Gäste haben noch einen zweiten, geheimen Weg zu gewinnen.
+- **Du gewinnst, wenn dein Team regiert.** Bei manchen Gästen steckt noch mehr dahinter.
 - **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Bestechung, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
 
 ## Rebellen
@@ -77,18 +90,18 @@ Jeder Gast tut nachts **eine** Sache. Viele können **Kräfte sammeln**: Sie zä
 - Der Direktor kann verhaften.
 - Der General kann verteidigen: Greift Karst an, zählt er 4 mehr.
 - Der Präsident und seine Partnerin können nachts ein Versprechen dazugeben.
-- **Nur diese Gäste können veröffentlichen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Stellvertreter des Generals, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
+- **Nur diese Gäste können veröffentlichen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Oberst, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
 - *Die folgenden Gäste gibt es nur, wenn genug kommen: Waffenhändler ab 17, Sängerin ab 18, Kerkermeister ab 19, Koch ab 20, Fotograf ab 21, Buchmacher ab 22, Zensor ab 23, Leibwächterin bei 24 Gästen.*
 - Der Kerkermeister kann verhaften und zählt mehr für jeden, der heute Nacht verhaftet wird.
 - Der Zensor kann verhaften oder eine Zahl streichen: Eine Rebellenzahl, die genau so lautet, zählt nicht.
-- Die Leibwächterin kann einen Gast ihrer Wahl schützen oder eine ganze Gruppe bewachen: Gruppe 1 ist die Anführerin der Hafenarbeiter, die Bankierin und die Minenbesitzerin; Gruppe 2 ist der Stellvertreter des Generals, der Direktor und die Ärztin.
-- Der Koch kocht für den Kellner, seinen Kollegen, oder spuckt vier Gästen ins Essen: der Botschafterin, dem Staranwalt, der Minenbesitzerin und dem Waffenhändler.
+- Die Leibwächterin kann einen Gast ihrer Wahl schützen oder eine ganze Gruppe bewachen: Gruppe 1 ist die Anführerin der Hafenarbeiter, die Bankierin und die Minenbesitzerin; Gruppe 2 ist der Oberst, der Direktor und die Ärztin.
+- Der Koch kocht für den Kellner, seinen Kollegen, oder spuckt vier Gästen ins Essen: der Botschafterin, der Richterin, der Minenbesitzerin und dem Waffenhändler.
 - Der Buchmacher kann auf die genaue Stärke seines Teams wetten oder auf ein knappes Rennen (alle drei Lager höchstens 2 auseinander).
 - Der Erzbischof kann segnen.
 - Der Waffenhändler kann einem Gast Waffen liefern.
 - Der Senator kann eine Rede halten, die seine Stimme dreifach zählen lässt.
 
-Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: Kräfte sammeln (sich selbst 1, 2 oder 3 Stärke geben) · einem anderen Stärke geben · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nichts veröffentlichen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · veröffentlichen · segnen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · singen · wetten · ins Essen spucken · eine Zahl streichen.
+Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: Kräfte sammeln (sich selbst 1, 2 oder 3 Stärke geben) · einem anderen Stärke geben · mehr zählen, wenn heute Nacht etwas Bestimmtes passiert · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nichts veröffentlichen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · veröffentlichen · segnen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · singen · wetten · ins Essen spucken · eine Zahl streichen.
 
 - Verhaftung und Messer nehmen einem Gast die Stärke, nicht die Aktion: Er kann trotzdem abstimmen, schützen und so weiter; das Messer hindert ihn außerdem am Veröffentlichen. Nur Wein hebt eine Aktion auf, und in manchen Fällen ein aufgedecktes Geheimnis.
 - **Verdoppeln:** Zuerst wird alles ausgerechnet, was die eigene Stärke eines Gastes erhöht oder senkt, dann wird verdoppelt. 0 bleibt 0. Zwei Verdopplungen desselben Gastes zählen einmal. Die Garde gehört keinem Gast und wird nie verdoppelt.
