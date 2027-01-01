@@ -19,6 +19,7 @@ test("the counting is the same as in version 39 when nobody uses a changed abili
   for (let t = 0; t < 2000; t++) {
     const g = game({}, 6); g.num = { ...(g.num || {}), promises: g.env.speaker.promises.length, pressGift: 0 }; g.karstRule = "none"; g.doctorNames = true; g.rebelsAct = true; // the old count and the old Karst, to compare with version 39
     if (["doctor", "censor", "bookie", "mine"].some(i => !["plus1", "plus2", "knife", "arrest", "bet"].includes(g.env[i].act))) continue;
+    if (g.env.bodyguard.act === "guard") continue; // the groups changed (user 2026-12-31)
     const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
     let a; try { a = O.resolve(old); } catch { continue; }
     const b = G.resolve(g); n++;

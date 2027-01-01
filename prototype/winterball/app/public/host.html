@@ -33,7 +33,7 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
   const LAGER = { p: "Das Lager des Präsidenten", s: "Das Lager der Sprecherin", g: "Das Lager des Generals", k: "Karst" };
 
   function login(e) {
-    main.innerHTML = `<div class="stack" style="max-width:420px;margin:10vh auto 0"><h1>Spielleitung</h1><p class="muted">Der Host-Code steht im Terminal, wenn der Server startet.</p>
+    main.innerHTML = `<div class="stack" style="max-width:420px;margin:10vh auto 0"><h1>Spielleitung</h1><p class="muted">Der Host-Code ist der HOST_PIN aus den Render-Einstellungen (am eigenen PC: steht im Terminal).</p>
       <form id="f" class="stack"><label class="f" for="pin">Host-Code</label><input class="input" id="pin" inputmode="numeric" autocomplete="off">${e ? `<p class="err">${esc(e)}</p>` : ""}<button class="btn">Weiter</button></form></div>`;
     $("f").onsubmit = ev => { ev.preventDefault(); pin = $("pin").value.trim(); store.set("wb-pin", pin); poll(); };
   }

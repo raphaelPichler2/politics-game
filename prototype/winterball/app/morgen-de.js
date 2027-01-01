@@ -8,7 +8,7 @@ const SECRET = {
   identity: ["Die Ärztin ist der Kopf der Rebellen.", "sie hat Stärke 0, und die Rebellen können heute Nacht nicht gewinnen"],
   spy: ["Der Fotograf hat vor Jahren für Karst spioniert.", "der Fotograf hat Stärke 0, und seine Aktion scheitert"],
   bribe: ["Der Zensor nimmt Bestechungsgeld.", "der Zensor hat Stärke 0, und seine Aktion scheitert"],
-  affair: ["", "wer es veröffentlicht hat, zählt 0, und die Sängerin zählt, was er gezählt hätte; der Partnerin passiert nichts"],
+  affair: ["", "wer damit angeklagt hat, zählt 0, und die Sängerin zählt, was er gezählt hätte; der Partnerin passiert nichts"],
 };
 const LAGER = { p: "das Lager des Präsidenten", s: "das Lager der Sprecherin", g: "das Lager des Generals", k: "Karst" };
 const DEM = { p: "dem Lager des Präsidenten", s: "dem Lager der Sprecherin", g: "dem Lager des Generals", k: "Karst" };
@@ -60,7 +60,7 @@ function morgen(env0, r, names, extra) {
 
   // 2. the newspaper
   const paper = r.publishers.map(i => { const k = G0.truth(env[i], S), t = env[i].target, ch = DE.CHARGE[env[i].charge] || env[i].charge;
-    return `${N(i)} klagt ${t === i ? "sich selbst" : N(t)} an: ${ch}. ${k && S[k].fake ? `Ein Skandal, aber die Sängerin hat ihn erfunden. Darum: ${SECRET[k][1]}.` : k ? `**Wahr!** ${SECRET[k][0]} Darum: ${SECRET[k][1]}.` : `Falsch. ${i === "second" ? "Die Armee zählt 2 weniger" : `${names[i] || "Der Ankläger"} zählt 1 weniger`}.`}`; });
+    return `${N(i)} klagt ${t === i ? "sich selbst" : N(t)} an: ${ch}. ${k && S[k].fake ? `Ein Skandal, aber die Sängerin hat ihn erfunden. Darum: ${SECRET[k][1]}.` : k ? `**Wahr!** ${SECRET[k][0]} Darum: ${SECRET[k][1]}.` : `Falsch. ${names[i] || "Der Ankläger"} zählt ${i === "second" ? 2 : 1} weniger.`}`; });
   for (const i of new Set(r.silenced)) if (act(i, "publish") && !wine(i)) paper.push(`${N(i)} wollte ${N(env[i].target)} anklagen (${DE.CHARGE[env[i].charge] || env[i].charge}), war aber zum Schweigen gebracht: keine Wirkung.`);
   if (r.guilty.length && r.guilty.includes(d.archbishop.camp)) paper.push(`${N("archbishop")} wendet sich von ${DEM[d.archbishop.camp]} ab und ist ohne Team.`);
   chapter("Die Zeitung", paper);

@@ -16,7 +16,7 @@ Niemand zeigt sein Handy her. Du kannst jemandem etwas erzählen, und er entsche
 | Sprecherin | Sprecherin | Anführerin der Hafenarbeiter | kann den Präsidenten per Abstimmung absetzen lassen |
 | General | General (Stärke 3) | Stellvertreter des Generals | befiehlt die Armee; kein einzelner Gast ist stärker |
 
-Anführer und Zweite zählen immer für ihr eigenes Lager und gewinnen, wenn es regiert.
+Anführer und rechte Hand zählen immer für ihr eigenes Lager und gewinnen, wenn es regiert.
 
 ## Versprechen
 Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle sichtbar, mit dem, der es geben kann.
