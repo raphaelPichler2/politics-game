@@ -52,7 +52,7 @@ nav.tabs[hidden]{display:none}
 .q i{flex:1;display:flex;flex-direction:column;gap:9px}.q i::before,.q i::after{content:"";height:13px;background:#050C0A}.q i::before{width:72%}.q i::after{width:90%}
 .ability{padding:13px 0;border-bottom:1px solid var(--linie)}.ability:last-of-type{border-bottom:0;padding-bottom:0}
 .ability p{color:var(--nebel)}
-.ability.mine h3::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-left:8px;vertical-align:middle}
+.ability.mine,.ability.mine:last-of-type{border:2px solid var(--gold);padding:11px 13px;margin:8px -7px}
 .chip{display:inline-block;font-size:15px;color:var(--nebel);border:1px solid var(--linie);padding:2px 8px;border-radius:var(--radius-knopf)}
 ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 

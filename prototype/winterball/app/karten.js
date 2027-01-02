@@ -48,10 +48,10 @@ const ACT = {
   scandal: ["Skandal verbreiten", "Veröffentlicht heute Nacht jemand „Affäre“ über die Partnerin des Präsidenten, zählt er 0, und du zählst, was er gezählt hätte."],
   convince: ["Hinterbänkler überzeugen", "Ein Senator, der nicht im Saal ist, stimmt mit Nein: eine Nein-Stimme mehr, du bist schwerer abzusetzen."],
   arrest: ["Verhaften", "Ein Gast hat heute Nacht Stärke 0. Sonst passiert ihm nichts. Schutz hält es auf."],
-  extra: ["Zusätzliches Versprechen", "Ein weiteres Versprechen für das Lager des Präsidenten, eines, das er nicht selbst geschrieben hat. Machen es Präsident und Partnerin beide, zählt nur seines."],
+  extra: ["Zusätzliches Versprechen", "Ein weiteres Versprechen für das Lager des Präsidenten, eines, das ihr beide noch nicht geschrieben habt. Machen es Präsident und Partnerin beide, zählt nur seines."],
   protect: ["Schützen", "Ein anderer Gast kann heute Nacht weder verhaftet noch erstochen werden."],
   double: ["Verdoppeln", "Alles, was ein anderer Gast am Ende zählt, zählt doppelt. 0 bleibt 0. Zwei Verdopplungen desselben Gastes zählen einmal."],
-  publish: ["Veröffentlichen", "Ein Gast und ein Vorwurf. Stimmt er, kommt das Geheimnis heraus. Stimmt er nicht, zählst du 1 weniger."],
+  publish: ["Veröffentlichen", "Ein Gast und ein Vorwurf. Stimmt er, kommt das Geheimnis heraus. Stimmt er nicht, passiert nichts."],
   plus1: ["Kräfte sammeln", "Du zählst 1 mehr."], plus2: ["Kräfte sammeln", "Du zählst 2 mehr."], plus3: ["Kräfte sammeln", "Du zählst 3 mehr."],
   tax: ["Hafensteuer", "Sammelt die Bankierin heute Nacht Kräfte, bekommst du, was sie sich damit gibt, statt ihr. Tut sie etwas anderes, passiert nichts."],
   strike: ["Generalstreik", "Was Gäste sich heute Nacht selbst dazugeben (zum Beispiel mit „Kräfte sammeln“), zählt 0, bei Freund und Feind. Was jemand einem anderen gibt, zählt weiter. Sag es deinem Lager rechtzeitig."],
@@ -69,7 +69,7 @@ const ACT = {
   arm: ["Versteck in der Mine", "Du versteckst die Rebellen in deinen Stollen. Du schreibst eine eigene Rebellenzahl, auch wenn du in einem Team bist. Gewinnen die Rebellen, gewinnst du auch, egal was mit deinem Team passiert."],
   scoop: ["Schlagzeile", "Du zählst 2 mehr, wenn heute Nacht ein echtes Geheimnis herauskommt (egal von wem) und der Direktor nicht in deinem Team ist."],
   wine: ["Wein verschütten", "Die Aktion eines anderen Gastes scheitert, egal welche."],
-  twoface: ["Doppelspiel", "Du stehst hinter zwei Lagern. Haben beide Anführer „Waffenverträge“ geschrieben, bist du in beiden Teams, zählst für beide 0 und gewinnst, wenn eines regiert. Hat es nur einer geschrieben, bist du nur in seinem Team (mit 0), und der andere zahlt wie üblich die Rache."],
+  twoface: ["Doppelspiel", "Du stehst hinter zwei Lagern. Haben beide Lager „Waffenverträge“ geschrieben, bist du in beiden Teams, zählst für beide 0 und gewinnst, wenn eines regiert. Hat es nur eines geschrieben, bist du nur in diesem Team (mit 0), und der Anführer des anderen zahlt wie üblich die Rache."],
   deliver: ["Waffen liefern", "Ein anderer Gast zählt 3 mehr, du zählst 0."],
   song: ["Singen", "Kellner, Minenbesitzerin, Richterin und Erzbischof zählen je 1 mehr, egal wo sie stehen."],
   warden: ["Volle Zellen", "Du zählst 1 mehr für jeden Gast, der heute Nacht verhaftet oder erstochen wird, außer dir."],
@@ -87,8 +87,9 @@ const ACT_ROLE = {
   doctor: { help: ["Stärkungsmittel", "Ein anderer Gast zählt 1 mehr."] },
   waiter: { help: ["Extraportion", "Ein anderer Gast zählt 1 mehr."] },
   second: { publish: ["Veröffentlichen", "Ein Gast und ein Vorwurf. Stimmt er, kommt das Geheimnis heraus. Stimmt er nicht, zählst du 2 weniger."] },
+  docker: { publish: ["Veröffentlichen", "Ein Gast und ein Vorwurf. Stimmt er, kommt das Geheimnis heraus. Stimmt er nicht, zählst du 1 weniger."] },
   journalist: {
-    publish: ["Veröffentlichen", `Ein Gast und ein Vorwurf. Stimmt er, kommt das Geheimnis heraus. Stimmt er nicht, zählst du 1 weniger. Außerdem zählst du 1 mehr, ${COND}.`],
+    publish: ["Veröffentlichen", `Ein Gast und ein Vorwurf. Stimmt er, kommt das Geheimnis heraus. Stimmt er nicht, passiert nichts. Außerdem zählst du 1 mehr, ${COND}.`],
     double: ["Verdoppeln", `Nur ${COND}: Alles, was ein anderer Gast am Ende zählt, zählt doppelt. Sonst passiert nichts. 0 bleibt 0.`],
   },
 };
@@ -105,12 +106,12 @@ const actOf = (viewer, x, a) => { const o = act(x, a); return viewer === x ? o :
 // [victory condition, good to know]
 const TEAM = "Du gewinnst, wenn dein Team regiert.";
 const GOAL = {
-  president: ["Du gewinnst, wenn dein Lager regiert.", ["Nur du kannst jedem etwas versprechen, und mit deiner Partnerin hast du einen Platz mehr als die anderen Anführer.", "Die Garde (3) zählt für dich, solange du nicht abgesetzt wirst."]],
+  president: ["Du gewinnst, wenn dein Lager regiert.", ["Nur dein Lager kann jedem etwas versprechen, und nachts könnt ihr einen Platz mehr vergeben als die anderen Lager.", "Die Garde (3) zählt für dich, solange du nicht abgesetzt wirst."]],
   partner: ["Du gewinnst, wenn der Präsident regiert.", ["Du willst, dass er diese Nacht mit seiner Macht übersteht."]],
   speaker: ["Du gewinnst, wenn dein Lager regiert.", ["Wird der Präsident abgesetzt, zählt seine Garde (3) für dich. Dafür brauchst du Stimmen.", "Du stimmst immer mit Ja."]],
   docker: ["Du gewinnst, wenn die Sprecherin regiert.", ["Deine Arbeiter wollen bessere Löhne, und nur sie hört zu.", "Die Bankierin bekommt von eurem Lager nichts und arbeitet dagegen. Sie weiß, dass du sie besteuern kannst."]],
   general: ["Du gewinnst, wenn dein Lager regiert.", ["Deine Soldaten können auch verhaften oder jemanden zum Schweigen bringen."]],
-  second: ["Du gewinnst, wenn der General regiert. Oder allein: wenn heute Nacht der Kopf der Rebellen auffliegt.", ["Veröffentlicht irgendwer, du oder jemand anderes, über den richtigen Gast den Vorwurf „Rebellenführer“, gewinnst du, auch wenn der General verliert.", "Aber ist ein Vorwurf von dir falsch, zählst du 2 weniger, nicht 1.", "Dein General hätte lieber deinen Schutz, oder dass du zum Schweigen bringst, wer ihm schaden kann."]],
+  second: ["Du gewinnst, wenn der General regiert. Oder allein: wenn heute Nacht der Kopf der Rebellen auffliegt.", ["Veröffentlicht irgendwer, du oder jemand anderes, über den richtigen Gast den Vorwurf „Rebellenführer“, gewinnst du, auch wenn der General verliert.", "Aber ist ein Vorwurf von dir falsch, zählst du 2 weniger.", "Dein General hätte lieber deinen Schutz, oder dass du zum Schweigen bringst, wer ihm schaden kann."]],
   ambassador: ["Du gewinnst, wenn dein Team regiert und die Bankierin nicht darin ist.", ["Sitzt die Bankierin in deinem Team, gewinnt sie und du nicht. Das weiß außer dir niemand.", "Mit dem Geheimabkommen machst du auch ein anderes Team stärker. Das lohnt sich, wenn ihr beide das dritte abhängen wollt.", "Greift Karst an und gewinnt, verlierst du: Das zu verhindern war deine Aufgabe."]],
   archbishop: [TEAM, ["Die Leute beichten bei dir. Dein Segen hilft allen, die etwas verbergen, wer auch immer sie sind.", "Du kannst selbst nichts veröffentlichen, aber du weißt, was der Präsident dir gebeichtet hat, und andere wüssten das gern.", "Du stimmst über die Absetzung des Präsidenten ab.", "Wird deinem Anführer ein Verbrechen nachgewiesen (Mord, Bestechung, Diebstahl, Fälschung), verlässt du sein Team."]],
   banker: [TEAM, ["Die Sprecherin kann dir dein Versprechen nicht geben. Du willst nicht, dass sie gewinnt, und nicht, dass die Garde des Präsidenten zu ihr wechselt.", "Die Anführerin der Hafenarbeiter kann dich besteuern: Sammelst du Kräfte, während sie es tut, bekommt sie, was du dir gibst. Tust du etwas anderes, ist ihre Nacht verschenkt. Ihr ratet beide."]],
@@ -127,7 +128,7 @@ const GOAL = {
   journalist: [TEAM, ["Du lebst davon, dass echte Geheimnisse herauskommen, und du kannst nicht neben dem Direktor arbeiten: Jede deiner Aktionen wirkt nur ganz, " + COND + ".", "Du weißt, dass die Sängerin Skandale erfindet. Ein erfundener ist für dich kein echtes Geheimnis."]],
   director: ["Du gewinnst, wenn dein Team regiert. Oder: wenn Karst angreift und gewinnt.", ["Die Sprecherin würde deinen Dienst schließen, darum kannst du nicht zu ihr.", "Karst bezahlt dich. Du darfst hinter Karst stehen: Dann zählt deine Stärke für den Angriff. Greift Karst nicht an, bist du ohne Team.", "Nichts hindert dich, falsche Gerüchte zu streuen."]],
   waiter: [TEAM, ["Dein Bruder starb beim Minenunglück letzten Winter. Du gibst der Minenbesitzerin die Schuld.", "Ein Glas Wein im richtigen Moment kann einen wichtigen Gast aufhalten."]],
-  trader: ["Du gewinnst, wenn dein Team regiert. Oder: wenn Karst angreift und das Land einnimmt.", ["Krieg ist ein gutes Geschäft.", "Dein Trick, den außer der Bankierin niemand kennt: das Doppelspiel. Merken die Anführer es, schreibt keiner von ihnen „Waffenverträge“.", "Oder du verschenkst deine Stärke: Waffen für einen Gast."]],
+  trader: ["Du gewinnst, wenn dein Team regiert. Oder: wenn Karst angreift und das Land einnimmt.", ["Krieg ist ein gutes Geschäft.", "Dein Trick, den außer der Bankierin niemand kennt: das Doppelspiel. Merken es die Lager, schreibt dort niemand „Waffenverträge“.", "Oder du verschenkst deine Stärke: Waffen für einen Gast."]],
   singer: [TEAM, ["Dein Trick: Du hast einen Skandal erfunden, dass die Partnerin des Präsidenten eine Affäre mit dir hat. Es stimmt nicht, und sie weiß nichts davon.", "Er wirkt nur, wenn du nachts „Skandal verbreiten“ wählst. Sonst ist „Affäre“ einfach ein falscher Vorwurf, und du bekommst nichts.", "Der Partnerin schadet es nie.", "Verkauf die Geschichte also, am besten an einen Gegner deines Teams, und erzähl ihm irgendeine Wirkung. Nur die Journalistin weiß, dass du Geschichten erfindest."]],
   jailer: [TEAM, ["Du lebst von Verhaftungen: Du willst, dass die Anführer heute Nacht viel verhaften.", "Du kannst auch eine Zelle öffnen und einen Gast schützen."]],
   cook: [TEAM, ["Du verachtest vier Gäste: Botschafterin, Richterin, Minenbesitzerin und Waffenhändler. Du bist lieber nicht mit ihnen im Team.", "Spuckst du ihnen ins Essen, zählen sie 1 weniger, egal wo sie stehen. Das ist jedem Anführer etwas wert, der sie gegen sich hat."]],
@@ -137,7 +138,7 @@ const GOAL = {
   bodyguard: [TEAM, ["Du bewachst Leute für Geld: einen Gast deiner Wahl oder eine ganze Dreiergruppe. Oder du sammelst Kräfte."]],
 };
 const REBEL = ["Ohne Team bist du ein Rebell: Deine Stärke zählt für niemanden. Stellst du dich gleich hinter die Rebellen, hast du keine Nachtaktion: Deine Zahl ist deine Aktion.",
-  "Eine Rebellenzahl schreibst du nur, wenn du hinter den Rebellen stehst. Stehst du hinter einem Anführer, der dich nicht aufschreibt, hast du keine Zahl. Sitzt der Kopf der Rebellen in einem Team, raten alle Rebellen gemeinsam auf sein Team. Sonst rät jeder allein auf den Sieger: Wer genau seine Stärke trifft, gewinnt mit."];
+  "Eine Rebellenzahl schreibst du nur, wenn du hinter den Rebellen stehst. Stehst du hinter einem Lager, das dich nicht aufschreibt, hast du keine Zahl. Sitzt der Kopf der Rebellen in einem Team, raten alle Rebellen gemeinsam auf sein Team. Sonst rät jeder allein auf den Sieger: Wer genau seine Stärke trifft, gewinnt mit."];
 
 // [what is true, what happens if it comes out]
 const SECRET = {
@@ -193,7 +194,7 @@ const PUBLIC_ACTS = {
   jailer: ["arrest", "warden"], censor: ["arrest", "cross"], bodyguard: ["protect", "guard"], cook: ["feast", "spit"], bookie: ["bet", "race"], archbishop: ["bless"], trader: ["deliver"],
 };
 const CAMP_OF = { p: "des Präsidenten", s: "der Sprecherin", g: "des Generals" };
-const byWho = x => { const c = "psg".split("").filter(k => G.MENUS[k].includes(x)); return c.length === 3 ? "alle drei Anführer" : c.map(k => ({ p: "Präsident", s: "Sprecherin", g: "General" })[k]).join(" und "); };
+const byWho = x => { const c = "psg".split("").filter(k => G.MENUS[k].includes(x)); return c.length === 3 ? "alle drei Lager" : "die Lager von " + c.map(k => ({ p: "Präsident", s: "Sprecherin", g: "General" })[k]).join(" und "); };
 const wantOf = id => { const w = id === "doctor" ? "hospital" : G.ROLES[id].wants; return w ? { id: w, name: WANT[w], by: byWho(w) } : null; };
 const publicWin = id => { const R = G.ROLES[id]; if (G.LEADER[R.team] === id) return `Gewinnt, wenn ${she(id) ? "ihr" : "sein"} Lager regiert.`;
   if (R.team) return `Gewinnt, wenn das Lager ${CAMP_OF[R.team]} regiert.`; return `Gewinnt, wenn ${she(id) ? "ihr" : "sein"} Team regiert.`; };
@@ -239,7 +240,7 @@ function view(viewer, x, cast, L, noon = true) {
     id: x, label: L(x), role: DE.ROLE[x], blurb: BLURB[x], camp: publicCamp(x), want: wantOf(x),
     str: knowsStr || x === "general" ? R.str : null, strMine: knowsStr && x !== "general",
     why: all ? WHY[viewer]?.[x] || null : k ? (NOON[viewer] || []).find(([y]) => y === x)[2] : null,
-    acts, actsMine: acts.some(a => a.mine), actsUnknown: G.ACTIONS[x].length - acts.length, // user 2027-01-01: show how many are unknown
+    acts: [...acts].sort((a, b) => a.mine - b.mine), actsMine: acts.some(a => a.mine), actsUnknown: G.ACTIONS[x].length - acts.length, // user 2027-01-01: show how many are unknown
     win: publicWin(x), heard, secrets: secretsAbout(x, S, viewer),
   };
 }

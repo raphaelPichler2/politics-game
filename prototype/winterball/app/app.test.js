@@ -11,7 +11,7 @@ function envelopeFor(role, sim, cast, k) {
   if (!G.ACTIONS[role].includes(e.act)) e.act = "none"; // the simulation still plays version 41
   if (e.target && G.ROLES[e.target] && !cast.includes(e.target)) e.act = "none";
   if (e.act === "extra" && !menu("p").includes(e.target)) e.act = "none";
-  if (Array.isArray(e.promises)) { const m = menu(G.ROLES[role].team); e.promises = [...new Set([...e.promises.filter(p => m.includes(p)), ...m])].slice(0, k); }
+  const t = G.ROLES[role].team; if (t) { const m = menu(t), all = [...new Set([...sim[G.LEADER[t]].promises.filter(p => m.includes(p)), ...m])].slice(0, k); e.promises = G.LEADER[t] === role ? all.slice(0, -1) : all.slice(-1); }
   if (!G.ROLES[role].team && e.number === undefined) e.number = 10;
   return e;
 }
@@ -45,7 +45,7 @@ test("a whole evening through the app", async () => {
     h = await host("pin", { gid: h.guests[0].gid, role: "president" }); assert.strictEqual(h.guests[0].role, "president");
     // the envelope is saved as it is filled in; "done" only when complete
     const half = await post("/api/envelope", { key: phones.Gast1.key, envelope: { act: "arrest" } }); assert.strictEqual(half.done, false);
-    const full = await post("/api/envelope", { key: phones.Gast1.key, envelope: { act: "none", promises: ["treaty", "church", "courts", "press", "mine"] } }); assert.strictEqual(full.done, true);
+    const full = await post("/api/envelope", { key: phones.Gast1.key, envelope: { act: "none", promises: ["treaty", "church", "courts", "press"] } }); assert.strictEqual(full.done, true);
     // up to 24; the 24th guest brings a 5th promise, so the President's envelope is not done any more; the 25th waits
     const g23 = await post("/api/join", { name: "Gast23" }), g24 = await post("/api/join", { name: "Gast24" }); assert.deepStrictEqual([g23.role, g24.role], ["censor", "bodyguard"]);
     h = await host(); assert.strictEqual(h.promises, 6); assert.ok(!h.sealed.president, "more promises: the President must add one");

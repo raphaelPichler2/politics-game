@@ -24,7 +24,7 @@ function night() {
     if (a === "extra") { const m = menu("p").filter(x => !wrote.p.includes(x) && (!G.RIVALS?.includes(x) || !wrote.p.some(y => G.RIVALS.includes(y)))); if (!m.length) return null; e.target = pick(m); }
     if (a === "blackmail") e.vote = c === "s" ? "yes" : c === "p" ? "no" : pick(["yes", "no"]); if (a === "guard") e.group = pick([1, 2]); if (a === "bet") e.bet = 6 + Math.floor(R() * 9); if (a === "cross") e.cross = 10; if (a === "arm") e.number = 99;
     if (a === "twoface") return null; return e; };
-  for (const [c, l] of Object.entries(G.LEADER)) env[l].promises = wrote[c];
+  for (const [c, l] of Object.entries(G.LEADER)) { env[l].promises = G.RIGHT ? wrote[c].slice(0, -1) : wrote[c]; if (G.RIGHT) env[G.RIGHT[c]].promises = wrote[c].slice(-1); }
   for (const i of cast) { if (G.ROLES[i].votes) env[i].vote = camp(i) === "p" ? "no" : camp(i) === "s" ? "yes" : pick(["yes", "no"]);
     if (camp(i) === "n") { env[i].act = "none"; continue; }
     const w = PRIOR[i] && Object.fromEntries(Object.entries(PRIOR[i]).filter(([a]) => G.ACTIONS[i].includes(a))), acts = w ? Object.entries(w).flatMap(([a, x]) => Array(Math.ceil(x * 10)).fill(a)) : G.ACTIONS[i];

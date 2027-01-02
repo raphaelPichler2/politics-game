@@ -20,7 +20,7 @@ test("60 whole evenings with random choices: every envelope is valid, the mornin
     for (let j = 0; j < n; j++) seats.push(api["POST /api/join"]({ name: "G" + j, invite: process.env.INVITE }));
     for (const g of state().guests) { const e = {}; for (let r = 0; r < 12; r++) { const m = api["POST /api/me"]({}, g), f = m.fields.find(x => m.missing.some(y => y.key === x.key)); if (!f) break;
       const o = f.type === "guest" ? f.byAct[e.act] : f.opts; e[f.key] = f.type === "number" ? 9 : f.type === "multi" ? [...o].sort(() => Math.random() - .5).slice(0, f.k).map(x => x[0]) : pick(f.key === "act" && Math.random() < .5 ? o.filter(x => x[0] !== "none") : o)[0]; api["POST /api/envelope"]({ envelope: e, role: g.role }, g); } }
-    api["POST /api/host/close"](); const c = JSON.stringify(state().chapters); assert.ok(!/undefined|NaN/.test(c), c.match(/.{80}(undefined|NaN).{40}/)?.[0]); assert.deepStrictEqual(state().late.filter(x => !x.includes("Partnerin")), []); told += c; }
+    api["POST /api/host/close"](); const c = JSON.stringify(state().chapters); assert.ok(!/undefined|NaN/.test(c), c.match(/.{80}(undefined|NaN).{40}/)?.[0]); assert.deepStrictEqual(state().late, []); told += c; }
   reset(); for (const w of ["spricht ihr Urteil", "Eilantrag", "Geheimabkommen", "hört", "Sonderschicht", "Skandal"]) assert.ok(told.includes(w), w);
 });
 test("wine on a guest who backs the rebels (and so has no action) doesn't break the morning", () => {
@@ -28,4 +28,25 @@ test("wine on a guest who backs the rebels (and so has no action) doesn't break 
   const at = r => state().guests.find(g => g.role === r);
   api["POST /api/envelope"]({ envelope: { back: "r", number: 9 } }, at("lawyer")); api["POST /api/envelope"]({ envelope: { back: "s", act: "wine", target: "lawyer" } }, at("waiter"));
   api["POST /api/host/close"](); assert.match(state().chapters[0].text, /Wein über, aber es war ohnehin nichts geplant/); reset();
+});
+test("the cards say what a wrong charge costs: only the Dockworkers' leader and the Colonel pay", () => {
+  const t = i => K.act(i, "publish").text; assert.match(t("docker"), /zählst du 1 weniger/); assert.match(t("second"), /zählst du 2 weniger/);
+  for (const i of ["speaker", "senator", "journalist", "photographer"]) { assert.ok(!/weniger/.test(t(i)), i); assert.match(t(i), /Stimmt er nicht, passiert nichts/); }
+});
+test("leaders and right hands both have a promise step, the morning tells who wrote what", () => {
+  reset(); for (let j = 0; j < 16; j++) api["POST /api/join"]({ name: "G" + j, invite: process.env.INVITE });
+  const at = r => state().guests.find(g => g.role === r), step = r => api["POST /api/me"]({}, at(r)).fields.find(f => f.key === "promises");
+  for (const r of ["president", "speaker", "general"]) assert.strictEqual(step(r).k, 2, r);
+  for (const r of ["partner", "docker", "second"]) { assert.strictEqual(step(r).k, 1, r); assert.match(step(r).help, /dasselbe/); }
+  assert.strictEqual(step("banker"), undefined);
+  const put = (r, e) => api["POST /api/envelope"]({ envelope: e, role: r }, at(r));
+  assert.strictEqual(put("president", { act: "none", promises: ["treaty", "church"] }).done, true); assert.strictEqual(put("partner", { act: "none" }).done, false); assert.strictEqual(put("partner", { act: "none", promises: ["church"] }).done, true);
+  put("general", { act: "none", promises: ["treaty", "church"] }); put("second", { act: "none", promises: ["mine"] });
+  api["POST /api/host/close"](); const t = state().chapters.find(c => c.title === "Die Versprechen").text;
+  assert.match(t, /Präsident\) verspricht: Friedensvertrag|Präsident\) verspricht: .+, .+/); assert.match(t, /Partnerin des Präsidenten\) verspricht: /); assert.match(t, /Platz bleibt leer/); assert.match(t, /Oberst\) verspricht: /); reset();
+});
+test("the scripts inside the pages have no syntax error", () => {
+  const dir = path.join(__dirname, "public"); let n = 0;
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".html"))) for (const [, code] of fs.readFileSync(path.join(dir, f), "utf8").matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)) { n++; assert.doesNotThrow(() => new Function(code), f); }
+  assert.ok(n >= 2, "found the scripts");
 });

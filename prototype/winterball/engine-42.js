@@ -39,7 +39,7 @@ const ROLES = { ...BASE, ...EXTRA }, ALL = Object.keys(ROLES), ORDER = Object.ke
 const LATE = ["trader", "singer"];
 const castOf = game => { const x = game?.extra ?? ORDER.length; return [...Object.keys(BASE).filter(i => !LATE.includes(i) || LATE.indexOf(i) < 2 + Math.min(0, x)), ...ORDER.slice(0, Math.max(0, x))]; };
 const IDS = ALL, CAMPS = ["p", "s", "g"]; // also the tie order
-const LEADER = { p: "president", s: "speaker", g: "general" };
+const LEADER = { p: "president", s: "speaker", g: "general" }, RIGHT = { p: "partner", s: "docker", g: "second" };
 const ACTIONS = {
   president: ["convince", "arrest", "extra"], partner: ["extra", "protect", "double"], speaker: ["publish", "motion", "plus1"], docker: ["publish", "tax", "strike"],
   general: ["defend", "arrest", "silence"], second: ["publish", "protect", "silence"], ambassador: ["trade", "pact", "plus1"], archbishop: ["bless", "silence", "sermon"],
@@ -77,6 +77,9 @@ const NUM = { soloRuler: 1, rebelGift: 0, revenge: 2, noShow: 2, karst: 12, defe
 // if 3 would stay out, every leader gets one more seat. 16: 3, 17: 3, 18-20: 4, 21-23: 5, 24: 6.
 const promisesFor = game => { if (game?.num?.promises) return game.num.promises; const w = castOf(game).filter(i => ROLES[i].wants && !ROLES[i].team).length; return Math.max(1, Math.ceil((w - 2) / CAMPS.length)); };
 
+// user 2027-01-02: the camp has as many promises as before, but the right hand writes one of them
+const seatsOf = (id, game) => { const c = ROLES[id].team; return !c ? 0 : LEADER[c] === id ? promisesFor(game) - 1 : 1; };
+
 const alone = e => e.back === "n" || e.back === "r";
 // What is wrong with one character's envelope ([] = fine).
 function problems(id, game) {
@@ -98,9 +101,9 @@ function problems(id, game) {
   if (act === "bet" && !Number.isInteger(e.bet)) bad("bet needs a whole number: what your team will have without your bet");
   if (ROLES[id].votes && !["yes", "no"].includes(e.vote)) bad("needs a vote, yes or no");
   const menu = c => MENUS[c].filter(x => cast.some(i => ROLES[i].wants === x || (i === "doctor" && x === "hospital")));
-  if (act === "extra" && (!menu("p").includes(e.target) || (env.president?.promises || []).includes(e.target))) bad("needs a promise the President didn't write");
-  const c = ROLES[id].team, k = promisesFor(game);
-  if (LEADER[c] === id && !(e.missed && !(e.promises || []).length)) { const x = e.promises || []; if (x.length !== k || new Set(x).size !== k || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
+  if (act === "extra" && (!menu("p").includes(e.target) || (e.promises || []).includes(e.target))) bad("needs a promise that is not in the own envelope yet");
+  const c = ROLES[id].team, k = seatsOf(id, game);
+  if (k && !(e.missed && !(e.promises || []).length)) { const x = e.promises || []; if (x.length !== k || new Set(x).size !== k || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
   // user 2026-12-31: who backs the rebels has no night action (the number is the action) and their strength is lost
   if (!c && e.back === "r" && id !== "doctor" && !game.rebelsAct && act !== "none") bad("a rebel has no night action: writing the number is the action");
   if (!c && alone(e) && (e.back !== "r" || game.rebelsAct) && (fixed || ADDS.includes(act)) && !CAMPS.includes(e.gift)) bad(`${fixed ? "back r" : "without a team, " + act} needs a gift: the camp it goes to (p, s or g)`);
@@ -159,8 +162,9 @@ function resolveWith(game, attacks) {
   const exposed = isOut("identity");
   const guilty = CAMPS.filter(c => out.some(s => S[s].about === LEADER[c] && CRIMES.includes(S[s].charge)));
   // promises
-  const promises = Object.fromEntries(CAMPS.map(c => [c, [...env[LEADER[c]].promises]]));
-  const fourth = ["president", "partner"].find(i => does(i, "extra")); if (fourth) promises.p.push(env[fourth].target);
+  const promises = Object.fromEntries(CAMPS.map(c => [c, [...new Set([...env[LEADER[c]].promises, ...env[RIGHT[c]].promises])]])); // the same one twice: a wasted seat
+  const twice = Object.fromEntries(CAMPS.flatMap(c => env[RIGHT[c]].promises.filter(x => env[LEADER[c]].promises.includes(x)).map(x => [c, x])));
+  const fourth = ["president", "partner"].find(i => does(i, "extra")); const spare = !!fourth && promises.p.includes(env[fourth].target); if (fourth && !spare) promises.p.push(env[fourth].target);
   const served = (c, w) => CAMPS.includes(c) && promises[c].includes(w);
   // left out by the leader they backed; whoever got the hospital was written into the envelope, even if it isn't what the doctor needs
   const betrayed = Object.fromEntries(CAMPS.map(c => [c, IDS.filter(i => ROLES[i].wants && (back(i) === c || (i === "trader" && also() === c)) && !served(c, ROLES[i].wants) && !(i === "doctor" && served(c, "hospital")))]));
@@ -218,7 +222,7 @@ function resolveWith(game, attacks) {
     if (sermonFor === id) { n += N.special; w.push(`+${N.special} from the Archbishop's sermon`); }
     if (blessed.includes(id)) { n += N.bless; w.push(`+${N.bless} blessed`); }
     if (arrested.includes(id) || zeroed(id) || (id === "doctor" && exposed)) { n = 0; w.push(arrested.includes(id) ? "0, arrested or knifed" : "0, exposed"); }
-    if (wrong.includes(id)) { const x = id === "second" ? N.wrongSecond : N.wrong; n -= x; w.push(`-${x} for a wrong accusation`); }
+    if (wrong.includes(id)) { const x = id === "second" ? N.wrongSecond : id === "docker" ? N.wrong : 0; n -= x; if (x) w.push(`-${x} for a wrong accusation`); /* user 2027-01-02: only these two pay */ }
     if (LEADER[ROLES[id].team] === id && N.revenge) for (const i of betrayed[ROLES[id].team]) { n -= N.revenge; w.push(`-${N.revenge} for a broken promise to the ${ROLES[i].name}`); }
     if (N.noShow) for (const c of noShow[id] || []) { n -= N.noShow; w.push(`-${N.noShow} for not turning up with the ${ROLES[LEADER[c]].name}`); }
     if (raw) return n;
@@ -286,6 +290,6 @@ function resolveWith(game, attacks) {
     } else if (rebels.wins) for (const id of hit) win[id] = true; // alone: only who hit
     if (also() && served(also(), "arms") && also() === ruler && !rebels.takes) win.trader = true; // the double game wins with either camp
   }
-  return { judged: judged(), tapped: does("director", "tap") && receives(env.director.target), pact, shifted: IDS.filter(shifted), cast: IDS, ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, rebels, stray, karst, win, detail, wined, voided, circle, bet, jailed, fourth: fourth || null, taxed, left, gifts, betrayed, noShow, sermonFor };
+  return { twice, spare, judged: judged(), tapped: does("director", "tap") && receives(env.director.target), pact, shifted: IDS.filter(shifted), cast: IDS, ruler, apart: distance, also: also(), fakeBy, scoopOn, total, parts, rank, promises, votes, removed, out, wrong, publishers, arrested, silenced, exposed, guilty, rebels, stray, karst, win, detail, wined, voided, circle, bet, jailed, fourth: fourth || null, taxed, left, gifts, betrayed, noShow, sermonFor };
 }
-module.exports = { LATE, SONG, SPIT, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, ACTIONS, PROTECTS, GUARD, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, truth, problems, validate, resolve };
+module.exports = { LATE, SONG, SPIT, ROLES, BASE, EXTRA, ORDER, IDS, CAMPS, LEADER, RIGHT, ACTIONS, PROTECTS, GUARD, NEEDS_GUEST, ANY_GUEST, ADDS, WINEABLE, PROMISES, MENUS, CHARGES, CRIMES, SECRETS, NUM, castOf, secretsOf, promisesFor, seatsOf, truth, problems, validate, resolve };

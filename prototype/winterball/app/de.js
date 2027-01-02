@@ -31,4 +31,5 @@ const CHARGE_TEXT = {
   forgery: "hat Dokumente oder Beweise gefälscht", theft: "hat Geld oder Besitz gestohlen", satanist: "betet heimlich den Teufel an", bald: "trägt heimlich eine Perücke", illiterate: "kann nicht lesen und verbirgt es",
 };
 const label = (id, name) => `${name} (${ROLE[id]})`; // one form for everybody (app playtest 2)
-module.exports = { ROLE, CAMP, ACT, CHARGE, CHARGE_TEXT, label };
+const THEM = { president: "dem Präsidenten", partner: "deiner Partnerin", speaker: "der Sprecherin", docker: "der Anführerin der Hafenarbeiter", general: "dem General", second: "dem Oberst" }; // for the promise step
+module.exports = { THEM, ROLE, CAMP, ACT, CHARGE, CHARGE_TEXT, label };

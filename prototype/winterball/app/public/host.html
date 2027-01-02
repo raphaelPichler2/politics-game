@@ -48,7 +48,7 @@ tr.sealed td:first-child{box-shadow:inset 3px 0 0 var(--papier)}
     const enough = H.count >= H.min && H.count <= H.max, link = guestLink();
     let main1;
     if (H.phase !== "closed") main1 = `<section class="card"><p class="count">${sealedN}<span class="muted" style="font-size:28px"> von ${seated.length} fertig ausgefüllt</span></p>
-        <p class="muted">${H.count} Gäste · ${H.promises} Versprechen pro Anführer${H.count < H.min ? ` · zum Auswerten braucht es ${H.min}` : ""}</p>
+        <p class="muted">${H.count} Gäste · ${H.promises} Versprechen pro Lager${H.count < H.min ? ` · zum Auswerten braucht es ${H.min}` : ""}</p>
         ${H.noon ? `<p><span class="pill ok">Mittag vorbei</span> Alle sehen Stärken und Fähigkeiten, die sie kennen.</p>` : `<button class="btn" id="noon">Mittag: Stärken und Fähigkeiten zeigen</button>`}
         <button class="btn ${H.noon ? "" : "ghost"}" id="close" ${enough ? "" : "disabled"}>Die Zeit ist um: auswerten</button>
         <p class="muted" style="font-size:15px">Dann zählt, was jeder gerade ausgewählt hat. Eine halb ausgefüllte Aktion fällt weg; wer gar nichts gewählt hat, tut nichts und unterstützt niemanden. Danach kann niemand mehr etwas ändern oder beitreten.</p></section>`;

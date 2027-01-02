@@ -18,35 +18,35 @@ Keiner der drei ist allein stark genug. Sie brauchen die Gäste: das Geld der Ba
 ## Ablauf
 In den Bergen warten die Rebellen. **Ihr Kopf ist unter falschem Namen hier im Saal** und könnte jeder der Gäste sein, die um ein Versprechen werben. Letzten Winter ist die Mine eingestürzt, viele Bergleute starben. Die Minenbesitzerin nennt es einen Unfall.
 
-Alle reden den ganzen Tag. Jeder füllt in der App **einen Umschlag** aus und kann ihn bis zum Ende ändern. Sagt der Host, dass die Zeit um ist, zählt, was drin steht. Am Morgen regiert das stärkste Lager, und die Versprechen im Umschlag seines Anführers werden wahr.
+Alle reden den ganzen Tag. Jeder füllt in der App **einen Umschlag** aus und kann ihn bis zum Ende ändern. Sagt der Host, dass die Zeit um ist, zählt, was drin steht. Am Morgen regiert das stärkste Lager, und die Versprechen dieses Lagers werden wahr.
 
 Niemand zeigt sein Handy her. Du kannst jemandem etwas erzählen, und er entscheidet, ob er es glaubt.
 
 ## Die drei Lager
 | Lager | Anführer | Rechte Hand | Bekannt dafür |
 |---|---|---|---|
-| Präsident | Präsident | Partnerin des Präsidenten | kann jedem etwas versprechen, er oder seine Partnerin können nachts ein Versprechen dazugeben; hat die Garde (3) |
+| Präsident | Präsident | Partnerin des Präsidenten | kann jedem etwas versprechen und nachts ein Versprechen dazugeben; hat die Garde (3) |
 | Sprecherin | Sprecherin | Anführerin der Hafenarbeiter | kann den Präsidenten per Abstimmung absetzen lassen |
 | General | General (Stärke 3) | Oberst | befiehlt die Armee; kein einzelner Gast ist stärker |
 
-Anführer und rechte Hand zählen immer für ihr eigenes Lager und gewinnen, wenn es regiert.
+Anführer und rechte Hand zählen immer für ihr eigenes Lager und gewinnen, wenn es regiert. **Beide vergeben Versprechen:** die rechte Hand eines, der Anführer den Rest.
 
 ## Versprechen
-Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle sichtbar, mit dem, der es geben kann.
+Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle sichtbar, mit den Lagern, die es geben können.
 
-- Jeder Gast stellt sich in seinem Umschlag hinter ein Lager. **In einem Team ist man nur, wenn der Anführer dieses Lagers das Versprechen wirklich geschrieben hat.**
-- Ein Versprechen gibt es zusätzlich: **Begnadigung der Rebellen.** Nur der Präsident und die Sprecherin können es schreiben. Es kostet einen Platz wie jedes andere.
-- **Ein Versprechen ist ein Platz.** Jeder Anführer vergibt genau **3 Plätze bei 16 und 17 Gästen, 4 bei 18 bis 20, 5 bei 21 bis 23, 6 bei 24.** Die App zeigt dir die Zahl, die gerade gilt. So bleiben **höchstens 2 Gäste**, die ein Versprechen wollen, ohne Team (bei 18, 21 und 24 Gästen keiner, wenn alle Versprechen verschieden sind). Schreiben zwei Anführer dasselbe Versprechen, bleibt ein Platz leer. Der Präsident oder seine Partnerin können nachts einen Platz dazugeben; tun es beide, zählt nur einer.
+- Jeder Gast stellt sich in seinem Umschlag hinter ein Lager. **In einem Team ist man nur, wenn der Anführer oder die rechte Hand dieses Lagers das Versprechen wirklich geschrieben hat.**
+- Ein Versprechen gibt es zusätzlich: **Begnadigung der Rebellen.** Nur die Lager von Präsident und Sprecherin können es schreiben. Es kostet einen Platz wie jedes andere.
+- **Ein Versprechen ist ein Platz.** Jedes Lager vergibt genau **3 Plätze bei 16 und 17 Gästen, 4 bei 18 bis 20, 5 bei 21 bis 23, 6 bei 24.** Einen davon schreibt die rechte Hand, die übrigen der Anführer. Die App zeigt dir, wie viele du gerade schreibst. **Sprecht euch ab:** Schreiben beide dasselbe, bleibt ein Platz leer. So bleiben **höchstens 2 Gäste**, die ein Versprechen wollen, ohne Team (bei 18, 21 und 24 Gästen keiner, wenn alle Versprechen verschieden sind). Schreiben zwei Lager dasselbe Versprechen, bleibt auch ein Platz leer. Der Präsident oder seine Partnerin können nachts einen Platz dazugeben; tun es beide, zählt nur einer.
 - Bis zum Morgen kann niemand nachprüfen, was geschrieben wurde.
-- **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen nicht in seinem Umschlag ist, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Das zusätzliche Versprechen der Partnerin zählt wie eines des Präsidenten.
-- **Wer nicht kommt, zahlt auch.** Hat ein Anführer dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jeden solchen Anführer.
+- **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen weder er noch seine rechte Hand geschrieben hat, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Vergisst die rechte Hand ein Versprechen, zahlt also trotzdem der Anführer.
+- **Wer nicht kommt, zahlt auch.** Hat ein Lager dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jedes solche Lager.
 - **Du gewinnst, wenn dein Team regiert.** Bei manchen Gästen steckt noch mehr dahinter.
 - **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Bestechung, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
 
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, **ist ein Rebell. Seine Stärke zählt für niemanden.** Dahin gibt es zwei Wege:
 - **Freiwillig:** Du stellst dich in deinem Umschlag hinter die Rebellen. Dann hast du **keine Nachtaktion**. Stattdessen schreibst du eine **Rebellenzahl**.
-- **Vergessen:** Du stehst hinter einem Anführer, der dein Versprechen nicht geschrieben hat. Deine Aktion passiert trotzdem, aber was sie dir selbst dazugibt, ist verloren. Du hast **keine Zahl** und gewinnst nur, wenn die Rebellen gemeinsam gewinnen.
+- **Vergessen:** Du stehst hinter einem Lager, das dein Versprechen nicht geschrieben hat. Deine Aktion passiert trotzdem, aber was sie dir selbst dazugibt, ist verloren. Du hast **keine Zahl** und gewinnst nur, wenn die Rebellen gemeinsam gewinnen.
 
 **Die Rebellenzahl:** Tippe die genaue Stärke des Lagers, das am Ende regiert. Auch der geheime Kopf der Rebellen schreibt eine Zahl.
 - **Sitzt der Kopf der Rebellen in einem Team** und dieses Team regiert: Trifft irgendeine Rebellenzahl genau seine Stärke, gewinnen alle Rebellen, auch die vergessenen, **statt** dieses Lagers. Regiert ein anderes Lager, verlieren die Rebellen.
@@ -60,7 +60,7 @@ Jeder Gast hat eine Stärke. Nur die des Generals ist öffentlich. Fragen, tausc
 Die Sprecherin (immer Ja), der Senator, die Minenbesitzerin und der Erzbischof stimmen über die Absetzung des Präsidenten ab. **Mehr Ja als Nein setzt ihn ab, Gleichstand nicht.** Dann zählt die Garde (3) für die Sprecherin statt für den Präsidenten. Er kann trotzdem regieren, und seine Versprechen bleiben. Aktionen und Geheimnisse können die Abstimmung ändern.
 
 ## Karst
-Schreibt **keiner** der drei Anführer den Friedensvertrag, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4**: 12 bei 16 und 17 Gästen, 13 bei 18 und 19, … 16 bei 24. Der General kann verteidigen: **Hat er „Verteidigen“ gewählt, zählt er 4 mehr.** Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
+Schreibt **keines** der drei Lager den Friedensvertrag, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4**: 12 bei 16 und 17 Gästen, 13 bei 18 und 19, … 16 bei 24. Der General kann verteidigen: **Hat er „Verteidigen“ gewählt, zählt er 4 mehr.** Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
 
 ## Veröffentlichen
 Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nachts **über einen Gast einen Vorwurf veröffentlichen**. Jedes Geheimnis passt zu **genau einem** Vorwurf, aber zwei Gäste können denselben verbergen:
@@ -79,7 +79,7 @@ Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nac
 | Satanist | betet heimlich den Teufel an |
 | Schulden | schuldet einem anderen Gast so viel, dass der ihn in der Hand hat |
 
-- Erst am Morgen erfahren alle, ob es stimmte. **Ein wahrer Vorwurf hat eine Wirkung, die vom Geheimnis abhängt. Ein falscher kostet den, der ihn veröffentlicht, 1 Stärke.**
+- Erst am Morgen erfahren alle, ob es stimmte. **Ein wahrer Vorwurf hat eine Wirkung, die vom Geheimnis abhängt. Ein falscher bewirkt nichts, außer bei zwei Gästen: Die Anführerin der Hafenarbeiter zählt dann 1 weniger, der Oberst 2 weniger.**
 - Nicht jeder Vorwurf passt heute Nacht auf jemanden.
 - Wie du ein Geheimnis erfahren hast, ist egal: gehört, erzählt bekommen oder erraten. Vor dem Morgen kann niemand ein Geheimnis beweisen.
 - Veröffentlichen zwei Gäste denselben wahren Vorwurf, gibt es keine zusätzliche Wirkung.

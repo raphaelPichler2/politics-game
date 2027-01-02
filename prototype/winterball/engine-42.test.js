@@ -5,7 +5,7 @@ function quiet(extra = 0) { // everybody does nothing and sits in a team if ther
   for (const i of cast) env[i] = { act: "none", ...(G.ROLES[i].team ? {} : { back: "n", number: 99 }), ...(G.ROLES[i].votes ? { vote: "no" } : {}) };
   const menu = c => G.MENUS[c].filter(x => x === "hospital" || cast.some(i => G.ROLES[i].wants === x));
   const sit = (c, ...who) => { for (const i of who) { env[i].back = c; seats[c].push(i === "doctor" ? "hospital" : G.ROLES[i].wants); } };
-  const go = () => { for (const [c, l] of Object.entries(G.LEADER)) env[l].promises = [...seats[c], ...menu(c).filter(x => !Object.values(seats).flat().includes(x)), ...menu(c)].filter((x, j, a) => a.indexOf(x) === j).slice(0, k); return G.resolve({ env, extra }); };
+  const go = (at = k - 1) => { for (const [c, l] of Object.entries(G.LEADER)) { const all = [...seats[c], ...menu(c).filter(x => !Object.values(seats).flat().includes(x)), ...menu(c)].filter((x, j, a) => a.indexOf(x) === j).slice(0, k); env[G.RIGHT[c]].promises = [all[at]]; env[l].promises = all.filter((x, j) => j !== at); } return G.resolve({ env, extra }); };
   return { env, sit, go };
 }
 const n = (r, id) => +r.detail?.[id]?.n || 0, total = r => r.total;
@@ -55,4 +55,23 @@ test("the general strike also cancels what verdict and tap add (it is self-given
   const set = q => { q.sit("s", "lawyer"); q.sit("p", "director"); q.sit("g", "waiter", "banker"); q.env.speaker = { ...q.env.speaker, act: "publish", target: "president", charge: "illness" };
     Object.assign(q.env.lawyer, { act: "verdict", target: "president" }); Object.assign(q.env.waiter, { act: "double", target: "banker" }); Object.assign(q.env.director, { act: "tap", target: "banker" }); };
   assert.deepStrictEqual(diff(set, e => { e.docker.act = "strike"; }), { p: -2, s: -2, g: 0 });
+});
+test("a wrong charge costs the Dockworkers' leader 1 and the Colonel 2, everybody else nothing (user 2027-01-02)", () => {
+  const cost = id => { const d = diff(q => { if (!G.ROLES[id].team) q.sit("s", id); }, e => Object.assign(e[id], { act: "publish", target: "waiter", charge: "murder" }), 6); return d.p + d.s + d.g; };
+  assert.deepStrictEqual(["docker", "second", "speaker", "senator", "journalist", "photographer"].map(cost), [-1, -2, 0, 0, 0, 0]);
+});
+test("promises: each camp has as many as before, the right hand writes one of them (user 2027-01-02)", () => {
+  for (const [extra, k] of [[-2, 3], [0, 4], [3, 5], [6, 6]]) for (const c of G.CAMPS) { assert.strictEqual(G.seatsOf(G.LEADER[c], { extra }), k - 1); assert.strictEqual(G.seatsOf(G.RIGHT[c], { extra }), 1); }
+  assert.strictEqual(G.seatsOf("waiter", {}), 0);
+});
+test("promises: who of the two writes which one changes nothing about the night", () => {
+  const play = at => { const q = quiet(); q.sit("p", "banker", "archbishop"); q.sit("s", "waiter", "lawyer"); q.sit("g", "mine", "doctor"); q.env.senator.back = "g"; const r = q.go(at); return { total: r.total, ruler: r.ruler, win: r.win, counts: Object.fromEntries(Object.entries(r.detail).map(([i, d]) => [i, d.counts])) }; };
+  const a = play(0); for (const at of [1, 2, 3]) assert.deepStrictEqual(play(at), a);
+});
+test("promises: the same one twice, or an extra one that is already there, is a wasted seat; a right hand without an envelope costs only hers", () => {
+  const q = quiet(); q.go(); const { env } = q, twice = env.president.promises[0]; env.partner.promises = [twice];
+  let r = G.resolve({ env, extra: 0 }); assert.deepStrictEqual(r.promises.p, env.president.promises); assert.deepStrictEqual(r.twice, { p: twice });
+  Object.assign(env.partner, { act: "extra", target: env.president.promises[1] }); r = G.resolve({ env, extra: 0 }); assert.strictEqual(r.promises.p.length, 3);
+  env.docker = { act: "none", promises: [], missed: true }; r = G.resolve({ env, extra: 0 }); assert.strictEqual(r.promises.s.length, 3);
+  env.second.promises = ["pardon"]; assert.throws(() => G.resolve({ env, extra: 0 }), /promises/);
 });

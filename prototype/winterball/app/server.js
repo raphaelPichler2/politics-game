@@ -39,7 +39,7 @@ function fields(id) {
   if (false) F.push({ key: "gift", q: "Du stehst bei den Rebellen: Welches Lager bekommt, was du dir dazugibst?", sum: "Geht an", help: "Deine eigene Stärke zählt für niemanden, aber was deine Aktion dir dazugibt, schenkst du einem Lager.", type: "choice", whenAct: adds, whenBack: ["r"], opts: camps });
   const guestActs = G.ACTIONS[id].filter(a => G.ANY_GUEST.includes(a) || a === "publish");
   const byAct = {}; for (const a of guestActs) byAct[a] = a === "sermon" ? [[id, "Dich selbst"], ...others] : a === "wine" ? others.filter(([i]) => G.WINEABLE.includes(i)) : others;
-  if (G.ACTIONS[id].includes("extra")) byAct.extra = menu("p").filter(x => id !== "president" || !(S.env.president?.promises || []).includes(x)).map(promiseOpt);
+  if (G.ACTIONS[id].includes("extra")) byAct.extra = menu("p").filter(x => !(S.env[id]?.promises || []).includes(x)).map(promiseOpt);
   if (Object.keys(byAct).length) F.push({ key: "target", q: Object.fromEntries(Object.keys(byAct).map(a => [a, ASK[a]])), sum: "Ziel", type: "guest", byAct });
   if (G.ACTIONS[id].includes("publish")) F.push({ key: "charge", q: "Welcher Vorwurf?", sum: "Vorwurf", type: "choice", whenAct: ["publish"], opts: G.CHARGES.map(c => [c, DE.CHARGE[c] || c, DE.CHARGE_TEXT[c] || ""]).sort((a, b) => a[1].localeCompare(b[1], "de")) });
   if (G.ACTIONS[id].includes("guard")) F.push({ key: "group", q: "Welche Gruppe bewachst du?", sum: "Gruppe", type: "choice", whenAct: ["guard"], opts: [1, 2].map(n => [n, `Gruppe ${n}`, G.GUARD[n].map(labelOf).join(", ")]) });
@@ -48,7 +48,8 @@ function fields(id) {
   if (G.ACTIONS[id].includes("cross")) F.push({ key: "cross", q: "Welche Rebellenzahl streichst du?", sum: "Gestrichen", type: "number", whenAct: ["cross"] });
   if (R.votes) F.push({ key: "vote", q: "Soll der Präsident abgesetzt werden?", sum: "Deine Stimme", type: "choice", opts: [["yes", "Ja, absetzen"], ["no", "Nein"]] });
   if (id === "banker") F.push({ key: "vote", q: "Wie muss der Senator stimmen?", sum: "Senator stimmt", type: "choice", whenAct: ["blackmail"], opts: [["yes", "Ja, absetzen"], ["no", "Nein"]] });
-  if (R.team && G.LEADER[R.team] === id) { const k = G.promisesFor({ extra: liveExtra() }); F.push({ key: "promises", q: `Vergib genau ${k} Plätze`, sum: "Versprechen", type: "multi", k, opts: menu(R.team).map(promiseOpt) }); }
+  if (R.team) { const k = G.seatsOf(id, { extra: liveExtra() }), mate = G.LEADER[R.team] === id ? G.RIGHT[R.team] : G.LEADER[R.team]; F.push({ key: "promises", q: k === 1 ? "Welches Versprechen gibst du?" : `Vergib genau ${k} Plätze`, sum: "Versprechen", type: "multi", k,
+    help: `Sprich dich mit ${DE.THEM[mate]} ab: Euer Lager hat zusammen ${G.promisesFor({ extra: liveExtra() })} Plätze. Schreibt ihr beide dasselbe, bleibt einer leer.`, opts: menu(R.team).map(promiseOpt) }); }
   if (!R.team) F.push({ key: "number", q: id === "doctor" ? "Die Zahl der Rebellen: Wie stark ist am Ende dein Team genau (ohne Team: das Lager, das regiert)?" : "Deine Rebellenzahl", sum: "Zahl", type: "number",
     help: id === "doctor" ? "Bist du in einem Team, tippen alle Rebellen auf dieses Team. Bist du in keinem Team, tippt jeder Rebell allein auf das Lager, das regiert." : "Die genaue Stärke des Lagers, das am Ende regiert.", ...(id === "doctor" ? {} : { whenBack: ["r"], ...(id === "mine" ? { orAct: ["arm"] } : {}) }) });
   return F;
@@ -68,12 +69,12 @@ const clean = (id, e) => {
   for (const f of fields(id)) if (o[f.key] !== undefined && !shown(f, o)) delete o[f.key];
   return o;
 };
-// No envelope (user 2026-12-31): nothing done, backs nobody; a leader without an envelope has no promises.
+// No envelope (user 2026-12-31): nothing done, backs nobody; a leader or right hand without an envelope has no promises.
 const fallback = id => { const R = G.ROLES[id];
   return { act: "none", ...(R.team ? {} : { back: "n" }), ...(id === "doctor" ? { number: -1 } : {}), ...(R.votes ? { vote: "no" } : {}),
-    ...(G.LEADER[R.team] === id ? { promises: [], missed: true } : {}) }; };
+    ...(R.team ? { promises: [], missed: true } : {}) }; };
 
-const valid = (id, e, extra = liveExtra()) => !missing(id, e).length && !G.problems(id, { env: { ...S.env, [id]: e }, extra }).filter(p => !/didn't write/.test(p)).length;
+const valid = (id, e, extra = liveExtra()) => !missing(id, e).length && !G.problems(id, { env: { ...S.env, [id]: e }, extra }).length;
 const done = () => Object.fromEntries(cast().filter(i => byRole(i) && S.env[i] && valid(i, S.env[i])).map(i => [i, true]));
 function close() {
   const n = seated().length; if (n < MIN || n > MAX) throw new Error(`Zum Auswerten braucht es ${MIN} bis ${MAX} Gäste, gerade sind es ${n}.`);
@@ -82,7 +83,6 @@ function close() {
   const env = {}, late = [];
   for (const id of cast()) { const e = S.env[id] || {}, plain = { ...e, act: "none" }; // an incomplete action is dropped; what else is there still counts
     if (valid(id, e, S.extra)) env[id] = e; else if (valid(id, clean(id, plain), S.extra)) { env[id] = clean(id, plain); late.push(id); } else { env[id] = fallback(id); late.push(id); } }
-  if (env.partner?.act === "extra" && (env.president.promises || []).includes(env.partner.target)) { env.partner = { ...env.partner, act: "none" }; late.push("partner"); }
   const r = G.resolve({ env, extra: S.extra }), names = Object.fromEntries(cast().map(i => [i, who(i)]));
   S.result = { ruler: r.ruler, total: r.total, win: r.win }; S.late = late.map(i => `${who(i)} (${DE.ROLE[i]})`); S.final = env;
   S.chapters = morgen(env, r, names, S.extra);
@@ -96,6 +96,7 @@ function me(g) {
   Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf, !!S.noon), others: cast().filter(i => i !== id).map(i => ({ ...K.view(id, i, cast(), labelOf, !!S.noon), name: byRole(i)?.name || null, lead: !!G.ROLES[i].team })), noon: !!S.noon, closeAt: S.closeAt || null,
     guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), envelope: S.env[id] || null, done: !!done()[id], missing: missing(id, S.env[id] || {}) });
   if (S.phase === "day" || S.phase === "night") o.fields = fields(id);
+  o.card.seats = G.seatsOf(id, { extra: liveExtra() });
   o.promises = G.promisesFor({ extra: liveExtra() });
   if (S.phase === "closed") { o.chapters = S.chapters.slice(0, S.reveal); if (S.reveal >= S.chapters.length) o.result = { won: S.result.win[id], ruler: S.result.ruler, total: S.result.total, rulerName: DE.CAMP[S.result.ruler] || S.result.ruler }; }
   return o;
@@ -115,7 +116,7 @@ const api = {
     const g = { gid: rnd(4), name, key: rnd(16), code: code4(), role: null, status: open ? "seated" : "waiting", pin: null };
     if (g.status === "seated") g.role = freeRole();
     S.guests.push(g);
-    if (G.promisesFor({ extra: liveExtra() }) !== k0) note(`Jetzt ${G.promisesFor({ extra: liveExtra() })} Versprechen pro Anführer`); note(`${name} ist ${g.status === "seated" ? `da (${DE.ROLE[g.role]})` : "gekommen und wartet"}`); return { key: g.key, ...me(g) };
+    if (G.promisesFor({ extra: liveExtra() }) !== k0) note(`Jetzt ${G.promisesFor({ extra: liveExtra() })} Versprechen pro Lager`); note(`${name} ist ${g.status === "seated" ? `da (${DE.ROLE[g.role]})` : "gekommen und wartet"}`); return { key: g.key, ...me(g) };
   },
   "POST /api/recover": b => {
     const g = S.guests.find(x => x.status !== "removed" && x.name.toLowerCase() === String(b.name || "").trim().toLowerCase() && x.code === String(b.code || "").trim().toUpperCase());

@@ -91,7 +91,7 @@
     const c = me.card;
     const want = c.want ? (c.id === "doctor"
       ? `<p class="lead">${esc(c.want.name)}</p><p class="foot">Damit kommst du in ein Team. Versprechen können es: ${esc(c.want.by)}. Die ${esc(c.want.real)} zählt für dich genauso, aber wer sie für dich verlangt, verrät, wer du bist.</p>`
-      : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager.</p>`;
+      : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager. Im Umschlag vergibst du ${c.seats === 1 ? "ein Versprechen" : `${c.seats} Versprechen`}.</p>`;
     const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
     main.innerHTML = `
       <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p></section>
@@ -131,7 +131,7 @@
   function guestView(o) {
     const want = o.want ? `<p class="lead">${esc(o.want.name)}</p><p class="foot">Versprechen können es: ${esc(o.want.by)}.</p>` : `<p class="lead">${esc(o.camp)}</p><p class="foot">Zählt immer für dieses Lager.</p>`;
     const unk = `<div class="ability" role="img" aria-label="Unbekannte Fähigkeit"><div class="q"><b>?</b><i aria-hidden="true"></i></div></div>`.repeat(o.actsUnknown); // one per ability you don't know
-    const actsBlock = block("Fähigkeiten", acts(o.acts, unk) + (o.actsMine ? `<p class="muted" style="margin-top:6px">Gold umrandet: weißt nur du.</p>${o.why ? `<p class="foot">Du weißt es, weil: ${esc(o.why)}.</p>` : ""}` : ""), o.actsMine ? "mine" : o.acts.length ? "" : "unknown");
+    const actsBlock = block("Fähigkeiten", acts(o.acts, unk) + (o.actsMine ? `<p class="foot"><span style="color:var(--gold)">Gold umrandet:</span> Das wissen nicht alle.${o.why ? ` Du weißt es, weil: ${esc(o.why)}.` : ""}</p>` : ""), o.acts.length ? "" : "unknown"); // the frame is around each ability, so public ones stay plain
     main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
       <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || o.role)}</h1><p class="chapter-k">${o.name ? esc(o.role) : "noch nicht da"}</p><p>${esc(o.blurb)}</p>
         ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
@@ -181,7 +181,7 @@
     const set = x => { draft[f.key] = x; if (f.key === "act") delete draft.target; for (const g of me.fields) if (!shown(g, cur())) delete draft[g.key]; saveDraft(); save(); };
     let body = "";
     if (f.type === "number") body = `<div class="stepper"><button type="button" id="minus" aria-label="weniger">−</button><input id="num" type="number" inputmode="numeric" min="0" max="60" value="${val ?? ""}" placeholder="?" aria-label="${esc(qOf(f, v))}"><button type="button" id="plus" aria-label="mehr">+</button></div><p class="muted" style="display:flex;justify-content:space-between"><span>0</span><span>60</span></p>`;
-    else if (f.type === "multi") { const ch = [].concat(val || []); body = `<p class="muted">${ch.length} von ${f.k} Plätzen vergeben</p><div class="stack">${opts.map(([o, l, s]) => `<button type="button" class="choice box" data-o="${esc(o)}" aria-pressed="${ch.includes(String(o))}" ${!ch.includes(String(o)) && ch.length >= f.k ? "disabled style=\"opacity:.45\"" : ""}><span class="t">${esc(l)}${s ? `<small>${esc(s)}</small>` : ""}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`; }
+    else if (f.type === "multi") { const ch = [].concat(val || []); body = `${f.k > 1 ? `<p class="muted">${ch.length} von ${f.k} Plätzen vergeben</p>` : ""}<div class="stack">${opts.map(([o, l, s]) => `<button type="button" class="choice box" data-o="${esc(o)}" aria-pressed="${ch.includes(String(o))}" ${f.k > 1 && !ch.includes(String(o)) && ch.length >= f.k ? "disabled style=\"opacity:.45\"" : ""}><span class="t">${esc(l)}${s ? `<small>${esc(s)}</small>` : ""}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`; }
     else if (f.type === "guest" && !(opts[0] && opts[0].length > 2)) body = `<div class="grid2">${opts.map(([o, l]) => { const [n, r] = split(l);
       return `<button type="button" class="gpick" data-o="${esc(o)}" aria-pressed="${String(val) === String(o)}"><span class="n">${esc(n)}</span>${esc(r)}</button>`; }).join("")}</div>`;
     else body = `<div class="stack">${opts.map(([o, l, s]) => `<button type="button" class="choice" data-o="${esc(o)}" aria-pressed="${String(val) === String(o)}"><span class="t">${esc(l)}${s ? `<small>${esc(s)}</small>` : ""}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`;
@@ -193,7 +193,7 @@
     $("next").onclick = () => { const G = steps(), i = G.findIndex(g => g.key === f.key); step = i + 1 < G.length ? i + 1 : null; render(true); };
     main.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
       const o = b.dataset.o, raw = opts.find(x => String(x[0]) === o)[0];
-      if (f.type === "multi") { const ch = [].concat(cur()[f.key] || []); set(ch.includes(o) ? ch.filter(x => x !== o) : [...ch, o]); } else set(raw);
+      if (f.type === "multi") { const ch = [].concat(cur()[f.key] || []); set(ch.includes(o) ? ch.filter(x => x !== o) : f.k === 1 ? [o] : [...ch, o]); /* one seat: a tap swaps */ } else set(raw);
       const y = window.scrollY; render(); window.scrollTo(0, y);
     });
     if (f.type === "number") {

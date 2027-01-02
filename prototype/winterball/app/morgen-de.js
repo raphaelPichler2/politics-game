@@ -30,7 +30,7 @@ function morgen(env0, r, names, extra) {
   const night = [];
   if (r.wined) night.push(`${N("waiter")} schüttet ${N(r.wined)} Wein über${env[r.wined].act === "none" ? ", aber es war ohnehin nichts geplant" : `: „${actName(r.wined, env[r.wined].act)}“ scheitert`}.`);
   for (const i of r.voided) if (env[i].act !== "none" && r.wined !== i) night.push(`${N(i)} ist aufgeflogen, darum scheitert „${actName(i, env[i].act)}“.`);
-  if (r.fourth) night.push(`${N(r.fourth)} verspricht noch etwas: ${W(env[r.fourth].target)}.${act("president", "extra") && act("partner", "extra") ? " Beide wollten das, nur eines zählt." : ""}`);
+  if (r.fourth) night.push(`${N(r.fourth)} verspricht noch etwas: ${W(env[r.fourth].target)}.${act("president", "extra") && act("partner", "extra") ? " Beide wollten das, nur eines zählt." : ""}${r.spare ? " Das war aber schon versprochen und bringt nichts." : ""}`);
   for (const i of IDS) for (const a of G0.PROTECTS) if (act(i, a) && !wine(i)) night.push(`${N(i)} ${{ protect: "schützt", release: "öffnet eine Zelle für", photo: "gibt ein Alibi für", heal: "behandelt" }[a]} ${N(env[i].target)}.`);
   if (act("bodyguard", "guard")) night.push(`${N("bodyguard")} bewacht Gruppe ${env.bodyguard.group}: ${G0.GUARD[env.bodyguard.group].map(N).join(", ")}.`);
   for (const [i, a] of [["president", "arrest"], ["director", "arrest"], ["general", "arrest"], ["jailer", "arrest"], ["censor", "arrest"], ["doctor", "knife"]]) if (act(i, a) && !wine(i))
@@ -66,7 +66,7 @@ function morgen(env0, r, names, extra) {
 
   // 2. the newspaper
   const paper = r.publishers.map(i => { const k = r.wrong.includes(i) ? undefined : G0.truth(env[i], S), t = env[i].target, ch = DE.CHARGE[env[i].charge] || env[i].charge;
-    return `${N(i)} veröffentlicht über ${t === i ? "sich selbst" : N(t)}: ${ch}. ${k && S[k].fake ? `Ein Skandal, aber die Sängerin hat ihn erfunden. Darum: ${SECRET[k][1]}.` : k ? `**Wahr!** ${SECRET[k][0]} Darum: ${SECRET[k][1]}.` : `Falsch. ${names[i] || DE.ROLE[i]} zählt ${i === "second" ? 2 : 1} weniger.`}`; });
+    return `${N(i)} veröffentlicht über ${t === i ? "sich selbst" : N(t)}: ${ch}. ${k && S[k].fake ? `Ein Skandal, aber die Sängerin hat ihn erfunden. Darum: ${SECRET[k][1]}.` : k ? `**Wahr!** ${SECRET[k][0]} Darum: ${SECRET[k][1]}.` : `Falsch.${i === "second" || i === "docker" ? ` ${names[i] || DE.ROLE[i]} zählt ${i === "second" ? 2 : 1} weniger.` : " Es passiert nichts."}`}`; });
   for (const i of new Set(r.silenced)) if (act(i, "publish") && !wine(i)) paper.push(`${N(i)} wollte über ${N(env[i].target)} veröffentlichen (${DE.CHARGE[env[i].charge] || env[i].charge}), war aber zum Schweigen gebracht: keine Wirkung.`);
   if (r.guilty.length && r.guilty.includes(d.archbishop.camp)) paper.push(`${N("archbishop")} wendet sich von ${DEM[d.archbishop.camp]} ab und ist ohne Team.`);
   chapter("Die Zeitung", paper);
@@ -79,19 +79,19 @@ function morgen(env0, r, names, extra) {
     ...(r.out.includes("dying") ? ["Zwei Ja mehr, weil der Präsident todkrank ist"] : []), ...(act("speaker", "motion") ? ["Ein Ja mehr, durch den Eilantrag der Sprecherin"] : []), ...(act("president", "convince") ? ["Ein Nein mehr, von einem Hinterbänkler, den der Präsident überzeugt hat"] : []),
     `**${r.votes.yes} Ja, ${r.votes.no} Nein: Der Präsident ${r.removed ? "ist abgesetzt. Die Garde (3) zählt für die Sprecherin" : "bleibt, und mit ihm die Garde (3)"}.**`]);
 
-  // 4. the leaders' envelopes
+  // 4. the promises of leaders and right hands
   const want = i => i === "doctor" ? "hospital" : G0.ROLES[i].wants;
-  chapter("Die Umschläge der Anführer", [...G0.CAMPS.map(c => `${N(G0.LEADER[c])} verspricht: ${r.promises[c].map(W).join(", ") || "nichts"}`),
+  chapter("Die Versprechen", [...G0.CAMPS.flatMap(c => [G0.LEADER[c], G0.RIGHT[c]].map(i => `${N(i)} verspricht: ${(env[i].promises || []).map(W).join(", ") || "nichts"}${r.twice[c] && i === G0.RIGHT[c] ? ". Das steht in beiden Umschlägen, ein Platz bleibt leer." : ""}`)),
     ...IDS.filter(i => d[i].camp === "r").map(i => `${N(i)} steht bei den Rebellen: kein Team.`),
-    ...IDS.filter(i => G0.ROLES[i].wants && G0.CAMPS.includes(d[i].camp) && !r.promises[d[i].camp].includes(G0.ROLES[i].wants) && !(i === "doctor" && r.promises[d[i].camp].includes("hospital"))).map(i => `${N(i)} steht hinter ${N(G0.LEADER[d[i].camp])}, aber „${W(i === "doctor" ? "hospital" : G0.ROLES[i].wants)}“ steht nicht im Umschlag: kein Team.${r.betrayed[d[i].camp].includes(i) ? ` ${N(G0.LEADER[d[i].camp])} zählt ${G0.NUM.revenge} weniger dafür.` : ""}`),
+    ...IDS.filter(i => G0.ROLES[i].wants && G0.CAMPS.includes(d[i].camp) && !r.promises[d[i].camp].includes(G0.ROLES[i].wants) && !(i === "doctor" && r.promises[d[i].camp].includes("hospital"))).map(i => `${N(i)} steht hinter ${N(G0.LEADER[d[i].camp])}, aber „${W(i === "doctor" ? "hospital" : G0.ROLES[i].wants)}“ hat in diesem Lager niemand geschrieben: kein Team.${r.betrayed[d[i].camp].includes(i) ? ` ${N(G0.LEADER[d[i].camp])} zählt ${G0.NUM.revenge} weniger dafür.` : ""}`),
     ...IDS.filter(i => d[i].camp === "n").map(i => `${N(i)} steht hinter niemandem.`),
-    ...Object.entries(G0.NUM.noShow ? r.noShow : {}).flatMap(([i, cs]) => cs.map(c => `${N(G0.LEADER[c])} hat „${W(i === "doctor" && !r.promises[c].includes("pardon") ? "hospital" : want(i))}“ geschrieben, aber ${N(i)} steht nicht hinter ${DEM[c].startsWith("dem Lager") ? "diesem Lager" : c} und zählt ${G0.NUM.noShow} weniger${d[i].counts ? "" : " (ohne Wirkung, ohne Team)"}.`)),
+    ...Object.entries(G0.NUM.noShow ? r.noShow : {}).flatMap(([i, cs]) => cs.map(c => `${cap(LAGER[c])} hat „${W(i === "doctor" && !r.promises[c].includes("pardon") ? "hospital" : want(i))}“ versprochen, aber ${N(i)} steht nicht hinter ${DEM[c].startsWith("dem Lager") ? "diesem Lager" : c} und zählt ${G0.NUM.noShow} weniger${d[i].counts ? "" : " (ohne Wirkung, ohne Team)"}.`)),
     ...(d.director.camp === "k" ? [`${N("director")} steht hinter Karst.`] : [])]);
 
   // 5. the count
   chapter("Die Zählung", G0.CAMPS.map(c => `**${cap(LAGER[c])}: ${r.total[c]}** = ${[...IDS.filter(i => d[i].camp === c && d[i].counts).map(i => `${names[i] || DE.ROLE[i]} ${d[i].n}`), ...(c === (r.removed ? "s" : "p") ? ["Garde 3"] : []),
     ...Object.keys(r.gifts).filter(i => r.gifts[i].camp === c).map(i => `Geschenk von ${names[i] || DE.ROLE[i]} ${r.gifts[i].n}`), ...(act("banker", "insure") && c === (r.removed ? "p" : "s") ? ["Versicherung 3"] : [])].join(" · ")}`)
-    .concat(`Bei den Rebellen: ${r.left.filter(i => !r.stray.includes(i)).map(N).join(", ") || "niemand"}.`, ...(r.stray.length ? [`Ohne Team und ohne Rebellenzahl, weil ihr Anführer sie nicht aufgeschrieben hat: ${r.stray.map(N).join(", ")}.`] : [])));
+    .concat(`Bei den Rebellen: ${r.left.filter(i => !r.stray.includes(i)).map(N).join(", ") || "niemand"}.`, ...(r.stray.length ? [`Ohne Team und ohne Rebellenzahl, weil ihr Lager sie nicht aufgeschrieben hat: ${r.stray.map(N).join(", ")}.`] : [])));
 
   // 6. the rebels and Karst
   const rb = r.rebels, tips = rb.tips.map(t => `${names[t.by] || DE.ROLE[t.by]} ${t.n}${t.struck ? " (gestrichen)" : ""}`).join(", ") || "keine";
