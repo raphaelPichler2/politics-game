@@ -29,7 +29,7 @@ function morgen(env0, r, names, extra) {
   // 1. the night
   const night = [];
   if (r.wined) night.push(`${N("waiter")} schüttet ${N(r.wined)} Wein über${env[r.wined].act === "none" ? ", aber es war ohnehin nichts geplant" : `: „${actName(r.wined, env[r.wined].act)}“ scheitert`}.`);
-  for (const i of r.voided) if (env[i].act !== "none" && r.wined !== i) night.push(`${N(i)} ist aufgeflogen, darum scheitert „${actName(i, env[i].act)}“.`);
+  for (const i of r.voided) if (env[i].act !== "none" && r.wined !== i) night.push(`${N(i)} verliert die Aktion, weil das Geheimnis veröffentlicht wurde. Darum scheitert „${actName(i, env[i].act)}“.`);
   if (r.fourth) night.push(`${N(r.fourth)} verspricht noch etwas: ${W(env[r.fourth].target)}.${act("president", "extra") && act("partner", "extra") ? " Beide wollten das, nur eines zählt." : ""}${r.spare ? " Das war aber schon versprochen und bringt nichts." : ""}`);
   for (const i of IDS) for (const a of G0.PROTECTS) if (act(i, a) && !wine(i)) night.push(`${N(i)} ${{ protect: "schützt", release: "öffnet eine Zelle für", photo: "gibt ein Alibi für", heal: "behandelt" }[a]} ${N(env[i].target)}.`);
   if (act("bodyguard", "guard")) night.push(`${N("bodyguard")} bewacht Gruppe ${env.bodyguard.group}: ${G0.GUARD[env.bodyguard.group].map(N).join(", ")}.`);
@@ -43,11 +43,11 @@ function morgen(env0, r, names, extra) {
   const more = { plus1: 1, plus2: 2, plus3: 3 }, rest = IDS.filter(i => more[env[i].act] && act(i, env[i].act));
   if (rest.length) night.push(`Kräfte gesammelt: ${rest.map(i => `${N(i)} (+${more[env[i].act]})`).join(", ")}.`);
   if (act("general", "defend")) night.push(`${N("general")} stellt sich auf die Verteidigung ein${r.karst ? ": Karst greift an, er zählt 4 mehr" : ", aber Karst greift nicht an: keine Wirkung"}.`);
-  if (act("journalist", "scoop")) night.push(`${N("journalist")} will die Schlagzeile: ${r.scoopOn ? "Ein echtes Geheimnis kam heraus, 2 mehr" : "kein echtes Geheimnis, oder der Direktor ist in ihrem Team, keine Wirkung"}.`);
+  if (act("journalist", "scoop")) night.push(`${N("journalist")} will die Schlagzeile: ${r.scoopOn ? "Ein echtes Geheimnis wurde veröffentlicht, 2 mehr" : "kein echtes Geheimnis, oder der Direktor ist in ihrem Team, keine Wirkung"}.`);
   if (r.bet) night.push(r.bet.kind === "bet" ? `${N("bookie")} wettet, dass sein Team ohne die Wette genau ${r.bet.want} hat. Es hat ${r.bet.had}: ${r.bet.won ? `gewonnen, ${r.bet.n} mehr fürs Team` : "verloren"}.` : `${N("bookie")} wettet auf ein knappes Rennen. Ohne die Wette liegen die Lager ${r.bet.gap} auseinander: ${r.bet.won ? `gewonnen, ${r.bet.n} mehr für ${LAGER[r.bet.camp].replace("das ", "das ")}` : "verloren"}.`);
   else if (["bet", "race"].some(a => act("bookie", a))) night.push(`${N("bookie")} wollte wetten, ist aber in keinem Team oder verhaftet: keine Wirkung.`);
-  if (r.circle) night.push("Die Veröffentlichungen drehen sich im Kreis. Wer darin aufgeflogen ist, bleibt aufgeflogen.");
-  if (act("journalist", "double") && !r.scoopOn) night.push(`${N("journalist")} wollte ${N(env.journalist.target)} verdoppeln, aber kein echtes Geheimnis kam heraus, oder der Direktor ist in ihrem Team: keine Wirkung.`);
+  if (r.circle) night.push("Die Veröffentlichungen drehen sich im Kreis. Alle Geheimnisse darin gelten als veröffentlicht.");
+  if (act("journalist", "double") && !r.scoopOn) night.push(`${N("journalist")} wollte ${N(env.journalist.target)} verdoppeln, aber kein echtes Geheimnis wurde veröffentlicht, oder der Direktor ist in ihrem Team: keine Wirkung.`);
   if (act("trader", "deliver")) night.push(`${N("trader")} liefert Waffen an ${N(env.trader.target)}: 3 mehr. Er selbst zählt 0.`);
   if (act("trader", "twoface")) night.push(`${N("trader")} spielt ein Doppelspiel: Er steht hinter ${DEM[d.trader.camp]} und ${DEM[env.trader.also]} zugleich und zählt für beide 0.`);
   if (act("singer", "song")) night.push(`${N("singer")} singt: 1 mehr für ${G0.SONG.filter(has).map(N).join(", ")}.`);
@@ -61,7 +61,7 @@ function morgen(env0, r, names, extra) {
   if (act("banker", "insure")) night.push(`${N("banker")} versichert den Verlierer der Abstimmung: 3 mehr für ${N(r.removed ? "president" : "speaker")}.`);
   if (act("mine", "arm")) night.push(`${N("mine")} versteckt die Rebellen in der Mine: Ihre Zahl ${env.mine.number} zählt mit.`);
   for (const i of ["lawyer", "doctor", "waiter"]) if (act(i, "help")) night.push(`${N(i)} ${{ lawyer: "hilft", doctor: "gibt ein Stärkungsmittel an", waiter: "bringt eine Extraportion für" }[i]} ${N(env[i].target)}: 1 mehr.`);
-  if (act("lawyer", "verdict")) night.push(`${N("lawyer")} spricht ihr Urteil über ${N(env.lawyer.target)}: ${r.judged ? "Ein echtes Geheimnis kam heraus, 2 mehr" : "Kein echtes Geheimnis kam heraus, keine Wirkung"}.`);
+  if (act("lawyer", "verdict")) night.push(`${N("lawyer")} spricht ihr Urteil über ${N(env.lawyer.target)}: ${r.judged ? "Ein echtes Geheimnis wurde veröffentlicht, 2 mehr" : "Kein echtes Geheimnis wurde veröffentlicht, keine Wirkung"}.`);
   if (act("ambassador", "pact")) night.push(`${N("ambassador")} schließt ein Geheimabkommen mit ${N(env.ambassador.target)}: ${r.pact ? "Beide zählen 2 mehr" : "keine Wirkung, sie sind nicht in zwei verschiedenen Teams"}.`);
   if (act("director", "tap")) night.push(`${N("director")} hört ${N(env.director.target)} ab: ${r.tapped ? "Jemand hat diesem Gast geholfen, 2 mehr für den Direktor" : "Niemand hat diesem Gast geholfen, keine Wirkung"}.`);
   if (act("mine", "shift")) night.push(`${N("mine")} ordnet eine Sonderschicht an: ${r.shifted.length ? `1 mehr für ${r.shifted.map(N).join(", ")}` : "keine Wirkung, niemand in ihrem Team hat genau Stärke 2"}.`);
@@ -101,8 +101,8 @@ function morgen(env0, r, names, extra) {
   const rb = r.rebels, tips = rb.tips.map(t => `${names[t.by] || DE.ROLE[t.by]} ${t.n}${t.struck ? " (gestrichen)" : ""}`).join(", ") || "keine";
   const rulerTotal = r.ruler === "k" ? "keine Stärke (Karst regiert)" : r.total[r.ruler];
   chapter("Die Rebellen und Karst", [rb.pooled
-    ? `Der Kopf der Rebellen saß bei ${DEM[rb.inTeam]}. Darum raten die Rebellen gemeinsam auf dieses Lager. Ihre Zahlen: ${tips}. ${cap(LAGER[rb.camp])} hat ${r.total[rb.camp]}${r.ruler !== rb.camp ? " und regiert nicht" : ""}: ${rb.wins ? `Treffer von ${rb.hit.map(N).join(", ")}, alle Rebellen gewinnen${rb.takes ? `, statt ${DEM[rb.camp]}` : ""}` : r.exposed ? "der Kopf der Rebellen ist aufgeflogen, die Rebellen verlieren" : rb.hit.length ? "ein Treffer, aber dieses Lager regiert nicht: Die Rebellen verlieren" : rb.tips.some(t => t.struck && t.n === r.total[rb.camp]) ? "der Treffer wurde vom Zensor gestrichen, die Rebellen verlieren" : "kein Treffer, die Rebellen verlieren"}.`
-    : `Der Kopf der Rebellen hatte keinen Platz. Darum rät jeder Rebell allein auf den Sieger. Ihre Zahlen: ${tips}. Das regierende Lager hat ${rulerTotal}: ${r.exposed ? "der Kopf der Rebellen ist aufgeflogen, die Rebellen verlieren" : rb.hit.length ? `${rb.hit.map(N).join(", ")} ${rb.hit.length > 1 ? "treffen und gewinnen" : "trifft und gewinnt"} mit` : "niemand trifft"}.`,
+    ? `Der Kopf der Rebellen saß bei ${DEM[rb.inTeam]}. Darum raten die Rebellen gemeinsam auf dieses Lager. Ihre Zahlen: ${tips}. ${cap(LAGER[rb.camp])} hat ${r.total[rb.camp]}${r.ruler !== rb.camp ? " und regiert nicht" : ""}: ${rb.wins ? `Treffer von ${rb.hit.map(N).join(", ")}, alle Rebellen gewinnen${rb.takes ? `, statt ${DEM[rb.camp]}` : ""}` : r.exposed ? "es wurde veröffentlicht, wer die Rebellen anführt, die Rebellen verlieren" : rb.hit.length ? "ein Treffer, aber dieses Lager regiert nicht: Die Rebellen verlieren" : rb.tips.some(t => t.struck && t.n === r.total[rb.camp]) ? "der Treffer wurde vom Zensor gestrichen, die Rebellen verlieren" : "kein Treffer, die Rebellen verlieren"}.`
+    : `Der Kopf der Rebellen hatte keinen Platz. Darum rät jeder Rebell allein auf den Sieger. Ihre Zahlen: ${tips}. Das regierende Lager hat ${rulerTotal}: ${r.exposed ? "es wurde veröffentlicht, wer die Rebellen anführt, die Rebellen verlieren" : rb.hit.length ? `${rb.hit.map(N).join(", ")} ${rb.hit.length > 1 ? "treffen und gewinnen" : "trifft und gewinnt"} mit` : "niemand trifft"}.`,
     r.karst ? `Niemand hat den Friedensvertrag versprochen: Karst greift mit ${r.karst.strength} gegen ${r.karst.against} an und ${r.karst.wins ? "nimmt das Land ein" : "wird zurückgeschlagen"}.` : "Karst bleibt zu Hause, weil jemand den Friedensvertrag versprochen hat."]);
 
   // 7. the winners

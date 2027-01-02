@@ -41,7 +41,7 @@ Alle anderen Gäste wollen ein Versprechen. Das steht auf ihrer Karte, für alle
 - **Ein gebrochenes Versprechen rächt sich.** Für jeden Gast, der hinter einem Anführer steht und dessen Versprechen weder er noch seine rechte Hand geschrieben hat, zählt der Anführer **2 weniger**. Das passiert von selbst, egal was er vorher gesagt hat, auch wenn er diesem Gast nie etwas versprochen hat. Vergisst die rechte Hand ein Versprechen, zahlt also trotzdem der Anführer.
 - **Wer nicht kommt, zahlt auch.** Hat ein Lager dein Versprechen geschrieben und du stehst hinter jemand anderem, zählst du **2 weniger**, für jedes solche Lager.
 - **Du gewinnst, wenn dein Team regiert.** Bei manchen Gästen steckt noch mehr dahinter.
-- **Die Kirche hält ihre Hände sauber.** Wird einem Anführer ein Verbrechen nachgewiesen (Mord, Bestechung, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
+- **Die Kirche hält ihre Hände sauber.** Wird über einen Anführer ein Verbrechen veröffentlicht (Mord, Bestechung, Diebstahl oder Fälschung), verlässt der Erzbischof sein Team.
 
 ## Rebellen
 Wer ein Versprechen will und am Ende in keinem Team ist, **ist ein Rebell. Seine Stärke zählt für niemanden.** Dahin gibt es zwei Wege:
@@ -60,10 +60,10 @@ Jeder Gast hat eine Stärke. Nur die des Generals ist öffentlich. Fragen, tausc
 Die Sprecherin (immer Ja), der Senator, die Minenbesitzerin und der Erzbischof stimmen über die Absetzung des Präsidenten ab. **Mehr Ja als Nein setzt ihn ab, Gleichstand nicht.** Dann zählt die Garde (3) für die Sprecherin statt für den Präsidenten. Er kann trotzdem regieren, und seine Versprechen bleiben. Aktionen und Geheimnisse können die Abstimmung ändern.
 
 ## Karst
-Schreibt **keines** der drei Lager den Friedensvertrag, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4**: 12 bei 16 und 17 Gästen, 13 bei 18 und 19, … 16 bei 24. Der General kann verteidigen: **Hat er „Verteidigen“ gewählt, zählt er 4 mehr.** Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
+Schreibt **keines** der drei Lager den Friedensvertrag, greift Karst im Morgengrauen an. Karst hat **halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4**: 12 bei 16 und 17 Gästen, 13 bei 18 und 19, … 16 bei 24. Ist Karst stärker als das stärkste Lager, fällt das Land, und fast alle verlieren.
 
 ## Veröffentlichen
-Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nachts **über einen Gast einen Vorwurf veröffentlichen**. Jedes Geheimnis passt zu **genau einem** Vorwurf, aber zwei Gäste können denselben verbergen:
+Manche Gäste verbergen etwas. **Ein Geheimnis wirkt nur, wenn es nachts veröffentlicht wird.** Wissen es tagsüber schon alle, passiert dadurch noch nichts: Jemand muss es nachts auch veröffentlichen, und er kann daran gehindert werden. Wer veröffentlichen kann (siehe unten), kann nachts **über einen Gast einen Vorwurf veröffentlichen**. Jedes Geheimnis passt zu **genau einem** Vorwurf, aber zwei Gäste können denselben verbergen:
 
 | Vorwurf | Bedeutet |
 |---|---|
@@ -83,12 +83,11 @@ Manche Gäste verbergen etwas. Wer veröffentlichen kann (siehe unten), kann nac
 - Nicht jeder Vorwurf passt heute Nacht auf jemanden.
 - Wie du ein Geheimnis erfahren hast, ist egal: gehört, erzählt bekommen oder erraten. Vor dem Morgen kann niemand ein Geheimnis beweisen.
 - Veröffentlichen zwei Gäste denselben wahren Vorwurf, gibt es keine zusätzliche Wirkung.
-- **Manche Gäste verlieren ihre Aktion, wenn ihr Geheimnis herauskommt.** Dann wird die Nacht ohne sie neu ausgerechnet: Hatten sie jemanden zum Schweigen gebracht, kann der doch veröffentlichen. Wer veröffentlicht und dabei selbst seine Aktion verliert, deckt niemanden auf.
+- **Manche Gäste verlieren ihre Aktion, wenn ihr Geheimnis veröffentlicht wird.** Dann wird die Nacht ohne sie neu ausgerechnet: Hatten sie jemanden zum Schweigen gebracht, kann der doch veröffentlichen. Wer veröffentlicht und dabei selbst seine Aktion verliert, deckt niemanden auf.
 
 ## Was nachts passieren kann
 Jeder Gast tut nachts **eine** Sache. Viele können **Kräfte sammeln**: Sie zählen dann 1, 2 oder 3 mehr, je nach Gast. Manche Fähigkeiten kennen alle, weil alle sie schon gesehen haben:
 - Der Direktor kann verhaften.
-- Der General kann verteidigen: Greift Karst an, zählt er 4 mehr.
 - Der Präsident und seine Partnerin können nachts ein Versprechen dazugeben.
 - **Nur diese Gäste können veröffentlichen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Oberst, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
 - *Die folgenden Gäste gibt es nur, wenn genug kommen: Waffenhändler ab 17, Sängerin ab 18, Kerkermeister ab 19, Koch ab 20, Fotograf ab 21, Buchmacher ab 22, Zensor ab 23, Leibwächterin bei 24 Gästen.*

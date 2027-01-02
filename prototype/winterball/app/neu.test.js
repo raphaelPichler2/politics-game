@@ -95,8 +95,18 @@ test("first step: everybody has a short one, only on the own card, without givin
     for (const v of all) if (v !== i) assert.ok(!JSON.stringify(K.view(v, i, all, x => x)).includes(q), `${v} reads the first step of ${i}`);
     for (const [k, x] of Object.entries(G.SECRETS)) if (x.about === i && !x.fake) for (const n of x.knows) assert.ok(!s.includes(DE.ROLE[n]), `${i}: names ${n}, who knows ${k}`); }
 });
-test("everybody sees who votes on the President: Speaker (always yes), Senator, Mine owner, Archbishop", () => {
-  const want = { speaker: "yes", senator: "own", mine: "own", archbishop: "own" };
-  for (const noon of [false, true]) for (const i of all) { assert.strictEqual(K.own(i, all, x => x, noon).votes, want[i] || null, i); for (const v of all) if (v !== i) assert.strictEqual(K.view(v, i, all, x => x, noon).votes, want[i] || null, `${v} looks at ${i}`); }
+test("everybody sees who votes on the President: Speaker, Senator, Mine owner, Archbishop", () => {
+  const want = { speaker: true, senator: true, mine: true, archbishop: true };
+  for (const noon of [false, true]) for (const i of all) { assert.strictEqual(K.own(i, all, x => x, noon).votes, !!want[i], i); for (const v of all) if (v !== i) assert.strictEqual(K.view(v, i, all, x => x, noon).votes, !!want[i], `${v} looks at ${i}`); }
   assert.deepStrictEqual(all.filter(i => G.ROLES[i].votes).sort(), ["archbishop", "mine", "senator"]);
+});
+test("a secret only counts if it is published at night: no text says it just 'comes out' (user 2027-01-02)", () => {
+  const files = ["karten.js", "tipps-de.js", "regeln-de.md", "morgen-de.js", "server.js", "public/player.html"];
+  for (const f of files) { const t = fs.readFileSync(path.join(__dirname, f), "utf8").split("\n").filter(l => !l.trim().startsWith("//")).join("\n"), m = t.match(/.{0,50}(herauskomm|herauskam|kam heraus|[Kk]omm(t|en) [^.]{0,45}heraus(?!f)|aufgeflogen|auffliegt).{0,20}/); assert.ok(!m, `${f}: ${m?.[0]}`); }
+  assert.match(rules, /tagsüber/i);
+});
+test("the General's defence is secret: only the Colonel (always) and the Director (from noon) know it; the rules don't tell", () => {
+  for (const extra of [-2, 6]) { const c = G.castOf({ extra }), knows = noon => c.filter(v => v !== "general" && K.view(v, "general", c, x => x, noon).acts.some(a => a.id === "defend")).sort();
+    assert.deepStrictEqual(knows(false), ["second"]); assert.deepStrictEqual(knows(true), ["director", "second"]); assert.ok(c.some(v => v !== "second" && K.view(v, "general", c, x => x, true).acts.some(a => a.id === "silence"))); }
+  assert.ok(!/verteidig/i.test(rules));
 });

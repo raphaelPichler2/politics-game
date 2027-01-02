@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0E1B18">
 <title>Der Winterball</title>
 <link rel="stylesheet" href="style.css">
@@ -28,33 +28,36 @@
   const linked = t => { let done = false; return esc(t).replace(new RegExp(`(?<![\\wäöüß])(${TERMS.map(x => x[0]).join("|")})(?![\\wäöüß])`, "g"), w => { if (done) return w; done = true; return `<a href="#" data-rule="${esc(TERMS.find(x => x[0] === w)[1])}">${w}</a>`; }); };
 
   // ---------- join ----------
-  function joinView(err, recover) {
+  // Join and code page: the buttons stand right under the content, not at the lower edge, where a phone's keyboard hides or shifts them.
+  const settle = () => { document.activeElement?.blur?.(); window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 400); }; // the keyboard takes a moment to close
+  const sending = f => { const b = f.querySelector(".btn"); b.disabled = true; b.textContent = "Einen Moment …"; }; // a sleeping server can need a minute; a second tap would add a second guest
+  function joinView(err, recover, typed = "") {
     $("tabs").hidden = true;
     main.innerHTML = recover ? `
       <button class="link" id="back" style="align-self:flex-start">‹ Zurück</button>
       <h1>Zurück auf deinen Platz</h1>
       <form id="rec" class="stack"><label class="f" for="rname">Dein Name</label><input class="input" id="rname" maxlength="30" autocomplete="given-name">
-      <label class="f" for="rcode">Code</label><input class="input" id="rcode" maxlength="4" autocapitalize="characters" autocomplete="off" style="letter-spacing:.3em;text-transform:uppercase">
+      <label class="f" for="rcode">Code</label><input class="input" id="rcode" enterkeyhint="go" maxlength="4" autocapitalize="characters" autocomplete="off" style="letter-spacing:.3em;text-transform:uppercase">
       ${err ? `<p class="err">${esc(err)}</p>` : ""}<p></p><button class="btn">Weiter</button></form>` : `
-      <div class="stack center" style="flex:1">${CANDLE}<h1 style="font-size:46px">Der Winterball</h1></div>
-      <form id="join" class="stack"><label class="f" for="name">Dein Name</label><input class="input" id="name" maxlength="30" autocomplete="given-name" placeholder="So, wie dich alle rufen">
+      <div class="stack center">${CANDLE}<h1 style="font-size:46px">Der Winterball</h1></div>
+      <form id="join" class="stack"><label class="f" for="name">Dein Name</label><input class="input" id="name" value="${esc(typed)}" enterkeyhint="go" maxlength="30" autocomplete="given-name" placeholder="So, wie dich alle rufen">
       ${err ? `<p class="err">${esc(err)}</p>` : ""}<button class="btn">Beitreten</button>
       <button type="button" class="link" id="have">Ich habe schon einen Platz</button></form>`;
     if (recover) {
       $("back").onclick = () => joinView();
-      $("rec").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/recover", { name: $("rname").value, code: $("rcode").value }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", "1"); me = r; render(); } catch (x) { joinView(x.message, true); } };
+      $("rec").onsubmit = async e => { e.preventDefault(); const name = $("rname").value, code = $("rcode").value; sending(e.target); try { const r = await call("/api/recover", { name, code }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", "1"); me = r; render(); settle(); } catch (x) { joinView(x.message, true); } };
     } else {
       $("have").onclick = () => joinView(null, true);
-      $("join").onsubmit = async e => { e.preventDefault(); try { const r = await call("/api/join", { name: $("name").value, invite: store.get("wb-invite") || "" }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", null); draft = {}; saveDraft(); me = r; render(); } catch (x) { joinView(x.message); } };
+      $("join").onsubmit = async e => { e.preventDefault(); const name = $("name").value; sending(e.target); try { const r = await call("/api/join", { name, invite: store.get("wb-invite") || "" }); key = r.key; store.set("wb-key", key); store.set("wb-codeSeen", null); draft = {}; saveDraft(); me = r; render(); settle(); } catch (x) { joinView(x.status ? x.message : "Keine Verbindung. Versuch es gleich noch einmal.", false, name); } };
     }
   }
   function codeView() {
     $("tabs").hidden = true;
-    main.innerHTML = `<div class="stack center" style="flex:1;gap:20px"><h1>Dein Code</h1>
+    main.innerHTML = `<div class="stack center" style="gap:20px;padding-top:24px"><h1>Dein Code</h1>
       <p class="serif" style="font-size:72px;letter-spacing:.12em;line-height:1">${esc(me.code)}</p>
       <p class="muted" style="font-size:20px">Falls dein Handy ausfällt: Name + Code.<br>Mach ein Foto oder merk ihn dir. Zeig ihn niemandem.</p></div>
       <button class="btn" id="ok">Weiter</button>`;
-    $("ok").onclick = () => { store.set("wb-codeSeen", "1"); render(); };
+    $("ok").onclick = () => { store.set("wb-codeSeen", "1"); render(true); };
   }
 
   // the night, told once after joining; later under "Regeln"
@@ -85,7 +88,7 @@
   // ---------- my card ----------
   const block = (title, body, cls = "") => `<section class="block ${cls}">${cls.includes("mine") ? `<span class="eye-tag" role="img" aria-label="Weißt nur du">${icon("eye")}</span>` : ""}<h2>${title}</h2>${body}</section>`;
   const unknown = title => `<section class="block unknown"><h2>${title}</h2><div class="q"><b>?</b><i aria-hidden="true"></i></div></section>`;
-  const voteLine = c => c.votes ? `<p class="vote">${icon("vote", 20)}${c.votes === "yes" ? "Stimmt immer für die Absetzung des Präsidenten" : "Stimmt über die Absetzung des Präsidenten ab"}</p>` : "";
+  const voteLine = c => c.votes ? `<p class="vote">${icon("vote", 20)}Stimmt über die Absetzung des Präsidenten ab</p>` : "";
   const lore = (title, text) => text ? `<details class="lore"><summary>${title}</summary><p>${esc(text)}</p></details>` : ""; // story, never a rule: folded away
   const acts = (list, extra = "") => list.map(a => `<div class="ability ${a.mine ? "mine" : ""}"><h3>${esc(a.name)}</h3><p>${linked(a.text)}</p></div>`).join("") + extra;
   function meView() {
@@ -93,7 +96,7 @@
     const want = c.want ? (c.id === "doctor"
       ? `<p class="lead">${esc(c.want.name)}</p><p class="foot">Damit kommst du in ein Team. Versprechen können es: ${esc(c.want.by)}. Die ${esc(c.want.real)} zählt für dich genauso, aber wer sie für dich verlangt, verrät, wer du bist.</p>`
       : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager. Im Umschlag vergibst du ${c.seats === 1 ? "ein Versprechen" : `${c.seats} Versprechen`}.</p>`;
-    const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
+    const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Wird es nachts veröffentlicht: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
     main.innerHTML = `
       <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p>${voteLine(c)}</section>
       ${lore("Deine Geschichte", c.story)}
@@ -126,12 +129,12 @@
     const LEAD = ["president", "partner", "speaker", "docker", "general", "second"], top = all.filter(o => LEAD.includes(o.id)).sort((x, y) => LEAD.indexOf(x.id) - LEAD.indexOf(y.id));
     const rest = all.filter(o => !LEAD.includes(o.id)).sort((x, y) => (!x.name - !y.name) || (x.name || x.role).localeCompare(y.name || y.role, "de"));
     const card = o => { const known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
-      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n ${o.name ? "" : "free"}">${esc(o.name || o.role)}${o.self ? " (du)" : ""}</span><span class="r">${o.name ? esc(o.role) : "noch nicht da"}</span>${o.votes ? `<span class="vote">${icon("vote", 17)}${o.votes === "yes" ? "Stimmt Ja" : "Stimme"}</span>` : ""}</span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
+      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n ${o.name ? "" : "free"}">${esc(o.name || o.role)}${o.self ? " (du)" : ""}</span><span class="r">${o.name ? esc(o.role) : "noch nicht da"}</span>${o.votes ? `<span class="vote">${icon("vote", 17)}Stimme</span>` : ""}</span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
     main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.filter(o => o.name).length} da</span></div>
       <p class="eyebrow">Die drei Lager: Anführer und rechte Hand</p><div class="grid2">${top.map(card).join("")}</div>
       <p class="eyebrow" style="margin-top:22px">Alle anderen</p><div class="grid2">${rest.map(card).join("")}</div>
       <p class="muted" style="font-size:16px"><span style="color:var(--gold)">Goldener Rahmen:</span> Darüber weißt du etwas, das nicht alle wissen.</p>
-      <p class="muted" style="font-size:16px"><span class="vote" style="margin:0">${icon("vote", 17)}Stimme:</span> Stimmt nachts über die Absetzung des Präsidenten ab. Die Sprecherin stimmt immer mit Ja.</p>`;
+      <p class="muted" style="font-size:16px"><span class="vote" style="margin:0">${icon("vote", 17)}Stimme:</span> Stimmt nachts über die Absetzung des Präsidenten ab.</p>`;
     main.querySelectorAll("[data-t2]").forEach(b => b.onclick = () => { tab = "me"; store.set("wb-tab", tab); render(true); });
   }
   function guestView(o) {
@@ -145,7 +148,7 @@
       ${actsBlock}
       ${block("Siegbedingung", `<p class="lead">${linked(o.win)}</p>${o.lead ? "" : `<p class="foot">Bei manchen Gästen steckt noch mehr dahinter.</p>`}`)}
       ${o.heard ? block("Was du gehört hast", `<p class="lead">${linked(o.heard)}</p>`, "mine") : ""}
-      ${o.secrets.length ? o.secrets.map(s => block("Geheimnis", `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`, "mine")).join("") : unknown("Geheimnis")}
+      ${o.secrets.length ? o.secrets.map(s => block("Geheimnis", `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Wird es nachts veröffentlicht: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`, "mine")).join("") : unknown("Geheimnis")}
       <section class="stack"><label class="f" for="note">Notiz</label><textarea class="input" id="note" placeholder="Nur auf deinem Handy, z. B. „Sagt, er hat 4 Stärke.“">${esc(note(o.id))}</textarea></section>`;
     $("back").onclick = () => { guest = null; render(true); };
     $("note").oninput = e => store.set("wb-note-" + o.id, e.target.value || null);
