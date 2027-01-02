@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Ball app plan</title>
+<meta name="claude:search" content="A concept for the phone app of a party strategy game: how guests join with their name, how roles are dealt, how the host controls the evening, the sealed envelope at midnight and the reveal told as a story. Shows phone screen mock-ups on a deep wine-red ground, a step-by-step evening, host controls and open questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0a16;--deep:#1c0610;--ink:#f6f0ea;--soft:#d9c7c0;--ice:#a9dcec;--gold:#e9c46a;--card:#3a1322;--line:#5a2a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{max-width:68ch;margin:.4em 0 .9em}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--deep)}
+.lead{color:var(--soft);font-size:17px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:28px}
+.phone{background:#120409;border:2px solid #6b3a4a;border-radius:34px;padding:14px;box-shadow:0 18px 40px #0008}
+.scr{background:#f7f2ec;color:#2a0a16;border-radius:22px;min-height:430px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.scr h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:4px 0 0;line-height:1.05}
+.scr .tag{font-size:13px;color:#7a4a58}
+.scr .field{border:1.5px solid #b89aa3;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
+.scr .btn{background:#2a0a16;color:#f7f2ec;border-radius:12px;padding:12px;text-align:center;font-weight:600}
+.scr .btn.ice{background:#1f6f86}
+.scr .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.scr .tabs span{background:#ecdfe2;border-radius:8px;padding:6px 8px;font-size:13px}
+.scr .tabs span.on{background:#2a0a16;color:#fff}
+.scr .row{display:flex;justify-content:space-between;border-bottom:1px solid #e4d6d9;padding:6px 0}
+.scr .bar{height:22px;background:#e4d6d9;border-radius:6px;overflow:hidden;margin:3px 0 8px}
+.scr .bar i{display:block;height:100%;background:#2a0a16}
+.scr .bar i.s{background:#1f6f86}.scr .bar i.g{background:#8a5a1a}
+.cap{color:var(--soft);font-size:14px;margin-top:10px}
+.steps{display:grid;gap:12px;margin-top:20px}
+.step{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--card);border-radius:14px;padding:16px 18px}
+.step b{color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+.step small{display:block;color:var(--ice);font-size:13px}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:4px}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box ul{margin:.3em 0;padding-left:1.2em}.box li{margin:.35em 0}
+.hl{color:var(--gold);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ice);font-weight:600}
+td.rec{color:var(--gold)}
+.sample{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>The Winter Ball app: plan</h1>
+<p class="lead">A plan for discussion. A first version is built and tested end to end (22 phones, host, envelopes, reveal); not online yet. Guests open a link in the browser (nothing to install) and type their name. The host starts the game, and every guest gets one role: <span class="hl">President Raffi</span>. During the day the phone is only for looking things up; at midnight it holds the envelope; at dawn a big screen tells what happened as a story. The game is counted by the same engine the agents test with (version 41).</p>
+<div class="phones">
+ <div>
+ <div class="phone"><div class="scr">
+  <span class="tag">The Winter Ball · join</span>
+  <h4>Welcome to the ball</h4>
+  <span>Your name, as the others call you:</span>
+  <div class="field">Raffi</div>
+  <div class="btn">Join</div>
+  <span class="tag">You are guest 14 of 22. Your role comes when the host starts.</span>
+  <span class="tag" style="margin-top:auto">Seat key on this phone · back-up code <b>K7FQ</b></span>
+ </div></div>
+ <p class="cap">1 · Join with your name. The phone keeps your seat.</p>
+ </div>
+ <div>
+ <div class="phone"><div class="scr">
+  <span class="tag">Your role</span>
+  <h4>President Raffi</h4>
+  <span>Strength 1 · the Guard adds 3 · 4 promises</span>
+  <span>You win if you rule at dawn. The Speaker wants to remove you.</span>
+  <div class="row"><span>The Doctor (Lena)</span><b>!</b></div>
+  <div class="row"><span>The General (Tom)</span><b>!</b></div>
+  <div class="row"><span>Your secret: dying</span><span>who knows: 2</span></div>
+  <div class="tabs"><span class="on">Me</span><span>Guests</span><span>Rules</span><span>Envelope</span></div>
+ </div></div>
+ <p class="cap">2 · All day: your sheet, the guests (! = you know something about them), the rules.</p>
+ </div>
+ <div>
+ <div class="phone"><div class="scr">
+  <span class="tag">Envelope · closes at midnight</span>
+  <h4>Your night</h4>
+  <span>Promises (4): pick from your list</span>
+  <div class="field">treaty · church · debts · pardon</div>
+  <span>Action</span>
+  <div class="field">extra seat: banquet</div>
+  <span class="tag">Guests without a team see one more field here: their rebel number.</span>
+  <div class="btn ice">Seal</div>
+  <span class="tag">Sealed envelopes can be opened again until the host closes them.</span>
+ </div></div>
+ <p class="cap">3 · Midnight: the app checks the envelope, then seals it.</p>
+ </div>
+ <div>
+ <div class="phone"><div class="scr" style="background:#1c0610;color:#f6f0ea">
+  <span class="tag" style="color:#d9c7c0">Dawn · chapter 5 of 7 · on the big screen</span>
+  <h4 style="color:#f6f0ea">The count</h4>
+  <span>President 16</span><div class="bar"><i style="width:80%"></i></div>
+  <span>Speaker 14</span><div class="bar"><i class="s" style="width:70%"></i></div>
+  <span>General 10</span><div class="bar"><i class="g" style="width:50%"></i></div>
+  <span style="color:#d9c7c0">"As the candles burned down, the Banker's money came in after all..."</span>
+  <div class="btn" style="background:#e9c46a;color:#1c0610;margin-top:auto">Next chapter</div>
+ </div></div>
+ <p class="cap">4 · Dawn: the host moves from chapter to chapter.</p>
+ </div>
+</div>
+<p class="sample">Names, numbers and texts in the screens are examples.</p>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>The evening, step by step</h2>
+<div class="steps">
+ <div class="step"><div><b>Before</b><small>host, at home</small></div><div>The host opens the host page, names the evening and gets a QR code and a host code. Nothing else has to be set up: the cast follows from how many people join (18 to 24, the extra roles come in the fixed order).</div></div>
+ <div class="step"><div><b>Arrival</b><small>guests, any time</small></div><div>Scan the QR code, type your name, done. The host sees the list growing and can fix typos, merge doubles or remove someone who left.</div></div>
+ <div class="step"><div><b>Start</b><small>host taps once</small></div><div>The host checks the number and taps Start. Every guest in the list gets a role, at random. Anyone who joins later waits until the host lets them in or not; they never get a role on their own.</div></div>
+ <div class="step"><div><b>Introduction</b><small>host reads aloud, about 5 minutes</small></div><div>The host page shows a script: the world, the three camps, the envelope, the promises, the rebels in one sentence. Then the roles are called out: "Raffi is our President, Lena the Doctor ...". Everybody sees the same text afterwards under Rules.</div></div>
+ <div class="step"><div><b>The day</b><small>talking, phones rarely</small></div><div>The phone is a reference: your sheet, the other guests, the rules. You see who you know something about. Nobody shows their app to anybody: you tell people what you want, and they decide whether to believe it. There is no chat in the app.</div></div>
+ <div class="step"><div><b>Midnight</b><small>everybody at once</small></div><div>The host opens the envelopes. The app shows only the fields of your role, checks them (enough promises, a camp for the Doctor, a number) and seals them. The host sees "21 of 22 sealed", but not what is inside, and closes when all are done.</div></div>
+ <div class="step"><div><b>Dawn</b><small>big screen, host taps on</small></div><div>The night is told in 7 chapters, as the agents' game master does now: wine, protection, arrests, accusations, the vote, the count, the rebels and Karst, the winners. Every chapter has a short narrated text and the real numbers. At the end, everybody's phone shows their own result.</div></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>The host stays in control</h2>
+<div class="two">
+ <div class="box"><h3>Host controls</h3><ul>
+  <li>Guest list: rename, merge two entries, remove, let in late arrivals.</li>
+  <li>Number of players from the list, shown with the cast it gives: "22 guests: up to the Photographer".</li>
+  <li>Roles: at random by default. <span class="hl">Option:</span> pin a role to a guest before Start, the rest stays random.</li>
+  <li>One phone breaks: move the seat to a new device with one tap.</li>
+  <li>Open and close the envelopes; see who has sealed, not what.</li>
+  <li>Lead the reveal chapter by chapter, back and forward.</li>
+ </ul></div>
+ <div class="box"><h3>One person, one role</h3><ul>
+  <li>When you join, the phone keeps a secret seat key. Opening the link again on the same phone brings you back to your role.</li>
+  <li>On another phone or in another browser you get <span class="hl">no new role</span>, only a place in the waiting list: you either type your 4-letter back-up code, or the host moves your seat.</li>
+  <li>Roles are only dealt to the list at Start. A second tab cannot take a second role, because nobody can join a running game alone.</li>
+  <li>The same name twice: the host sees it and merges or removes it.</li>
+ </ul></div>
+ <div class="box"><h3>Names</h3><ul>
+  <li>Every role is shown with the player's name: <span class="hl">President Raffi, General Tom, Doctor Lena</span>, and for the others "Raffi, the Cook".</li>
+  <li>Lists always show both: "the Doctor (Lena)", so you can find people in the room.</li>
+  <li>The old character names are dropped.</li>
+ </ul></div>
+ <div class="box"><h3>Explanations in the app</h3><ul>
+  <li>"Rules" holds the same text as the introduction, then the public rules (version 41) in short sections.</li>
+  <li>Your sheet explains each of your actions in one line, with the envelope field it needs.</li>
+  <li>The envelope explains every field next to it: "counts only if you end without a team".</li>
+ </ul></div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>How we build and test it</h2>
+<div class="two">
+ <div class="box"><h3>Technology</h3><ul>
+  <li>A web page in the browser, no install. A small Node server holds the game and counts with <code>engine-41.js</code>, the same code the agents play with.</li>
+  <li>Every envelope is saved to disk at once, so a crash loses nothing.</li>
+  <li>Where it runs is open: on the host's laptop in the party Wi-Fi, or online (works over mobile data too).</li>
+ </ul></div>
+ <div class="box"><h3>Agents play through the app</h3><ul>
+  <li>Step 1: the agents' game master talks to the app server instead of the engine directly. Each agent reads its screens as text and fills the real envelope form, so wrong or unclear texts and checks show up.</li>
+  <li>Step 2: I click through the real pages in the browser myself (join twice, a lost phone, a late arrival, closing the envelopes).</li>
+  <li>Step 3: a live game with 24 agents fully through the app, then their opinion of the app.</li>
+ </ul></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Decided, and what is still open</h2>
+<div class="scroll"><table>
+<thead><tr><th>Question</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Does the host play too?</td><td class="rec">Decided: no. The host leads and watches, so the host page may show everything.</td></tr>
+<tr><td>Language</td><td class="rec">Decided: German. The buttons, the envelope and the host page are German now; the role sheets and rules are still English until the texts are stable.</td></tr>
+<tr><td>Showing a secret</td><td class="rec">Decided: nobody shows their app to anybody. You can tell someone a secret; whether they believe it is up to them.</td></tr>
+<tr><td>Where the server runs</td><td>Left to me, free. Plan: a free web host that deploys from the GitHub repository (Render or similar). The free tier can sleep and forget, so the host page keeps a copy of the game and can put it back. Back-up: the same server on a MacBook in the party Wi-Fi. To check when we set it up.</td></tr>
+<tr><td>The reveal</td><td>Decided in part: the app shows every action and what it did, chapter by chapter; the host tells the most important parts aloud. How it becomes a story: later.</td></tr>
+<tr><td>Role names and gender</td><td>Open: "Raffi, die Ärztin" may not fit the player. Options: one form per role, both forms, or every guest picks the form when joining.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+</body>
+</html>

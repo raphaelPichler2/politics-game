@@ -1,0 +1,146 @@
+{
+ "speaker": {
+  "opinion": "Broken promises cost about the right amount: minus 2 made me careful and honest as a leader. Minus 1 for guests feels mild, but it did hurt the General's guests. Publishing is slightly too fragile: one silence erased our whole plan and I couldn't see it coming. Eight rounds felt right for a leader, though the repeated treaty question dragged in the later rounds.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "general": {
+  "opinion": "Two for leaders feels right: it kept my promises honest. One for guests is mild, but it adds up when leaders write the same promise, which is a nice tension. Publishing and silencing are about right; one silence decided this game, though I chose it on inference, not evidence, so more hints about who read the report would help. The evening was slightly long: my team was settled by round 3, and six rounds would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "archbishop": {
+  "opinion": "The cost of broken promises feels right for leaders. For guests, 1 is mild: three of us left the President and it cost each only 1, though it made double-dealing fun. Publishing had little effect tonight: one wrong accusation, one silenced. I'd make true secrets reach the newspaper a bit more often. Eight rounds felt right, though the middle repeated the treaty question a lot.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "president": {
+  "opinion": "For leaders, 2 feels right: my lie hurt but was tempting. For guests, 1 is too cheap: three took my written seat, backed others, and two of them won. I'd try 2. Publishing and silencing seemed slightly thin: two accusations were attempted, one was silenced, one was wrong, so no secret came out. The evening was about right, though the public talk about the treaty repeated itself in the later rounds.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "docker": {
+  "opinion": "Broken promises feel right: 2 for leaders made plain noes common, which was good drama. The guest penalty of 1 is fair but easy to forget. Publishing felt weak here: one accusation silenced, one false, none landed. Slightly fewer counters, or some way to check a secret, would help. The length was about right, though the public treaty question repeated itself from round 5 on.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "ambassador": {
+  "opinion": "The costs feel right: 2 for a leader hurts, and 1 for a no-show makes double-dealing matter without deciding everything. From my seat, publishing was nearly invisible: one wrong accusation and one silenced, so perhaps slightly too little successful publishing. Eight rounds was a little long; rounds 6 to 8 mostly repeated the treaty question. Six or seven would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "second": {
+  "opinion": "Broken promises cost leaders about right: two made our General careful and honest. One for guests who don't turn up feels mild, but it adds up nicely against overpromising. Publishing looked risky for its users: one wrong charge, one silenced, none true. Slightly more clues would help. Silencing felt right and mattered. Eight rounds was a little long, since the treaty question stalled; six or seven would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "partner": {
+  "opinion": "Two less for a leader's broken promise feels right: it hurt, but was a risk worth weighing. One less for a guest who doesn't turn up seems too cheap: three deserted us and two of them still won. Try 2. Publishing and silencing felt slightly thin: one wrong accusation, one silenced, no secret exposed. Eight rounds were about right, though the treaty question repeated too often in the later ones.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "lawyer": {
+  "opinion": "Broken promises cost about the right amount for leaders: they made people say no honestly. The 1 point for guests who don't turn up is fair, but it hits guests whom a leader wrote in without a clear agreement. Publishing felt slightly weak: one accusation was wrong, one was silenced, and I heard almost no secrets all evening. The length was right for bargaining, but too long once all three leaders had refused me.",
+  "scores": {
+   "fun": 7,
+   "could_win": 4,
+   "mattered": 4,
+   "fair": 6
+  }
+ },
+ "banker": {
+  "opinion": "The leader's cost of 2 feels right: it made promises believable. The guest's cost of 1 is mild; I accepted it easily to deceive the President. Publishing and silencing seemed about right, though this night's only published accusation was wrong and the other was silenced, so secrets changed little. Eight rounds felt slightly long: the treaty question repeated a lot in the room. Seven might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "journalist": {
+  "opinion": "Broken promises cost leaders about right: 2 hurts. The guest's 1 is fair, though guests may not know a second leader wrote their promise. Publishing felt thin: one wrong accusation, one silenced, no secret out, so my scoop would have been worthless. I'd make secrets easier to discover rather than cut silencing. Eight rounds were slightly long for me, because my seat was settled in round 2, but probably right for guests still searching.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 5,
+   "fair": 7
+  }
+ },
+ "mine": {
+  "opinion": "The leader's cost of 2 feels right. The guest's cost of 1 feels too light: three promised guests left the President, and two of them still won. Perhaps make it 2. Publishing and silencing looked about right, though both accusations came to nothing, so secrets mattered little to me. Eight rounds felt slightly long, because the treaty question repeated a lot in the room. Six or seven might be tighter.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "waiter": {
+  "opinion": "Broken promises cost leaders about right: the President's missing pardon hurt him. For guests, 1 less is mild; three guests ignored the President's promise, and two of them still won. Publishing and silencing felt balanced, though neither accusation tonight had an effect except the wrong one's penalty. Eight rounds were slightly long for me: much of the room talk repeated the treaty question. Six or seven would do, with leaders pushed to answer earlier.",
+  "scores": {
+   "fun": 7,
+   "could_win": 4,
+   "mattered": 5,
+   "fair": 6
+  }
+ },
+ "director": {
+  "opinion": "The guest penalty is good: being wanted twice has a price, and it made my choice interesting. Two less for leaders feels right, since it makes honest refusals worthwhile, and we heard many. Publishing and silencing seemed about right from one game, though both accusations came to nothing and I had little to do with them. The evening was slightly too long: rounds 6 to 8 circled the treaty. Seven rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "doctor": {
+  "opinion": "The cost for leaders is right in principle, but 2 felt light here: the President could lie to me and still be only four behind. The guests' cost of 1 is fair and creates good tension. Publishing and silencing seemed about right, though both accusations came to nothing this time. Eight rounds were right for me. The public talk about the treaty became repetitive from round 5 on.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "senator": {
+  "opinion": "The cost of broken promises feels right: 2 for leaders made honest refusals common, and 1 for guests stung without crushing. Publishing seems about right, but one silencing stopped the accusation that would have decided the game, so a backup publisher matters a lot. The evening was slightly long: the repeated treaty question filled several rounds. Seven rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 8,
+   "fair": 8
+  }
+ }
+}

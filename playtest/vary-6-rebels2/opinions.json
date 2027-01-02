@@ -1,0 +1,146 @@
+{
+ "ambassador": {
+  "opinion": "Two less feels right for leaders and for ordinary guests: it hurt the President and the Banker without deciding everything alone. The treaty exception makes my role comfortable, perhaps too comfortable. Silencing looks slightly too strong: three silences landed, two on the same guest, and only one accusation got out, though that one mattered a lot. Eight rounds is slightly long; the last three repeated the same requests. Six or seven would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "president": {
+  "opinion": "The cost for leaders feels right: it made me careful with every yes. For guests, 2 is a bit light: the Banker lost 2 but was doubled to 6 for the General anyway. Publishing and silencing: slightly too much silencing, since two people silenced the same guest and only one accusation landed. The length was about right; rounds 4 and 5 repeated themselves, but the last three were tense.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "partner": {
+  "opinion": "The cost of 2 feels right for both sides: it hurt us with the Doctor and the Banker without deciding everything alone. Silencing looked a little strong: two guests silenced the Docker, another silenced the Journalist, and only one accusation landed. One fewer silencer might help. Eight rounds were slightly long for me, because the middle rounds repeated the same treaty question. Seven would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "general": {
+  "opinion": "The cost for leaders feels right: it made me give honest noes. For guests it works too, as the Banker showed, but the treaty exception makes the Ambassador's word free. Silencing is about right in amount, but one true accusation cost my camp a lot, and three silences landed on two people. Eight rounds felt slightly long: the public talk repeated itself from round 5, while the private talks stayed good.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "speaker": {
+  "opinion": "The 2-point cost feels right for leaders: it kept me honest and made clear refusals sensible. For guests it's also fair, and the treaty exception helped me a lot. Publishing is strong but risky, which is good. Three silences, two on the same guest, felt slightly too many. Eight rounds were about right, though the public talk became repetitive from round five; seven might be tighter.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "8",
+   "fair": "7"
+  }
+ },
+ "archbishop": {
+  "opinion": "The penalties feel right: 2 hurts, and it made leaders say honest noes. For guests it is fair too, though it didn't stop the Banker. Silencing seemed slightly too much: two of us silenced the Docker and a third silenced the Journalist, so only one accusation was printed. Eight rounds felt right for me, because I needed until round 6 to reach the President.",
+  "scores": {
+   "fun": "8",
+   "could_win": "6",
+   "mattered": "4",
+   "fair": "7"
+  }
+ },
+ "second": {
+  "opinion": "The cost for leaders feels right: it made the General give honest noes. For guests it also works, but the treaty exception lets the Ambassador swear to everyone for free. Publishing is strong, because one true charge cost us the game, and silencing is a fair answer to it. Two silences on the Docker showed how easily they get wasted. Eight rounds felt right, though public talk grew repetitive around rounds five and six.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "9",
+   "fair": "7"
+  }
+ },
+ "docker": {
+  "opinion": "Broken promises cost about right: 2 hurts leaders and made honest refusals common, which I liked. The guests' penalty also works; it cost the Banker 4 after doubling. There is slightly too much silencing: three attempts hit two people, two of them me, and only one accusation was printed. Publishing itself felt right. Eight rounds was about right, though the public talk about the treaty became repetitive around rounds 5 to 7.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "5",
+   "fair": "7"
+  }
+ },
+ "lawyer": {
+  "opinion": "The cost for leaders feels right: it made honest noes valuable. For guests, 2 less is too weak when doubling follows: the Banker still counted 6 after deserting. Silencing seemed slightly too common: three were used, two on the same guest, and only one accusation got through. Eight rounds felt about right, though many requests to talk failed because people were already taken.",
+  "scores": {
+   "fun": "8",
+   "could_win": "6",
+   "mattered": "6",
+   "fair": "7"
+  }
+ },
+ "senator": {
+  "opinion": "Broken promises cost about right for leaders: the General and President gave honest noes because of it. For guests, 2 is harsh when doubled, as the Banker's case shows, but it makes double-dealing risky. Publishing felt right. Silencing was slightly too much: two guests hit the Dockworkers' leader, and one silenced a Journalist who wasn't publishing. Eight rounds was slightly long; the middle repeated itself, and seven might do.",
+  "scores": {
+   "fun": "9",
+   "could_win": "8",
+   "mattered": "9",
+   "fair": "8"
+  }
+ },
+ "mine": {
+  "opinion": "Broken promises cost leaders about right: the President kept his word to me. For guests, 2 is too mild for strong ones: the Banker skipped his seat and still counted 6 after doubling. Perhaps subtract it after doubling. Silencing felt slightly heavy: the Dockworkers' leader was silenced twice, and only one accusation got printed. Eight rounds was slightly long for me, because my deal was done in round 2. Six or seven would keep the pressure up.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "5",
+   "fair": "7"
+  }
+ },
+ "doctor": {
+  "opinion": "The cost of 2 feels right for both leaders and guests: it hurt the President and the Banker without deciding everything alone. Silencing was slightly too much: three silences hit two publishers, and only one accusation appeared. The evening was about right in length, but popular leaders were hard to reach, and I spent one round alone. A guaranteed second talk with a leader late in the evening would help guests without a seat.",
+  "scores": {
+   "fun": 8,
+   "could_win": 4,
+   "mattered": 4,
+   "fair": 6
+  }
+ },
+ "journalist": {
+  "opinion": "The cost of broken promises feels right for leaders: it made the Speaker's honesty worth something. For guests, 2 is fair too; the Banker paid it and still counted heavily. Publishing seemed about right, but silencing was slightly too much: the Docker was silenced twice, and I was silenced without publishing. Eight rounds were slightly long for me, because my deal was made in round 1 and much of the middle was spent waiting for a free partner.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "6",
+   "fair": "7"
+  }
+ },
+ "banker": {
+  "opinion": "The leader's cost for broken promises feels right. The guest's cost is harsh when two leaders write the same promise, because the guest can't stop it, and doubling makes it worse. Silencing felt slightly too much: three silencings, two on the same guest. Publishing was about right, and the one that landed mattered a lot. Eight rounds was slightly long; the public talk repeated itself from round five, though the private talks stayed good.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "director": {
+  "opinion": "Broken promises cost about right for leaders: 2 hurts, and it made honest noes common. For guests it also works, though it punished the Banker hard once doubled. Silencing was slightly too much: three silences, two on the same guest, and only one accusation got published. That one was dramatic and nearly decisive, so I'd like one more. Eight rounds felt slightly long; the public talk about pens and the treaty repeated itself. Six or seven would do.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "7",
+   "fair": "7"
+  }
+ },
+ "waiter": {
+  "opinion": "The cost for guests feels right: it punished the Banker without crushing him. For leaders, 2 per broken promise is fair and encourages honest noes, though that leaves weak guests stranded early. Silencing was too strong tonight: three silences met few publishers, and two landed on the Docker, so my secret did nothing. I'd remove one silence. Eight rounds were slightly long for me, since most seats seemed settled by round 5.",
+  "scores": {
+   "fun": "7",
+   "could_win": "4",
+   "mattered": "4",
+   "fair": "6"
+  }
+ }
+}

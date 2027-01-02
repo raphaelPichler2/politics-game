@@ -1,0 +1,146 @@
+{
+ "president": {
+  "opinion": "The leader's penalty feels right. The guest's is too mild when doubling follows: the Banker betrayed me, lost 2, and still counted 6 for the winner. I'd apply that penalty after doubling. There was too much silencing: all three accusations were blocked, so the newspaper was empty and the secrets never mattered. Ten rounds was slightly long; eight would keep the pressure on, though the private talks were the best part.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "partner": {
+  "opinion": "The 2-point cost feels right for leaders. For guests it's too light when they're doubled: the Banker betrayed us and still brought the General 6. Perhaps take the penalty after doubling. There was slightly too much silencing: three accusations were stopped and none was published, so the secrets never mattered at dawn. The length was about right, though the middle rounds repeated the same questions about chairs and the treaty.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "ambassador": {
+  "opinion": "Broken promises cost about the right amount: 2 hurts without deciding everything. The penalty for not turning up punished the Archbishop and the Banker sensibly, but it is hard to remember. There was too much silencing: all three accusations were blocked, so the newspaper was empty and the secrets never mattered. I'd remove one silencer. Ten rounds were slightly too long for me, as my deal was settled by round 3; eight would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "general": {
+  "opinion": "The guests' penalty feels right: it makes double promises tense. The leaders' penalty is harsh when the guest was openly refused, as with the Journalist and me; perhaps 1 there. Silencing was too strong tonight: three silences stopped all three attempted accusations, so the newspaper was empty and the secrets hardly mattered. I'd remove one silencer. The evening was slightly long: my team was set by round 4, and rounds 8 to 10 were mostly confirmation.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "docker": {
+  "opinion": "The broken-promise costs feel right: they decided real points for the General, the Archbishop and the Banker, and made honest noes valuable. Silencing was too strong tonight: all three of our accusations were stopped, so no secret came out at all. I'd allow fewer silencers, or give a silenced publisher some fallback. Ten rounds felt slightly long; the middle repeated the same questions about chairs and the treaty. Eight might be tighter.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "9",
+   "fair": "7"
+  }
+ },
+ "speaker": {
+  "opinion": "The cost of 2 feels right for both sides: it made me careful with chairs and made an early no valuable. There is too much silencing: three publishers were stopped, no accusation came out, and an evening of collecting secrets had no effect. One silencer fewer, or a fallback action, would help. The length was about right for a leader, though I needed nearly every round to answer everyone who asked.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 6
+  }
+ },
+ "archbishop": {
+  "opinion": "The leader's penalty feels right. The guest's penalty is harsh when two leaders write the same promise, because the guest can't refuse a seat; perhaps 1 instead of 2. Silencing was too strong tonight: three publishers tried, three were silenced, and no secret came out, which wasted much of the intrigue. Ten rounds felt right, though the middle rounds repeated the same treaty and chair questions.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "second": {
+  "opinion": "Broken promises cost about right: 2 hurts without deciding everything. For guests it's harsh when a leader writes a promise they never accepted, as with the Banker, though it makes overbidding interesting. Silencing felt slightly too strong: three silences stopped all three accusations, so the newspaper was empty at dawn. I'd remove one silencer. Ten rounds were a little long; the middle repeated the same questions about chairs. Eight would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "lawyer": {
+  "opinion": "Broken promises cost about the right amount for leaders. For guests, 2 is too mild: the Banker paid it, was doubled and still won. Perhaps apply it after doubling. Silencing was too strong tonight: all three accusations were stopped, so the secrets never mattered. The length was slightly long; eight rounds might do, since rounds 5 to 8 repeated the question of free chairs.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "doctor": {
+  "opinion": "Broken promises cost about right for leaders: the General lost 2 over the Journalist and still won. For guests it is good too, though doubling softened it for the Banker. Silencing was too strong tonight: all three accusations were stopped, so no secret came out. I would allow one silencer fewer. Ten rounds felt right, but leaders could delay their noes until the end, which hurts guests who need a second plan.",
+  "scores": {
+   "fun": 8,
+   "could_win": 4,
+   "mattered": 4,
+   "fair": 6
+  }
+ },
+ "mine": {
+  "opinion": "The costs feel right: the Journalist's broken promise hurt the General, and he still won narrowly enough to notice. For guests, 2 is fair, but the Banker's penalty was swallowed by the doubling. Silencing was too strong tonight: all three accusations were stopped, so the newspaper was empty. I'd cut one silencer. Ten rounds were slightly long for me, since my seat was settled in round 1; eight would do.",
+  "scores": {
+   "fun": 7,
+   "could_win": 6,
+   "mattered": 5,
+   "fair": 7
+  }
+ },
+ "senator": {
+  "opinion": "The cost of broken promises feels right: it made honest noes valuable, and leaders really gave them. For guests, 2 is harsh when a leader writes your promise unasked, though it makes refusing a seat meaningful. There was too much silencing: all three accusations we saw were stopped, so the secrets never mattered. The evening was slightly long; rounds 5 to 9 repeated themselves, and eight rounds might be enough.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "6",
+   "fair": "7"
+  }
+ },
+ "banker": {
+  "opinion": "The cost for leaders feels right: it made their noes honest. For guests it may be too mild: betraying the President cost me 2, but his side's doubling more than repaid it. Silencing seems too strong: three guests tried to publish, all three were silenced, and the newspaper was empty. One silencer fewer would help. Ten rounds were slightly long for me; my side was settled by round 5, though the late rounds did bring the doubling.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "journalist": {
+  "opinion": "The cost for guests who don't turn up feels right. For leaders, 2 is fair when they lied, but odd when they refused honestly: I punished a General who had told me no. Too much silencing: all three accusations were blocked, so no secret came out and the newspaper was empty. Ten rounds were slightly long; eight might do, since many talks repeated the same question about chairs.",
+  "scores": {
+   "fun": 8,
+   "could_win": 4,
+   "mattered": 5,
+   "fair": 6
+  }
+ },
+ "director": {
+  "opinion": "Broken promises cost about right for leaders: 2 hurts without deciding everything. For guests it also works, and it made the Banker's double game risky. Silencing felt slightly too strong: three publishers were stopped and no accusation was printed at all, so the secrets never mattered at dawn. I'd allow one fewer silence. Ten rounds was slightly long; the middle repeated the same questions about chairs, and eight would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "waiter": {
+  "opinion": "The cost of 2 feels right for both sides: it hurt the General and the President's no-shows without deciding everything alone. Silencing was too strong tonight: all three attempted accusations were stopped, so the secret I sold did nothing. One silencer fewer would help. Ten rounds felt slightly long; the middle repeated requests for plain answers, and eight might do. The queue for leaders was good tension.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "8",
+   "fair": "7"
+  }
+ }
+}

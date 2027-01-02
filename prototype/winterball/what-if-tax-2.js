@@ -1,0 +1,7 @@
+// Series 32: how much did the tax decide? node what-if-tax-2.js
+const fs = require("fs"), src = fs.readFileSync(`${__dirname}/engine-32.js`, "utf8"), load = f => { const s = f(src); if (f !== id && s === src) throw new Error("no change"); const m = { exports: {} }; new Function("module", "exports", "require", s)(m, m.exports, require); return m.exports; }, id = s => s;
+const GET = 'if (taxed && id === "docker") { n += N.tax; w.push(`+${N.tax} from the tax`); }', DBL = 'n *= 2; w.push("doubled"); }', V = {
+  "as played": load(id), "tax takes 3, she gets 0": load(s => s.replace(GET, "")), "tax takes 3, she gets 1": load(s => s.replace(GET, GET.replace("N.tax;", "1;"))),
+  "her tax isn't doubled": load(s => s.replace(GET, "").replace(DBL, DBL + ' if (taxed && id === "docker") n += N.tax;')) };
+for (const k of [60, 61, 62, 63]) { const g = JSON.parse(fs.readFileSync(`${__dirname}/../../playtest/live32-${k}/game.json`)); for (const n in V) { const r = V[n].resolve(g); console.log(k, n.padEnd(26), r.ruler, JSON.stringify(r.total)); }
+  for (const [n, ch] of [["no tax at all", e => { e.docker = { act: "none" }; }], ["dockers not doubled", e => { if (e.waiter.target === "docker") e.waiter.act = "none"; }], ["strike instead of tax", e => { if (e.docker.act === "tax") e.docker = { act: "strike" }; }], ["senator votes no", e => { e.senator.vote = "no"; }]]) { const q = structuredClone(g); ch(q.env); const r = V["as played"].resolve(q); console.log(k, n.padEnd(26), r.ruler, JSON.stringify(r.total)); } }

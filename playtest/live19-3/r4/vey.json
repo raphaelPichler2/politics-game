@@ -1,0 +1,8 @@
+{"messages":[
+{"to":"speaker","text":"Speaker, fine speech! Tonight your Leak matters: the Army has muzzled Lusk. Leak F-68 (Guard rosters), it strips the Guard's 2 from the Palace even if impeachment fails. Fallback F-90. Please don't use F-47, that one is already covered. Can I count on it?"},
+{"to":"pim","text":"Pim, the Army is muzzling Lusk. Wine the GENERAL tonight: his radio seizure fails, Lusk can print, and your Hollow Ford story gets friends. I'm putting F-47 out myself, so it runs. Please tell no one it's me."},
+{"to":"editor","text":"Yes, partner: F-47 by my own hand tonight. I've asked a friend to spoil the General's radio trick, so still set your press: F-53, fallback F-46 (mine collapse, sent now). The Bell matter stays in my drawer."},
+{"to":"captain","text":"Captain, I keep my word: nothing about the Guard leaves my press. I hear the Army holds the radio and soldiers are busy. Hold the gates on ME tonight, please, and I'll have something useful for you at dawn."}
+],
+"shows":[{"to":"editor","file":"F-46"},{"to":"speaker","file":"F-53"}],
+"ability":{"type":"rumour","file":"F-47","fallback":"F-53"},"wrenReply":null,"notes":"Rumour F-47; Speaker leaks F-68."}

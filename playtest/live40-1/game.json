@@ -1,0 +1,185 @@
+{
+ "env": {
+  "docker": {
+   "act": "publish",
+   "target": "director",
+   "charge": "treason"
+  },
+  "second": {
+   "act": "publish",
+   "target": "partner",
+   "charge": "affair"
+  },
+  "partner": {
+   "act": "double",
+   "target": "banker"
+  },
+  "speaker": {
+   "act": "publish",
+   "target": "president",
+   "charge": "illness",
+   "promises": [
+    "elections",
+    "church",
+    "inquiry",
+    "press",
+    "banquet"
+   ]
+  },
+  "general": {
+   "act": "silence",
+   "target": "speaker",
+   "promises": [
+    "debts",
+    "treaty",
+    "arms",
+    "prison",
+    "casino"
+   ]
+  },
+  "president": {
+   "act": "extra",
+   "target": "service",
+   "promises": [
+    "debts",
+    "courts",
+    "mine",
+    "treaty",
+    "arms"
+   ]
+  },
+  "archbishop": {
+   "back": "s",
+   "act": "sermon",
+   "number": 17,
+   "target": "docker",
+   "vote": "yes"
+  },
+  "ambassador": {
+   "back": "g",
+   "gift": "",
+   "act": "plus1",
+   "number": 17,
+   "target": ""
+  },
+  "lawyer": {
+   "back": "p",
+   "act": "protect",
+   "number": 17,
+   "target": "banker"
+  },
+  "senator": {
+   "back": "s",
+   "gift": "",
+   "act": "publish",
+   "number": 14,
+   "target": "general",
+   "charge": "murder",
+   "vote": "yes"
+  },
+  "journalist": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "number": 14,
+   "target": "docker",
+   "charge": ""
+  },
+  "waiter": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "number": 17,
+   "target": "speaker"
+  },
+  "director": {
+   "back": "p",
+   "gift": "",
+   "act": "arrest",
+   "number": 13,
+   "target": "general"
+  },
+  "doctor": {
+   "back": "r",
+   "gift": "",
+   "act": "knife",
+   "camp": "s",
+   "number": 17,
+   "target": "second"
+  },
+  "banker": {
+   "back": "p",
+   "gift": "",
+   "act": "blackmail",
+   "number": 19,
+   "target": "senator",
+   "vote": "no"
+  },
+  "mine": {
+   "back": "p",
+   "gift": "",
+   "act": "arm",
+   "number": 16,
+   "target": "",
+   "vote": "no"
+  },
+  "singer": {
+   "back": "r",
+   "gift": "g",
+   "act": "plus1",
+   "number": 17,
+   "target": ""
+  },
+  "photographer": {
+   "back": "r",
+   "gift": "g",
+   "act": "plus1",
+   "number": 16,
+   "target": "",
+   "charge": ""
+  },
+  "jailer": {
+   "back": "g",
+   "gift": "",
+   "act": "release",
+   "number": 15,
+   "target": "general"
+  },
+  "bookie": {
+   "back": "g",
+   "act": "plus1",
+   "number": 17
+  },
+  "trader": {
+   "back": "p",
+   "gift": "",
+   "act": "twoface",
+   "also": "g",
+   "number": 17,
+   "target": ""
+  },
+  "cook": {
+   "back": "s",
+   "gift": "",
+   "act": "feast",
+   "number": 17,
+   "target": "waiter"
+  },
+  "censor": {
+   "back": "r",
+   "gift": "",
+   "act": "none",
+   "cross": "",
+   "number": 17,
+   "target": ""
+  },
+  "bodyguard": {
+   "back": "r",
+   "gift": "s",
+   "act": "plus1",
+   "group": "",
+   "number": 17,
+   "target": ""
+  }
+ }
+}

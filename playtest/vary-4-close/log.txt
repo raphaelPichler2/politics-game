@@ -1,0 +1,78 @@
+round 1: 16 said, pairs: Doctor + President; General's second + Director; Indebted senator + Speaker; General + Banker; President's partner + Mine owner; Dockworkers' leader + Waiter
+round 2: 16 said, pairs: Ambassador + General; Dockworkers' leader + Doctor; President + Banker; Speaker + Journalist; Star lawyer + President's partner; Indebted senator + Mine owner; General's second + Waiter
+round 3: 16 said, pairs: Waiter + Speaker; President + Mine owner; Dockworkers' leader + Archbishop; Doctor + President's partner; Banker + Indebted senator; General + Director; General's second + Journalist
+round 4: 16 said, pairs: Ambassador + General's second; Star lawyer + General; Banker + Director; Dockworkers' leader + Speaker; President's partner + Indebted senator; Doctor + Mine owner; President + Archbishop; Journalist + Waiter
+round 5: 16 said, pairs: Mine owner + Banker; President + Director; General's second + General; Indebted senator + Speaker; Doctor + Waiter; Journalist + Dockworkers' leader; President's partner + Archbishop
+round 6: 16 said, pairs: Banker + General; Indebted senator + President; Archbishop + Speaker; Director + General's second; Dockworkers' leader + Star lawyer
+round 7: 16 said, pairs: Director + General; General's second + Journalist; President + Doctor; Waiter + Speaker; Archbishop + Mine owner; Indebted senator + Banker
+round 8: 16 said, pairs: Doctor + Mine owner; Director + President; President's partner + Banker; Journalist + Speaker; General's second + Star lawyer; Ambassador + General; Dockworkers' leader + Waiter; Archbishop + Indebted senator
+retry partner: Unexpected end of JSON input 
+retry docker: Unexpected end of JSON input 
+retry second: Unexpected end of JSON input 
+# Dawn
+
+## 1. The night
+- The Waiter spilled wine over the Banker, so that action (plus3) failed.
+- The President promised one thing more: service.
+- The General's second protected the General.
+- The Director arrested the Dockworkers' leader, whose strength is 0.
+- The Doctor tried to knife the General, but the target was protected.
+- The General silenced the Speaker, who wanted to publish something and couldn't.
+- President's partner doubled the Mine owner: 6 instead of 3.
+- The Journalist doubled the Speaker: 2 instead of 1.
+- The Archbishop preached for himself: 2 more.
+- The Star lawyer helped the President: 1 more.
+
+## 2. The newspaper
+- The Dockworkers' leader accused the Banker of theft: wrong. The accuser counts 1 less.
+- The Speaker wanted to accuse the General of murder, but was silenced: no effect.
+
+## 3. The Senate: is the President removed?
+- Speaker: yes
+- Indebted senator: yes, three times because of a speech
+- Mine owner: no
+- Archbishop: yes
+- **5 yes, 1 no: the President is removed. The Guard (3) goes to the Speaker.**
+
+## 4. The leaders' envelopes
+- The President promised: debts, mine, church, service
+- The Speaker promised: elections, press, church
+- The General promised: treaty, debts, service
+- The Star lawyer stood with the rebels, but there was no uprising: no team.
+- The Waiter stood with the rebels, but there was no uprising: no team.
+- The Doctor stood with the President, but `pardon` is not in that envelope: no team. The President counts 2 less for it.
+- The President wrote `church`, but the Archbishop didn't turn up and counts 1 less.
+- The President wrote `debts`, but the Banker didn't turn up and counts 1 less.
+- The President wrote `service`, but the Director didn't turn up and counts 1 less.
+
+## 5. The count
+- **the President: 7** = President 0 (1, +1 from the Star lawyer, -2 for a broken promise to the Doctor); President's partner 1 (1); Mine owner 6 (1, +2 own action, doubled)
+- **the Speaker: 8** = Speaker 2 (1, doubled); Dockworkers' leader -1 (1, 0, arrested or knifed, -1 for a wrong accusation); Archbishop 2 (1, +2 from the Archbishop's sermon, -1 for not turning up with the President); Indebted senator 1 (1); Journalist 1 (1); Guard 3
+- **the General: 11** = General 3 (3); General's second 2 (2); Ambassador 4 (3, +1 own action); Banker 1 (2, -1 for not turning up with the President); Director 1 (2, -1 for not turning up with the President)
+- Without a team: the Star lawyer, the Doctor, the Waiter. Distance between the first and the third camp: 4, too far for those without a team.
+
+## 6. The uprising and Karst
+- No uprising.
+- Karst stayed at home, because somebody promised the treaty.
+
+## 7. The winners
+- **The General rules.**
+- WINS: General
+- WINS: General's second
+- WINS: Ambassador (stood with the General, `treaty` was promised)
+- WINS: Banker (stood with the General, `debts` was promised)
+- WINS: Director (stood with the General, `service` was promised)
+- loses: President
+- loses: President's partner
+- loses: Speaker
+- loses: Dockworkers' leader
+- loses: Archbishop (stood with the Speaker, `church` was promised)
+- loses: Star lawyer (stood with the rebels; without a team)
+- loses: Doctor (stood with the President, `pardon` was not promised; without a team; was the rebel leader)
+- loses: Indebted senator (stood with the Speaker, `elections` was promised)
+- loses: Mine owner (stood with the President, `mine` was promised)
+- loses: Journalist (stood with the Speaker, `press` was promised)
+- loses: Waiter (stood with the rebels; without a team)
+- The leader of the rebels was the Doctor.
+ 
+ {"calls":421,"failed":3,"seconds":8860.337999999998,"blocked":[],"minutes":"36.3","late":[]}

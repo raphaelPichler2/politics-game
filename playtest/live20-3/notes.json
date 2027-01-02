@@ -1,0 +1,590 @@
+[
+ {
+  "round": 1,
+  "id": "banker",
+  "kind": "room",
+  "notes": "Goal: President or General must write debts and win. Don't want Speaker. Lever: I decide Senator's vote by blackmail (T-69), which can keep the Guard with the President. Offer this to President for a debts promise; also sound out General later and compare. Keep T-69 to myself, since publishing it would end my blackmail."
+ },
+ {
+  "round": 1,
+  "id": "mine",
+  "kind": "room",
+  "notes": "Round 1. Nothing known or caught yet. Plan: get mine written by the strongest likely camp, and ideally hints from two leaders. Use my vote as leverage with President (vote no) and Speaker (vote yes). Probe General first (strength 4). Don't reveal my strength of 1. Night: plus2 likely. Coup is possible only with the rebel leader's identity token."
+ },
+ {
+  "round": 1,
+  "id": "second",
+  "kind": "room",
+  "notes": "Round 1. Plan: agree the 3 promises with the General. Likely treaty (Ambassador 3, +1) and debts (Banker 2, +2, can blackmail senator), third open to the best bidder (church, courts, elections or mine). Ask him what Hollow Ford is and who was in the room. Listen for rebel-leader clues and keep the hunt as a fallback. Night options: protect the General or plus1."
+ },
+ {
+  "round": 1,
+  "id": "president",
+  "kind": "room",
+  "notes": "Keep T-11 secret; publishing my dying status would make removal easier. Banker wants debts repaid, which only President or General can promise, and she paid for the war, so she has reason to back me. Partner and Director are already mine, so no need to spend an aside on them. Watch who goes off with the Archbishop, since he knows I'm dying. Will not give T-11 to anyone yet."
+ },
+ {
+  "round": 1,
+  "id": "director",
+  "kind": "room",
+  "notes": "Plan: stay quiet and look like the loyal servant of order. Best route is Karst (12): no leader writes the treaty, camps stay split below 12, then I back k. Fallback: back p or g, never s. Ask the General quietly whether he will write the treaty and whether he plans to hold off Karst; gently suggest he needn't spend a promise on the treaty. Keep T-47 secret. T-30 is fake: use it later with care (Journalist is after me; if she publishes it she loses). Ambassador knows Karst pays me and wants a treaty, so watch him."
+ },
+ {
+  "round": 1,
+  "id": "partner",
+  "kind": "room",
+  "notes": "Plan: agree with the President on which 3 promises he writes so my extra adds a 4th, different one. Also block the removal vote (Archbishop, Mine owner, Senator: need 2 no out of 4 for a tie, since the Speaker votes yes). Keeping the Guard matters. Court Archbishop (church) and Lawyer (courts). Watch for rebel leader. Protect vs extra: the extra promise is probably the most valuable."
+ },
+ {
+  "round": 1,
+  "id": "docker",
+  "kind": "room",
+  "notes": "Round 1. No lies caught yet. Plan: agree with the Speaker on which 3 promises to write (senator elections and mine are Senate votes; also treaty for Karst, church for Archbishop), and on who to court. Need 3 of 4 Senate votes (Speaker, senator, mine, archbishop). The Mine owner privately says she could live with rebels in power, so watch her. Banker is against us. Night action: plus1 unless I get a useful token."
+ },
+ {
+  "round": 1,
+  "id": "speaker",
+  "kind": "room",
+  "notes": "Round 1. Key: Senator (speech doubles vote: Speaker + Senator = 3 of 5, removes President alone). Tell him elections is certain. Then court Mine owner (mine) and Archbishop (church). I have 3 promises: likely elections, mine, plus church/pardon/treaty. Can't promise debts. Watch for who is the rebel leader. Journalist wants a published secret on the Director."
+ },
+ {
+  "round": 1,
+  "id": "doctor",
+  "kind": "room",
+  "notes": "I am the rebel leader. The General's second is the hunter: stay bland, never give him anything, avoid talking of pardons or rebels in public. Sound out the Mine owner first (she wins with me in a coup); don't hand over T-88 until she seems committed. Waiter is a second possible helper. Coup math: me 8 + Mine 1+2 + Waiter 1+1 = 13. Fallback: get p or s to write pardon, preferably through an intermediary."
+ },
+ {
+  "round": 1,
+  "id": "general",
+  "kind": "room",
+  "notes": "R1 plan: recruit 3 promise-holders with high strength (candidates: banker/debts, mine, ambassador/treaty, archbishop, senator, lawyer). Me 4 + second 2 = 6. Director (str 2, arrest/silence/+1) is a key ally: find out what they know about rebel leader and Hollow Ford. Never hand out or mention T-39. Possible holders: journalist, director, waiter, rebels, archbishop (unsure, ~25% each). Designer guess: the rebel leader is likely a 'no-promise' guest, e.g. waiter or doctor (~55%). Hero path (no leader writes treaty, I defend) is unlikely; keep as a fallback. Second is loyal by rule."
+ },
+ {
+  "round": 1,
+  "id": "archbishop",
+  "kind": "room",
+  "notes": "No one caught lying yet. The Speaker needs my vote, so I should have leverage with her: ask in private for church in her envelope and who else she is promising. Keep T-11 (President is dying, one more yes vote) quiet for now; it is worth a lot to the Speaker and a warning to the President. Lawyer confessed she wants the camp she backs to finish last, so don't trust her support for my camp. Partner can add a 4th promise, so the President may have room for church too. Talk to the President or partner next round and compare. Mine owner and senator are friendly to me; ask how they will vote. Collect tokens about guests so bless gets stronger."
+ },
+ {
+  "round": 1,
+  "id": "journalist",
+  "kind": "room",
+  "notes": "R1. Goal: one TRUE secret published + Director loses. Lead: Ambassador has something on the Director, so go private with them. Ask what it is, whether there's a token, how they know it's true, and what they want in return (probably the treaty). Also find out what the Director really needs to win. Good sources: Speaker and Dockworkers' leader, both can publish. No lies caught yet."
+ },
+ {
+  "round": 1,
+  "id": "lawyer",
+  "kind": "room",
+  "notes": "Real goal: the camp I back writes courts AND finishes last. Plan: get courts from all three leaders, then late on back the weakest camp; use help to boost a rival camp. Look like a keen courts seeker. Partner (old friend) can add a 4th promise, so ask her about courts for the President's camp. No lies caught yet."
+ },
+ {
+  "round": 1,
+  "id": "ambassador",
+  "kind": "room",
+  "notes": "Private: Karst's 12 strength makes the treaty essential, so I need a leader who writes it. The General is the strongest camp, so I'll test whether the General would write treaty. Holding T-47 for now, since publishing it would hurt the Director, who is the one who gains if Karst wins. Trusting nobody yet. The General's second and the President's partner both pushed hard to recruit me, which is worth noting."
+ },
+ {
+  "round": 1,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Told Senator elections is first in my envelope (keep this true). Asked for doubled vote speech."
+ },
+ {
+  "round": 1,
+  "id": "journalist",
+  "kind": "aside",
+  "notes": "Asked Ambassador for the Director token and provenance. Remember he wants treaty. Director just met General in private: possibly the Director backs General; so Director losing may mean General must lose. Watch that."
+ },
+ {
+  "round": 1,
+  "id": "president",
+  "kind": "aside",
+  "notes": "Private: Banker wants debts, which I can promise, and she has blackmail power over the senator. I'm offering the debts for her strength and her help against the Speaker. I'm not revealing T-11 or my illness. Director went off with General, so watch the General's camp for a move against me."
+ },
+ {
+  "round": 1,
+  "id": "lawyer",
+  "kind": "aside",
+  "notes": "Asked partner for courts (she can add a 4th promise). President camp is a good last-place candidate if the Senate removes him and the Guard moves. Real goal stays hidden."
+ },
+ {
+  "round": 1,
+  "id": "general",
+  "kind": "aside",
+  "notes": "Asking Director: their real goal, rebel leader candidates, who holds dirt on the Army. Don't confirm Hollow Ford. Judge Director by what they actually offer."
+ },
+ {
+  "round": 1,
+  "id": "partner",
+  "kind": "aside",
+  "notes": "Lawyer: ally, promised courts (President writes it or I use extra for it). Claims protect or +1. Warned Director has more powers and was alone with General. Tell President."
+ },
+ {
+  "round": 1,
+  "id": "ambassador",
+  "kind": "aside",
+  "notes": "Private: Giving a copy costs me nothing, since I keep mine. Publishing T-47 drops the Director to strength 0, which weakens the man who gains from Karst attacking. The Journalist may be sincere, but I don't yet know whether she is a friend or a rebel. I won't promise any treaty backing until I've heard from the General and the President."
+ },
+ {
+  "round": 1,
+  "id": "president",
+  "kind": "aside",
+  "notes": "Private: closing the deal with Banker: debts promised for her support and for steering the senator. No token given; T-11 stays hidden. Still wary of the General-Director pairing."
+ },
+ {
+  "round": 1,
+  "id": "senator",
+  "kind": "aside",
+  "notes": "Speaker claims elections is her first line (plausible, 75%: my double vote gives 3 yes vs at most 2 no, so she needs me). I told her the truth: strength 1. Did NOT mention my debt or T-69. The Banker went out with the President in round 1: she wants debts, which only p or g can promise, so she may blackmail my vote to NO (or yes if she backs g, since removal weakens p). If blackmailed, a speech doubles her side, so speech is risky. Alternative: plus1 for the camp I back. The Director talked with the General: possible g lean. Watch the Speaker's other promises: likely church and mine for the votes, but then no treaty, so Karst matters. Check whether her answer matches what she says to others."
+ },
+ {
+  "round": 1,
+  "id": "lawyer",
+  "kind": "aside",
+  "notes": "Partner promises courts (will add it if President doesn't). Unverified. Keep President camp as candidate if it looks likely to be last. Prefer protect over help (don't strengthen it). Still ask other leaders for courts to keep options."
+ },
+ {
+  "round": 1,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Plan promises: elections, mine, church (maybe swap church for treaty/pardon depending on support). Senator inclined to give speech and back s. Court Mine owner and Archbishop next. Senator strength 1."
+ },
+ {
+  "round": 1,
+  "id": "ambassador",
+  "kind": "aside",
+  "notes": "Private: I'm keeping my remaining copy of T-47 in reserve. I want to hear from the General and President before committing my strength, and the Journalist may be useful as a watcher for who really writes treaty."
+ },
+ {
+  "round": 1,
+  "id": "partner",
+  "kind": "aside",
+  "notes": "Lawyer committed if courts is in. He leans to protecting the President. Next: get President to name his 3 promises; push Archbishop and Mine owner to vote no."
+ },
+ {
+  "round": 1,
+  "id": "senator",
+  "kind": "aside",
+  "notes": "Speaker says her promises are elections, mine and church, the last two conditional. Docker is solid by her account. She offers me elections in return for my speech and envelope. Unverified: compare with what the Mine owner and Archbishop hear. My debt stays unmentioned. Main risk is the Banker, who went out with the President. Leaning s, about 65%."
+ },
+ {
+  "round": 2,
+  "id": "speaker",
+  "kind": "room",
+  "notes": "Senator likely backs s with speech (elections). Next: Archbishop (church), then Mine owner (mine). Speaker+Senator doubled = 3, removes President."
+ },
+ {
+  "round": 2,
+  "id": "senator",
+  "kind": "room",
+  "notes": "Leaning s, about 65%. I want to learn where the Banker stands, since she can decide my vote. My debt stays unmentioned in the room."
+ },
+ {
+  "round": 2,
+  "id": "lawyer",
+  "kind": "room",
+  "notes": "Partner promises courts for President camp, wants me to back them. Get courts from Speaker too (maybe General) to keep options; finally back whichever courts-camp is weakest. Speaker strength 2, can publish and add 1. No lies caught yet."
+ },
+ {
+  "round": 2,
+  "id": "president",
+  "kind": "room",
+  "notes": "Senator's vote decides my removal, and she wants elections, which I can promise. Banker is supposed to be steering her already, so I'm checking that. T-11 stays hidden. Speaker is working on the Archbishop, the Mine owner and the senator; I need to keep those votes split."
+ },
+ {
+  "round": 2,
+  "id": "second",
+  "kind": "room",
+  "notes": "Round 2. General spoke with Director in R1; Mine owner also wants him. Aim: learn what the Director said (rebel clue? Hollow Ford?), agree promises: treaty + debts + third for a voter or lawyer (mine or elections also weaken the Speaker's vote). Speaker is the main rival, courting senator. No lies caught yet. Keep hunt open."
+ },
+ {
+  "round": 2,
+  "id": "waiter",
+  "kind": "room",
+  "notes": "The Speaker is openly courting the Mine owner's vote, so she may write `mine`. The General's plans are unknown. Ask him quietly what he intends for the mine before committing my support. Give nothing away yet."
+ },
+ {
+  "round": 2,
+  "id": "ambassador",
+  "kind": "room",
+  "notes": "Private: The President has only promised free elections so far, not treaty. The General went out with the Director, who gains if Karst wins, so I'm uneasy about the General. I still want to test the General directly. The General's second has been pushing, but his words don't show the General's intent. Keeping T-47 in reserve."
+ },
+ {
+  "round": 2,
+  "id": "docker",
+  "kind": "room",
+  "notes": "Round 2. President publicly promised elections (courting senator). Speaker met with senator. Aim: get the Speaker alone to fix 3 promises (likely elections, mine, plus treaty or church) and count votes. Need 3 of 4 votes: Speaker, senator, mine, archbishop. Night: plus1 by default."
+ },
+ {
+  "round": 2,
+  "id": "mine",
+  "kind": "room",
+  "notes": "President publicly claims he'll write elections, so two slots left and many want them. Speaker needs my vote; President needs me to vote no. General talked with Director; not yet courted me beyond the second mentioning me. Seek President aside and compare offers. No lies caught yet."
+ },
+ {
+  "round": 2,
+  "id": "partner",
+  "kind": "room",
+  "notes": "Plan: ask President for 3 promises; ideally elections, church, mine, and I add courts via extra. That gets Senator, Archbishop, Mine no votes and lawyer. Then removal fails and Guard stays. Treaty hopefully written by someone else; check Karst strength."
+ },
+ {
+  "round": 2,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Offering church to Archbishop. Plan: elections, church, mine. President promised Senator elections publicly and is talking with Senator now — watch."
+ },
+ {
+  "round": 2,
+  "id": "president",
+  "kind": "aside",
+  "notes": "Private: Senator wants elections, which I can promise. Asking for a no vote on removal. Banker's blackmail should be pressing her too. Mine owner is still angling for a promise; I'll need to answer her separately. Not revealing T-11."
+ },
+ {
+  "round": 2,
+  "id": "ambassador",
+  "kind": "aside",
+  "notes": "Private: Testing the General directly. If the General commits to treaty, I'll consider backing that camp and may hand over T-47 as a sign of good faith later. The General's time with the Director worries me, so I'm asking outright. Still holding T-47 for now."
+ },
+ {
+  "round": 2,
+  "id": "archbishop",
+  "kind": "aside",
+  "notes": "Speaker promised church in private, first leader to do so. Not proven. Ask her other two promises and compare with what others say later. I said my vote leans her way, conditional on church. Keep T-11 back for now; maybe give it to her later in exchange for a token, since it adds a yes vote. President went out with the senator and promised elections publicly, so the senator may vote no. General went out with the Ambassador, probably treaty. Partner wants to talk to me: hear the palace offer next round."
+ },
+ {
+  "round": 2,
+  "id": "general",
+  "kind": "aside",
+  "notes": "Promised treaty (1 of 3). Intend to keep it: camp = 4+2+3 = 9. Ambassador claims strength 3 and that Director gains from Karst attack (unverified; fits the public rumour). Watch the Director; don't share T-39 info. Need 2 more promises: choose between mine, banker (debts), senator/others by strength and reliability."
+ },
+ {
+  "round": 2,
+  "id": "senator",
+  "kind": "aside",
+  "notes": "President offers elections for a NO vote. The partner promised courts aloud and the Banker likely wants debts, so his three lines may already be full. Compare his answer with what others say. Leaning s, about 60%."
+ },
+ {
+  "round": 2,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Archbishop leans yes if church written. Promises: elections, church, mine. Watch Senator after talk with President."
+ },
+ {
+  "round": 2,
+  "id": "ambassador",
+  "kind": "aside",
+  "notes": "Private: The General has committed to treaty in his envelope, so I'll back his camp. I'm giving him T-47 to prove I know the Director's Karst payments, and I keep my copy. If the General breaks his word, I'll have reason to distrust him. Watching whether the General acts against the Director."
+ },
+ {
+  "round": 2,
+  "id": "president",
+  "kind": "aside",
+  "notes": "Private: I'm offering courts and debts, though the Mine owner also wants mine, and I'm not sure the Banker has agreed as firmly as I said. Director's loyalty is shaky since he went out with the General. Still hiding T-11."
+ },
+ {
+  "round": 2,
+  "id": "archbishop",
+  "kind": "aside",
+  "notes": "Speaker says her three are church, elections, mine. No treaty, so Karst attacks unless the President or General writes it. If she tells anyone else they have a place (lawyer courts, ambassador treaty, rebels pardon), she is lying to somebody, maybe me. Her claim that the senator is inclined to her is doubtful: he was out with the President, who promised elections publicly. Vote: Speaker yes, me leaning yes, senator and Mine owner open. T-11 would add one more yes if published; I still hold it and haven't mentioned it. Next: talk to the Mine owner or the partner, compare the palace offer."
+ },
+ {
+  "round": 2,
+  "id": "senator",
+  "kind": "aside",
+  "notes": "President says elections, courts, debts; believable, about 70%. He claims the partner, Director and Banker. The Director was with the General in round 1, so that claim is doubtful. No treaty from p or s by their own accounts. Undecided between p and s."
+ },
+ {
+  "round": 3,
+  "id": "president",
+  "kind": "room",
+  "notes": "Mine owner is a swing vote on removal and asked me for a private word already. Her want, the mine, is one I can promise. Archbishop went with the Speaker, so he's leaning away from me. Still hiding T-11."
+ },
+ {
+  "round": 3,
+  "id": "lawyer",
+  "kind": "room",
+  "notes": "President publicly: elections. Partner publicly: courts in our household. President camp is my leading candidate (likely to lose the Guard if vote passes). Want Speaker's courts promise as alternative. Keep the goal secret."
+ },
+ {
+  "round": 3,
+  "id": "partner",
+  "kind": "room",
+  "notes": "Must get President alone to fix the 3 promises and my 4th. Public elections is promised. Courts promised by me to lawyer. Want mine and church for votes. Watch: Speaker with Archbishop."
+ },
+ {
+  "round": 3,
+  "id": "docker",
+  "kind": "room",
+  "notes": "Round 3. Speaker has been busy (Archbishop, senator). President met senator: rival for his vote. General courting Ambassador and Director. Mine owner undecided, maybe likes rebels. Try to get her: tell her the Speaker would write mine, ask what she knows. Vote needs 3 of 4: Speaker, senator, mine, archbishop. Plan night plus1."
+ },
+ {
+  "round": 3,
+  "id": "journalist",
+  "kind": "room",
+  "notes": "I hold T-47, but part of the record was blocked and I can't see it, so I don't know from here what T-47 says or who gave it. Don't claim anything about it. Check its text, source and truth before publishing it at night, since a false one loses me the game. Ask the Ambassador to confirm. Director went out with General in round 1, so he may lean to the General. President publicly promised elections; partner promised courts. No lie proven yet."
+ },
+ {
+  "round": 3,
+  "id": "speaker",
+  "kind": "room",
+  "notes": "Plan: elections, church, mine. Treaty hopefully written by President/General (President hinted). Archbishop leans yes. Watch Senator after his talk with President. Court Mine owner now."
+ },
+ {
+  "round": 3,
+  "id": "ambassador",
+  "kind": "room",
+  "notes": "Private: Backing the General publicly. The General is the strongest camp and has committed to treaty. The Journalist and Director are still suspicious; I'd like to see whether the Director responds. Holding my remaining T-47 copy."
+ },
+ {
+  "round": 3,
+  "id": "archbishop",
+  "kind": "room",
+  "notes": "Speaker told me privately: church, elections, mine. Leaning to her, not certain. The dockworkers' leader says the Speaker wants to speak to the Ambassador herself: if she offers treaty too, that's a fourth promise and one of us is being fooled. President's side has hinted at courts, elections, mine and treaty; the partner can add a 4th, but church wasn't named, so the palace looks overpromised. Talk to the Mine owner: ask what the Speaker and President told her, how she'll vote, and whether she has any token. Keep T-11 quiet; consider giving it to someone who can publish if I settle on the Speaker. Lawyer wants her own camp to finish last, so don't count on her."
+ },
+ {
+  "round": 3,
+  "id": "mine",
+  "kind": "room",
+  "notes": "General has Ambassador (3) publicly, so he is at about 7 plus others: strong. President is overpromising (mine, courts, treaty, elections; only 3 slots), so trust his mine hint less. Speaker might offer mine for my vote. Ask General; otherwise Speaker next round. No proven lies."
+ },
+ {
+  "round": 3,
+  "id": "second",
+  "kind": "room",
+  "notes": "Round 3. Ambassador publicly with General (3) after private talk, so treaty presumably written. President's side has hinted 4+ promises with only 3 slots: trust them less. Secure Banker (debts; she talked with President in R1). Learn about Director/Waiter talks from General if possible. Third promise: mine or courts. Night: protect General or plus1."
+ },
+ {
+  "round": 3,
+  "id": "mine",
+  "kind": "aside",
+  "notes": "Offered backing plus plus2 and vote direction. Get a clear yes/no on mine."
+ },
+ {
+  "round": 3,
+  "id": "mine",
+  "kind": "aside",
+  "notes": "Await General's answer. If he confirms mine, back g with plus2 (count 3). Else consider Speaker or President."
+ },
+ {
+  "round": 4,
+  "id": "general",
+  "kind": "room",
+  "notes": "Plan: envelope = treaty, mine, third (debts if Banker commits; otherwise courts or elections). Count: 4 + second 2 + Ambassador 3 = 9, plus mine owner and third guest. Archbishop reads the palace as overpromising (courts, elections, mine, peace = 4 > 3), so at least one of them gets cheated; useful. T-47: I don't know its content here, so keep it. Never show T-39. At night: plus1 unless Karst is likely (no, I write the treaty, so Karst won't attack)."
+ },
+ {
+  "round": 4,
+  "id": "speaker",
+  "kind": "room",
+  "notes": "Ambassador (3) is with General: General 4+3+second, very strong. I need docker 2, Guard 2, senator 1, archbishop, mine, maybe rebels/others. Make sure Senator gives speech and backs s. President promised Senator elections and overpromised. Plan: elections, church, mine; consider pardon if rebels approach."
+ },
+ {
+  "round": 4,
+  "id": "partner",
+  "kind": "room",
+  "notes": "Must fix with President: he writes elections, mine, church; I add courts. Treaty claimed by General. Ask lawyer to protect the President. If I can't reach President, choose extra for whichever wanted promise he likely omitted (courts)."
+ },
+ {
+  "round": 4,
+  "id": "second",
+  "kind": "room",
+  "notes": "Round 4. Confirm with General his three promises (likely treaty, debts, mine), whether he has a protect need, what the Director and Waiter said, and who the rebel leader might be. Suggest the Mine owner vote No if the Speaker looks stronger than the President. Night: protect General (or plus1 if he is already safe). Banker declined my aside; watch her."
+ },
+ {
+  "round": 4,
+  "id": "president",
+  "kind": "room",
+  "notes": "Mine owner just went out with the General, so the General is courting her with treaty and mine. Promises don't exclude each other, so I can offer her the mine too, which keeps her vote with me. Archbishop is counting promises and leaning toward the Speaker; he wants church land, which I can promise. Still hiding T-11."
+ },
+ {
+  "round": 4,
+  "id": "lawyer",
+  "kind": "room",
+  "notes": "General: treaty + mine + one open; Ambassador (3) with him, so General camp likely strong, not last. My candidates: President or Speaker, whichever weaker and writes courts. Partner said courts is in; President publicly said elections. Check with partner whether courts is really written and how the camp stands."
+ },
+ {
+  "round": 4,
+  "id": "docker",
+  "kind": "room",
+  "notes": "Round 4. General publicly says treaty + mine written; Ambassador (strength 3) with General; Mine owner drifting to General. So Speaker should write courts, elections, church: vote Speaker + senator + archbishop = 3 of 4 passes, Guard 2 to us. Also court Doctor, Waiter, Journalist, Director. Tell Speaker this; also suggest Senate yes must be secured. Night: plus1."
+ },
+ {
+  "round": 4,
+  "id": "waiter",
+  "kind": "room",
+  "notes": "The General said openly that he will write `mine`, so I don't plan to back his camp. The President's partner is also courting the Mine owner. I'll keep listening and see which leader leaves her out."
+ },
+ {
+  "round": 4,
+  "id": "ambassador",
+  "kind": "room",
+  "notes": "Private: Confirmed General's treaty line publicly. The President's and Dockworkers' lists lack treaty, which matters because Karst attacks only if no leader writes it. The General's camp is the one I back. The Mine owner's visit with the General is a sign they're aligned on the mine line. Watching the Director and the Journalist for any move against us. Holding T-47."
+ },
+ {
+  "round": 4,
+  "id": "archbishop",
+  "kind": "room",
+  "notes": "President contradicted himself: mine plus courts, elections, debts is four (partner can add a 4th, but church is still left out). Believe him less. Speaker told me church, elections, mine; docker publicly urges courts, elections, church. Church is in both, good for me, but someone will lose a line; Speaker dodged the lawyer's question. General looks strongest: himself 4, Ambassador says 3, his second, likely Mine owner 1. He says treaty, mine, third open; Banker is the rival for it. Ask him for church and compare. If he says yes credibly, lean General; otherwise Speaker. Keep T-11 as a bargaining chip. Haven't told anyone the Speaker's exact list."
+ },
+ {
+  "round": 4,
+  "id": "mine",
+  "kind": "room",
+  "notes": "General publicly wrote treaty and mine: back g, use plus2 (count 3). President contradicted himself: offers mine but lists three other lines, so distrust him. Coordinate vote with General aside; removal shifts Guard 2 from President to Speaker."
+ },
+ {
+  "round": 4,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Third line probably courts (Star lawyer) since Mine owner went to General."
+ },
+ {
+  "round": 4,
+  "id": "lawyer",
+  "kind": "aside",
+  "notes": "President publicly lists courts, elections, debts. General camp is big, so not last. Need to judge whether President or Speaker ends last."
+ },
+ {
+  "round": 4,
+  "id": "senator",
+  "kind": "aside",
+  "notes": "Speaker is consistent on elections. Her other lines have shifted from mine and church to perhaps courts and church; natural, since the Mine owner declared for the General. The General writes treaty and mine, third line open, so Karst is probably covered. Leaning s, about 65%. My debt and the Banker's hold on my vote stay unmentioned."
+ },
+ {
+  "round": 4,
+  "id": "partner",
+  "kind": "aside",
+  "notes": "Plan: extra = church (unless the Archbishop clearly defects, then mine or elections backup). Lawyer adds 1 to me. Need Senator and Archbishop to vote no. Also Banker: debts in President's list."
+ },
+ {
+  "round": 4,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Told Senator envelope: elections, courts, church. Courts wins Star lawyer. Senator leaning s."
+ },
+ {
+  "round": 4,
+  "id": "lawyer",
+  "kind": "aside",
+  "notes": "Won't actually help partner if it would lift President camp above last; decide at night (help goes to a rival camp, e.g. General's side). Keep President vs Speaker open. Partner says courts safe."
+ },
+ {
+  "round": 4,
+  "id": "senator",
+  "kind": "aside",
+  "notes": "Speaker names elections, courts, church, matching what the docker said aloud. Firm: only the docker. Archbishop leans s if church is written. If the vote passes, the Guard (2) moves from p to s, a swing of 4 between them. s known: Speaker 2, docker unknown, Guard 2, me 1, plus Archbishop and lawyer if they come. g: General 4, his second, the Mine owner 1, the Ambassador, perhaps the Banker 2. Risk: the Banker can blackmail my vote, and a speech would then double hers. Publishing T-69 frees me but voids my vote. Leaning s, about 65%; recheck g's strength before sealing."
+ },
+ {
+  "round": 4,
+  "id": "partner",
+  "kind": "aside",
+  "notes": "Lawyer adds +1 to me. Extra = church if Archbishop appears on board. Known strengths: General 4, Ambassador 3, Speaker 2, Director 2, Lawyer 2, Archbishop 2, President 1."
+ },
+ {
+  "round": 5,
+  "id": "ambassador",
+  "kind": "room",
+  "notes": "Private: Final round. Backing the General's camp, which is the only one with the treaty line written so far. The third line is open, so I'm nudging him to use it. Holding T-47 in reserve. The Archbishop and the Mine owner are both probing the General, which may mean they're leaning our way."
+ },
+ {
+  "round": 5,
+  "id": "speaker",
+  "kind": "room",
+  "notes": "Commit publicly: elections, courts, church. Night: I take plus1. Ask Journalist to slander General (-2) and back s. Docker plus1. Senator speech."
+ },
+ {
+  "round": 5,
+  "id": "president",
+  "kind": "room",
+  "notes": "Removal needs at least two of Senator, Mine owner and Archbishop to vote yes, since the Speaker is always yes. So I need at least two of those three to vote no, or one no plus my convince action. Archbishop stayed when I asked him last round, so this is a second try, with church land as the offer. Senator went with the Speaker, which is a warning. Mine owner is courted by the General. Still hiding T-11."
+ },
+ {
+  "round": 5,
+  "id": "second",
+  "kind": "room",
+  "notes": "Round 5. President caught offering a 4th line (mine on top of courts, elections, debts): don't trust him. General has named treaty and mine; third should be debts (Banker 2+2). Ambassador 3 and Mine owner declared with us. Confirm with General: third line, and whether he needs protect (Director may arrest). No rebel clue yet, so no hunt; protect General is the likely night action."
+ },
+ {
+  "round": 5,
+  "id": "banker",
+  "kind": "room",
+  "notes": "Passing this round. My earlier Round 5 reply was withheld by a safety check, so I am not recreating its content."
+ },
+ {
+  "round": 5,
+  "id": "lawyer",
+  "kind": "room",
+  "notes": "Courts: Speaker explicit, President public plus partner. General camp has no courts and looks strongest. So back whichever of p/s will be last: if removal passes likely p, if it fails likely s. Learn Archbishop's and others' votes. Help action goes to a camp other than the one I back."
+ },
+ {
+  "round": 5,
+  "id": "mine",
+  "kind": "room",
+  "notes": "President lied (four lines). General wrote mine publicly: back g, plus2 at night. Vote no on removal unless General asks otherwise, since Speaker's camp (courts, elections, church) looks like the main rival."
+ },
+ {
+  "round": 5,
+  "id": "docker",
+  "kind": "room",
+  "notes": "Final round. Caught President: four promises with three slots, so don't believe him. Speaker publicly committed courts, elections, church. General has treaty, mine, third open (likely debts). Need senator, archbishop yes, plus lawyer, and free strength (Doctor, Journalist, Waiter, Director). Night: plus1. Envelope: Speaker camp."
+ },
+ {
+  "round": 5,
+  "id": "partner",
+  "kind": "room",
+  "notes": "Staying quiet in the room this round."
+ },
+ {
+  "round": 5,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "Asking Journalist to slander General."
+ },
+ {
+  "round": 5,
+  "id": "president",
+  "kind": "aside",
+  "notes": "Private: he knows from confession I'm dying, so I shouldn't say anything that invites him to use that. Offering church land for a no vote. Needs at least one of Senator, Mine owner, Archbishop no plus my convince action, or two of the three. T-11 stays hidden."
+ },
+ {
+  "round": 5,
+  "id": "docker",
+  "kind": "aside",
+  "notes": "Doctor aside. Honest pitch; learn whether he has an ability. Night plan: plus1."
+ },
+ {
+  "round": 5,
+  "id": "archbishop",
+  "kind": "aside",
+  "notes": "President now promises church too, after naming courts, elections, debts and the mine: five for three lines, four with his partner's extra. Don't trust him unless he names who gets dropped. Testing whether he admits the partner can add a 4th promise, which I already know. Keep T-11 hidden from him, no need to reveal it. Vote still open: no commitment given. General did not go out with me, so I still need his answer on the third line; the Mine owner wants it for the Banker."
+ },
+ {
+  "round": 5,
+  "id": "journalist",
+  "kind": "aside",
+  "notes": "Speaker offers: slander General, she'll help against Director. Plan: slander General if Speaker or Docker publishes a verified true token, which frees my action. No token handed over yet: part of the record was blocked and I can't see what T-47 says or who sent it, so check that before sharing or publishing."
+ },
+ {
+  "round": 5,
+  "id": "docker",
+  "kind": "aside",
+  "notes": "Doctor gave no response yet. Night: plus1. Back the Speaker."
+ },
+ {
+  "round": 5,
+  "id": "president",
+  "kind": "aside",
+  "notes": "Private: deliberately vague on the other two lines, since Archbishop caught the four-promise confusion and I should not promise more than three. Partner and Director are with me; Banker is shaky. T-11 stays hidden. Archbishop knows from confession I'm dying, so I avoid anything that might lead him to use that."
+ },
+ {
+  "round": 5,
+  "id": "speaker",
+  "kind": "aside",
+  "notes": "If Journalist sends token, publish it. Otherwise plus1."
+ },
+ {
+  "round": 7,
+  "id": "ambassador",
+  "kind": "debrief",
+  "notes": "Honest playtest debrief."
+ }
+]

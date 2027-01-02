@@ -1,0 +1,100 @@
+{
+  "ruler": "p",
+  "total": {
+    "p": 12,
+    "s": 12,
+    "g": 2,
+    "r": 0
+  },
+  "parts": {
+    "p": [
+      "President 1",
+      "President's partner 1",
+      "Archbishop 3",
+      "Banker 2",
+      "Mine owner 3",
+      "Director 0",
+      "Guard 2"
+    ],
+    "s": [
+      "Speaker 3",
+      "Dockworkers' leader 2",
+      "Ambassador 4",
+      "Indebted senator 1",
+      "Journalist 1",
+      "Waiter 1"
+    ],
+    "g": [
+      "General 2",
+      "General's second 0"
+    ],
+    "r": []
+  },
+  "rank": [
+    "p",
+    "s",
+    "g"
+  ],
+  "promises": {
+    "p": [
+      "debts",
+      "treaty",
+      "church",
+      "mine"
+    ],
+    "s": [
+      "treaty",
+      "elections",
+      "mine"
+    ],
+    "g": [
+      "treaty",
+      "debts",
+      "mine"
+    ]
+  },
+  "votes": {
+    "yes": 1,
+    "no": 5
+  },
+  "removed": false,
+  "out": [
+    "massacre",
+    "payroll"
+  ],
+  "fakeBy": [],
+  "publishers": [
+    "speaker",
+    "docker",
+    "journalist"
+  ],
+  "arrested": [
+    "second"
+  ],
+  "silenced": [
+    "second"
+  ],
+  "exposed": true,
+  "caught": true,
+  "coup": false,
+  "karst": null,
+  "hero": false,
+  "win": {
+    "president": true,
+    "partner": true,
+    "speaker": false,
+    "docker": false,
+    "general": false,
+    "second": true,
+    "ambassador": false,
+    "archbishop": true,
+    "banker": true,
+    "lawyer": false,
+    "doctor": false,
+    "senator": false,
+    "mine": true,
+    "journalist": false,
+    "director": true,
+    "waiter": true
+  }
+}

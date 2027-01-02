@@ -1,0 +1,130 @@
+{
+ "codes": {
+  "massacre": "T-39",
+  "dying": "T-11",
+  "debt": "T-69",
+  "payroll": "T-47",
+  "identity": "T-88",
+  "fake": "T-30"
+ },
+ "cast": {
+  "president": {
+   "temper": "normal",
+   "model": "haiku"
+  },
+  "partner": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "speaker": {
+   "temper": "liar",
+   "model": "sonnet"
+  },
+  "docker": {
+   "temper": "liar",
+   "model": "sonnet"
+  },
+  "general": {
+   "temper": "analyst",
+   "model": "sonnet"
+  },
+  "second": {
+   "temper": "charmer",
+   "model": "sonnet"
+  },
+  "ambassador": {
+   "temper": "normal",
+   "model": "haiku"
+  },
+  "archbishop": {
+   "temper": "simple",
+   "model": "opus"
+  },
+  "banker": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "lawyer": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "doctor": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "senator": {
+   "temper": "analyst",
+   "model": "opus"
+  },
+  "mine": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "journalist": {
+   "temper": "normal",
+   "model": "sonnet"
+  },
+  "director": {
+   "temper": "shy",
+   "model": "sonnet"
+  },
+  "waiter": {
+   "temper": "shy",
+   "model": "sonnet"
+  }
+ },
+ "apps": {
+  "president": [
+   "dying"
+  ],
+  "partner": [],
+  "speaker": [],
+  "docker": [],
+  "general": [
+   "massacre",
+   "payroll"
+  ],
+  "second": [],
+  "ambassador": [
+   "payroll"
+  ],
+  "archbishop": [
+   "dying"
+  ],
+  "banker": [
+   "debt"
+  ],
+  "lawyer": [],
+  "doctor": [
+   "identity"
+  ],
+  "senator": [
+   "debt"
+  ],
+  "mine": [],
+  "journalist": [
+   "payroll"
+  ],
+  "director": [
+   "payroll",
+   "fake"
+  ],
+  "waiter": [
+   "massacre"
+  ]
+ },
+ "given": [
+  [
+   1,
+   "ambassador",
+   "journalist",
+   "payroll"
+  ],
+  [
+   2,
+   "ambassador",
+   "general",
+   "payroll"
+  ]
+ ]
+}

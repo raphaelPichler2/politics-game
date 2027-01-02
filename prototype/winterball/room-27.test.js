@@ -1,0 +1,142 @@
+// node --test prototype/winterball/room-27.test.js : who hears what in the room, with scripted players instead of agents.
+const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), os = require("os"), path = require("path");
+const G = require("./engine-27.js"), { play, dawn } = require("./room-27.js");
+const back = { ambassador: "p", archbishop: "s", banker: "g", lawyer: "s", doctor: "s", senator: "s", mine: "p", journalist: "s", director: "g", waiter: "s" };
+const pr = { president: ["treaty", "mine", "church"], speaker: ["pardon", "elections", "courts"], general: ["inquiry", "debts", "service"] };
+const envelope = id => ({ act: "none", back: back[id], promises: pr[id], ...(G.ROLES[id].votes ? { vote: "no" } : {}) });
+async function game(script = {}) {
+  const heard = Object.fromEntries(G.IDS.map(i => [i, ""])), sys = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), "room27-"));
+  const ask = async (id, system, text, kind, round) => { sys[id] = system; heard[id] += "\n" + text; return script[kind]?.(id, round, text) ?? (kind === "envelope" ? { envelope: envelope(id) } : kind === "debrief" ? { debrief: "ok" } : {}); };
+  const out = await play({ dir, cast: {}, ask, rounds: 2 });
+  return { heard, sys, out, dir };
+}
+test("everybody hears what is said in the room", async () => {
+  const { heard } = await game({ room: (id, r) => id === "banker" && r === 1 ? { say: "Money talks." } : {} });
+  for (const id of G.IDS) if (id !== "banker") assert.match(heard[id], /Banker: Money talks\./, id);
+});
+test("two guests who leave together are seen by all, but only they hear it", async () => {
+  const { heard } = await game({ room: (id, r) => id === "banker" && r === 1 ? { aside: "general" } : {}, invited: id => id === "general" ? { go: "banker" } : {}, aside: (id, r) => r ? { say: id === "banker" ? "psst money" : "psst guns" } : {} });
+  assert.match(heard.general, /psst money/); assert.match(heard.banker, /psst guns/);
+  for (const id of G.IDS) if (!["banker", "general"].includes(id)) { assert.doesNotMatch(heard[id], /psst/, id); assert.match(heard[id], /Banker and the General went to another room/, id); }
+});
+test("nobody can be dragged out: a refusal is public and there is no talk", async () => {
+  let talked = 0; const { heard } = await game({ room: (id, r) => id === "banker" && r === 1 ? { aside: "general" } : {}, aside: (id, r) => { if (r) talked++; return {}; } });
+  assert.equal(talked, 0); assert.match(heard.waiter, /General stayed in the room/);
+});
+test("each guest is in at most one pair per round", async () => {
+  const { out } = await game({ room: id => id !== "general" ? { aside: "general" } : { aside: "banker" }, invited: (id, r, t) => ({ go: "general" }) });
+  for (const r of [1, 2]) { const p = out.pairs.filter(x => x.round === r).flatMap(x => x.pair); assert.ok(p.length); assert.equal(new Set(p).size, p.length); }
+});
+test("each leader talks alone with the second before round 1", async () => {
+  const { heard, sys } = await game({ aside: (id, r) => r === 0 ? { say: `plan of ${id}` } : {} });
+  for (const [a, b] of [["president", "partner"], ["speaker", "docker"], ["general", "second"]]) { assert.match(heard[a], new RegExp(`plan of ${b}`)); assert.match(heard[b], new RegExp(`plan of ${a}`)); }
+  for (const id of G.IDS) if (!G.ROLES[id].team) assert.doesNotMatch(heard[id], /plan of/, id); assert.match(sys.waiter, /Before round 1/);
+});
+test("in the other room each of the two speaks twice, and knows how often is left", async () => {
+  const left = []; const { heard } = await game({ room: (id, r) => id === "banker" && r === 1 ? { aside: "general" } : {}, invited: id => id === "general" ? { go: "banker" } : {}, aside: (id, r, t) => { if (r && id === "banker") left.push(/(\d) more time|last thing/.exec(t)[0]); return r ? { say: `line of ${id}` } : {}; } });
+  assert.equal(heard.general.match(/line of banker/g).length, 2); assert.deepEqual(left, ["1 more time", "last thing"]);
+});
+test("briefings: nobody is told the rebel leader, liars are believed less, no files or other games mentioned", async () => {
+  const { sys, heard } = await game(); for (const id of G.IDS) { if (id !== "doctor") assert.doesNotMatch(sys[id], /doctor[^.\n]*rebel leader|rebel leader[^.\n]*doctor/i, id); assert.match(sys[id], /believe them less/); assert.doesNotMatch(heard[id], /"notes"|"reasoning"/); assert.match(sys[id], /^This is a playtest of a fictional party game/); assert.doesNotMatch(sys[id], /\/Users|\/private|node |\.json|undefined/, id); }
+});
+test("a bad envelope is asked for again", async () => {
+  let n = 0; const { out } = await game({ envelope: id => id === "banker" && !n++ ? { envelope: { back: "g", act: "arrest" } } : { envelope: envelope(id) } });
+  assert.equal(n, 2); assert.deepEqual(out.late, []);
+});
+test("the dawn lays everything open and explains failed actions and broken promises", () => {
+  const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)]));
+  Object.assign(env.director, { act: "arrest", target: "general" }); Object.assign(env.second, { act: "protect", target: "general" }); Object.assign(env.partner, { act: "extra", target: "press" }); Object.assign(env.waiter, { act: "wine", target: "partner" });
+  const r = G.resolve({ env }), t = dawn(env, r);
+  for (const x of [/Director tried to arrest the General[^\n]*protected/, /Waiter spilled wine over President's partner[^\n]*failed/, /Archbishop[^\n]*Speaker[^\n]*church[^\n]*not[^\n]*no team/, /Doctor[^\n]*rebel/]) assert.match(t, x);
+  for (let i = 1; i <= 7; i++) assert.match(t, new RegExp(`## ${i}\\.`)); assert.doesNotMatch(t, /undefined|NaN/);
+  for (const c of G.CAMPS) assert.equal(G.IDS.filter(i => r.detail[i].camp === c && r.detail[i].counts).reduce((a, i) => a + r.detail[i].n, 0) + (c === (r.removed ? "s" : "p") ? G.NUM.guard : 0), r.total[c]);
+});
+test("the dawn explains accusations: true, wrong, and who turns away", () => {
+  const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)])); env.general.promises = ["treaty", "church", "service"]; env.ambassador.back = env.archbishop.back = "g"; env.mine.back = "r";
+  Object.assign(env.docker, { act: "publish", target: "general", charge: "murder" }); Object.assign(env.second, { act: "publish", target: "waiter", charge: "rebel" }); Object.assign(env.archbishop, { act: "bless" });
+  const r = G.resolve({ env }), t = dawn(env, r);
+  for (const x of [/Dockworkers' leader accused the General of murder: true![^\n]*Hollow Ford/, /second accused the Waiter of rebel: wrong\. The Army counts 2 less/, /Ambassador turns away from the General/, /Archbishop blessed everybody[^\n]*the President/, /Mine owner stood with the rebels, but there was no uprising: no team/]) assert.match(t, x);
+  assert.doesNotMatch(t, /undefined|NaN|token/);
+  for (const c of G.CAMPS) assert.equal(G.IDS.filter(i => r.detail[i].camp === c && r.detail[i].counts).reduce((a, i) => a + r.detail[i].n, 0) + (c === (r.removed ? "s" : "p") ? G.NUM.guard : 0), r.total[c]);
+});
+test("sheets: strength, actions, and who knows which secret from the start", async () => {
+  const { sys, heard } = await game(), about = (id, re) => re.test(sys[id]);
+  for (const id of G.IDS) { assert.match(sys[id], new RegExp(`strength is \\*\\*${G.ROLES[id].str}\\*\\*`), id); for (const a of G.ACTIONS[id]) assert.ok(sys[id].includes("- `" + a + "`:"), id + a); assert.doesNotMatch(sys[id] + heard[id].split("You WIN")[0].split("You LOSE")[0], /\btoken|\bhunt:|T-\d/i, id); }
+  const who = re => G.IDS.filter(id => about(id, re)).sort().join();
+  assert.equal(who(/ordered the massacre/), "general,senator"); assert.equal(who(/President is dying/), "archbishop,doctor,president"); assert.equal(who(/owes the Banker everything/), "banker,senator");
+  assert.equal(who(/finish(es)? last|take over a beaten camp/), ""); assert.equal(who(/Karst pays the Director/), "director,waiter"); assert.equal(who(/Doctor is the leader of the rebels/), "doctor");
+  assert.equal(who(/blackmail the senator|decide the Indebted senator's vote/), "banker,senator".split(",").filter(id => about(id, /blackmail the senator|decide the Indebted senator's vote/)).join());
+  assert.equal(who(/massacre/i), "general,senator"); assert.equal(who(/strength of 2\. You don't know/), "docker,mine,second");
+});
+test("public rules: the crime rule, all charges, the rebels, and no hint who is guilty", async () => {
+  const { sys } = await game(); for (const c of G.CHARGES) assert.ok(sys.waiter.includes("| `" + c + "` |"), c);
+  const rules = fs.readFileSync(path.join(__dirname, "../../design/29-winter-ball-27-public-rules.md"), "utf8");
+  assert.match(rules, /proven guilty of a crime/); assert.match(rules, /chose the rebels/); assert.doesNotMatch(rules, /massacre|hollow ford|token|\btax\b|bribery/i); assert.doesNotMatch(rules, /doctor[^.\n]*rebel|rebel[^.\n]*doctor/i);
+});
+test("the second's sheet names the right price of a wrong accusation", async () => {
+  const { sys } = await game(), own = id => sys[id].split("# Your private sheet")[1];
+  assert.match(own("second"), /`publish`:[^\n]*Wrong: the Army counts 2 less/); assert.doesNotMatch(own("second"), /Wrong: you count 1 less/); assert.match(own("docker"), /Wrong: you count 1 less/);
+});
+test("version 22 at dawn: strike, trade, insurance, weapons, silenced accusations, wine over a protector", () => {
+  const mk = f => { const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)])); f(env); const r = G.resolve({ env }), t = dawn(env, r); assert.doesNotMatch(t, /undefined|NaN/); return t; };
+  const a = mk(e => { e.docker.act = "strike"; e.waiter.act = "plus1"; e.ambassador.act = "trade"; e.banker.act = "insure"; e.mine.act = "arm"; Object.assign(e.general, { act: "silence", target: "speaker" }); Object.assign(e.speaker, { act: "publish", target: "general", charge: "murder" }); });
+  for (const x of [/general strike\. 1 less for: the Waiter\./, /2 more for the Dockworkers' leader/, /insured the loser of the vote: 2 more for the Speaker/, /\*\*the Speaker: [^\n]*insurance 2/, /without an uprising, nothing happens/, /General silenced the Speaker/, /Speaker wanted to accuse the General of murder, but was silenced/]) assert.match(a, x);
+  const b = mk(e => { Object.assign(e.second, { act: "protect", target: "general" }); Object.assign(e.waiter, { act: "wine", target: "second" }); Object.assign(e.director, { act: "arrest", target: "general" }); }); assert.doesNotMatch(b, /second protected/); assert.match(b, /Director arrested the General/);
+  const u = mk(e => { e.doctor = { back: "r", act: "heal" }; e.mine = { back: "r", act: "arm", vote: "no" }; }); assert.match(u, /The Doctor called an uprising[^\n]*at most 5[^\n]*\(3, \+1[^\n]*(succeeded|failed)/); assert.match(u, /Doctor treated the wounded of the [^\n]*2 more/); assert.match(u, /weapons to the rebels: 1 more/);
+  assert.match(mk(e => { Object.assign(e.general, { act: "arrest", target: "speaker" }); }), /General arrested the Speaker/);
+});
+test("version 22 sheets: who knows about the tax, the blackmail and the weapons; the rebel leader could be anybody", async () => {
+  const { sys } = await game(), own = id => sys[id].split("# Your private sheet")[1];
+  assert.match(own("banker"), /Dockworkers' leader can tax you/); assert.deepEqual(G.IDS.filter(id => /arm the rebels/.test(own(id))), ["docker", "doctor"]);
+  assert.deepEqual(G.IDS.filter(id => /blackmail the senator/.test(own(id))), ["senator"]); assert.match(sys.waiter, /could be any of the ten guests/); assert.match(own("archbishop"), /costs you 2 strength/); assert.doesNotMatch(own("archbishop"), /`charge` = the secret/);
+});
+test("version 23: sheets and dawn speak of two yes votes", async () => {
+  const { sys } = await game(); for (const id of ["president", "archbishop", "doctor"]) assert.match(sys[id], /two more yes votes/, id); assert.match(sys.doctor, /President is your patient/);
+  const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)])); Object.assign(env.speaker, { act: "publish", target: "president", charge: "illness" }); assert.match(dawn(env, G.resolve({ env })), /Two more yes, because the President is dying/);
+});
+test("version 23: the senator is told that silence and knowledge both have a price", async () => {
+  const { sys } = await game(); assert.match(sys.senator, /General would pay a lot for your silence, and his rivals for what you know/);
+});
+
+test("version 24 sheets: a promise and the way without a team for all ten guests; nothing is left of the old goals", async () => {
+  const { sys } = await game(), own = id => sys[id].split("# Your private sheet")[1];
+  for (const id of G.IDS) { const w = G.ROLES[id].says || G.ROLES[id].wants; if (w) { assert.ok(own(id).includes("`" + w + "`"), id); assert.match(own(id), /Without a team[^\n]*first and the third/, id); assert.ok(sys[id].includes("| `" + w + "`")); } else assert.doesNotMatch(own(id), /Without a team/, id); assert.doesNotMatch(sys[id], /\bcoup\b|did NOT write `mine`|Director loses/, id); }
+  assert.match(own("journalist"), /`scoop`:[^\n]*Director/); assert.match(own("archbishop"), /`sermon`:[^\n]*Banker/); assert.doesNotMatch(own("journalist"), /you lose/);
+  for (const id of G.IDS) if (id !== "doctor") assert.doesNotMatch(own(id), /Doctor[^\n]*(uprising|rebel lead)/, id);
+});
+test("version 24 envelopes: guests may stand alone and name a gift; leaders and seconds are not asked", async () => {
+  const { heard } = await game(); const mid = id => heard[id].split("Midnight")[1].split("The game is over")[0];
+  for (const id of G.IDS) if (G.ROLES[id].team) assert.doesNotMatch(mid(id), /"gift"|n \(no team\)/, id); else assert.match(mid(id), /n \(no team\)[^]*/, id);
+  assert.match(mid("banker"), /"gift"/); assert.match(mid("doctor"), /"gift"/); assert.doesNotMatch(mid("lawyer"), /"gift"/);
+});
+test("version 24 dawn: gifts, who is without a team, and whether it was close", () => {
+  const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)])); env.banker = { back: "n", act: "plus2", gift: "p" };
+  const r = G.resolve({ env }), t = dawn(env, r); assert.match(t, /\*\*the President: [^\n]*gift of the Banker 2/); assert.match(t, /Banker stood alone/); assert.match(t, /Without a team: [^\n]*the Banker/); assert.match(t, /between the first and the third camp: \d+/); assert.doesNotMatch(t, /undefined|NaN/);
+  for (const c of G.CAMPS) { const l = t.split("\n").find(x => x.startsWith(`- **${{ p: "the President", s: "the Speaker", g: "the General" }[c]}: `)); assert.ok(l.includes(`: ${r.total[c]}**`)); }
+});
+
+test("version 25: only the doctor's sheet says that the hospital is a cover for the pardon; leaders see both on their list", async () => {
+  const { sys, heard } = await game(), own = id => sys[id].split("# Your private sheet")[1].split("## Ids")[0];
+  assert.match(own("doctor"), /only your cover: `hospital` gives you no seat[^\n]*`pardon`/); for (const id of G.IDS) if (id !== "doctor") assert.doesNotMatch(own(id), /pardon|hospital/, id);
+  const mid = id => heard[id].split("Midnight")[1].split("Since your last turn")[0]; assert.match(mid("president"), /hospital, pardon/); assert.match(mid("general"), /hospital/); assert.doesNotMatch(mid("general"), /pardon/);
+  assert.match(sys.waiter, /The uprising/); assert.match(mid("doctor"), /r \(you lead the uprising\)/);
+});
+
+test("version 26: sheets, rules and envelopes match the new numbers", async () => {
+  const { sys, heard } = await game(), own = id => sys[id].split("# Your private sheet")[1], mid = id => heard[id].split("Midnight")[1].split("Since your last turn")[0];
+  for (const id of G.IDS) { assert.doesNotMatch(sys[id], /Guard \(2\)|Guard adds 2|doubles|counts double|You can only reach|Ambassador knows|Ambassador has something/, id); assert.match(sys[id], /Guard \(3\)/, id); }
+  assert.match(own("president"), /Guard adds 3/); assert.match(own("president"), /`extra`:[^\n]*only one counts/); assert.match(own("partner"), /`extra`:[^\n]*only one counts/); assert.match(own("senator"), /`speech`:[^\n]*three times/); assert.match(own("journalist"), /`scoop`: you count 2 more/); assert.match(own("journalist"), /Waiter[^\n]*Director/);
+  assert.match(own("waiter"), /`wine`:[^\n]*any (other )?guest/); assert.match(own("director"), /his action fails/); assert.match(mid("president"), /or promise/); assert.doesNotMatch(own("ambassador"), /Karst pays|treason/);
+});
+test("version 26 dawn: triple vote, Guard 3 and the exposed director", () => {
+  const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)])); Object.assign(env.senator, { act: "speech", vote: "yes" }); Object.assign(env.docker, { act: "publish", target: "director", charge: "treason" }); Object.assign(env.director, { act: "arrest", target: "speaker" }); Object.assign(env.president, { act: "extra", target: "press" });
+  const r = G.resolve({ env }), t = dawn(env, r); assert.match(t, /yes, three times because of a speech/); assert.match(t, /The Guard \(3\) goes to the Speaker/); assert.match(t, /Guard 3/); assert.match(t, /The Director was exposed, so that action \(arrest\) failed/); assert.doesNotMatch(t, /Director arrested|undefined|NaN|Guard 2|Guard \(2\)/); assert.match(t, /The President promised one thing more: press/);
+  for (const c of G.CAMPS) assert.ok(t.includes(`: ${r.total[c]}** =`));
+});
+
+test("version 27: sheets and dawn know the doubling and nothing is left of slander", async () => {
+  const { sys } = await game(), own = id => sys[id].split("# Your private sheet")[1]; for (const id of G.IDS) assert.doesNotMatch(sys[id], /slander/, id);
+  for (const id of ["partner", "waiter", "journalist"]) assert.match(own(id), /`double`: [^\n]*`target`[^\n]*twice/, id); assert.match(sys.banker, /Guard belongs to no guest and is never doubled/);
+  const env = Object.fromEntries(G.IDS.map(i => [i, envelope(i)])); Object.assign(env.partner, { act: "double", target: "ambassador" }); Object.assign(env.waiter, { act: "double", target: "speaker" }); Object.assign(env.director, { act: "arrest", target: "speaker" });
+  const r = G.resolve({ env }), t = dawn(env, r); assert.match(t, /President's partner doubled the Ambassador: 6 instead of 3/); assert.match(t, /The Waiter doubled the Speaker, but there was nothing to double/); assert.match(t, /Ambassador 6 \(3, doubled\)/); assert.doesNotMatch(t, /undefined|NaN/);
+});

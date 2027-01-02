@@ -1,0 +1,160 @@
+// node --test engine-40.test.js
+const test = require("node:test"), assert = require("node:assert");
+const G = require("./engine-40.js"), O = require("./engine-39.js"), { game } = require("./sim-40.js");
+
+// a quiet game: everybody adds 1 or does nothing, every guest gets a seat if possible
+function quiet(extra = 6) {
+  const cast = G.castOf({ extra }), k = G.promisesFor({ extra }), env = {};
+  for (const i of cast) env[i] = { act: "none", back: G.ROLES[i].team ? undefined : "n" };
+  for (const i of ["archbishop", "senator", "mine"]) env[i].vote = "no";
+  const pool = cast.filter(i => G.ROLES[i].wants).map(i => G.ROLES[i].wants);
+  const give = (c, list) => { const m = G.MENUS[c].filter(x => pool.includes(x) || x === "hospital"); const out = list.filter(x => m.includes(x)); for (const x of m) if (out.length < k && !out.includes(x)) out.push(x); return out.slice(0, k); };
+  env.doctor.camp = "p"; env.doctor.number = 99;
+  env.president.promises = give("p", []); env.speaker.promises = give("s", []); env.general.promises = give("g", []);
+  return { env, extra };
+}
+
+test("the counting is the same as in version 39 when nobody uses a changed ability", () => {
+  let n = 0;
+  for (let t = 0; t < 2000; t++) {
+    const g = game({}, 6);
+    if (["doctor", "censor", "bookie", "mine"].some(i => !["plus1", "plus2", "knife", "arrest", "bet"].includes(g.env[i].act))) continue;
+    const old = JSON.parse(JSON.stringify(g)); if (old.env.doctor.back === "r") continue;
+    let a; try { a = O.resolve(old); } catch { continue; }
+    const b = G.resolve(g); n++;
+    assert.deepStrictEqual(b.total, a.total);
+  }
+  assert.ok(n > 30, String(n));
+});
+
+test("the number of promises grows with the extra guests", () => {
+  assert.deepStrictEqual([0, 1, 2, 3, 4, 5, 6].map(e => G.promisesFor({ extra: e })), [3, 3, 3, 4, 4, 4, 5]);
+  assert.deepStrictEqual(G.castOf({ extra: 2 }).slice(-2), ["jailer", "cook"]);
+});
+
+test("a secret about a guest who isn't in the game doesn't exist", () => {
+  assert.ok(!G.secretsOf(G.castOf({ extra: 2 })).spy);
+  assert.ok(G.secretsOf(G.castOf({ extra: 3 })).spy);
+  assert.deepStrictEqual(G.secretsOf(G.castOf({ extra: 4 })).bribe, undefined);
+});
+
+// The Censor can't silence any more (version 40), so no silencer has a secret that costs the action and the chain can't go round now.
+// The chain is still worked out by the engine; these tests lend the Censor his old silence to check it.
+const lend = fn => () => { const old = G.ACTIONS.censor; G.ACTIONS.censor = [...old, "silence"]; try { fn(); } finally { G.ACTIONS.censor = old; } };
+test("chain: my friend silences whoever publishes my secret, but my friend's own secret comes out, so mine comes out too", lend(() => {
+  const g = quiet();
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "spy" }; // publishes the Photographer
+  g.env.censor = { ...g.env.censor, act: "silence", target: "speaker" }; // her friend silences the publisher
+  g.env.docker = { ...g.env.docker, act: "publish", target: "censor", charge: "bribe" }; // but the Censor is exposed
+  const r = G.resolve(g);
+  assert.deepStrictEqual(r.voided, ["censor", "photographer"]);
+  assert.ok(r.out.includes("spy") && r.out.includes("bribe")); assert.ok(!r.circle);
+  assert.strictEqual(r.detail.photographer.n, 0);
+}));
+
+test("chain: a publisher who loses the action exposes nobody", () => {
+  const g = quiet();
+  g.env.photographer = { ...g.env.photographer, act: "publish", target: "censor", charge: "bribe" };
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "spy" };
+  const r = G.resolve(g);
+  assert.deepStrictEqual(r.voided, ["photographer"]); assert.ok(!r.out.includes("bribe")); assert.ok(!r.circle);
+});
+
+test("silencing whoever knows your secret works", lend(() => {
+  const g = quiet();
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "censor", charge: "bribe" };
+  g.env.censor = { ...g.env.censor, act: "silence", target: "speaker" };
+  const r = G.resolve(g);
+  assert.deepStrictEqual(r.voided, []); assert.ok(!r.out.includes("bribe"));
+}));
+
+test("circle: everybody exposed in the circle stays exposed", lend(() => {
+  const g = quiet();
+  g.env.censor = { ...g.env.censor, act: "silence", target: "speaker" };
+  g.env.speaker = { ...g.env.speaker, act: "publish", target: "photographer", charge: "spy" };
+  g.env.photographer = { ...g.env.photographer, act: "publish", target: "censor", charge: "bribe" };
+  const r = G.resolve(g);
+  assert.ok(r.circle); assert.deepStrictEqual(r.voided, ["censor", "photographer"]);
+  assert.ok(r.out.includes("spy") && r.out.includes("bribe"));
+  assert.strictEqual(r.detail.censor.n, 0); assert.strictEqual(r.detail.photographer.n, 0);
+}));
+
+test("the Jailer counts 1 more for every guest arrested tonight", () => {
+  const g = quiet();
+  g.env.jailer = { ...g.env.jailer, act: "warden", back: "p", gift: "p" };
+  g.env.president.promises = [...g.env.president.promises.slice(0, G.promisesFor(g) - 1), "prison"];
+  g.env.general = { ...g.env.general, act: "arrest", target: "lawyer" };
+  g.env.director = { ...g.env.director, act: "arrest", target: "waiter" };
+  const r = G.resolve(g);
+  assert.strictEqual(r.jailed, 2); assert.strictEqual(r.detail.jailer.n, 4);
+});
+
+test("the Cook spits: four guests count 1 less; the feast gives the Waiter 2", () => {
+  const g = quiet(); g.env.cook.act = "spit";
+  const r = G.resolve(g);
+  for (const i of G.SPIT) assert.ok(r.detail[i].why.includes("spat"));
+  g.env.cook.act = "feast"; assert.strictEqual(G.resolve(g).detail.waiter.n, 3);
+});
+
+test("rebels: the Doctor names the ruling camp and a rebel hits its total exactly, so all rebels win; the Censor can strike that number", () => {
+  const g = quiet();
+  g.env.singer = { ...g.env.singer, back: "r", number: 0 };
+  const t = G.resolve(g), ruler = t.ruler, total = t.total[ruler];
+  g.env.doctor.camp = ruler; g.env.singer.number = total;
+  let r = G.resolve(g);
+  assert.ok(r.rebels.wins); assert.ok(r.win.singer && r.win.doctor); assert.deepStrictEqual(r.rebels.hit, ["singer"]);
+  assert.ok(G.CAMPS.filter(c => c === ruler).every(c => r.win[G.LEADER[c]]), "the ruling team still wins");
+  g.env.censor = { ...g.env.censor, act: "cross", cross: total }; r = G.resolve(g);
+  assert.ok(!r.rebels.wins && !r.win.singer && !r.win.doctor);
+  g.env.censor.act = "none"; g.env.doctor.camp = G.CAMPS.find(c => c !== ruler); r = G.resolve(g);
+  assert.ok(!r.rebels.wins, "wrong camp");
+});
+test("rebels: the Doctor's own number counts, the Mine owner's armed number too, and an exposed Doctor ends it", () => {
+  const g = quiet(), t = G.resolve(g);
+  g.env.doctor.camp = t.ruler; g.env.doctor.number = t.total[t.ruler];
+  let r = G.resolve(g); assert.ok(r.rebels.wins && r.win.doctor);
+  g.env.doctor.number = 99; g.env.mine = { ...g.env.mine, act: "arm", number: t.total[t.ruler] };
+  r = G.resolve(g); assert.ok(r.rebels.wins && r.win.mine && r.win.doctor);
+  g.env.docker = { ...g.env.docker, act: "publish", target: "doctor", charge: "rebel" };
+  r = G.resolve(g); assert.ok(!r.rebels.wins && !r.win.doctor && r.win.second);
+});
+test("the Bookmaker's race: +3 if all three camps are at most 2 apart", () => {
+  const g = quiet();
+  g.env.bookie = { ...g.env.bookie, back: "s", act: "race" };
+  g.env.speaker.promises = [...g.env.speaker.promises.slice(0, G.promisesFor(g) - 1), "casino"];
+  const r = G.resolve(g); assert.strictEqual(r.bet.kind, "race"); assert.strictEqual(r.bet.won, r.bet.gap <= 2);
+});
+
+test("protection: release, photo and the Bodyguard keep a guest safe from arrest", () => {
+  for (const [who, act] of [["jailer", "release"], ["photographer", "photo"], ["bodyguard", "protect"]]) {
+    const g = quiet();
+    g.env.general = { ...g.env.general, act: "arrest", target: "lawyer" };
+    g.env[who] = { ...g.env[who], act, target: "lawyer" };
+    const r = G.resolve(g);
+    assert.ok(!r.arrested.includes("lawyer"), act);
+  }
+});
+test("the Bodyguard guards a group of three", () => {
+  for (const group of [1, 2]) {
+    const g = quiet();
+    g.env.general = { ...g.env.general, act: "arrest", target: "doctor" };
+    g.env.censor = { ...g.env.censor, act: "arrest", target: G.GUARD[group][1] };
+    g.env.bodyguard = { ...g.env.bodyguard, act: "guard", group };
+    const r = G.resolve(g);
+    assert.ok(!r.arrested.includes("doctor") && !r.arrested.includes(G.GUARD[group][1]), "group " + group);
+  }
+});
+
+test("the Bookmaker's bet: his team's total without the bet decides", () => {
+  const g = quiet();
+  g.env.bookie = { ...g.env.bookie, back: "s", act: "bet", bet: 0 };
+  g.env.speaker.promises = [...g.env.speaker.promises.slice(0, G.promisesFor(g) - 1), "casino"];
+  const had = G.resolve({ ...g, env: { ...g.env, bookie: { ...g.env.bookie, act: "none" } } }).total.s;
+  g.env.bookie.bet = had;
+  let r = G.resolve(g); assert.ok(r.bet.won); assert.strictEqual(r.total.s, had + 2);
+  g.env.bookie.bet = had + 1; r = G.resolve(g); assert.ok(!r.bet.won); assert.strictEqual(r.total.s, had);
+});
+
+test("random games are always valid, with 18 to 24 players", () => {
+  for (let e = 0; e <= 6; e++) for (let t = 0; t < 300; t++) G.resolve(game({}, e));
+});

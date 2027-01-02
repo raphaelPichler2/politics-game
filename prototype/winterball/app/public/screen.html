@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Winterball</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-size:clamp(20px,2.2vw,30px)}
+main{max-width:1400px;padding:5vh 5vw;gap:4vh;justify-content:center}
+.huge{font:400 clamp(56px,9vw,140px)/1 var(--titel)}
+.url{font:400 clamp(32px,4.5vw,72px)/1.1 var(--titel);color:var(--papier);word-break:break-all}
+.events p{padding:1.2vh 0;font-size:clamp(20px,2.1vw,30px)}
+.chapter-k{font-size:clamp(16px,1.5vw,22px)}
+h2.ch{font-size:clamp(40px,5vw,80px)}
+.screen-row{display:flex;gap:6vw;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.totals .total b{font-size:clamp(36px,4vw,64px)}
+</style>
+</head>
+<body>
+<main id="main"><p class="muted">Lädt …</p></main>
+<script src="app.js"></script>
+<script>
+{
+  const main = document.getElementById("main"); let last = "";
+  const LAGER = { p: "Das Lager des Präsidenten", s: "Das Lager der Sprecherin", g: "Das Lager des Generals", k: "Karst" };
+  async function poll() {
+    try {
+      const s = await (await fetch("/api/screen", { cache: "no-store" })).json(), k = JSON.stringify(s); if (k === last) return; last = k;
+      if (s.phase !== "closed") main.innerHTML = `<div class="screen-row">${CANDLE}<div class="stack" style="align-items:flex-start;text-align:left"><h1 class="huge">Der Winterball</h1>
+          <p class="muted">Öffne auf deinem Handy:</p><p class="url">${esc(location.host)}</p></div></div>
+          <div class="screen-row"><div><p class="huge">${s.count}</p><p class="muted">Gäste</p></div><div><p class="huge">${s.sealed}</p><p class="muted">Umschläge versiegelt</p></div></div>
+          <p class="muted" style="text-align:center">${s.noon ? "Es ist Nachmittag: Jeder weiß jetzt, was er über die Stärke der anderen weiß." : "Redet miteinander. Zeig dein Handy niemandem."}</p>`;
+      else if (!s.chapters.length) main.innerHTML = `<div class="stack center">${CANDLE}<h1 class="huge">Der Morgen</h1><p class="muted">Was geschah in der Nacht?</p></div>`;
+      else { const i = s.chapters.length, c = s.chapters[i - 1];
+        main.innerHTML = `<section class="stack"><span class="chapter-k">Kapitel ${i} von ${s.total}</span><h2 class="ch">${esc(c.title)}</h2>
+          ${s.result ? `<div class="totals">${"psg".split("").map(x => `<div class="total ${s.result.ruler === x ? "win" : ""}"><span>${LAGER[x]}</span><b>${s.result.total[x]}</b></div>`).join("")}</div>` : ""}
+          <div class="events">${md(c.text)}</div></section>`; }
+    } catch { }
+  }
+  poll(); setInterval(poll, 2000);
+}
+</script>
+</body>
+</html>

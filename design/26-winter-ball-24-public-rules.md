@@ -1,0 +1,106 @@
+# The Winter Ball: public rules, version 24
+
+Everyone knows these rules. Your private sheet adds your strength, your actions, your secrets and what you know about others.
+
+## The situation
+A small country on the night of the Winter Ball. The old President still holds the palace. The Speaker of the Senate wants
+him removed. The General has the Army. Across the border waits Karst, a stronger neighbour, and in the mountains wait the
+rebels: **their leader is in this ballroom under a false identity,** and could be any of the ten guests who ask for a promise. Last winter the mine collapsed and many miners died; the
+Mine owner calls it an accident. Everybody talks all day. At midnight each guest seals
+one envelope. At dawn the strongest camp rules, and the promises in its leader's envelope come true.
+
+## The three camps
+| Camp | Leader | Second | Known for |
+|---|---|---|---|
+| p, the President | President | President's partner | can promise something to everybody, and with his partner's help one thing more; has the Guard |
+| s, the Speaker | Speaker | Dockworkers' leader | can have the President removed by vote |
+| g, the General | General (strength 3) | General's second | commands the Army; no single guest is stronger |
+
+Leaders and seconds always count for their own camp, and win if it rules.
+
+## Ten guests who want a promise, ten seats
+| Guest | Wants | Who can promise it |
+|---|---|---|
+| Ambassador (of Karst) | `treaty`: a peace treaty with Karst | all three |
+| Archbishop | `church`: church land | all three |
+| Banker | `debts`: the war debts repaid | President, General |
+| Star lawyer | `courts`: independent courts | all three |
+| Indebted senator | `elections`: free elections | all three |
+| Mine owner | `mine`: she keeps her mine | all three |
+| Journalist | `press`: a free press | all three |
+| Director of the secret service | `service`: his service stays | President, General |
+| Waiter | `inquiry`: an inquiry into the mine collapse | all three |
+| Doctor | `hospital`: a hospital for the poor | President, Speaker |
+
+- Each guest backs one camp in their envelope. **A guest is in a team only if the leader of that camp really wrote their promise.**
+- **A promise is a seat.** Each leader writes **3 promises**. The President's partner can use the night to add a 4th to his. That makes ten seats
+  for ten guests. If two leaders write the same promise, a seat stays empty and somebody else is left without one.
+- Until dawn nobody can check what was written.
+- **You win if your team rules.** Some guests have a second, secret way to win.
+- **The church and Karst keep clean hands.** If a leader is proven guilty of a crime (murder, treason, theft or forgery), the Archbishop
+  and the Ambassador leave that team and are without one.
+
+## Without a team
+Whoever of the ten guests ends up in no team, by choice or because their leader left them out:
+- **Their strength counts for nobody.** Their night action still happens.
+- **Whatever they add to themselves goes to a camp instead.** If you choose to stand alone (`back`: `n`), you name the camp in your envelope (`gift`).
+  If a leader left you out, it goes to the camp you backed.
+- **They win if the three camps end close together: at most 2 between the first and the third.** It doesn't matter who rules.
+  (Not if Karst takes the country.)
+
+## Strength
+Every guest has a strength. Only the General's is public. Ask, trade, guess, lie. Actions add or take away a little.
+Ties go to p, then s, then g.
+
+## The vote
+The Speaker (always yes), the Indebted senator, the Mine owner and the Archbishop vote on removing the President.
+**More yes than no removes him; a tie doesn't.** Then the Guard (2) counts for the Speaker instead of the President.
+He can still rule, and his promises stay. Actions and secrets can change the vote.
+
+## Karst
+If **none** of the three leaders writes the treaty, Karst attacks at dawn. If Karst is stronger than the strongest camp, the country falls.
+
+## Accusations
+Some guests here hide something. Whoever is able to publish can accuse **one guest of one thing** at night:
+
+| Charge | Means |
+|---|---|
+| `murder` | had people killed |
+| `illness` | is gravely ill and hides it |
+| `debts` | is financially in somebody else's hands |
+| `treason` | secretly works against their own side |
+| `affair` | has a secret love affair |
+| `theft` | stole money or property |
+| `forgery` | forged documents |
+| `rebel` | secretly leads the rebels |
+
+- Only at dawn does everybody learn whether it was true. **A true accusation has an effect that depends on the secret. A wrong one costs the
+  accuser 1 strength.** The mine collapse was an accident, not a murder.
+- Not every charge fits somebody tonight, and one may fit more than one guest.
+- It doesn't matter how you learned a secret: hear it, be told, or work it out. Nobody can prove a secret before dawn.
+- Two guests making the same true accusation have no extra effect.
+
+## The rebels
+Any guest who isn't part of a leader's camp may back the rebels (`r`) instead of a leader. That counts only if their leader really tries a coup tonight;
+otherwise they are without a team, and what they add to themselves is wasted.
+
+## What can happen at night
+Each guest does **one** thing at night. Some abilities are common knowledge, because everybody has seen them:
+- The Director can arrest people.
+- The Journalist can publish accusations.
+- The Archbishop can give his blessing.
+- The Indebted senator can give a speech that doubles his vote.
+
+These guests may be able to do more than that. For everything else nobody is told who can do it. These things exist, and perhaps a few more:
+add strength to yourself or to somebody else · protect a guest from arrest and the knife · arrest a guest (strength 0) · silence a guest (can't publish) ·
+the knife (arrest and silence) · spill wine (a guest's action fails) · slander (2 less strength) · publish an accusation ·
+bless · blackmail · sway the vote · add a promise · a coup.
+
+- Arrest and the knife take a guest's strength, not their action: they can still vote, protect and so on; the knife also stops them from publishing. Only wine cancels an action.
+
+Order: wine, protection, arrest and silence and knife, accusations, the vote, counting, Karst, dawn.
+
+## Rumours
+- Not everything people whisper tonight is true.
+- The rebels may try to take power themselves. They need friends for it.
+- Somebody here would not mind if Karst came.

@@ -1,0 +1,8 @@
+1. **Feel:** Best: the Doctor's story changing under pressure. Worst: silences, and never holding a token. A real person would enjoy the detective part.
+2. **Decisions:** Hunt or help the General? Not hard: I was about 80% sure, a right hunt wins alone, a miss costs only 1. My target was fixed from round 1 and never changed.
+3. **Negotiation:** No real deals. I passed the Lawyer's and Ambassador's offers to the General. I also told the Journalist that the General had asked for his arrest, hoping for a name; none came. Talking raised my confidence but didn't change my choice.
+4. **Lies:** The Doctor said a mountain patient was "close to the Archbishop's circle", then "the Banker".. My invented claim that somebody linked him to the mountains drew that second answer. I hid from the General that I would hunt.
+5. **Tokens:** None received or given.
+6. **Reading the designer:** The Doctor was about 75% before anybody spoke. The rules list a public wish or known function for nearly everyone except the Doctor and Waiter, and my sheet explains the Waiter. Caveat: my launch context also contained design-chat excerpts about the rebel hunt and the knife. They didn't name the Doctor, but I wasn't fully blind.
+7. **Fairness:** I always had a way to win, almost too easy. My camp ended on 2, yet I won. It felt earned as deduction.
+8. **Rules:** I was knifed (strength 0, silenced) and the hunt still worked. The rules only say silence stops publishing, so state clearly whether arrest stops an accusation. A miss at -1 is too cheap. One change: give the Doctor a public cover wish, and give two or three other guests equally vague goals, so the hunt needs evidence.

@@ -1,0 +1,253 @@
+{
+ "ruler": "r",
+ "apart": 3,
+ "also": "p",
+ "fakeBy": [
+  "docker"
+ ],
+ "scoopOn": true,
+ "total": {
+  "p": 10,
+  "s": 11,
+  "g": 9
+ },
+ "parts": {
+  "p": [
+   "President -1",
+   "President's partner 1",
+   "Banker 2",
+   "Star lawyer 2",
+   "Mine owner 3",
+   "Guard 3"
+  ],
+  "s": [
+   "Speaker 3",
+   "Dockworkers' leader 0",
+   "Ambassador 6",
+   "Archbishop 1",
+   "Indebted senator 1"
+  ],
+  "g": [
+   "General 3",
+   "General's second 2",
+   "Director 0",
+   "Weapons trader 0",
+   "Singer 4"
+  ]
+ },
+ "rank": [
+  "s",
+  "p",
+  "g"
+ ],
+ "promises": {
+  "p": [
+   "treaty",
+   "courts",
+   "mine",
+   "debts"
+  ],
+  "s": [
+   "elections",
+   "church",
+   "treaty"
+  ],
+  "g": [
+   "arms",
+   "service",
+   "opera"
+  ]
+ },
+ "votes": {
+  "yes": 2,
+  "no": 2
+ },
+ "removed": false,
+ "out": [
+  "affair",
+  "payroll"
+ ],
+ "wrong": [],
+ "publishers": [
+  "docker",
+  "journalist"
+ ],
+ "arrested": [],
+ "silenced": [
+  "speaker"
+ ],
+ "exposed": false,
+ "guilty": [],
+ "uprising": {
+  "limit": 3,
+  "distance": 3,
+  "helpers": [],
+  "wins": true
+ },
+ "karst": null,
+ "win": {
+  "president": false,
+  "partner": false,
+  "speaker": false,
+  "docker": false,
+  "general": false,
+  "second": false,
+  "ambassador": false,
+  "archbishop": false,
+  "banker": false,
+  "lawyer": false,
+  "doctor": true,
+  "senator": false,
+  "mine": false,
+  "journalist": true,
+  "director": false,
+  "waiter": true,
+  "trader": false,
+  "singer": false
+ },
+ "detail": {
+  "president": {
+   "camp": "p",
+   "counts": true,
+   "n": -1,
+   "why": "1, -2 for a broken promise to the Weapons trader"
+  },
+  "partner": {
+   "camp": "p",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "speaker": {
+   "camp": "s",
+   "counts": true,
+   "n": 3,
+   "why": "1, +2 from the Archbishop's sermon"
+  },
+  "docker": {
+   "camp": "s",
+   "counts": true,
+   "n": 0,
+   "why": "1, +2 from the Ambassador, 0, the scandal was invented: 3 goes to the Singer"
+  },
+  "general": {
+   "camp": "g",
+   "counts": true,
+   "n": 3,
+   "why": "3"
+  },
+  "second": {
+   "camp": "g",
+   "counts": true,
+   "n": 2,
+   "why": "2"
+  },
+  "ambassador": {
+   "camp": "s",
+   "counts": true,
+   "n": 6,
+   "why": "3, doubled"
+  },
+  "archbishop": {
+   "camp": "s",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "banker": {
+   "camp": "p",
+   "counts": true,
+   "n": 2,
+   "why": "2"
+  },
+  "lawyer": {
+   "camp": "p",
+   "counts": true,
+   "n": 2,
+   "why": "2"
+  },
+  "doctor": {
+   "camp": "r",
+   "counts": false,
+   "n": 2,
+   "why": "2"
+  },
+  "senator": {
+   "camp": "s",
+   "counts": true,
+   "n": 1,
+   "why": "1"
+  },
+  "mine": {
+   "camp": "p",
+   "counts": true,
+   "n": 3,
+   "why": "1, +2 own action"
+  },
+  "journalist": {
+   "camp": "r",
+   "counts": false,
+   "n": 2,
+   "why": "1, +1 for her story"
+  },
+  "director": {
+   "camp": "g",
+   "counts": true,
+   "n": 0,
+   "why": "2, 0, exposed"
+  },
+  "waiter": {
+   "camp": "r",
+   "counts": false,
+   "n": 1,
+   "why": "1"
+  },
+  "trader": {
+   "camp": "g",
+   "counts": true,
+   "n": 0,
+   "why": "2, 0, playing a double game"
+  },
+  "singer": {
+   "camp": "g",
+   "counts": true,
+   "n": 4,
+   "why": "0, +1 own action, +3 taken from the Dockworkers' leader, who published her invented scandal"
+  }
+ },
+ "wined": "senator",
+ "voided": [
+  "director"
+ ],
+ "fourth": "president",
+ "taxed": false,
+ "left": [
+  "doctor",
+  "journalist",
+  "waiter"
+ ],
+ "close": false,
+ "gifts": {},
+ "betrayed": {
+  "p": [
+   "trader"
+  ],
+  "s": [],
+  "g": []
+ },
+ "noShow": {
+  "ambassador": [],
+  "archbishop": [],
+  "banker": [],
+  "lawyer": [],
+  "doctor": [],
+  "senator": [],
+  "mine": [],
+  "journalist": [],
+  "director": [],
+  "waiter": [],
+  "trader": [],
+  "singer": []
+ },
+ "sermonFor": "speaker"
+}

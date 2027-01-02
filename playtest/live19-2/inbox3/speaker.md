@@ -1,0 +1,14 @@
+# Inbox after round 2 (Speaker Orsen)
+
+- **Senator Marsh (Whip) to you:** Ja: 3 Ja-Stimmen. Du, ich und eine, die ich per Whip erzwinge. Dann zählt Brands Garde (2) nicht mehr. Stimm unbedingt JA und back den Senat. Schreib Treaty + Elections + Wages, NIE Amnesty, sonst verliere ich und gehe. Sprich sofort mit Szandt (3), Kettle (1, Rally +2) und Red Mara (2). Bitte Szandt oder Casimir um Schutz vor Verhaftung. Wer hat dir schon zugesagt?
+- **Public, from General Varro:** Friends: the Army keeps its word and its debts. My envelope will honour the war Debts, every crown. And I have no wish to march on the Palace tonight: soldiers and Guard have no quarrel. Those who stand with us early will be remembered.
+- **Ambassador Szandt to you:** Speaker, the Palace has already offered me the Treaty in writing. I'd happily hear yours: will you promise Treaty and no Amnesty? Who stands with you? Silence I must read as no.
+- **Senator Kettle to you:** Orsen, yes, Elections. Offer: you write it, I back the Senate with Rally and vote YES on impeachment. Condition: your word in plain text that Elections is one of your three, and tell me the other two. Who else is voting yes? And does Marsh speak for you?
+- **Red Mara to you:** Honestly: I want Wages in the winner's envelope. Nothing else. Put it in yours, tell me so, and my two back the Senate and my strike hits a rival. Who else are you counting on? And what are your other two promises?
+- **Editor Lusk to you:** Mr Speaker, still waiting on your three promises. I can deliver: my strength, possibly a fair bit more, and embarrassments for your rivals. But I need to know Halloran is not coming your way or, better, which rival he has joined. Do you know?
+- **Pim to you:** Madam Speaker, a warning from a friend: the Director holds a file saying you took Karst money. Think about who could shield you or distract him. Which promises are you leaning to? Wages brings Mara, Elections brings Kettle. I'd happily carry word to either, or both.
+- **Brother Anselm to you:** Speaker, did you read what I sent? It is genuine, from my own starting papers. Casimir tells me he has tired of land and hunts the Front's Commander instead. My voice and a small miracle may be yours. Are you running, and on which three promises?
+- **Archivist Quill to you:** Speaker, F-41 is in your app. Kill the General's three tonight and your road to dawn is wide. My Authenticate is reserved for you if you confirm. Will you Leak it? Name it as first choice, and tell me yes or no.
+
+Your app now holds: F-16 ("The mine collapse cover-up"); F-10 ("The Ambassador's husband at the Observatory"); F-50 ("The President is dying"); F-84 ("The Archbishop's daughter in Karst"); F-41 ("The General's war chest went to the Front"); F-44 ("Captain Brand sold Guard rosters to the Front").
+

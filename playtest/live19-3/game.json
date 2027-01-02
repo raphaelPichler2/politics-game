@@ -1,0 +1,263 @@
+{
+  "wren": "fane",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "general",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "archivist",
+    "vey"
+  ],
+  "env": {
+    "president": {
+      "back": "p",
+      "act": "dissolve",
+      "promises": [
+        "treaty",
+        "debts",
+        "elections"
+      ]
+    },
+    "captain": {
+      "back": "p",
+      "act": "hold",
+      "target": "president"
+    },
+    "speaker": {
+      "back": "s",
+      "act": "leak",
+      "target": "hollowford",
+      "target2": "dying",
+      "vote": "yes",
+      "promises": [
+        "elections",
+        "wages",
+        "amnesty"
+      ]
+    },
+    "whip": {
+      "back": "s",
+      "act": "whip",
+      "target": "archbishop",
+      "vote": "yes"
+    },
+    "general": {
+      "back": "g",
+      "act": "march",
+      "promises": [
+        "church",
+        "debts",
+        "elections"
+      ]
+    },
+    "colonel": {
+      "back": "g",
+      "act": "holdline"
+    },
+    "ambassador": {
+      "back": "p",
+      "act": "extract",
+      "target": "captain"
+    },
+    "archbishop": {
+      "back": "g",
+      "act": "sanctuary",
+      "target": "general",
+      "vote": "no"
+    },
+    "kettle": {
+      "back": "s",
+      "act": "rally",
+      "vote": "yes"
+    },
+    "fane": {
+      "back": "s",
+      "act": "hide",
+      "vote": "yes",
+      "wrenBack": "s"
+    },
+    "banker": {
+      "back": "p",
+      "act": "loans",
+      "targets": [
+        "ambassador",
+        "director",
+        "president"
+      ]
+    },
+    "union": {
+      "back": "s",
+      "act": "strike",
+      "target": "p"
+    },
+    "director": {
+      "back": "p",
+      "act": "burn",
+      "target": "payroll"
+    },
+    "editor": {
+      "back": "s",
+      "act": "broadcast",
+      "target": "s"
+    },
+    "pim": {
+      "back": "s",
+      "act": "wine",
+      "target": "archbishop"
+    },
+    "prophet": {
+      "back": "s",
+      "act": "miracle"
+    },
+    "archivist": {
+      "back": "s",
+      "act": "authenticate",
+      "target": "x1"
+    },
+    "vey": {
+      "back": "s",
+      "act": "rumour",
+      "target": "son",
+      "target2": "hollowford"
+    }
+  },
+  "apps": {
+    "president": [
+      "daughter",
+      "debt"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "rosters",
+      "daughter",
+      "x1",
+      "hollowford",
+      "dying",
+      "bankkarst",
+      "son"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "karstmoney",
+      "strikefund"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell"
+    ],
+    "archbishop": [
+      "payroll",
+      "archive",
+      "debt"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell",
+      "dying"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "x1",
+      "rosters",
+      "hollowford",
+      "karstmoney",
+      "strikefund",
+      "x3",
+      "daughter",
+      "mine"
+    ],
+    "pim": [
+      "dying",
+      "payroll",
+      "x2",
+      "hollowford",
+      "x1"
+    ],
+    "prophet": [
+      "daughter",
+      "archive"
+    ],
+    "archivist": [
+      "husband",
+      "mine",
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "archive",
+      "bell",
+      "dying",
+      "karstmoney",
+      "mine",
+      "forged",
+      "strikefund",
+      "daughter"
+    ]
+  },
+  "forgeries": {
+    "x1": {
+      "t": "General Varro sold army rifles to Karst",
+      "about": "general",
+      "eff": "nobody"
+    },
+    "x2": {
+      "t": "Captain Brand sold the Palace gate keys",
+      "about": "captain",
+      "eff": "nobody"
+    },
+    "x3": {
+      "t": "The Grey House payroll: bribes to Karst",
+      "about": "director",
+      "eff": "nobody"
+    }
+  },
+  "pledged": []
+}

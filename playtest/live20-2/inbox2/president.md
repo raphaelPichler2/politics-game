@@ -1,0 +1,15 @@
+# Inbox after round 1 (President)
+
+- **President's partner to you:** Darling, I can add a 4th promise at midnight, or protect someone, or add 1. Let's build one list: whom have you approached, which three will you write, and who needs my fourth? Keep the vote in mind: two of Archbishop, Mine owner, Senator must say no. Also tell me any tokens you hold.
+- **General to everybody:** Ladies and gentlemen: the Army offers three promises, and I have only three, so they go to those who commit first. I start at 4, the strongest in this room. Tell me your strength and what you bring. I will never pardon the rebels, and I will pay well for the name of their leader.
+- **Ambassador to you:** Mr President, old friend. My army is real: if no leader writes the treaty, Karst marches at dawn with a force I doubt any camp here can match. Write treaty and I can stand with you, and I am one of the heavier guests. You still have friends in the Senate to win over. Who else is with you, and which three promises are you planning?
+- **Archbishop to everybody:** The confessional is open. I bless those whose secrets I truly hold: each blessed guest counts 1 more tonight, in any camp. A copy of your own secret token costs you nothing to keep and strengthens your side. Come to me; I am discreet.
+- **Banker to you:** Mr President, a bank likes stability. Will you write 'debts' among your three promises? I bring real strength, and I hold a lever that can turn a senator's vote against your removal. Tell me who else you are promising, and whether your Guard is safe.
+- **Star lawyer to you:** Your Excellency, Star lawyer here. A head of state who writes independent courts looks legitimate, and my support counts only if you do. Will courts be one of your three? Tell me what worries you tonight; I hear things in the Senate.
+- **Doctor to you:** Mr President, a doctor's view: the war in the mountains fills my ward. I treat people who whisper that the rebels would stand behind whoever writes a pardon. Their strength counts only then, and it may decide tonight. Are you open to it? I ask nothing else from you yet.
+- **Indebted senator to you:** Mr President, I vote on your removal and can double my vote. A 'no' from me keeps your Guard with you. Price: you write 'elections'. Are you willing? Tell me also what else you plan to write.
+- **Mine owner to you:** Mr President, I have always preferred order to adventures. Write 'mine' and my support and my No on your removal are yours. The Speaker is already courting me; I'd rather refuse him. I can bring more than people think. Will you write it?
+- **Journalist to everybody:** A free press is open tonight. If you hold a token against a rival, bring it to me: I publish, you keep clean hands and your own action. Anonymity guaranteed.
+- **Waiter to you:** Mr President! I overheard something at the General's table that could cripple his camp, in writing. It isn't free. My price: your envelope does not contain the mine. Would you agree? Which three promises are you leaning to?
+
+Your tokens: T-46 ("The President is dying.").

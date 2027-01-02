@@ -1,0 +1,218 @@
+{
+ "partner": {
+  "opinion": "Two less feels right for both sides: it made me careful about promising, and it punished the Lawyer without deciding the game alone. Silencing seems slightly too strong: four of the six publishers were silenced and only one accusation was printed, so many secrets went nowhere. The length was about right, though round 4 and 5 public talk became repetitive, with many guests asking for the same yes or no.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "president": {
+  "opinion": "The leader's cost of 2 feels right: it made me careful with every yes. For guests it also seems right, though the Lawyer's -2 didn't deter him. Silencing felt slightly too strong: three publishers plus the whole press were shut, and only one accusation landed. I'd weaken closing the press. Five rounds felt right for a leader, but one private talk per round is tight with 24 guests.",
+  "scores": {
+   "fun": 9,
+   "could_win": 8,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "second": {
+  "opinion": "Broken promises cost about the right amount: leaders gave plain noes, which made good scenes. The guest penalty also seems fair, though the Lawyer was hit by a promise he may not have known about. There was slightly too much silencing: four of the six publishers were shut up, so only one accusation came out. The evening's length was right, but one aside per round left many people queuing for leaders.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 5,
+   "fair": 7
+  }
+ },
+ "general": {
+  "opinion": "Broken promises cost about right for leaders: it made me give honest noes. For guests, minus 2 also hit my camp when the Lawyer was written by the President unasked, which felt harsh. Publishing and silencing were balanced, though three silencers on my side shut down almost everything. Five rounds felt right, but leaders with long queues needed one more private talk. Doubling seems too strong compared with ordinary seats.",
+  "scores": {
+   "fun": "8",
+   "could_win": "6",
+   "mattered": "7",
+   "fair": "6"
+  }
+ },
+ "archbishop": {
+  "opinion": "The cost of 2 feels right for both: it made leaders give plain noes and kept me loyal. Silencing felt slightly too strong: four publishers were blocked and only one accusation landed. I'd remove one silencer or make silencing riskier. Five rounds felt right for me, though the public talk became repetitive in rounds 4 and 5, with many guests asking the same question again.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "7",
+   "fair": "7"
+  }
+ },
+ "speaker": {
+  "opinion": "Broken promises cost about right: the threat kept me honest, and honest noes became normal. The guest penalty also works. Silencing felt slightly too strong: two of our three accusations vanished, and I know of no defence except a reserve publisher. Publishing itself was about right. The length was right for a leader, though round four's queue meant many guests got refused in public without ever being heard properly.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "8",
+   "fair": "7"
+  }
+ },
+ "ambassador": {
+  "opinion": "Broken promises cost about right for leaders: people gave honest noes. For guests, 2 less is fair when they knew of the promise, but harsh if a leader wrote it unasked. Silencing felt slightly too strong: four of six publishers were shut down and only one accusation landed. Five rounds felt right; the last was mostly noes and goodbyes, but still useful. Three guests without a team never came close, so that route looks too weak at 24.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "docker": {
+  "opinion": "Broken promises cost about right: leaders gave plain noes, which made round 4 the best one. The guest penalty also works, as the Lawyer showed. Silencing felt slightly too strong: three publishers and the whole press were shut down, and only my accusation got through. Five rounds felt right, though with 24 guests the room gets crowded and many requests for a private talk fail.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "banker": {
+  "opinion": "Broken promises feel right for leaders: 2 less made me discourage the Senator from backing us unpromised. For guests it also works, as it made me wary of a second offer. Silencing seemed slightly heavy: four of six publishers were stopped and only one accusation landed. Five rounds felt right, though round 5 was thin once seats were full. The rules are long, and the exceptions around having no team are the hardest part.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "9",
+   "fair": "7"
+  }
+ },
+ "lawyer": {
+  "opinion": "The leader's cost seems right: the leaders kept their word. For guests, 2 less felt harsh when I hadn't asked the President for the seat, though I did shake on it. It took me to -1, which is odd: I'd stop at 0. Silencing was slightly too strong: four of six publishers were blocked, and only one accusation landed. Five rounds felt right, but the last was crowded, and many invitations failed because leaders were already taken.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "doctor": {
+  "opinion": "The cost for broken promises feels right: it made plain noes valuable. For guests, 2 is fair too, and the Lawyer's case showed it working. There was a little too much silencing: four publishers were silenced and only one accusation landed, so most secrets never mattered. Five rounds felt right, though popular leaders were overbooked and I was often left standing.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "senator": {
+  "opinion": "Broken promises cost about right for leaders: all three wrote carefully and said plain noes. For guests, 2 less also seems fair, though it only hit the Lawyer. There was too much silencing: four of the six publishers were stopped and only one accusation landed, so secrets mattered less than they should. Five rounds felt right, but the room messages get long with 24 guests.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "5",
+   "fair": "6"
+  }
+ },
+ "mine": {
+  "opinion": "The cost of broken promises feels right for leaders: it made the President's yes believable. For guests it is good too, since it stopped me collecting a second promise, though the Lawyer paid for one written unasked at night. Silencing looks slightly too strong: four of six publishers were blocked and only one accusation landed. Five rounds felt right, but many requests for a private talk failed because the other person was taken.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "9",
+   "fair": "7"
+  }
+ },
+ "director": {
+  "opinion": "The cost of broken promises feels right: leaders gave plain noes and all three kept to their lists. For guests, 2 less for a second promise they may not know about is harsh. Silencing was slightly too much: four would-be publishers were stopped and one accusation got through. Five rounds felt right, though the opening speeches and repeated requests for a talk grew long with 24 guests.",
+  "scores": {
+   "fun": 7,
+   "could_win": 5,
+   "mattered": 3,
+   "fair": 6
+  }
+ },
+ "waiter": {
+  "opinion": "Broken promises cost about the right amount: every leader seemed careful, and the Lawyer's no-show penalty felt deserved. For guests it may bite too little when their camp loses anyway. Silencing was too strong: the Speaker, Senator, Journalist and Photographer were all blocked, and only one accusation got through. More stories at dawn would be more fun. Five rounds felt right, though round 4 was crowded with people asking leaders who were already taken.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "journalist": {
+  "opinion": "The cost of broken promises feels right: leaders gave plain noes, and only the Lawyer paid for not turning up. Silencing is slightly too strong: four of six publishers were stopped, and one Censor action shut out both press guests at once. Publishing itself is good, because one true story mattered to several plans. Five rounds felt right, though with 24 guests many requests for a private talk failed.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "6",
+   "fair": "7"
+  }
+ },
+ "trader": {
+  "opinion": "The cost of broken promises feels right: it made the General's yes believable, and two points hurt a guest properly. Silencing was slightly too strong: four of the six publishers were silenced and only one accusation landed. Five rounds felt right in length, but private talks were too scarce, because popular leaders were always taken. I spent four rounds asking for a second conversation.",
+  "scores": {
+   "fun": 7,
+   "could_win": 5,
+   "mattered": 4,
+   "fair": 6
+  }
+ },
+ "jailer": {
+  "opinion": "The cost of 2 seems right for leaders: it made plain noes valuable and the talk more honest. For guests it also works, as the Lawyer's penalty showed, though he may not have known the President wrote his promise. Silencing felt slightly too strong: four of the six publishers were silenced, and only one accusation landed. Five rounds felt right, but the early queues for leaders left many guests idle.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "singer": {
+  "opinion": "Broken promises cost about right for leaders: they gave honest noes. For guests, 2 less is fine too. Silencing felt slightly too strong: four of six publishers were silenced, and only one accusation landed. That also makes my scandal hard to cash in. The evening's length was right, but those refused in rounds 4 and 5 had too little time to find another leader. The without-a-team win at 2 apart looks nearly unreachable with 24 players.",
+  "scores": {
+   "fun": "7",
+   "could_win": "4",
+   "mattered": "3",
+   "fair": "5"
+  }
+ },
+ "cook": {
+  "opinion": "Broken promises cost about the right amount: leaders gave honest noes, which made good scenes. The guest penalty also seems fair. Silencing felt slightly too strong: four of the six publishers were silenced and only one accusation landed. Five rounds is about right, but with 24 guests many requests for a private talk fail, so a weak guest can run out of time before hearing a first answer. Being without a team needs a more realistic way to win.",
+  "scores": {
+   "fun": 7,
+   "could_win": 3,
+   "mattered": 3,
+   "fair": 5
+  }
+ },
+ "photographer": {
+  "opinion": "Broken promises seem priced about right for leaders: they gave plain noes, which was good. For guests, the Star lawyer's penalty looked fair too. There was plenty of silencing: three would-be publishers were stopped, and the closed press would have stopped me as well, so only one accusation landed. Slightly less silencing would help. Five rounds felt right, but guests refused in round 4 had little left to do.",
+  "scores": {
+   "fun": "7",
+   "could_win": "3",
+   "mattered": "3",
+   "fair": "5"
+  }
+ },
+ "censor": {
+  "opinion": "Broken promises: the cost seems right for leaders, and it made the General give plain noes. For guests, 2 less also seems fair. Silencing felt slightly too strong: three publishers who tried or might have tried were blocked, and only one accusation landed. My closing the press may have hit nobody, which felt flat. Five rounds were about right, though one private talk per round meant many failed requests.",
+  "scores": {
+   "fun": 7,
+   "could_win": 5,
+   "mattered": 4,
+   "fair": 7
+  }
+ },
+ "bookie": {
+  "opinion": "The cost of broken promises feels right: it made leaders give plain noes, and the Lawyer's 2 for not turning up was fair. Publishing is slightly over-silenced: four of six publishers were stopped and only one accusation landed, so most secrets stayed unspent. Five rounds felt right, but leaders were so crowded that many guests got little time. Standing without a team looked too weak, with a final gap of 13.",
+  "scores": {
+   "fun": "8",
+   "could_win": "7",
+   "mattered": "6",
+   "fair": "7"
+  }
+ },
+ "bodyguard": {
+  "opinion": "The cost of broken promises feels right: leaders gave honest noes, and I trusted a public yes. The Lawyer's 2 less for a seat she may not have known about feels harsh. Silencing was a bit too strong: four of six publishers were silenced, the second was knifed, and only one accusation landed. The evening's length was right, but five rounds gave me one private talk because leaders were always busy. Doublings decided more than the talking did.",
+  "scores": {
+   "fun": "7",
+   "could_win": "4",
+   "mattered": "3",
+   "fair": "6"
+  }
+ }
+}

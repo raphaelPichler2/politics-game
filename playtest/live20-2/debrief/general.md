@@ -1,0 +1,9 @@
+1. **Feel:** Best: learning my second's protection had stopped both an arrest and the knife. Worst: losing 11 to 12 when the Banker, Mine owner and Waiter had all pledged to me. A real person would enjoy being courted by everyone.
+2. **Decisions:** Hard: mine (4 strength) or courts (Lawyer, peace with the Waiter). On rails: treaty and debts; `plus1`, because `defend` is dead once I write the treaty.
+3. **Negotiation:** Kept: treaty, debts, mine. Broken: the Waiter ("no mine") and the Lawyer ("courts"). Talking did change my third promise.
+4. **Lies:** Mine owner, Banker, Director and Waiter all swore loyalty and left. I distrusted only the Director. My lies stopped the paper being published, but won me no strength. My public "not the mine" may have scared the Mine owner away, despite my private yes.
+5. **Tokens:** Got T-72 from the Director, thought it probably false, passed it to the Journalist to keep her busy. She printed something else. I never showed T-63.
+6. **Reading the designer:** Doctor as rebel leader, about 50%, from round 1 (absent from the promise table). Director paid by Karst, about 70% after the Ambassador's hint. I never proved the first, so my second never accused.
+7. **Fairness:** Yes, a real chance: one point short. The Banker or Mine owner staying would have won it. It felt earned, though undecided backers were invisible to me. The hero win never looked reachable: all three leaders wrote the treaty.
+8. **Blind test:** My agent context contained background notes from the design conversation: General raised to 4, a fake token for the Director, the Journalist losing if she prints a false one, the Waiter's brother and the mine. I tried not to use them, but my suspicion of T-72 may be contaminated.
+9. **Rules:** The General has only four messages for about ten suitors, so I left people unanswered. One change: give leaders more conversations, or make the treaty cost something so the hero path is alive.

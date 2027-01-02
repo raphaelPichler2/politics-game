@@ -1,0 +1,8 @@
+1. **Feel:** Best moment: Varro and Dimas both bidding Debts for me. Worst: the 18-7-6 result, a landslide I never saw coming. A good party role: courted from the first minute.
+2. **Decisions:** Palace or Army was hard; I flipped at the last minute. Loans was nearly automatic: Foreclose never looked worth giving up +3.
+3. **Negotiation:** Both claimants gave me Debts in round 1, with no haggling, so there was little left to bargain for. I promised Varro the Army and broke it. Talking really moved me: Halloran's last message changed my envelope.
+4. **Lies:** Halloran told me Varro "goes in chains tonight"; he only burned his payroll file. I believed him. I told Dimas his "dying" file stayed in my drawer while giving it to the Speaker. He believed me, but the Speaker leaked Hollow Ford instead, so it changed nothing.
+5. **Files:** I never received any file, so forgeries played no part for me.
+6. **Reading the designer:** Right: the Palace's menu almost forces Debts (90% sure); the President held Dissolve (told me he had a "tool"); Mara belongs to the Senate (90%). Wrong: that Anselm would Preach. I never worked out Wren.
+7. **Fairness:** Weak. By my count, even the Army with me and Loans reaches about 11 against 18. I can never join the Senate, and five "neutral" 1-strength guests plus the Front all went there, unseen by me. It felt decided elsewhere.
+8. **Rules:** The Senate looks dominant: it alone can combine Wages, Elections and Amnesty, and every small free guest can pile on, with Rally, Broadcast and Miracle (+6). Palace and Army also split the Debts/Treaty/Church votes between them. One change: let the Senate promise Debts (rival to Wages), so the Banker is a real swing vote among all three houses. Or cap stacked bonuses at +2 per side.

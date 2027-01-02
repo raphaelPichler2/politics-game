@@ -1,0 +1,146 @@
+{
+ "president": {
+  "opinion": "Two points for a broken promise feels right: it hurt, yet I still judged one lie worth the risk. One point for guests who don't turn up is mild, but fine. Publishing and silencing seemed balanced: one accusation landed and crippled the General, one was silenced. The evening was slightly long. The middle rounds repeated \"I'll answer you later\", so eight rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "ambassador": {
+  "opinion": "Broken promises cost about the right amount: they made leaders say honest noes. One point for a guest who doesn't turn up seems light; the Banker barely felt it. The amount of publishing and silencing feels right, but one true charge hit the General's camp very hard, and I couldn't see it coming. The evening was slightly long for me: with my seat settled in round 1, eight rounds would have been enough.",
+  "scores": {
+   "fun": 7,
+   "could_win": 6,
+   "mattered": 4,
+   "fair": 6
+  }
+ },
+ "general": {
+  "opinion": "The leader's cost of 2 feels right: it made me tell the Director no. The guest's cost of 1 is too small: the Banker betrayed me and still won comfortably. Publishing feels strong against the General, since one true charge cost my camp 3 and four rivals could make it. Silencing is about right, though wine made it fragile. Ten rounds was slightly long; several middle rounds repeated the same requests. Eight might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 6,
+   "fair": 6
+  }
+ },
+ "archbishop": {
+  "opinion": "Broken promises cost about the right amount: leaders gave honest noes, which made the last rounds good. The guest's penalty of 1 is mild but fair. Publishing and silencing felt balanced, though one silence wiped out my main secret, so a backup publisher matters. Ten rounds were slightly too long; the middle repeated many requests for honest answers. Eight would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "second": {
+  "opinion": "The cost of broken promises feels right for leaders. For guests, 1 less is too cheap: the Banker took our seat, left and still won. Publishing is strong: one true charge cost us 3 strength and the Archbishop. Two silences against four possible publishers felt too few, but any more would kill the secrets. The evening was slightly long; rounds 6 to 8 repeated the same requests for plain answers. Eight rounds would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 5,
+   "fair": 7
+  }
+ },
+ "docker": {
+  "opinion": "Broken promises at 2 feel right: they kept our Speaker honest and made her say no in time. The guest's 1 is mild; the Banker shrugged it off. Publishing felt about right, but losing the Speaker's whole night to one silence was harsh, especially with an arrest on top. Ten rounds were slightly long: the middle repeated itself in public, while the private talks stayed good. Eight would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "partner": {
+  "opinion": "Two points for a broken promise feels right: it made us count seats and give honest noes. One point for guests who don't turn up is mild, but fine. Publishing and silencing seemed balanced: one accusation landed, one was silenced, and both mattered. Ten rounds is slightly long; the public talk became repetitive about queues and honest answers. Eight would do, if partners get a guaranteed talk midway.",
+  "scores": {
+   "fun": "8",
+   "could_win": "8",
+   "mattered": "7",
+   "fair": "7"
+  }
+ },
+ "speaker": {
+  "opinion": "Broken promises at 2 feel right: I refused people honestly because of it. The guest's penalty of 1 is mild, but it did bite the Banker. Publishing is about right, and one true charge changed a whole camp. Silencing plus arrest on the same leader felt heavy, since it erased my whole night. The evening was slightly long: rounds 6 to 9 repeated many public requests for walks. Eight rounds would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "banker": {
+  "opinion": "Broken promises cost leaders about right: 2 made the President count chairs carefully. For guests, 1 is cheap: I deceived the General and still counted 4. I'd try 2. Publishing and silencing felt about right: one accusation hit hard, one was stopped. The evening was slightly too long for me, since my deal stood after round 1, but the late honest refusals were good. Eight or nine rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 9,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "doctor": {
+  "opinion": "Broken promises cost about right: minus 2 made leaders give honest noes. Minus 1 for guests who don't turn up feels mild; the Banker shrugged it off. Publishing and silencing seemed balanced: one accusation landed, one was silenced, one guest lost an action to wine. The evening was slightly long; rounds 4 to 6 repeated the same requests for answers. Eight rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "mine": {
+  "opinion": "The broken promise penalty feels right: it made the leaders give honest noes. The no-show penalty of 1 seems mild; the Banker barely felt it. Publishing and silencing seemed about right, but the massacre accusation hit the General's camp very hard. The evening was slightly too long for me: my deal was done in round 5, and eight rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 7,
+   "fair": 7
+  }
+ },
+ "lawyer": {
+  "opinion": "Broken promises cost about the right amount: 2 for leaders makes a yes credible, and 1 for guests is noticeable without being crushing. Publishing felt slightly too strong, since one hidden murder cost the General's camp 3 strength and I had no hint of it. The amount of silencing seemed right. The evening was slightly long: rounds 5 to 8 repeated many requests for dances, so eight rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 6,
+   "mattered": 6,
+   "fair": 6
+  }
+ },
+ "senator": {
+  "opinion": "Broken promises feel about right for leaders: 2 less hurts, but a lie can still pay. For guests, 1 less is mild, though fair, since they often can't know they were written in. Publishing and silencing seemed balanced: one accusation landed, one was stopped. The evening was slightly long. Rounds 3 to 6 repeated many polite requests for answers, and eight rounds might be tighter. The private talks were the best part.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 8,
+   "fair": 7
+  }
+ },
+ "journalist": {
+  "opinion": "The cost of broken promises feels right: leaders gave honest noes in time, and that made good scenes. For guests, 1 less is mild, but enough to make you think. Publishing seems about right in number, but silencing the Speaker cost us a true accusation without any counterplay I could see. Ten rounds were slightly long: rounds 6 to 8 repeated the same requests for answers. Eight would do.",
+  "scores": {
+   "fun": 8,
+   "could_win": 7,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "director": {
+  "opinion": "The costs seem about right: 2 made leaders give honest noes, and 1 made a double promise a real risk for guests. Publishing and silencing felt balanced: one true accusation hurt the General badly, one silence stopped another. The evening was slightly too long for me. My deal was made in round 2, and the middle rounds repeated the same requests. Eight rounds might be enough.",
+  "scores": {
+   "fun": 8,
+   "could_win": 8,
+   "mattered": 6,
+   "fair": 7
+  }
+ },
+ "waiter": {
+  "opinion": "The costs seem right: leaders told me no honestly instead of lying, and the Banker's missing point was noticeable but not crushing. Publishing and silencing felt about right; one true accusation hurt the General badly, and one was silenced. The evening was slightly too long in the middle, with many repeated requests for walks and vague answers. Refusals came late, leaving the unseated only one round to organise.",
+  "scores": {
+   "fun": 7,
+   "could_win": 4,
+   "mattered": 4,
+   "fair": 6
+  }
+ }
+}

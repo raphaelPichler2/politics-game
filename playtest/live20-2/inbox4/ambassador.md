@@ -1,0 +1,11 @@
+# Inbox after round 3 (Ambassador)
+
+- **Speaker to you:** Excellency, treaty is written. The Mine owner is with me, the Dockers too, removal is close to certain and the Guard comes to my side. I need your word and your number tonight; the best chance of winning is here.
+- **General to everybody:** The Army speaks plainly. Two promises are fixed in my envelope: treaty and debts. So Karst stays home and the Bank is safe. The mine is NOT in it: I have refused the Mine owner. The last place is between church, courts and elections, and goes to whoever stands with me firmly. My camp already leads. Join while it still counts.
+- **General's second to you:** A friendly word: someone is hinting that your friends shelter the rebels. I don't believe gossip, but you should know. Is there anything you've seen yourself about who the leader is? And has the General committed your treaty to your satisfaction?
+- **Star lawyer to you:** Yes, let us move as a pair: treaty and courts in one envelope. The Speaker says treaty is in and two places remain. No leader has confirmed courts to me yet. I am pressing all three. What have you heard from the President and General? Tell me and I will tell you what answers I get.
+- **Doctor to you:** We agree. The rebels want a pardon and no war with your country. The Speaker says Treaty is not forgotten. Please press him to write pardon as well as treaty: that brings the hill fighters to his camp, and your treaty with it. Has he told you his three? I lean to him.
+- **Journalist to you:** Honest: strength 1. I hold no token yet; you'll see the first I get. My strength goes to your camp unless the Director is in it. Speaker says publicly: elections in, treaty 'not forgotten', two places open. Nothing from the others on their three. Give me the Director paper now and I print it tonight.
+- **Director to you:** Publicly I lean General. My silence goes to whoever threatens our arrangement, never to you. The Speaker announces no Karst march, so expect your treaty from her. If all three skip it, I would welcome your visitors and stand with them. Tell me if you hear a leader skip it, or who else asks about me.
+
+Your tokens: T-32 ("Karst pays the Director of the secret service.").

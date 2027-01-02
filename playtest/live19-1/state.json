@@ -1,0 +1,256 @@
+{
+  "wren": "fane",
+  "present": [
+    "president",
+    "captain",
+    "speaker",
+    "whip",
+    "general",
+    "colonel",
+    "ambassador",
+    "archbishop",
+    "kettle",
+    "fane",
+    "banker",
+    "union",
+    "director",
+    "editor",
+    "pim",
+    "prophet",
+    "archivist",
+    "vey"
+  ],
+  "absent": [],
+  "apps": {
+    "president": [
+      "daughter",
+      "debt",
+      "karstmoney"
+    ],
+    "captain": [
+      "karstmoney",
+      "forged"
+    ],
+    "speaker": [
+      "mine",
+      "husband",
+      "daughter",
+      "rosters",
+      "bankkarst",
+      "x1",
+      "payroll"
+    ],
+    "whip": [
+      "rosters",
+      "bankkarst"
+    ],
+    "general": [
+      "dying",
+      "brother",
+      "strikefund"
+    ],
+    "colonel": [
+      "strikefund",
+      "son"
+    ],
+    "ambassador": [
+      "karstmoney",
+      "bell"
+    ],
+    "archbishop": [
+      "payroll",
+      "archive",
+      "mine"
+    ],
+    "kettle": [
+      "mine",
+      "bell"
+    ],
+    "fane": [
+      "debt",
+      "rosters",
+      "hollowford",
+      "x1"
+    ],
+    "banker": [
+      "dying",
+      "strikefund"
+    ],
+    "union": [
+      "bankkarst",
+      "forged"
+    ],
+    "director": [
+      "hollowford",
+      "karstmoney",
+      "bell"
+    ],
+    "editor": [
+      "husband",
+      "son",
+      "hollowford",
+      "forged",
+      "daughter",
+      "rosters",
+      "brother",
+      "x2",
+      "bankkarst",
+      "karstmoney",
+      "x1",
+      "payroll"
+    ],
+    "pim": [
+      "dying",
+      "payroll"
+    ],
+    "prophet": [
+      "daughter",
+      "archive",
+      "x3"
+    ],
+    "archivist": [
+      "husband",
+      "mine",
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "vey": [
+      "hollowford",
+      "rosters",
+      "son",
+      "archive",
+      "bell",
+      "x1",
+      "karstmoney",
+      "mine",
+      "strikefund",
+      "payroll",
+      "daughter"
+    ]
+  },
+  "used": {
+    "director": true,
+    "archbishop": true,
+    "editor": true,
+    "pim": true
+  },
+  "letters": 5,
+  "gotLetter": [
+    "speaker",
+    "president"
+  ],
+  "round": 5,
+  "codes": {
+    "karstmoney": "F-27",
+    "brother": "F-80",
+    "debt": "F-42",
+    "forged": "F-95",
+    "dying": "F-58",
+    "strikefund": "F-47",
+    "mine": "F-93",
+    "son": "F-49",
+    "hollowford": "F-99",
+    "daughter": "F-97",
+    "husband": "F-91",
+    "rosters": "F-76",
+    "archive": "F-44",
+    "payroll": "F-37",
+    "bankkarst": "F-34",
+    "bell": "F-30",
+    "x1": "F-85",
+    "x2": "F-62",
+    "x3": "F-68"
+  },
+  "forgeries": {
+    "x1": {
+      "t": "General's signed order to abandon Hollow Ford",
+      "about": "general",
+      "eff": "nobody"
+    },
+    "x2": {
+      "t": "Grey House payments to the Front",
+      "about": "director",
+      "eff": "nobody"
+    },
+    "x3": {
+      "t": "Colonel's secret pact with the mountain Front",
+      "about": "colonel",
+      "eff": "nobody"
+    }
+  },
+  "cast": {
+    "director": {
+      "temper": "liar",
+      "model": "sonnet"
+    },
+    "captain": {
+      "temper": "liar",
+      "model": "sonnet"
+    },
+    "fane": {
+      "temper": "analyst",
+      "model": "opus"
+    },
+    "prophet": {
+      "temper": "analyst",
+      "model": "opus"
+    },
+    "whip": {
+      "temper": "shy",
+      "model": "sonnet"
+    },
+    "banker": {
+      "temper": "shy",
+      "model": "sonnet"
+    },
+    "pim": {
+      "temper": "simple",
+      "model": "haiku"
+    },
+    "editor": {
+      "temper": "simple",
+      "model": "haiku"
+    },
+    "president": {
+      "temper": "charmer",
+      "model": "sonnet"
+    },
+    "speaker": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "kettle": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "union": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "ambassador": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "archivist": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "colonel": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "archbishop": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "vey": {
+      "temper": "normal",
+      "model": "sonnet"
+    },
+    "general": {
+      "temper": "normal",
+      "model": "sonnet"
+    }
+  }
+}

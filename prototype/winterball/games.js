@@ -1,0 +1,8 @@
+// One line of facts per archived game with seats (version 24 and later). node games.js <version> [<version> ...]
+const fs = require("fs"), path = require("path"), D = path.join(__dirname, "../../playtest");
+for (const v of process.argv.slice(2)) for (const f of fs.readdirSync(D).filter(f => f.startsWith(`live${v}-`) && fs.existsSync(path.join(D, f, "resolved.json"))).sort((a, b) => a.split("-")[1] - b.split("-")[1])) {
+  const G = require(`./engine-${v}.js`), g = JSON.parse(fs.readFileSync(path.join(D, f, "game.json"))), r = G.resolve(g), F = G.IDS.filter(i => !G.ROLES[i].team), q = structuredClone(g); for (const i of G.IDS) if (!["extra", "uprising"].includes(q.env[i].act)) q.env[i].act = "none";
+  console.log(`== ${f} ruler ${r.ruler} P${r.total.p} S${r.total.s} G${r.total.g} | vote ${r.votes.yes}-${r.votes.no} | teams ${G.CAMPS.map(c => c + F.filter(i => r.detail[i].counts && r.detail[i].camp === c).length).join(" ")} | same without actions ${G.resolve(q).ruler === r.ruler} | first-third ${r.total[r.rank[0]] - r.total[r.rank[2]]} | uprising ${r.uprising ? `${r.uprising.distance}/${r.uprising.limit} ${r.uprising.wins} ${r.uprising.helpers.join()}` : "-"} | out ${r.out.join() || "-"}`);
+  console.log("  promises", JSON.stringify(r.promises), "4th", r.fourth, "| left", r.left.join(), "| wins", G.IDS.filter(i => r.win[i]).join());
+  console.log("  acts", G.IDS.map(i => `${i}:${g.env[i].act}${g.env[i].target ? ">" + g.env[i].target : ""}`).join(" ")); console.log("  counts", G.IDS.filter(i => r.detail[i].counts).map(i => `${i}(${r.detail[i].camp})${r.detail[i].n}`).join(" "));
+}

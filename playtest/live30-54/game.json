@@ -1,0 +1,109 @@
+{
+ "env": {
+  "partner": {
+   "act": "double",
+   "target": "banker"
+  },
+  "speaker": {
+   "act": "publish",
+   "target": "general",
+   "charge": "murder",
+   "promises": [
+    "elections",
+    "press",
+    "church"
+   ]
+  },
+  "ambassador": {
+   "back": "g",
+   "gift": "",
+   "act": "plus1",
+   "target": ""
+  },
+  "second": {
+   "act": "protect",
+   "target": "general",
+   "charge": ""
+  },
+  "archbishop": {
+   "back": "s",
+   "gift": "",
+   "act": "sermon",
+   "target": "",
+   "charge": "",
+   "vote": "yes"
+  },
+  "docker": {
+   "act": "tax",
+   "target": "banker",
+   "charge": ""
+  },
+  "general": {
+   "act": "arrest",
+   "target": "docker",
+   "promises": [
+    "treaty",
+    "debts",
+    "service"
+   ]
+  },
+  "journalist": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "target": "docker",
+   "charge": ""
+  },
+  "president": {
+   "act": "extra",
+   "target": "elections",
+   "promises": [
+    "debts",
+    "mine",
+    "church"
+   ]
+  },
+  "senator": {
+   "back": "s",
+   "gift": "",
+   "act": "speech",
+   "target": "",
+   "charge": "",
+   "vote": "yes"
+  },
+  "lawyer": {
+   "back": "n",
+   "act": "protect",
+   "target": "banker"
+  },
+  "doctor": {
+   "back": "r",
+   "gift": "",
+   "act": "heal",
+   "target": ""
+  },
+  "banker": {
+   "back": "g",
+   "act": "plus2"
+  },
+  "director": {
+   "back": "g",
+   "gift": "",
+   "act": "arrest",
+   "target": "docker"
+  },
+  "mine": {
+   "back": "n",
+   "gift": "p",
+   "act": "plus2",
+   "target": "",
+   "vote": "no"
+  },
+  "waiter": {
+   "back": "s",
+   "gift": "",
+   "act": "double",
+   "target": "president"
+  }
+ }
+}

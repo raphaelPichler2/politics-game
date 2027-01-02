@@ -1,0 +1,500 @@
+{
+ "cast": {
+  "president": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "partner": {
+   "temper": "liar",
+   "model": "opus"
+  },
+  "speaker": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "docker": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "general": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "second": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "ambassador": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "archbishop": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "banker": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "lawyer": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "doctor": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "senator": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "mine": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "journalist": {
+   "temper": "analyst",
+   "model": "opus"
+  },
+  "director": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "waiter": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "trader": {
+   "temper": "liar",
+   "model": "opus"
+  },
+  "singer": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "jailer": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "cook": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "photographer": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "censor": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "bodyguard": {
+   "temper": "normal",
+   "model": "opus"
+  },
+  "bookie": {
+   "temper": "analyst",
+   "model": "opus"
+  }
+ },
+ "pairs": [
+  {
+   "round": 0,
+   "pair": [
+    "speaker",
+    "docker"
+   ]
+  },
+  {
+   "round": 0,
+   "pair": [
+    "president",
+    "partner"
+   ]
+  },
+  {
+   "round": 0,
+   "pair": [
+    "general",
+    "second"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "docker",
+    "waiter"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "president",
+    "banker"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "trader",
+    "general"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "second",
+    "director"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "speaker",
+    "senator"
+   ]
+  },
+  {
+   "round": 1,
+   "pair": [
+    "partner",
+    "doctor"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "ambassador",
+    "docker"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "journalist",
+    "waiter"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "mine",
+    "president"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "general",
+    "lawyer"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "speaker",
+    "archbishop"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "senator",
+    "banker"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "singer",
+    "second"
+   ]
+  },
+  {
+   "round": 2,
+   "pair": [
+    "bookie",
+    "partner"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "photographer",
+    "jailer"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "ambassador",
+    "senator"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "general",
+    "director"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "mine",
+    "archbishop"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "waiter",
+    "cook"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "second",
+    "censor"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "bookie",
+    "banker"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "singer",
+    "docker"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "lawyer",
+    "partner"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "speaker",
+    "journalist"
+   ]
+  },
+  {
+   "round": 3,
+   "pair": [
+    "photographer",
+    "speaker"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "bodyguard",
+    "general"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "jailer",
+    "president"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "bookie",
+    "president"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "censor",
+    "general"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "waiter",
+    "speaker"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "singer",
+    "general"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "doctor",
+    "president"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "ambassador",
+    "speaker"
+   ],
+   "audience": true
+  },
+  {
+   "round": 3,
+   "pair": [
+    "cook",
+    "speaker"
+   ],
+   "audience": true
+  },
+  {
+   "round": 4,
+   "pair": [
+    "waiter",
+    "journalist"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "ambassador",
+    "doctor"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "mine",
+    "partner"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "lawyer",
+    "second"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "banker",
+    "president"
+   ]
+  },
+  {
+   "round": 4,
+   "pair": [
+    "senator",
+    "speaker"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "senator",
+    "banker"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "mine",
+    "president"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "waiter",
+    "docker"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "archbishop",
+    "speaker"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "general",
+    "director"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "cook",
+    "singer"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "bookie",
+    "partner"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "jailer",
+    "photographer"
+   ]
+  },
+  {
+   "round": 5,
+   "pair": [
+    "second",
+    "journalist"
+   ]
+  },
+  {
+   "round": 6,
+   "pair": [
+    "general",
+    "second"
+   ],
+   "last": true
+  },
+  {
+   "round": 6,
+   "pair": [
+    "speaker",
+    "docker"
+   ],
+   "last": true
+  },
+  {
+   "round": 6,
+   "pair": [
+    "president",
+    "partner"
+   ],
+   "last": true
+  }
+ ]
+}
