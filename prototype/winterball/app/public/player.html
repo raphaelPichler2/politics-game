@@ -222,9 +222,8 @@
     const parts = rules.split(/\n(?=## )/), intro = parts[0].replace(/^# .*\n/, ""), secs = parts.slice(1).map(p => { const [h, ...b] = p.split("\n"); return [h.replace(/^## /, ""), b.join("\n")]; });
     const q = ruleQuery.trim().toLowerCase(), hit = s => !q || (s[0] + s[1]).toLowerCase().includes(q);
     const mark = h => q ? h.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"), "<mark>$1</mark>") : h;
-    main.innerHTML = `<h1>Regeln</h1><input class="input" id="rq" type="search" placeholder="Suchen, z. B. Garde" value="${esc(ruleQuery)}" style="height:52px;font-size:18px">
-      <div class="rules">${secs.filter(hit).map(([h, b]) => `<details id="r-${esc(h)}" ${openRule === h || q ? "open" : ""}><summary>${esc(h)}</summary><div class="body">${mark(md(b))}</div></details>`).join("") || `<p class="muted">Nichts gefunden.</p>`}</div>
-      <div class="muted" style="font-size:16px">${md(intro)}</div>`;
+    main.innerHTML = `<h1>Regeln</h1><div>${md(intro)}</div><input class="input" id="rq" type="search" placeholder="Suchen, z. B. Garde" value="${esc(ruleQuery)}" style="height:52px;font-size:18px">
+      <div class="rules">${secs.filter(hit).map(([h, b]) => `<details id="r-${esc(h)}" ${openRule === h || q ? "open" : ""}><summary>${esc(h)}</summary><div class="body">${mark(md(b))}</div></details>`).join("") || `<p class="muted">Nichts gefunden.</p>`}</div>`;
     $("rq").oninput = e => { ruleQuery = e.target.value; const p = e.target.selectionStart; render(); const n = $("rq"); n.focus(); n.setSelectionRange(p, p); };
     main.querySelectorAll("details").forEach(d => d.ontoggle = () => { if (d.open) openRule = d.id.slice(2); });
   }

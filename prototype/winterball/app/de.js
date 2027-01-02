@@ -26,7 +26,7 @@ const ACT = {
 const CHARGE = { murder: "Mord", illness: "Krankheit", debts: "Schulden", bribe: "Bestechung", rebel: "Rebellenführer", affair: "Affäre", forgery: "Fälschung", theft: "Diebstahl", satanist: "Satanist", bald: "Glatze", illiterate: "Analphabet" };
 // shown under each charge in the envelope; the same words as in regeln-de.md (a test checks it)
 const CHARGE_TEXT = {
-  murder: "hat Menschen töten lassen (das Minenunglück war ein Unfall, kein Mord)", illness: "ist schwer krank und verbirgt es", debts: "schuldet einem anderen Gast so viel, dass der ihn in der Hand hat",
+  murder: "hat Menschen töten lassen (das Minenunglück war ein Unfall, kein Mord)", illness: "ist schwer krank und verbirgt es", debts: "hat so hohe Schulden, dass er sie nie zurückzahlen kann",
   bribe: "lässt sich heimlich bezahlen, egal von wem", rebel: "führt heimlich alle Rebellen an (wer nur hinter den Rebellen steht, ist nicht gemeint)", affair: "hat eine heimliche Affäre",
   forgery: "hat Dokumente oder Beweise gefälscht", theft: "hat Geld oder Besitz gestohlen", satanist: "betet heimlich den Teufel an", bald: "trägt heimlich eine Perücke", illiterate: "kann nicht lesen und verbirgt es",
 };

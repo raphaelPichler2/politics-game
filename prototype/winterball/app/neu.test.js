@@ -118,5 +118,13 @@ test("plain +1 is public from the start; at noon nobody learns what is public an
       const open = G.ACTIONS[x].filter(f => !strangers.some(v => sees(v, x, c, true).acts.some(a => a.id === f))), want = { doctor: ["knife"], singer: ["scandal"] }[x] || []; assert.deepStrictEqual(open, want, `${c.length}: nobody knows about ${x}`);
       if (x !== "doctor") assert.ok(strangers.some(v => sees(v, x, c, true).str != null), `${c.length}: nobody knows the strength of ${x}`); } }
   for (const [v, l] of Object.entries(NOON)) { assert.strictEqual(new Set(l.map(f => f[0] + f[1])).size, l.length, v); for (const [x, f] of l) if (f !== "str") assert.ok(sees(v, x, all, true).acts.find(a => a.id === f)?.mine, `${v} learns ${x} ${f}, which is public`); }
-  const line = rules.split("\n").find(l => l.includes("können Kräfte sammeln") && l.startsWith("- ")); for (const i of all.filter(i => G.ACTIONS[i].includes("plus1"))) assert.ok(line.includes({ director: "Direktor" }[i] || DE.ROLE[i]), i);
+  assert.match(rules, /steht unter \*\*Gäste\*\*/); // the rules no longer repeat the public abilities, the guest pages show them
+});
+test("the rules are short and give nothing away: no ability that only some guests know (user 2027-01-02)", () => {
+  const n = rules.split(/\s+/).filter(w => /[\wäöü]/i.test(w)).length; assert.ok(n <= 1000, `${n} words`);
+  const open = new Set(all.flatMap(x => K.view(all.find(v => v !== x && !G.ROLES[v].team), x, all, y => y, false).acts.map(a => a.name))), secret = new Set(all.flatMap(x => K.own(x, all, y => y).acts.map(a => a.name)).filter(a => !open.has(a)));
+  const plain = new Set(["Messer", "Verdoppeln", "Zum Schweigen bringen"]); // things that can happen, without a hint at who does them
+  for (const a of secret) if (!plain.has(a)) assert.ok(!rules.includes(a), a);
+  assert.ok(!/\bWein\b|verschütt|\bsingen\b|erpress|aufgedeckt|deckt niemanden|in der Hand hat/i.test(rules));
+  for (const i of ["ambassador", "director"]) assert.ok(!/halb so viel Stärke/.test(K.own(i, all, x => x).tips.join()), "Karst's strength is in the rules, so it is no private knowledge");
 });

@@ -106,7 +106,7 @@ const actOf = (viewer, x, a) => { const o = act(x, a); return viewer === x ? o :
 // [victory condition, good to know]
 const TEAM = "Du gewinnst, wenn dein Team regiert.";
 // said openly on the own card, so the guest knows what to expect (user 2027-01-02)
-const NOTE = { doctor: "Du bist der Underdog. Gegen drei mächtige Lager gelingt ein Aufstand selten, und du gewinnst seltener als alle anderen. Dafür bist du der stärkste Gast im Saal, und keine andere Karte verrät das. Wenn es gelingt, gehört die Nacht dir und deinen Rebellen." };
+const NOTE = { doctor: "Du bist der Underdog. Du gewinnst seltener als alle anderen. Dafür bist du der stärkste Gast im Saal, und keine andere Karte verrät das." };
 const GOAL = {
   president: ["Du gewinnst, wenn dein Lager regiert.", ["Nur dein Lager kann jedem etwas versprechen, und nachts könnt ihr einen Platz mehr vergeben als die anderen Lager."]],
   partner: ["Du gewinnst, wenn der Präsident regiert.", []],
@@ -114,24 +114,23 @@ const GOAL = {
   docker: ["Du gewinnst, wenn die Sprecherin regiert.", ["Die Bankierin bekommt von eurem Lager nichts und arbeitet dagegen. Sie weiß, dass du sie besteuern kannst."]],
   general: ["Du gewinnst, wenn dein Lager regiert.", []],
   second: ["Du gewinnst, wenn der General regiert. Oder allein: wenn heute Nacht veröffentlicht wird, wer die Rebellen anführt.", ["Veröffentlicht irgendwer, du oder jemand anderes, über den richtigen Gast den Vorwurf „Rebellenführer“, gewinnst du, auch wenn der General verliert. Nur wenn Karst das Land einnimmt, verlierst auch du.", "Dein General hätte lieber deinen Schutz, oder dass du zum Schweigen bringst, wer ihm schaden kann."]],
-  ambassador: ["Du gewinnst, wenn dein Team regiert und die Bankierin nicht darin ist.", ["Dass du neben der Bankierin nicht gewinnst, weiß außer dir niemand.", "Mit dem Geheimabkommen machst du auch ein anderes Team stärker. Das lohnt sich, wenn ihr beide das dritte abhängen wollt.", "Greift Karst an und gewinnt, verlierst du: Das zu verhindern war deine Aufgabe."]],
-  archbishop: [TEAM, ["Die Leute beichten bei dir. Dein Segen hilft allen, die etwas verbergen, wer auch immer sie sind.", "Veröffentlichen kannst du selbst nicht.", "Wird über deinen Anführer ein Verbrechen veröffentlicht (Mord, Bestechung, Diebstahl, Fälschung), verlässt du sein Team."]],
-  banker: [TEAM, ["Die Sprecherin kann dir dein Versprechen nicht geben. Du willst nicht, dass sie gewinnt, und nicht, dass die Garde des Präsidenten zu ihr wechselt.", "Die Anführerin der Hafenarbeiter kann dich besteuern: Sammelst du Kräfte, während sie es tut, bekommt sie, was du dir gibst. Tust du etwas anderes, ist ihre Nacht verschenkt. Ihr ratet beide."]],
-  lawyer: [TEAM, ["Du kannst auch andere stark machen: Einen Gast zu schützen oder ihm Stärke zu geben ist jedem Anführer etwas wert."]],
+  ambassador: ["Du gewinnst, wenn dein Team regiert und die Bankierin nicht darin ist.", ["Dass du neben der Bankierin nicht gewinnst, weiß außer dir niemand.", "Das Geheimabkommen stärkt auch ein anderes Team. Das lohnt sich, wenn ihr beide das dritte abhängen wollt.", "Greift Karst an und gewinnt, verlierst du: Das zu verhindern war deine Aufgabe."]],
+  archbishop: [TEAM, ["Wird über deinen Anführer ein Verbrechen veröffentlicht (Mord, Bestechung, Diebstahl, Fälschung), verlässt du sein Team."]],
+  banker: [TEAM, ["Die Sprecherin kann dir dein Versprechen nicht geben. Du willst nicht, dass sie gewinnt, und nicht, dass die Garde des Präsidenten zu ihr wechselt.", "Die Anführerin der Hafenarbeiter kann dich besteuern: Sammelst du dann Kräfte, bekommt sie die Stärke. Tust du etwas anderes, ist ihre Nacht verschenkt."]],
+  lawyer: [TEAM, []],
   doctor: ["Du gewinnst nur, wenn die Rebellen gewinnen. Du verlierst, wenn jemand über dich den Vorwurf „Rebellenführer“ veröffentlicht.", [
-    "Du bist heimlich der Kopf der Rebellen. Alle anderen sehen eine Ärztin, die ein Krankenhaus für die Armen will. Das ist deine Tarnung.",
-    "In ein Team kommst du mit „Krankenhaus“ oder mit „Begnadigung der Rebellen“. Wer die Begnadigung für dich verlangt, verrät aber, wer du bist.",
-    "Du stellst dich wie alle hinter ein Lager. In deinen Umschlag schreibst du zusätzlich eine Zahl: die genaue Stärke des Lagers, das am Ende regiert. Wer sich hinter die Rebellen stellt, schreibt auch eine Zahl.",
-    "Sitzt du in einem Team, raten die Rebellen gemeinsam auf dein Team: Regiert es und ist irgendeine Rebellenzahl (oder deine) genau seine Stärke, gewinnen alle Rebellen und du, statt deines Teams.",
-    "Hast du kein Team, rät jeder Rebell allein auf den Sieger: Du gewinnst nur, wenn deine eigene Zahl genau die Stärke des regierenden Lagers ist.",
-    "Andere Rebellen können ihre Zahlen knapp neben deine setzen. Aber verrätst du dich dem Falschen, bist du erledigt. Der Oberst jagt dich seit Jahren.", "Der Zensor kann eine Zahl streichen."]],
+    "Du bist heimlich der Kopf der Rebellen. Das Krankenhaus ist deine Tarnung.",
+    "Du stellst dich wie alle hinter ein Lager. Zusätzlich schreibst du eine Zahl: die genaue Stärke des Lagers, das am Ende regiert.",
+    "Mit Team: Regiert es und trifft deine oder irgendeine Rebellenzahl genau, gewinnst du mit allen Rebellen statt deines Teams.",
+    "Ohne Team: Du gewinnst nur, wenn deine eigene Zahl genau trifft.",
+    "Sprich dich mit anderen Rebellen ab, damit ihr verschiedene Zahlen schreibt. Aber pass auf, wem du dich verrätst: Der Oberst jagt dich seit Jahren.", "Der Zensor kann eine Zahl streichen."]],
   senator: [TEAM, ["Die Bankierin hält deine Schulden und kann damit deine Stimme bestimmen. Werden die Schulden veröffentlicht, bist du frei von ihr, aber deine Stimme zählt gar nicht und deine Aktion scheitert."]],
-  mine: ["Du gewinnst, wenn dein Team regiert. Oder: wenn du die Rebellen in der Mine versteckst und sie gewinnen.", ["Mit „Versteck in der Mine“ schreibst du eine eigene Rebellenzahl, auch wenn du in einem Team bist. Sitzt der Kopf der Rebellen in keinem Team, zählt für dich nur diese Zahl. Dann sammelst du aber keine Kräfte."]],
+  mine: ["Du gewinnst, wenn dein Team regiert. Oder: wenn du die Rebellen in der Mine versteckst und sie gewinnen.", ["Versteckst du die Rebellen, kannst du in dieser Nacht keine Kräfte sammeln."]],
   journalist: [TEAM, ["Du weißt, dass die Sängerin Skandale erfindet. Ein erfundener ist für dich kein echtes Geheimnis."]],
   director: ["Du gewinnst, wenn dein Team regiert. Oder: wenn Karst angreift und gewinnt.", ["Die Sprecherin würde deinen Dienst schließen, darum kannst du nicht zu ihr.", "Karst bezahlt dich. Du darfst hinter Karst stehen: Dann zählt deine Stärke für den Angriff. Greift Karst nicht an, bist du ohne Team.", "Nichts hindert dich, falsche Gerüchte zu streuen."]],
-  waiter: [TEAM, ["Ein Glas Wein im richtigen Moment kann einen wichtigen Gast aufhalten."]],
+  waiter: [TEAM, []],
   trader: ["Du gewinnst, wenn dein Team regiert. Oder: wenn Karst angreift und das Land einnimmt.", ["Dein Trick, den außer der Bankierin niemand kennt: das Doppelspiel. Merken es die Lager, schreibt dort niemand „Waffenverträge“."]],
-  singer: [TEAM, ["Dein Trick: Du hast einen Skandal erfunden, dass die Partnerin des Präsidenten eine Affäre mit dir hat. Es stimmt nicht, und sie weiß nichts davon.", "Er wirkt nur, wenn du nachts „Skandal verbreiten“ wählst. Sonst ist „Affäre“ einfach ein falscher Vorwurf, und du bekommst nichts.", "Der Partnerin schadet es nie.", "Am besten glaubt ihn ein Gegner deines Teams. Welche Wirkung er angeblich hat, kannst du erfinden. Nur die Journalistin weiß, dass du Geschichten erfindest."]],
+  singer: [TEAM, ["Dein Trick: Du hast einen Skandal erfunden, dass die Partnerin des Präsidenten eine Affäre mit dir hat. Es stimmt nicht, und sie weiß nichts davon.", "Er wirkt nur, wenn du nachts „Skandal verbreiten“ wählst. Sonst ist „Affäre“ einfach ein falscher Vorwurf, und du bekommst nichts.", "Am besten glaubt ihn ein Gegner deines Teams. Nur die Journalistin weiß, dass du Geschichten erfindest."]],
   jailer: [TEAM, []],
   cook: [TEAM, []],
   photographer: [TEAM, []],
@@ -139,8 +138,7 @@ const GOAL = {
   censor: [TEAM, ["Die Rebellen tippen auf die genaue Stärke des Lagers, das regiert. Sitzt ihr Kopf in deinem Team und regiert ihr, nimmt ein Treffer deinem Team den Sieg.", "Du willst also raten, was sie schreiben, und sie raten, was du streichst."]],
   bodyguard: [TEAM, []],
 };
-const REBEL = ["Ohne Team bist du ein Rebell: Deine Stärke zählt für niemanden. Stellst du dich gleich hinter die Rebellen, hast du keine Nachtaktion: Deine Zahl ist deine Aktion.",
-  "Eine Rebellenzahl schreibst du nur, wenn du hinter den Rebellen stehst. Stehst du hinter einem Lager, das dich nicht aufschreibt, hast du keine Zahl. Sitzt der Kopf der Rebellen in einem Team, raten alle Rebellen gemeinsam auf sein Team. Sonst rät jeder allein auf den Sieger: Wer genau seine Stärke trifft, gewinnt mit."];
+const REBEL = ["Ohne Team bist du ein Rebell, und deine Stärke zählt für niemanden. Stellst du dich gleich hinter die Rebellen, schreibst du statt einer Aktion eine Zahl."]; // the rest is in the rules, "Rebellen"
 
 // [what is true, what happens if it comes out]
 const SECRET = {
@@ -173,17 +171,15 @@ const HEARD = {
   docker: ["mine", "Die Minenbesitzerin sagt unter vier Augen, dass sie mit einem Sieg der Rebellen leben könnte."],
   banker: ["trader", "Der Waffenhändler kann heimlich hinter zwei Lagern zugleich stehen (Doppelspiel): Dann ist er in beiden Teams, zählt für beide 0 und gewinnt, wenn eines regiert. Die Anführer wissen nicht, dass er das kann."],
 };
-const KARST = "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4.";
 const EXTRA = {
-  lawyer: ["Du weißt, dass die Bankierin Geld aus der Kriegskasse gestohlen hat (Vorwurf „Diebstahl“). Auch sie selbst könnte dir etwas für dein Schweigen geben. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen."],
+  lawyer: ["Du weißt, dass die Bankierin Geld aus der Kriegskasse gestohlen hat (Vorwurf „Diebstahl“). Auch sie selbst könnte dir etwas für dein Schweigen geben."],
   banker: ["Über das Geld aus der Kriegskasse gab es einmal eine Akte. Mindestens ein Gast muss sie gelesen haben. Du weißt nicht, wer."],
   president: ["Der Erzbischof weiß aus der Beichte, dass du todkrank bist, und die Ärztin, die dich behandelt, weiß es auch."],
   general: ["Ein Bericht über das Massaker ging einmal an den Senat und verschwand dort. Mindestens ein Gast muss ihn gelesen haben. Du weißt nicht, wer.", "Greift Karst an, hat es halb so viel Stärke, wie Gäste da sind (abgerundet), plus 4, vielleicht etwas mehr."],
-  director: ["Vielleicht hat dich heute jemand gesehen, als du Karsts Geld genommen hast. Du weißt nicht, wer.", KARST],
-  ambassador: [KARST],
+  director: ["Vielleicht hat dich heute jemand gesehen, als du Karsts Geld genommen hast. Du weißt nicht, wer."],
   journalist: ["Der Kellner hat heute etwas über den Direktor gesehen. Du weißt nicht, was. Auch der Senator verbirgt etwas. Jemand anderes hier muss es wissen."],
-  senator: ["Bisher wissen nur du und die Bankierin von deinen Schulden.", "Du saßt im Armeeausschuss, als der Bericht über Hohlfurt verschwand: Du hast ihn gelesen. Der General würde viel für dein Schweigen zahlen, seine Gegner für dein Wissen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen."],
-  waiter: ["Beim Servieren hast du gesehen, wie der Direktor Geld von Karst nahm (Vorwurf „Bestechung“). Du kannst es nicht selbst veröffentlichen, aber seine Gegner und die Journalistin gäben etwas dafür, und er vielleicht für dein Schweigen. Hast du es einmal erzählt, hast du nichts mehr zu verkaufen.", "Ab Mittag: Niemand beachtet einen Kellner. Darum weißt du von mehr Gästen als die meisten, was sie nachts tun können."],
+  senator: ["Bisher wissen nur du und die Bankierin von deinen Schulden.", "Du saßt im Armeeausschuss, als der Bericht über Hohlfurt verschwand: Du hast ihn gelesen. Der General würde viel für dein Schweigen zahlen, seine Gegner für dein Wissen."],
+  waiter: ["Beim Servieren hast du gesehen, wie der Direktor Geld von Karst nahm (Vorwurf „Bestechung“). Du kannst es nicht selbst veröffentlichen, aber seine Gegner und die Journalistin gäben etwas dafür, und er vielleicht für dein Schweigen."],
   second: ["Du jagst die Rebellen seit Jahren. Du weißt nicht, wer sie anführt."],
   mine: ["Die Rebellen verstecken sich in deinen alten Stollen. Du weißt nicht, wer sie anführt."],
   jailer: ["Ein Unschuldiger saß in deinem Gefängnis, weil der Fotograf ein Beweisfoto gefälscht hat (Vorwurf „Fälschung“). Außer euch beiden weiß das niemand hier."],
