@@ -85,6 +85,7 @@
   // ---------- my card ----------
   const block = (title, body, cls = "") => `<section class="block ${cls}">${cls.includes("mine") ? `<span class="eye-tag" role="img" aria-label="Weißt nur du">${icon("eye")}</span>` : ""}<h2>${title}</h2>${body}</section>`;
   const unknown = title => `<section class="block unknown"><h2>${title}</h2><div class="q"><b>?</b><i aria-hidden="true"></i></div></section>`;
+  const voteLine = c => c.votes ? `<p class="vote">${icon("vote", 20)}${c.votes === "yes" ? "Stimmt immer für die Absetzung des Präsidenten" : "Stimmt über die Absetzung des Präsidenten ab"}</p>` : "";
   const lore = (title, text) => text ? `<details class="lore"><summary>${title}</summary><p>${esc(text)}</p></details>` : ""; // story, never a rule: folded away
   const acts = (list, extra = "") => list.map(a => `<div class="ability ${a.mine ? "mine" : ""}"><h3>${esc(a.name)}</h3><p>${linked(a.text)}</p></div>`).join("") + extra;
   function meView() {
@@ -94,11 +95,12 @@
       : `<p class="lead">${esc(c.want.name)}</p><p class="foot">Versprechen können es: ${esc(c.want.by)}.</p>`) : `<p class="lead">${esc(c.camp)}</p><p class="foot">Du zählst immer für dein Lager. Im Umschlag vergibst du ${c.seats === 1 ? "ein Versprechen" : `${c.seats} Versprechen`}.</p>`;
     const sec = c.secrets.length ? c.secrets.map(s => `<p class="lead">${esc(s.text)}</p><p class="foot">Vorwurf „${esc(s.charge)}“. Kommt es heraus: ${linked(s.effect)}</p>${lore("Wie es dazu kam", s.story)}`).join("") : `<p class="lead muted">Du hast kein Geheimnis, das man veröffentlichen könnte.</p>`;
     main.innerHTML = `
-      <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p></section>
+      <section class="hero">${medal(c.str, "own")}<h1>${esc(c.label)}</h1><p>${esc(c.blurb)}</p>${voteLine(c)}</section>
       ${lore("Deine Geschichte", c.story)}
+      <section class="block start"><details id="start" ${(store.get("wb-start") || (me.noon ? "0" : "1")) === "1" ? "open" : ""}><summary><h2>Dein erster Schritt</h2></summary><p>${linked(c.start[0])}</p><p class="ask"><b>Finde heraus:</b> ${esc(c.start[1])}</p></details></section>
       ${block(c.want ? "Du willst das Versprechen" : "Dein Lager", want)}
       ${block("Fähigkeiten", acts(c.acts) + `<p class="muted" style="margin-top:10px">Eine davon heute Nacht, oder nichts.</p>`)}
-      ${block("Siegbedingung", `<p class="lead">${linked(c.win)}</p>${c.more.length ? `<details style="margin-top:8px"><summary class="link">Gut zu wissen</summary><ul class="plain" style="margin-top:8px">${c.more.map(t => `<li>${linked(t)}</li>`).join("")}</ul></details>` : ""}`)}
+      ${block("Siegbedingung", `<p class="lead">${linked(c.win)}</p>${c.note ? `<p class="foot">${linked(c.note)}</p>` : ""}${c.more.length ? `<details style="margin-top:8px"><summary class="link">Gut zu wissen</summary><ul class="plain" style="margin-top:8px">${c.more.map(t => `<li>${linked(t)}</li>`).join("")}</ul></details>` : ""}`)}
       ${block("Geheimnis", sec)}
       ${c.tips.length ? block("Was du gehört hast", `<ul class="plain">${c.tips.map(t => `<li>${linked(t)}</li>`).join("")}</ul>`, "mine") : ""}
       <section class="stack"><h2 style="font-size:26px">Was du über andere weißt</h2>
@@ -107,6 +109,9 @@
       </section>
       <p class="muted" style="font-size:16px">Ersatz-Code für ein anderes Handy: <b>${esc(me.code)}</b></p>`;
   }
+
+  // open until noon, then folded; whoever taps it decides for themselves
+  main.addEventListener("click", e => { const s = e.target.closest?.("#start summary"); if (s) store.set("wb-start", s.parentElement.open ? "0" : "1"); });
 
   // ---------- guests ----------
   const split = l => { const m = /^(.*) \((.*)\)$/.exec(l); return m ? [m[1], m[2]] : [l, ""]; };
@@ -117,15 +122,16 @@
         <p class="muted">Die Rollen kommen, sobald der Host das Spiel startet.</p>`; return;
     }
     if (guest) return guestView(me.others.find(o => o.id === guest));
-    const all = [{ id: me.role, name: me.name, role: me.card.role, self: true }, ...me.others];
+    const all = [{ id: me.role, name: me.name, role: me.card.role, votes: me.card.votes, self: true }, ...me.others];
     const LEAD = ["president", "partner", "speaker", "docker", "general", "second"], top = all.filter(o => LEAD.includes(o.id)).sort((x, y) => LEAD.indexOf(x.id) - LEAD.indexOf(y.id));
     const rest = all.filter(o => !LEAD.includes(o.id)).sort((x, y) => (!x.name - !y.name) || (x.name || x.role).localeCompare(y.name || y.role, "de"));
     const card = o => { const known = !o.self && (o.strMine || o.actsMine || o.secrets.length || o.heard);
-      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n ${o.name ? "" : "free"}">${esc(o.name || o.role)}${o.self ? " (du)" : ""}</span><span class="r">${o.name ? esc(o.role) : "noch nicht da"}</span></span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
+      return `<button class="gcard ${o.self ? "me" : known ? "mine" : ""}" ${o.self ? 'data-t2="me"' : `data-g="${esc(o.id)}"`}><span style="display:flex;flex-direction:column;min-width:0"><span class="n ${o.name ? "" : "free"}">${esc(o.name || o.role)}${o.self ? " (du)" : ""}</span><span class="r">${o.name ? esc(o.role) : "noch nicht da"}</span>${o.votes ? `<span class="vote">${icon("vote", 17)}${o.votes === "yes" ? "Stimmt Ja" : "Stimme"}</span>` : ""}</span>${known || (o.str != null && !o.self) ? `<span class="ic">${o.strMine ? medal(o.str, "mine", 30) : o.str != null && !o.self ? medal(o.str, "own", 30) : ""}${o.secrets.length || o.actsMine || o.heard ? icon("eye", 20) : ""}</span>` : ""}</button>`; };
     main.innerHTML = `<div class="screen-title"><h1>Gäste</h1><span class="muted">${all.filter(o => o.name).length} da</span></div>
       <p class="eyebrow">Die drei Lager: Anführer und rechte Hand</p><div class="grid2">${top.map(card).join("")}</div>
       <p class="eyebrow" style="margin-top:22px">Alle anderen</p><div class="grid2">${rest.map(card).join("")}</div>
-      <p class="muted" style="font-size:16px"><span style="color:var(--gold)">Goldener Rahmen:</span> Darüber weißt du etwas, das nicht alle wissen.</p>`;
+      <p class="muted" style="font-size:16px"><span style="color:var(--gold)">Goldener Rahmen:</span> Darüber weißt du etwas, das nicht alle wissen.</p>
+      <p class="muted" style="font-size:16px"><span class="vote" style="margin:0">${icon("vote", 17)}Stimme:</span> Stimmt nachts über die Absetzung des Präsidenten ab. Die Sprecherin stimmt immer mit Ja.</p>`;
     main.querySelectorAll("[data-t2]").forEach(b => b.onclick = () => { tab = "me"; store.set("wb-tab", tab); render(true); });
   }
   function guestView(o) {
@@ -133,7 +139,7 @@
     const unk = `<div class="ability" role="img" aria-label="Unbekannte Fähigkeit"><div class="q"><b>?</b><i aria-hidden="true"></i></div></div>`.repeat(o.actsUnknown); // one per ability you don't know
     const actsBlock = block("Fähigkeiten", acts(o.acts, unk) + (o.actsMine ? `<p class="foot"><span style="color:var(--gold)">Gold umrandet:</span> Das wissen nicht alle.${o.why ? ` Du weißt es, weil: ${esc(o.why)}.` : ""}</p>` : ""), o.acts.length ? "" : "unknown"); // the frame is around each ability, so public ones stay plain
     main.innerHTML = `<button class="link" id="back" style="align-self:flex-start">‹ Gäste</button>
-      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || o.role)}</h1><p class="chapter-k">${o.name ? esc(o.role) : "noch nicht da"}</p><p>${esc(o.blurb)}</p>
+      <section class="hero">${o.str === null ? medal(null) : medal(o.str, o.strMine ? "mine" : "own")}<h1>${esc(o.name || o.role)}</h1><p class="chapter-k">${o.name ? esc(o.role) : "noch nicht da"}</p><p>${esc(o.blurb)}</p>${voteLine(o)}
         ${o.strMine && o.why && !o.actsMine ? `<p style="color:var(--gold)">Du kennst die Stärke, weil: ${esc(o.why)}.</p>` : ""}</section>
       ${block(o.want ? "Will das Versprechen" : "Lager", want)}
       ${actsBlock}
@@ -149,11 +155,11 @@
   const shown = (f, v) => (!f.whenAct || f.whenAct.includes(v.act)) && ((!f.whenBack || f.whenBack.includes(v.back || "")) || !!f.orAct?.includes(v.act)) && !f.unlessBack?.includes(v.back || "") && (!f.byAct || !!f.byAct[v.act]);
   const cur = () => draft; // the envelope on this phone; every change is saved on the server too
   const steps = () => (me.fields || []).filter(f => shown(f, cur()));
-  const optsOf = (f, v) => f.byAct ? f.byAct[v.act] : f.opts;
+  const optsOf = (f, v) => f.key === "also" ? f.opts.filter(o => o[0] !== v.back) : f.key === "target" && v.act === "extra" ? f.byAct.extra.filter(o => !(v.promises || []).includes(o[0])) : f.byAct ? f.byAct[v.act] : f.opts;
   const qOf = (f, v) => typeof f.q === "object" ? f.q[v.act] || "Ziel" : f.q;
   const filled = (f, v) => f.type === "multi" ? (v[f.key] || []).length === f.k : v[f.key] !== undefined && v[f.key] !== "";
   const valueText = (f, v) => {
-    if (!filled(f, v)) return f.type === "multi" && (v[f.key] || []).length ? `${v[f.key].length} von ${f.k}` : null;
+    if (!filled(f, v) && !(me.phase === "closed" && (v[f.key] || []).length)) return f.type === "multi" && (v[f.key] || []).length ? `${v[f.key].length} von ${f.k}` : null;
     if (f.type === "number") return String(v[f.key]);
     if (f.type === "multi") return v[f.key].map(x => (f.opts.find(o => String(o[0]) === x) || [x, x])[1]).join(", ");
     const o = (optsOf(f, v) || []).find(o => String(o[0]) === String(v[f.key])); return o ? o[1] : String(v[f.key]);
@@ -163,22 +169,26 @@
     const v = cur(), F = steps(), open = me.phase === "day";
     const head = `<div class="screen-title"><h1>Dein Umschlag</h1><span class="muted">${open ? (me.closeAt ? `Offen bis ${esc(me.closeAt)}` : "Offen") : "Zu"}</span></div>`;
     const lines = F.map((f, i) => { const t = valueText(f, v);
-      return `<button class="line" data-step="${i}" ${open ? "" : "disabled"}><span class="k">${esc(f.sum)}</span><span class="v ${t ? "" : "empty"}">${t ? esc(t) : "Noch leer"}</span></button>`; }).join("");
+      return `<button class="line" data-step="${i}" ${open ? "" : "disabled"}><span class="k">${esc(f.sum)}</span><span class="v ${t ? "" : "empty"}">${t ? esc(t) : open ? "Noch leer" : "Nichts"}</span></button>`; }).join("");
     const firstEmpty = F.findIndex(f => !filled(f, v));
     main.innerHTML = `${head}
-      ${me.done ? `<p class="pill ok" style="align-self:flex-start">✓ Fertig ausgefüllt</p><p class="muted">So zählt er, wenn der Host die Zeit beendet.</p>` : open ? `<p class="err">Noch nicht fertig: ${esc((me.missing || []).map(m => m.msg).join(" · ") || "bitte ausfüllen")}</p>` : ""}
+      ${open && offline ? `<p class="err">Gerade keine Verbindung. Deine letzte Änderung ist noch nicht gespeichert. Lass die Seite offen, sie versucht es von selbst weiter.</p>` : open && dirty ? `<p class="muted">Wird gespeichert …</p>` : me.done ? `<p class="pill ok" style="align-self:flex-start">✓ Fertig ausgefüllt</p><p class="muted">So zählt er, wenn der Host die Zeit beendet.</p>` : open ? `<p class="err">Noch nicht fertig: ${esc((me.missing || []).map(m => m.msg).join(" · ") || "bitte ausfüllen")}</p>` : ""}
       <div class="sum">${lines}</div>
       ${open ? `<p class="muted">Jede Auswahl wird sofort gespeichert. Du kannst alles ändern, bis der Host sagt, dass die Zeit um ist. Dann zählt, was hier steht.</p>
       <div class="bar"><button class="btn ${firstEmpty >= 0 ? "" : "ghost"}" id="fill">${firstEmpty >= 0 ? "Ausfüllen" : "Ändern"}</button></div>` : `<p class="muted">Die Zeit ist um. Das hier zählt.</p>`}`;
     if ($("fill")) $("fill").onclick = () => { step = firstEmpty >= 0 ? firstEmpty : 0; render(true); };
     main.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { step = +b.dataset.step; render(true); });
   }
-  let saving = null;
-  function save() { clearTimeout(saving); saving = setTimeout(async () => { try { const r = await call("/api/envelope", { key, role: store.get("wb-role") || "", envelope: cur() }); me = r; } catch (x) { } }, 300); }
+  // dirty: a change the server doesn't have yet; it survives a reload and is sent again until it arrives
+  let saving = null, dirty = store.get("wb-dirty") === "1", offline = false, edits = 0;
+  async function send() { const n = edits; try { const r = await call("/api/envelope", { key, role: store.get("wb-role") || "", envelope: cur() }); if (n !== edits) return; me = r; dirty = offline = false; store.set("wb-dirty", null); }
+    catch (x) { if (x.status === 400) { dirty = false; store.set("wb-dirty", null); } else offline = true; } // 400: the time is up. Anything else (no network, server restarting): keep it and try again
+    if (tab === "env" && step === null && me) render(); }
+  function save() { edits++; dirty = true; store.set("wb-dirty", "1"); clearTimeout(saving); saving = setTimeout(send, 300); }
   function stepView() {
     const F = steps(); if (step >= F.length) { step = null; return envView(); }
     const f = F[step], v = cur(), opts = optsOf(f, v) || [], val = v[f.key];
-    const set = x => { draft[f.key] = x; if (f.key === "act") delete draft.target; for (const g of me.fields) if (!shown(g, cur())) delete draft[g.key]; saveDraft(); save(); };
+    const set = x => { draft[f.key] = x; if (f.key === "act") delete draft.target; if (draft.also === draft.back) delete draft.also; if (draft.act === "extra" && (draft.promises || []).includes(draft.target)) delete draft.target; for (const g of me.fields) if (!shown(g, cur())) delete draft[g.key]; saveDraft(); save(); };
     let body = "";
     if (f.type === "number") body = `<div class="stepper"><button type="button" id="minus" aria-label="weniger">−</button><input id="num" type="number" inputmode="numeric" min="0" max="60" value="${val ?? ""}" placeholder="?" aria-label="${esc(qOf(f, v))}"><button type="button" id="plus" aria-label="mehr">+</button></div><p class="muted" style="display:flex;justify-content:space-between"><span>0</span><span>60</span></p>`;
     else if (f.type === "multi") { const ch = [].concat(val || []); body = `${f.k > 1 ? `<p class="muted">${ch.length} von ${f.k} Plätzen vergeben</p>` : ""}<div class="stack">${opts.map(([o, l, s]) => `<button type="button" class="choice box" data-o="${esc(o)}" aria-pressed="${ch.includes(String(o))}" ${f.k > 1 && !ch.includes(String(o)) && ch.length >= f.k ? "disabled style=\"opacity:.45\"" : ""}><span class="t">${esc(l)}${s ? `<small>${esc(s)}</small>` : ""}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`; }
@@ -244,15 +254,19 @@
     if (top) window.scrollTo(0, 0);
   }
   // The key stays after a 401: when the host restores the game after a restart, this phone is back by itself.
+  let seats = null;
   async function poll() {
     if (!key) return;
     try {
       const r = await call("/api/me", { key }), back = out; out = false; me = r; const swapped = (r.role || "") !== (store.get("wb-role") || ""); // the host gave this guest another role: the old role's envelope doesn't fit
-      if (swapped) { store.set("wb-role", r.role || ""); step = null; }
+      if (swapped) { store.set("wb-start", null); store.set("wb-role", r.role || ""); step = null; dirty = offline = false; store.set("wb-dirty", null); }
+      const closing = r.phase === "closed" && !sig.includes('"closed"'); if (r.phase === "closed") { dirty = offline = false; store.set("wb-dirty", null); if (closing || step !== null) { step = null; draft = { ...r.envelope }; saveDraft(); } }
+      if (dirty && r.phase === "day") { synced = true; send(); }
       if (!synced || swapped) { synced = true; if (r.envelope || swapped) { draft = { ...r.envelope }; saveDraft(); } }
       const s = JSON.stringify([r.phase, r.status, r.role, r.done, (r.chapters || []).length, !!r.result, r.lobby?.length, r.closeAt, r.expected, r.fields?.length, r.noon]);
-      const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "") || step !== null;
-      if (back || swapped || (s !== sig && !typing)) { if (r.phase === "closed" && sig && !sig.includes('"closed"')) tab = "dawn"; sig = s; render(); }
+      const typed = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || ""), typing = typed || step !== null;
+      const grown = seats !== null && seats !== r.promises && step !== null && !typed; seats = r.promises; // more guests, more promises: redraw the open question
+      if (back || swapped || closing || grown || (s !== sig && !typing)) { if (r.phase === "closed" && sig && !sig.includes('"closed"')) tab = "dawn"; sig = s; render(); }
     } catch (x) { if (x.status === 401 && !out) { out = true; me = null; joinView("Dieses Handy ist gerade nicht angemeldet. Warte kurz: Ist der Server neu gestartet, geht es von selbst weiter. Sonst kommst du mit Name und Code zurück.", true); } }
   }
   store.set("wb-guest", null);

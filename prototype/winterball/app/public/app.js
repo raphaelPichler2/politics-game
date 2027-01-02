@@ -25,6 +25,7 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 // Icons and the strength medal from the design (winterball-html, Komponenten).
 const svg = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0">${d}</svg>`;
 const ICON = {
+  vote: '<path d="M4 13h16v7H4z"></path><path d="M8 16h8"></path><path d="M8 13V4h8v9"></path><path d="M10.2 8.2l1.4 1.4 2.4-2.8"></path>',
   me: '<rect x="5" y="3" width="14" height="18"></rect><circle cx="12" cy="9.5" r="2.5"></circle><path d="M8.5 17c.6-2.2 1.9-3.2 3.5-3.2s2.9 1 3.5 3.2"></path>',
   guests: '<circle cx="9" cy="8" r="3"></circle><path d="M3.5 19c.5-3.6 2.6-5.5 5.5-5.5s5 1.9 5.5 5.5"></path><path d="M15 5.3a3 3 0 0 1 0 5.4M17 14c2 .7 3.2 2.4 3.5 5"></path>',
   env: '<rect x="3" y="6" width="18" height="13"></rect><path d="M3 7l9 7 9-7"></path>',

@@ -60,7 +60,7 @@ const okVal = (f, e, v) => f.type === "number" ? Number.isInteger(v) && v >= 0 &
 const missing = (id, e) => fields(id).filter(f => shown(f, e)).map(f => { const v = e[f.key];
   if (v === undefined) return { key: f.key, msg: `${f.sum}: fehlt noch` };
   if (!okVal(f, e, v)) return { key: f.key, msg: f.type === "number" ? `${f.sum}: eine ganze Zahl von 0 bis 99` : `${f.sum}: ungültige Auswahl` };
-  if (f.type === "multi" && v.length !== f.k) return { key: f.key, msg: v.length > f.k ? `${f.sum}: ${v.length - f.k} zu viel, genau ${f.k}` : `${f.sum}: noch ${f.k - v.length}` };
+  if (f.type === "multi" && v.length !== f.k && !(e.missed && v.length < f.k)) return { key: f.key, msg: v.length > f.k ? `${f.sum}: ${v.length - f.k} zu viel, genau ${f.k}` : `${f.sum}: noch ${f.k - v.length}` };
   return null; }).filter(Boolean);
 const clean = (id, e) => {
   const o = {}; for (const f of fields(id)) { let v = e[f.key]; if (v === undefined || v === "" || v === null || !shown(f, e)) continue;
@@ -81,21 +81,26 @@ function close() {
   const gap = cast().filter(i => !byRole(i)); if (gap.length) throw new Error(`Noch ohne Gast: ${gap.map(i => DE.ROLE[i]).join(", ")}. Gib die Rolle einem Gast.`);
   S.extra = n - BASE_N;
   const env = {}, late = [];
-  for (const id of cast()) { const e = S.env[id] || {}, plain = { ...e, act: "none" }; // an incomplete action is dropped; what else is there still counts
-    if (valid(id, e, S.extra)) env[id] = e; else if (valid(id, clean(id, plain), S.extra)) { env[id] = clean(id, plain); late.push(id); } else { env[id] = fallback(id); late.push(id); } }
+  // a leader or right hand with too few promises (a late guest brought one more) keeps the ones written; too many: the first ones count
+  const seats = (id, e) => { const k = G.seatsOf(id, { extra: S.extra }), x = e.promises || []; return k && x.length !== k ? { ...e, promises: x.slice(0, k), ...(x.length < k ? { missed: true } : {}) } : e; };
+  for (const id of cast()) { const given = S.env[id] || {}, e = S.env[id] ? seats(id, given) : given, plain = { ...e, act: "none" }, tidy = x => ({ ...clean(id, x), ...(e.missed ? { missed: true } : {}) }); // an incomplete action is dropped; what else is there still counts
+    if (valid(id, e, S.extra)) { env[id] = e; if (e !== given) late.push(id); } else if (valid(id, tidy(plain), S.extra)) { env[id] = tidy(plain); late.push(id); } else { env[id] = fallback(id); late.push(id); } }
   const r = G.resolve({ env, extra: S.extra }), names = Object.fromEntries(cast().map(i => [i, who(i)]));
   S.result = { ruler: r.ruler, total: r.total, win: r.win }; S.late = late.map(i => `${who(i)} (${DE.ROLE[i]})`); S.final = env;
   S.chapters = morgen(env, r, names, S.extra);
   S.phase = "closed"; S.reveal = 0; note(`Umschläge geschlossen${late.length ? `, ohne gültigen Umschlag: ${S.late.join(", ")}` : ""}`);
 }
 
+// what counted, without the fillers for guests who handed in nothing
+const handed = id => { const e = { ...(S.final?.[id] || {}) }; if (e.back === "n") delete e.back; if (e.number < 0) delete e.number; return e; };
+
 function me(g) {
   const o = { phase: S.phase, name: g.name, status: g.status, code: g.code, lobby: seated().map(x => x.name), expected: S.expected || null };
   if (g.status !== "seated" || !g.role) return o;
   const id = g.role;
   Object.assign(o, { role: id, roleName: DE.ROLE[id], label: labelOf(id), card: K.own(id, cast(), labelOf, !!S.noon), others: cast().filter(i => i !== id).map(i => ({ ...K.view(id, i, cast(), labelOf, !!S.noon), name: byRole(i)?.name || null, lead: !!G.ROLES[i].team })), noon: !!S.noon, closeAt: S.closeAt || null,
-    guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), envelope: S.env[id] || null, done: !!done()[id], missing: missing(id, S.env[id] || {}) });
-  if (S.phase === "day" || S.phase === "night") o.fields = fields(id);
+    guests: cast().filter(i => i !== id).map(i => ({ id: i, label: labelOf(i), role: DE.ROLE[i] })), envelope: S.phase === "closed" ? handed(id) : S.env[id] || null, done: !!done()[id], missing: missing(id, S.env[id] || {}) });
+  o.fields = fields(id); // also after closing, so the envelope can still show what counted
   o.card.seats = G.seatsOf(id, { extra: liveExtra() });
   o.promises = G.promisesFor({ extra: liveExtra() });
   if (S.phase === "closed") { o.chapters = S.chapters.slice(0, S.reveal); if (S.reveal >= S.chapters.length) o.result = { won: S.result.win[id], ruler: S.result.ruler, total: S.result.total, rulerName: DE.CAMP[S.result.ruler] || S.result.ruler }; }
@@ -131,9 +136,9 @@ const api = {
   // host
   "POST /api/host": () => hostView(),
   "POST /api/host/rename": b => { const g = S.guests.find(x => x.gid === b.gid); g.name = String(b.name).trim().slice(0, 30) || g.name; return hostView(); },
-  "POST /api/host/remove": b => { const g = S.guests.find(x => x.gid === b.gid); if (S.phase === "closed" && g.status === "seated") throw new Error("Nach dem Schließen nicht mehr."); g.status = "removed"; g.role = null; g.key = rnd(16); note(`${g.name} entfernt`); return hostView(); },
+  "POST /api/host/remove": b => { const g = S.guests.find(x => x.gid === b.gid); if (S.phase === "closed" && g.status === "seated") throw new Error("Nach dem Schließen nicht mehr."); if (S.phase !== "closed") delete S.env[g.role]; g.status = "removed"; g.role = null; g.key = rnd(16); note(`${g.name} entfernt`); return hostView(); },
   "POST /api/host/pin": b => { if (S.phase === "closed") throw new Error("Nach dem Schließen nicht mehr."); const g = S.guests.find(x => x.gid === b.gid), o = S.guests.find(x => x.status === "seated" && x.role === b.role);
-    if (!b.role || !G.ROLES[b.role]) throw new Error("Welche Rolle?"); if (o) o.role = g.role; g.role = b.role; note(`${g.name} ist jetzt ${DE.ROLE[b.role]}${o ? `, ${o.name} ${DE.ROLE[o.role] || "ohne Rolle"}` : ""}`); return hostView(); },
+    if (!b.role || !G.ROLES[b.role]) throw new Error("Welche Rolle?"); if (o !== g) { delete S.env[g.role]; delete S.env[b.role]; } /* nobody sees the envelope of the guest before */ if (o) o.role = g.role; g.role = b.role; note(`${g.name} ist jetzt ${DE.ROLE[b.role]}${o ? `, ${o.name} ${DE.ROLE[o.role] || "ohne Rolle"}` : ""}`); return hostView(); },
   "POST /api/host/newcode": b => { const g = S.guests.find(x => x.gid === b.gid); g.key = rnd(16); g.code = code4(); note(`${g.name}: neuer Code, altes Gerät abgemeldet`); return hostView(); },
   "POST /api/host/give": b => { // a waiting guest takes over the seat (and role) of another
     const from = S.guests.find(x => x.gid === b.from), to = S.guests.find(x => x.gid === b.to);

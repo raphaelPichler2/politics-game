@@ -50,3 +50,53 @@ test("the scripts inside the pages have no syntax error", () => {
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".html"))) for (const [, code] of fs.readFileSync(path.join(dir, f), "utf8").matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)) { n++; assert.doesNotThrow(() => new Function(code), f); }
   assert.ok(n >= 2, "found the scripts");
 });
+const fill = n => { reset(); for (let j = 0; j < n; j++) api["POST /api/join"]({ name: "G" + j, invite: process.env.INVITE }); }, at = r => state().guests.find(g => g.role === r), put = (r, e) => api["POST /api/envelope"]({ envelope: e, role: r }, at(r)), my = r => api["POST /api/me"]({}, at(r));
+test("a guest with a new role never sees or inherits the envelope of the guest before", () => {
+  fill(16); put("doctor", { back: "p", act: "help", target: "banker", number: 9 }); put("mine", { back: "s", act: "plus2", vote: "yes" }); const a = at("doctor");
+  api["POST /api/host/pin"]({ gid: a.gid, role: "mine" }); assert.strictEqual(my("doctor").envelope, null); assert.strictEqual(my("mine").envelope, null);
+  put("waiter", { back: "p", act: "none" }); api["POST /api/host/remove"]({ gid: at("waiter").gid }); api["POST /api/join"]({ name: "neu", invite: process.env.INVITE }); assert.strictEqual(my("waiter").envelope, null); reset();
+});
+test("after closing, the envelope still shows what counted", () => {
+  fill(16); put("waiter", { back: "p", act: "help", target: "banker" }); api["POST /api/host/close"](); const m = my("waiter");
+  assert.ok(m.fields.length); assert.strictEqual(m.envelope.target, "banker"); assert.strictEqual(my("doctor").envelope.number, undefined, "no made-up number for who handed in nothing"); reset();
+});
+test("the morning count adds up, and no wrong reason is given for guests without a team", () => {
+  for (let t = 0; t < 40; t++) { const n = pick([22, 24]); fill(n);
+    for (const g of state().guests) { const e = {}; for (let r = 0; r < 12; r++) { const m = my(g.role), f = m.fields.find(x => m.missing.some(y => y.key === x.key)); if (!f) break; const o = f.type === "guest" ? f.byAct[e.act] : f.opts;
+      e[f.key] = f.type === "number" ? 9 : f.type === "multi" ? o.slice(0, f.k).map(x => x[0]) : f.key === "act" && g.role === "bookie" ? "race" : pick(o)[0]; put(g.role, e); } }
+    api["POST /api/host/close"](); const c = state().chapters.find(x => x.title === "Die Zählung").text; assert.ok(!/weil ihr Lager/.test(c));
+    for (const line of c.split("\n").slice(0, 3)) { const [, total, parts] = /: (-?\d+)\*\* = (.*)$/.exec(line), sum = parts.split(" · ").filter(Boolean).reduce((s, x) => s + +/(-?\d+)$/.exec(x)[1], 0); assert.strictEqual(sum, +total, line); } } reset();
+});
+test("card texts that were wrong or hard to read", () => {
+  const all24 = G.castOf({ extra: 6 }), t = all24.flatMap(i => all24.filter(v => v !== i).map(v => JSON.stringify(K.view(v, i, all24, x => x, true)))).join("") + all24.flatMap(i => G.ACTIONS[i].map(a => K.act(i, a).text)).join("");
+  assert.ok(!/(er|sie) bist/.test(t)); assert.match(K.act("mine", "arm").text, /nur deine eigene Zahl/); assert.match(K.act("docker", "tax").text, /zählst stattdessen 3 mehr/);
+});
+test("one promise too few or too many at closing time doesn't wipe the whole envelope", () => {
+  fill(17); put("speaker", { act: "motion", promises: ["courts", "press"] }); put("docker", { act: "strike" }); put("lawyer", { back: "s", act: "help", target: "waiter" });
+  api["POST /api/join"]({ name: "spät", invite: process.env.INVITE }); api["POST /api/host/close"]();
+  const f = state().final; assert.deepStrictEqual(f.speaker.promises, ["courts", "press"]); assert.strictEqual(f.speaker.act, "motion"); assert.strictEqual(f.docker.act, "strike"); assert.deepStrictEqual(f.docker.promises, []); assert.ok(state().late.some(x => x.includes("Sprecherin")));
+  const line = state().chapters.find(c => c.title === "Die Zählung").text.split("\n").find(x => x.includes("Lager der Sprecherin")); assert.ok(line.includes(`${at("lawyer").name} 2`), line); // the Judge is still in the team
+  fill(18); put("general", { act: "none", promises: ["treaty", "church", "courts"] }); api["POST /api/host/remove"]({ gid: at("singer").gid }); api["POST /api/host/close"](); assert.deepStrictEqual(state().final.general.promises, ["treaty", "church"]); reset();
+});
+test("the Doctor has strength 4, and no other guest sees it or her knife", () => {
+  for (const extra of [-2, 0, 6]) { const c = G.castOf({ extra }); assert.strictEqual(K.own("doctor", c, x => x).str, 4); assert.ok(!/ist stärker/.test(rules + K.own("general", c, x => x).blurb), "the General is not the strongest any more, and the texts must not say so");
+    for (const v of c) if (v !== "doctor") { const o = K.view(v, "doctor", c, x => x, true); assert.ok(o.str === undefined || o.str === null, v); assert.ok(!JSON.stringify(o).includes("Messer"), v); } }
+  const { NOON } = require("./mittag.js"); for (const [v, l] of Object.entries(NOON)) for (const [x, f] of l) assert.ok(f === "str" || G.ACTIONS[x].includes(f), `${v} knows ${f} of ${x}`);
+});
+test("the Doctor's own card says openly that she is the underdog; nobody else's card or view does", () => {
+  const c = G.castOf({ extra: 6 }); assert.match(K.own("doctor", c, x => x).note, /Underdog/);
+  for (const v of c) if (v !== "doctor") { assert.ok(!K.own(v, c, x => x).note, v); assert.ok(!/Underdog/.test(JSON.stringify(K.view(v, "doctor", c, x => x))), v); }
+  assert.ok(c.every(i => i === "doctor" || G.ROLES[i].str < G.ROLES.doctor.str), "the note says she is the strongest");
+});
+test("first step: everybody has a short one, only on the own card, without giving anything away", () => {
+  const { START } = require("./tipps-de.js"), word = { trader: "Waffenh", singer: "Sängerin", jailer: "Kerkerm", cook: "Koch", photographer: "Fotograf", bookie: "Buchm", censor: "Zensor", bodyguard: "Leibw" };
+  for (const i of all) { const [t, q] = START[i], s = t + " " + q; assert.ok(s.length <= 245, `${i} ${s.length}`); assert.match(q, /\?$/); assert.deepStrictEqual(K.own(i, all, x => x).start, [t, q]);
+    for (const w of Object.values(word)) assert.ok(!s.includes(w), `${i} names ${w}, who may not be there`);
+    for (const v of all) if (v !== i) assert.ok(!JSON.stringify(K.view(v, i, all, x => x)).includes(q), `${v} reads the first step of ${i}`);
+    for (const [k, x] of Object.entries(G.SECRETS)) if (x.about === i && !x.fake) for (const n of x.knows) assert.ok(!s.includes(DE.ROLE[n]), `${i}: names ${n}, who knows ${k}`); }
+});
+test("everybody sees who votes on the President: Speaker (always yes), Senator, Mine owner, Archbishop", () => {
+  const want = { speaker: "yes", senator: "own", mine: "own", archbishop: "own" };
+  for (const noon of [false, true]) for (const i of all) { assert.strictEqual(K.own(i, all, x => x, noon).votes, want[i] || null, i); for (const v of all) if (v !== i) assert.strictEqual(K.view(v, i, all, x => x, noon).votes, want[i] || null, `${v} looks at ${i}`); }
+  assert.deepStrictEqual(all.filter(i => G.ROLES[i].votes).sort(), ["archbishop", "mine", "senator"]);
+});

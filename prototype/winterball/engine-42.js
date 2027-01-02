@@ -24,7 +24,7 @@ const BASE = {
   general: { name: "General", str: 3, team: "g" }, second: { name: "General's second", str: 2, team: "g" },
   ambassador: { name: "Ambassador", str: 3, wants: "treaty" }, archbishop: { name: "Archbishop", str: 1, wants: "church", votes: true },
   banker: { name: "Banker", str: 2, wants: "debts" }, lawyer: { name: "Judge", str: 2, wants: "courts" },
-  doctor: { name: "Doctor", str: 2, wants: "pardon", says: "hospital" }, senator: { name: "Indebted senator", str: 1, wants: "elections", votes: true },
+  doctor: { name: "Doctor", str: 4, wants: "pardon", says: "hospital" }, senator: { name: "Indebted senator", str: 1, wants: "elections", votes: true },
   mine: { name: "Mine owner", str: 1, wants: "mine", votes: true }, journalist: { name: "Journalist", str: 1, wants: "press" },
   director: { name: "Director", str: 2, wants: "service" }, waiter: { name: "Waiter", str: 1, wants: "inquiry" },
   trader: { name: "Weapons trader", str: 2, wants: "arms" }, singer: { name: "Singer", str: 0, wants: "opera" },
@@ -103,7 +103,7 @@ function problems(id, game) {
   const menu = c => MENUS[c].filter(x => cast.some(i => ROLES[i].wants === x || (i === "doctor" && x === "hospital")));
   if (act === "extra" && (!menu("p").includes(e.target) || (e.promises || []).includes(e.target))) bad("needs a promise that is not in the own envelope yet");
   const c = ROLES[id].team, k = seatsOf(id, game);
-  if (k && !(e.missed && !(e.promises || []).length)) { const x = e.promises || []; if (x.length !== k || new Set(x).size !== k || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
+  if (k) { const x = e.promises || []; if ((e.missed ? x.length > k : x.length !== k) || /* missed: time ran out before all were written */ new Set(x).size !== x.length || x.some(y => !menu(c).includes(y))) bad(`${k} different promises from: ${menu(c).join(", ")}`); }
   // user 2026-12-31: who backs the rebels has no night action (the number is the action) and their strength is lost
   if (!c && e.back === "r" && id !== "doctor" && !game.rebelsAct && act !== "none") bad("a rebel has no night action: writing the number is the action");
   if (!c && alone(e) && (e.back !== "r" || game.rebelsAct) && (fixed || ADDS.includes(act)) && !CAMPS.includes(e.gift)) bad(`${fixed ? "back r" : "without a team, " + act} needs a gift: the camp it goes to (p, s or g)`);
@@ -217,7 +217,6 @@ function resolveWith(game, attacks) {
     if (does("singer", "song") && SONG.includes(id)) { n += 1; w.push("+1 for the Singer's song"); }
     if (does("cook", "feast") && id === "waiter") { n += N.feast; w.push(`+${N.feast} from the Cook's feast`); }
     if (does("cook", "spit") && SPIT.includes(id)) { n -= N.spit; w.push(`-${N.spit}, the Cook spat in the food`); }
-    if (id === "journalist" && does(id, "publish") && !silenced.includes(id) && scoopOn) { n += 1; w.push("+1 for her story"); }
     if (id === "trader" && (does("trader", "deliver") || also())) { n = 0; w.push(also() ? "0, playing a double game" : "0, gave his weapons away"); }
     if (sermonFor === id) { n += N.special; w.push(`+${N.special} from the Archbishop's sermon`); }
     if (blessed.includes(id)) { n += N.bless; w.push(`+${N.bless} blessed`); }

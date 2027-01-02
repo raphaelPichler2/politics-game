@@ -75,3 +75,8 @@ test("promises: the same one twice, or an extra one that is already there, is a 
   env.docker = { act: "none", promises: [], missed: true }; r = G.resolve({ env, extra: 0 }); assert.strictEqual(r.promises.s.length, 3);
   env.second.promises = ["pardon"]; assert.throws(() => G.resolve({ env, extra: 0 }), /promises/);
 });
+test("Journalist: publishing in a night with a real secret gives her 1, as her card says, and the strike cancels it", () => {
+  const set = q => { q.sit("s", "journalist"); }, pub = e => Object.assign(e.journalist, { act: "publish", target: "senator", charge: "debts" });
+  assert.deepStrictEqual(diff(set, pub), { p: 0, s: 1, g: 0 });
+  assert.deepStrictEqual(diff(set, e => { pub(e); e.docker.act = "strike"; }), { p: 0, s: 0, g: 0 });
+});

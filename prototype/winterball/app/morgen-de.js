@@ -40,6 +40,10 @@ function morgen(env0, r, names, extra) {
   if (act("jailer", "warden")) night.push(`${N("jailer")} zählt 1 mehr für jeden Verhafteten: ${r.jailed} mehr.`);
   if (act("cook", "feast")) night.push(`${N("cook")} kocht für ${N("waiter")}: 2 mehr.`);
   if (act("cook", "spit")) night.push(`${N("cook")} spuckt ins Essen: 1 weniger für ${G0.SPIT.filter(has).map(N).join(", ")}.`);
+  const more = { plus1: 1, plus2: 2, plus3: 3 }, rest = IDS.filter(i => more[env[i].act] && act(i, env[i].act));
+  if (rest.length) night.push(`Kräfte gesammelt: ${rest.map(i => `${N(i)} (+${more[env[i].act]})`).join(", ")}.`);
+  if (act("general", "defend")) night.push(`${N("general")} stellt sich auf die Verteidigung ein${r.karst ? ": Karst greift an, er zählt 4 mehr" : ", aber Karst greift nicht an: keine Wirkung"}.`);
+  if (act("journalist", "scoop")) night.push(`${N("journalist")} will die Schlagzeile: ${r.scoopOn ? "Ein echtes Geheimnis kam heraus, 2 mehr" : "kein echtes Geheimnis, oder der Direktor ist in ihrem Team, keine Wirkung"}.`);
   if (r.bet) night.push(r.bet.kind === "bet" ? `${N("bookie")} wettet, dass sein Team ohne die Wette genau ${r.bet.want} hat. Es hat ${r.bet.had}: ${r.bet.won ? `gewonnen, ${r.bet.n} mehr fürs Team` : "verloren"}.` : `${N("bookie")} wettet auf ein knappes Rennen. Ohne die Wette liegen die Lager ${r.bet.gap} auseinander: ${r.bet.won ? `gewonnen, ${r.bet.n} mehr für ${LAGER[r.bet.camp].replace("das ", "das ")}` : "verloren"}.`);
   else if (["bet", "race"].some(a => act("bookie", a))) night.push(`${N("bookie")} wollte wetten, ist aber in keinem Team oder verhaftet: keine Wirkung.`);
   if (r.circle) night.push("Die Veröffentlichungen drehen sich im Kreis. Wer darin aufgeflogen ist, bleibt aufgeflogen.");
@@ -90,8 +94,8 @@ function morgen(env0, r, names, extra) {
 
   // 5. the count
   chapter("Die Zählung", G0.CAMPS.map(c => `**${cap(LAGER[c])}: ${r.total[c]}** = ${[...IDS.filter(i => d[i].camp === c && d[i].counts).map(i => `${names[i] || DE.ROLE[i]} ${d[i].n}`), ...(c === (r.removed ? "s" : "p") ? ["Garde 3"] : []),
-    ...Object.keys(r.gifts).filter(i => r.gifts[i].camp === c).map(i => `Geschenk von ${names[i] || DE.ROLE[i]} ${r.gifts[i].n}`), ...(act("banker", "insure") && c === (r.removed ? "p" : "s") ? ["Versicherung 3"] : [])].join(" · ")}`)
-    .concat(`Bei den Rebellen: ${r.left.filter(i => !r.stray.includes(i)).map(N).join(", ") || "niemand"}.`, ...(r.stray.length ? [`Ohne Team und ohne Rebellenzahl, weil ihr Lager sie nicht aufgeschrieben hat: ${r.stray.map(N).join(", ")}.`] : [])));
+    ...Object.keys(r.gifts).filter(i => r.gifts[i].camp === c).map(i => `Geschenk von ${names[i] || DE.ROLE[i]} ${r.gifts[i].n}`), ...(act("banker", "insure") && c === (r.removed ? "p" : "s") ? ["Versicherung 3"] : []), ...(r.bet?.won && r.bet.camp === c ? [`Wette ${r.bet.n}`] : [])].join(" · ")}`)
+    .concat(`Bei den Rebellen: ${r.left.filter(i => !r.stray.includes(i)).map(N).join(", ") || "niemand"}.`, ...(r.stray.length ? [`Ohne Team und ohne Rebellenzahl: ${r.stray.map(N).join(", ")}.`] : [])));
 
   // 6. the rebels and Karst
   const rb = r.rebels, tips = rb.tips.map(t => `${names[t.by] || DE.ROLE[t.by]} ${t.n}${t.struck ? " (gestrichen)" : ""}`).join(", ") || "keine";

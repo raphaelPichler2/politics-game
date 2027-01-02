@@ -27,7 +27,7 @@ Niemand zeigt sein Handy her. Du kannst jemandem etwas erzählen, und er entsche
 |---|---|---|---|
 | Präsident | Präsident | Partnerin des Präsidenten | kann jedem etwas versprechen und nachts ein Versprechen dazugeben; hat die Garde (3) |
 | Sprecherin | Sprecherin | Anführerin der Hafenarbeiter | kann den Präsidenten per Abstimmung absetzen lassen |
-| General | General (Stärke 3) | Oberst | befiehlt die Armee; kein einzelner Gast ist stärker |
+| General | General (Stärke 3) | Oberst | befiehlt die Armee; seine Stärke kennen alle |
 
 Anführer und rechte Hand zählen immer für ihr eigenes Lager und gewinnen, wenn es regiert. **Beide vergeben Versprechen:** die rechte Hand eines, der Anführer den Rest.
 
