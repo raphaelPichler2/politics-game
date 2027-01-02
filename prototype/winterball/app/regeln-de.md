@@ -87,6 +87,7 @@ Manche Gäste verbergen etwas. **Ein Geheimnis wirkt nur, wenn es nachts veröff
 
 ## Was nachts passieren kann
 Jeder Gast tut nachts **eine** Sache. Viele können **Kräfte sammeln**: Sie zählen dann 1, 2 oder 3 mehr, je nach Gast. Manche Fähigkeiten kennen alle, weil alle sie schon gesehen haben:
+- Diese Gäste können Kräfte sammeln und zählen dann 1 mehr: Sprecherin, Botschafterin, Senator, Direktor, Waffenhändler, Sängerin, Koch, Fotograf, Buchmacher, Zensor und Leibwächterin. Wer 2 oder 3 dazubekommt, ist geheim.
 - Der Direktor kann verhaften.
 - Der Präsident und seine Partnerin können nachts ein Versprechen dazugeben.
 - **Nur diese Gäste können veröffentlichen:** die Sprecherin, die Anführerin der Hafenarbeiter, der Oberst, der Senator, die Journalistin und der Fotograf (ab 21 Gästen).
@@ -100,7 +101,7 @@ Jeder Gast tut nachts **eine** Sache. Viele können **Kräfte sammeln**: Sie zä
 - Der Waffenhändler kann einem Gast Waffen liefern.
 - Der Senator kann eine Rede halten, die seine Stimme dreifach zählen lässt.
 
-Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: Kräfte sammeln (sich selbst 1, 2 oder 3 Stärke geben) · einem anderen Stärke geben · mehr zählen, wenn heute Nacht etwas Bestimmtes passiert · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nichts veröffentlichen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · veröffentlichen · segnen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · singen · wetten · ins Essen spucken · eine Zahl streichen.
+Diese Gäste können vielleicht noch mehr. Bei allem anderen erfährt niemand, wer es kann. Diese Dinge gibt es, und vielleicht ein paar mehr: Kräfte sammeln mit 2 oder 3 statt 1 · einem anderen Stärke geben · mehr zählen, wenn heute Nacht etwas Bestimmtes passiert · einen Gast vor Verhaftung und Messer schützen · einen Gast verhaften (Stärke 0) · einen Gast zum Schweigen bringen (kann nichts veröffentlichen) · das Messer (Verhaftung und Schweigen) · Wein verschütten (die Aktion eines Gastes scheitert) · die Stärke eines Gastes verdoppeln · veröffentlichen · segnen · die Abstimmung beeinflussen · ein Versprechen dazugeben · Waffen liefern · singen · wetten · ins Essen spucken · eine Zahl streichen.
 
 - Verhaftung und Messer nehmen einem Gast die Stärke, nicht die Aktion: Er kann trotzdem abstimmen, schützen und so weiter; das Messer hindert ihn außerdem am Veröffentlichen. Nur Wein hebt eine Aktion auf, und in manchen Fällen ein aufgedecktes Geheimnis.
 - **Verdoppeln:** Zuerst wird alles ausgerechnet, was die eigene Stärke eines Gastes erhöht oder senkt, dann wird verdoppelt. 0 bleibt 0. Zwei Verdopplungen desselben Gastes zählen einmal. Die Garde gehört keinem Gast und wird nie verdoppelt.

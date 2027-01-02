@@ -195,6 +195,7 @@ const PUBLIC_ACTS = {
   director: ["arrest"], president: ["extra"], partner: ["extra"], speaker: ["publish"], docker: ["publish"], second: ["publish"], senator: ["publish", "speech"], journalist: ["publish"], photographer: ["publish"],
   jailer: ["arrest", "warden"], censor: ["arrest", "cross"], bodyguard: ["protect", "guard"], cook: ["feast", "spit"], bookie: ["bet", "race"], archbishop: ["bless"], trader: ["deliver"],
 };
+for (const i of Object.keys(G.ACTIONS)) if (G.ACTIONS[i].includes("plus1")) (PUBLIC_ACTS[i] ??= []).push("plus1"); // user 2027-01-02: the plain +1 is no secret; +2 and +3 are
 const CAMP_OF = { p: "des Präsidenten", s: "der Sprecherin", g: "des Generals" };
 const byWho = x => { const c = "psg".split("").filter(k => G.MENUS[k].includes(x)); return c.length === 3 ? "alle drei Lager" : "die Lager von " + c.map(k => ({ p: "Präsident", s: "Sprecherin", g: "General" })[k]).join(" und "); };
 const wantOf = id => { const w = id === "doctor" ? "hospital" : G.ROLES[id].wants; return w ? { id: w, name: WANT[w], by: byWho(w) } : null; };

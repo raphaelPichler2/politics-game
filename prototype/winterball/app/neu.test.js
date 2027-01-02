@@ -110,3 +110,13 @@ test("the General's defence is secret: only the Colonel (always) and the Directo
     assert.deepStrictEqual(knows(false), ["second"]); assert.deepStrictEqual(knows(true), ["director", "second"]); assert.ok(c.some(v => v !== "second" && K.view(v, "general", c, x => x, true).acts.some(a => a.id === "silence"))); }
   assert.ok(!/verteidig/i.test(rules));
 });
+test("plain +1 is public from the start; at noon nobody learns what is public anyway; no gaps except the wanted ones", () => {
+  const { NOON } = require("./mittag.js"), sees = (v, x, c, noon) => K.view(v, x, c, y => y, noon);
+  for (const extra of [-2, -1, 0, 1, 2, 3, 4, 5, 6]) { const c = G.castOf({ extra });
+    for (const x of c) { const others = c.filter(v => v !== x), strangers = others.filter(v => !G.ROLES[x].team || G.ROLES[v].team !== G.ROLES[x].team);
+      for (const v of others) { const a = sees(v, x, c, false).acts.find(y => y.id === "plus1"); assert.strictEqual(!!a, G.ACTIONS[x].includes("plus1"), `${v} > ${x}`); assert.ok(!a?.mine); }
+      const open = G.ACTIONS[x].filter(f => !strangers.some(v => sees(v, x, c, true).acts.some(a => a.id === f))), want = { doctor: ["knife"], singer: ["scandal"] }[x] || []; assert.deepStrictEqual(open, want, `${c.length}: nobody knows about ${x}`);
+      if (x !== "doctor") assert.ok(strangers.some(v => sees(v, x, c, true).str != null), `${c.length}: nobody knows the strength of ${x}`); } }
+  for (const [v, l] of Object.entries(NOON)) { assert.strictEqual(new Set(l.map(f => f[0] + f[1])).size, l.length, v); for (const [x, f] of l) if (f !== "str") assert.ok(sees(v, x, all, true).acts.find(a => a.id === f)?.mine, `${v} learns ${x} ${f}, which is public`); }
+  const line = rules.split("\n").find(l => l.includes("können Kräfte sammeln") && l.startsWith("- ")); for (const i of all.filter(i => G.ACTIONS[i].includes("plus1"))) assert.ok(line.includes({ director: "Direktor" }[i] || DE.ROLE[i]), i);
+});
